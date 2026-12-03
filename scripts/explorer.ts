@@ -20,7 +20,8 @@ export type ExplorerDb = 'masters' | 'lichess';
 const BASE = 'https://explorer.lichess.ovh';
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-export async function explore(db: ExplorerDb, fen: string, token: string): Promise<ExplorerResult> {
+/** One explorer request, without the lock or the cache: callers go through `cachedExplore` in cache.ts. */
+export async function fetchExplorer(db: ExplorerDb, fen: string, token: string): Promise<ExplorerResult> {
   const params = new URLSearchParams({ fen, moves: '15', topGames: '0' });
   if (db === 'lichess') {
     params.set('variant', 'standard');
@@ -30,7 +31,10 @@ export async function explore(db: ExplorerDb, fen: string, token: string): Promi
     params.set('recentGames', '0');
   }
   for (let attempt = 0; attempt < 5; attempt++) {
-    const res = await fetch(`${BASE}/${db}?${params}`, { headers: { Authorization: `Bearer ${token}` } });
+    const res = await fetch(`${BASE}/${db}?${params}`, {
+      headers: { Authorization: `Bearer ${token}` },
+      signal: AbortSignal.timeout(60_000),
+    });
     if (res.status === 429) {
       // Lichess asks clients to wait a full minute after a 429.
       console.log('  rate limited by Lichess, waiting 60s…');
@@ -38,7 +42,9 @@ export async function explore(db: ExplorerDb, fen: string, token: string): Promi
       continue;
     }
     if (!res.ok) throw new Error(`Lichess explorer ${db} returned ${res.status}: ${(await res.text()).slice(0, 200)}`);
-    return (await res.json()) as ExplorerResult;
+    const result = (await res.json()) as ExplorerResult;
+    await sleep(600); // be polite: a gap before whichever tool makes the next request
+    return result;
   }
   throw new Error('Lichess explorer kept rate limiting us');
 }

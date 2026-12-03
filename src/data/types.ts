@@ -38,6 +38,11 @@ export interface Repertoire {
   id: string;
   name: string;
   side: Side;
+  /**
+   * SAN moves from the start to the position where this repertoire takes over, e.g. "e4 e5 Nf3 Nc6 Bc4".
+   * `npm run verify` measures how often each opponent reply comes up from here.
+   */
+  scope: string;
   tagline: string;
   intro: string;
   /** Big ideas that apply across every line. */

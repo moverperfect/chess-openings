@@ -119,6 +119,7 @@ export const spanishRepertoire: Repertoire = {
   id: 'white-spanish-four-knights',
   name: 'White: Spanish 4.Bb5',
   side: 'white',
+  scope: 'e4 e5 Nf3 Nc6 Nc3 Nf6',
   tagline: 'The Spanish Four Knights — 4.Bb5',
   intro:
     'You develop all your pieces toward the centre, castle quickly, and put pressure on e5 with Bb5. ' +

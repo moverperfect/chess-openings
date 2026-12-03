@@ -39,6 +39,12 @@ describe.each(ALL_REPERTOIRES)('$name', (spec) => {
     }
   });
 
+  it('reaches its scope and plays on from there', () => {
+    const chess = new Chess();
+    for (const san of spec.scope.split(/\s+/).filter(Boolean)) chess.move(san);
+    expect(rep.edgesByKey.has(positionKey(chess.fen())), spec.scope).toBe(true);
+  });
+
   it('ends every line after at least one of your moves', () => {
     for (const line of rep.lines) {
       expect(line.plies.some((p) => p.mover === spec.side), line.spec.id).toBe(true);
@@ -104,7 +110,7 @@ describe('findElsewhere', () => {
     const hits = findElsewhere(reps, spanish, prefix, 'd4');
     expect(hits.map((h) => [shortName(h.rep), h.ownMove])).toEqual([
       ['Scotch 4.d4', true],
-      ['As Black', false],
+      ['Four Knights', false],
     ]);
     const [hit] = hits;
     expect(hit.ply).toBe(7);

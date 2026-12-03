@@ -13,7 +13,8 @@ import { join } from 'node:path';
 import { Chess } from 'chess.js';
 import { ALL_REPERTOIRES } from '../src/data';
 import { buildRepertoire, positionKey } from '../src/lib/repertoire';
-import { explore, total, type ExplorerResult } from './explorer';
+import { cachedAnswer, cachedExplore } from './cache';
+import { total, type ExplorerResult } from './explorer';
 
 const MIN_REACH = Number(process.env.MIN_REACH ?? 0.01);
 /** Moves played less often than this are left out, unless a repertoire plays them. */
@@ -29,28 +30,12 @@ for (const line of existsSync('.env.local') ? readFileSync('.env.local', 'utf8')
 const TOKEN = process.env.LICHESS_TOKEN;
 if (!TOKEN) throw new Error('Put LICHESS_TOKEN in .env.local');
 
-// ───────── cache (shares the verify cache's Lichess answers)
+// ───────── club answers, from the shared cache in scripts/.cache
 const CACHE_DIR = 'scripts/.cache';
-const CACHE_FILE = join(CACHE_DIR, 'explorer-tree.json');
-const VERIFY_CACHE = join(CACHE_DIR, 'verify.json');
-const cache: Record<string, ExplorerResult> = existsSync(CACHE_FILE) ? JSON.parse(readFileSync(CACHE_FILE, 'utf8')) : {};
-const verifyCache: Record<string, ExplorerResult> = existsSync(VERIFY_CACHE)
-  ? JSON.parse(readFileSync(VERIFY_CACHE, 'utf8')).explorer
-  : {};
 let calls = 0;
 async function club(fen: string): Promise<ExplorerResult> {
-  const k = `lichess|${positionKey(fen)}`;
-  const hit = cache[k] ?? verifyCache[k];
-  if (hit) return hit;
-  cache[k] = await explore('lichess', fen, TOKEN!);
-  calls++;
-  if (calls % 10 === 0) {
-    mkdirSync(CACHE_DIR, { recursive: true });
-    writeFileSync(CACHE_FILE, JSON.stringify(cache));
-    console.log(`  ${calls} Lichess calls so far`);
-  }
-  await new Promise((r) => setTimeout(r, 600));
-  return cache[k];
+  if (!cachedAnswer('lichess', fen)) calls++;
+  return cachedExplore('lichess', fen, TOKEN!);
 }
 
 // ───────── opening names
@@ -127,8 +112,6 @@ async function visit(fen: string, reach: number, ply: number) {
 }
 
 await visit(new Chess().fen(), 1, 0);
-mkdirSync(CACHE_DIR, { recursive: true });
-writeFileSync(CACHE_FILE, JSON.stringify(cache));
 
 const namesOut: Record<string, { eco: string; name: string }> = {};
 for (const key of new Set([...Object.keys(nodes), ...reached])) {

@@ -1,9 +1,34 @@
-import type { Repertoire } from './types';
+import type { MoveSpec, Repertoire } from './types';
+
+/** 1.e4 e5 2.Nf3 Nc6, explained from Black's side. Shared by all Black repertoires against 1.e4. */
+export const blackTrunk: MoveSpec[] = [
+  {
+    san: 'e4',
+    why: 'White grabs the centre.',
+    arrows: ['e4d5', 'e4f5'],
+  },
+  {
+    san: 'e5',
+    why: 'Meet the centre pawn with your own and open lines for your queen and f8 bishop.',
+    arrows: ['e5d4', 'e5f4', 'f8c5:b'],
+  },
+  {
+    san: 'Nf3',
+    why: 'White develops and attacks e5.',
+    arrows: ['f3e5:r'],
+  },
+  {
+    san: 'Nc6',
+    why: 'Defend e5 by developing a piece.',
+    arrows: ['c6e5'],
+  },
+];
 
 export const blackRepertoire: Repertoire = {
   id: 'black-four-knights',
-  name: 'Four Knights as Black',
+  name: 'Black: Four Knights',
   side: 'black',
+  scope: 'e4 e5 Nf3 Nc6 Nc3 Nf6',
   tagline: 'Meeting every 4th move after 1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6',
   intro:
     'As Black you reach the Four Knights whenever White plays 3.Nc3. White then chooses a 4th move, and each one has a clear, principled answer. ' +
@@ -39,26 +64,7 @@ export const blackRepertoire: Repertoire = {
       story:
         'White swaps on d4 and pushes e5. After a flurry of captures you trade queens and play …c6 and …d5 in a level ending.',
       moves: [
-        {
-          san: 'e4',
-          why: 'White grabs the centre.',
-          arrows: ['e4d5', 'e4f5'],
-        },
-        {
-          san: 'e5',
-          why: 'Meet the centre pawn with your own and open lines for your queen and f8 bishop.',
-          arrows: ['e5d4', 'e5f4', 'f8c5:b'],
-        },
-        {
-          san: 'Nf3',
-          why: 'White develops and attacks e5.',
-          arrows: ['f3e5:r'],
-        },
-        {
-          san: 'Nc6',
-          why: 'Defend e5 by developing a piece.',
-          arrows: ['c6e5'],
-        },
+        ...blackTrunk,
         {
           san: 'Nc3',
           why: 'White protects e4. We\'re heading for the Four Knights.',

@@ -103,9 +103,9 @@ export function groupHits(hits: RepHit[]): HitGroup[] {
   return out;
 }
 
-/** "Spanish · Scotch · Italian", "As Black". */
+/** "Spanish · Scotch · Italian": White repertoires by the first word of their short name, Black ones as "Black <short name>". */
 export function repLabel(reps: BuiltRepertoire[]): string {
-  return reps.map((r) => (r.side === 'black' ? shortName(r) : shortName(r).split(' ')[0])).join(' · ');
+  return reps.map((r) => (r.side === 'black' ? `Black ${shortName(r)}` : shortName(r).split(' ')[0])).join(' · ');
 }
 
 export interface Step {

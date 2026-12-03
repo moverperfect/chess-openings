@@ -44,6 +44,17 @@ describe('strategy notes', () => {
     for (const name of names) expect(strategyFor(name), name).toBeDefined();
   });
 
+  it('give every opening a repertoire line reaches a note of its own', () => {
+    for (const rep of reps) {
+      for (const edges of rep.edgesByKey.values()) {
+        for (const e of edges) {
+          const named = treeNames()[positionKey(e.fenAfter)];
+          if (named) expect(STRATEGIES[named.name], `${rep.spec.name}: ${named.name}`).toBeDefined();
+        }
+      }
+    }
+  });
+
   it('are keyed by real opening names (no typos)', () => {
     for (const key of Object.keys(STRATEGIES)) expect(names.has(key) || families.has(key), key).toBe(true);
   });
