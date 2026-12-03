@@ -1,6 +1,6 @@
 # Opening Coach
 
-A small web app for learning chess openings, **with the reason behind every move**. It covers the Four Knights Game (1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6) from both sides. As White there are three systems (Spanish 4.Bb5, Scotch 4.d4, Italian 4.Bc4), and as Black an answer to every common 4th move.
+A small web app for learning chess openings, **with the reason behind every move**. It covers the Four Knights Game (1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6) from both sides: as White there are three systems (Spanish 4.Bb5, Scotch 4.d4, Italian 4.Bc4), and as Black an answer to every common 4th move. As Black it also meets the Italian (3.Bc4) with 3…Bc5.
 
 ```bash
 npm install
@@ -19,7 +19,7 @@ Keyboard shortcuts: in Learn, ← → Home End step through the moves, 1–9 pla
 
 ## Adding content
 
-Repertoires live in `src/data/` (`white.ts`, `black.ts`). A line is a list of SAN moves. A move can be a plain string if another line already explains it, or an object:
+Repertoires live in `src/data/`, one file each (`white.ts` is the Spanish, `black.ts` the Four Knights as Black, `black-italian.ts` the Italian as Black, and so on). A line is a list of SAN moves. A move can be a plain string if another line already explains it, or an object:
 
 ```ts
 {
@@ -31,19 +31,20 @@ Repertoires live in `src/data/` (`white.ts`, `black.ts`). A line is a list of SA
 }
 ```
 
-Positions are matched by FEN, so transpositions (e.g. 2…Nf6 3.Nc3 Nc6) join up with existing lines automatically. To add a new opening, create another `Repertoire` file and add it to `ALL_REPERTOIRES` in `src/data/index.ts`. `npm test` will flag illegal moves, missing explanations, bad arrow squares, and positions where your side has two different book moves.
+Positions are matched by FEN, so transpositions (e.g. 2…Nf6 3.Nc3 Nc6) join up with existing lines automatically. To add a new opening, create another `Repertoire` file and add it to `ALL_REPERTOIRES` in `src/data/index.ts`. Its `scope` is the moves where it takes over (`'e4 e5 Nf3 Nc6 Bc4'`), which is where `npm run verify` starts counting how often each opponent reply comes up. `npm test` will flag illegal moves, missing explanations, bad arrow squares, and positions where your side has two different book moves.
 
 ## Opening names, strategies and club moves
 
 - `src/data/explorer.json` is a snapshot of what club players play from every position reached in at least 1% of games, plus every position in your repertoires, with the [Lichess opening names](https://github.com/lichess-org/chess-openings) (CC0). Rebuild it with `npm run build-explorer` (needs `LICHESS_TOKEN`, see below; `MIN_REACH=0.005` goes deeper). Lichess answers are cached in `scripts/.cache`.
-- `src/data/strategies/` holds the strategy notes, keyed by the exact Lichess name. A variation without its own note uses its parent's ("Four Knights Game: Spanish Variation" → "Four Knights Game"). `npm test` checks every name in the snapshot has a strategy and every key is a real name.
+- `src/data/strategies/` holds the strategy notes, keyed by the exact Lichess name. A variation without its own note uses its parent's ("Four Knights Game: Spanish Variation" → "Four Knights Game"), but every opening a repertoire line reaches needs a note of its own. `npm test` checks both, and that every key is a real name.
 
 ## Checking the theory
 
 `npm run verify` checks every move against **Stockfish** and the **Lichess opening explorer**, and writes [`docs/verification-report.md`](docs/verification-report.md):
 
 - **Your moves** are flagged if they are more than 0.30 pawns worse than Stockfish's top choice.
-- **Gaps** are opponent replies that club players (Lichess, rated 1600–2200) play often but the repertoire doesn't cover. They're ranked by how many of every 100 Four Knights games would reach them.
+- **Gaps** are opponent replies that club players (Lichess, rated 1600–2200) play but the repertoire doesn't answer, ranked by how many of every 100 games that reach the repertoire's `scope` would reach them. Every reply at 0.5 in 100 or more should be answered, in that repertoire or another of the same colour.
+- **Coverage** lists the replies no repertoire answers yet before any of them takes over (1…c5 against 1.e4, say), as a share of all your games with that colour.
 - **Final positions** get an evaluation, so the claims in each line's plan can be checked.
 - **Strategy notes:** every concrete claim in the opening strategy notes (a trap, "this loses", a recommended reply, "White is clearly better") is recorded in `src/data/strategies/*.claims.ts` with the moves that reach it, and checked against fixed bands (level under 0.30, slightly better to 0.60, clearly better to 1.50, then winning). Each claim quotes its note word for word, so `npm test` fails when a note changes without its claims. `npm run verify -- --strategies` checks only these.
 
@@ -52,11 +53,12 @@ Setup:
 1. Stockfish: the script expects the official Linux build at `~/.local/share/stockfish/stockfish/stockfish-linux-x86-64-universal`, or set `STOCKFISH_PATH`.
 2. Lichess: create a token (no scopes needed) at https://lichess.org/account/oauth/token/create and put `LICHESS_TOKEN=...` in `.env.local`. This file is git-ignored.
 
-Results are cached in `scripts/.cache`, so re-runs only analyse new positions. There are two quick tools for authoring:
+Results are cached in `scripts/.cache`, so re-runs only analyse new positions. Stockfish runs with 4 threads and 256 MB of hash, and the tools make one Lichess request at a time, even when several run at once. There are three quick tools for authoring:
 
 ```bash
 npm run probe -- "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5" 22   # Stockfish top 4 lines at depth 22
-npm run club -- "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5"       # what club players and masters play here
+npm run club -- "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5"       # what club players and masters play here (cached)
+npm run verify -- --rep black-italian            # check one repertoire, to scripts/.cache/verify-black-italian.md
 ```
 
 ## Deploying

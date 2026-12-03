@@ -5,6 +5,7 @@ export const italianRepertoire: Repertoire = {
   id: 'white-italian-four-knights',
   name: 'White: Italian 4.Bc4',
   side: 'white',
+  scope: 'e4 e5 Nf3 Nc6 Nc3 Nf6',
   tagline: 'The Italian Four Knights — 4.Bc4',
   intro:
     'Your bishop aims at f7 and you build a quiet Italian setup: d3, O-O, h3 and a3/a4. It\'s a slow, manoeuvring game. ' +

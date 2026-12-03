@@ -5,6 +5,7 @@ export const scotchRepertoire: Repertoire = {
   id: 'white-scotch-four-knights',
   name: 'White: Scotch 4.d4',
   side: 'white',
+  scope: 'e4 e5 Nf3 Nc6 Nc3 Nf6',
   tagline: 'The Scotch Four Knights — 4.d4',
   intro:
     'You open the centre straight away with 4.d4. After …exd4 Nxd4 you usually swap on c6, then Bd3, O-O and Bg5. ' +

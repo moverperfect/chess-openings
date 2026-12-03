@@ -193,9 +193,9 @@ export function followEdge(
   return { lineId: best.lineId, path: [...prefix, ...plies.slice(best.index)] };
 }
 
-/** Short label for buttons and messages, e.g. "Scotch 4.d4" or "As Black". */
+/** Short label for buttons and messages: the name without its colour, e.g. "Scotch 4.d4" or "Italian 3…Bc5". */
 export function shortName(rep: BuiltRepertoire): string {
-  return rep.side === 'white' ? rep.spec.name.replace(/^White: /, '') : 'As Black';
+  return rep.spec.name.replace(/^(White|Black): /, '');
 }
 
 export interface Elsewhere {

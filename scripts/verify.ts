@@ -6,6 +6,7 @@
  *   npm run verify                 # Stockfish + Lichess (needs LICHESS_TOKEN in .env.local)
  *   npm run verify -- --depth 26   # deeper search
  *   npm run verify -- --strategies # only the strategy claims, written to docs/strategy-claims.md (git-ignored)
+ *   npm run verify -- --rep <id>   # one repertoire while authoring, written to scripts/.cache/verify-<id>.md
  *
  * Results are cached in scripts/.cache so re-runs only analyse new or changed positions.
  */
@@ -16,7 +17,8 @@ import { Chess } from 'chess.js';
 import { ALL_REPERTOIRES } from '../src/data';
 import { buildRepertoire, formatMove, positionKey, type BuiltRepertoire, type Edge } from '../src/lib/repertoire';
 import { Engine, type EngineLine } from './engine';
-import { explore, total, type ExplorerDb, type ExplorerResult } from './explorer';
+import { cacheKey, cachedExplore, writeFileAtomic } from './cache';
+import { total, type ExplorerDb, type ExplorerResult } from './explorer';
 import { BAND_SLACK, BANDS, CLAIMS, MOVE_KINDS, describeCheck, evalHolds, moveHolds, type Claim } from '../src/data/strategies/claims';
 
 // ───────── config
@@ -33,9 +35,10 @@ const STOCKFISH =
 /** Centipawn loss thresholds for your own moves. */
 const WARN_CP = 30;
 const BAD_CP = 80;
-/** An opponent reply this common (share of club games) that isn't in the repertoire is a gap. */
-const GAP_SHARE = 0.08;
 const STRATEGIES_ONLY = args.includes('--strategies');
+/** `--rep <id>`: check one repertoire while authoring, writing scripts/.cache/verify-<id>.md instead of the report. */
+const ONLY_REP = argValue('--rep');
+if (args.some((a) => a.startsWith('--rep')) && !ONLY_REP) throw new Error('Usage: npm run verify -- --rep <repertoire id>');
 
 function loadEnv() {
   if (!existsSync('.env.local')) return;
@@ -54,10 +57,11 @@ type Cache = { engine: Record<string, EngineLine[]>; explorer: Record<string, Ex
 const cache: Cache = existsSync(CACHE_FILE) ? JSON.parse(readFileSync(CACHE_FILE, 'utf8')) : { engine: {}, explorer: {} };
 const saveCache = () => {
   mkdirSync(CACHE_DIR, { recursive: true });
-  writeFileSync(CACHE_FILE, JSON.stringify(cache));
+  writeFileAtomic(CACHE_FILE, JSON.stringify(cache));
 };
 
-const engine = new Engine(STOCKFISH, { Threads: 8, Hash: 512 });
+// The authoring machine is shared: at most 4 threads and 256 MB of hash.
+const engine = new Engine(STOCKFISH, { Threads: 4, Hash: 256 });
 
 async function analyse(fen: string, searchmoves?: string[], multipv = MULTIPV): Promise<EngineLine[]> {
   const k = `${positionKey(fen)}|d${DEPTH}|${searchmoves?.join(',') ?? `m${multipv}`}`;
@@ -70,11 +74,10 @@ async function analyse(fen: string, searchmoves?: string[], multipv = MULTIPV): 
 
 async function explorer(db: ExplorerDb, fen: string): Promise<ExplorerResult | undefined> {
   if (!TOKEN) return undefined;
-  const k = `${db}|${positionKey(fen)}`;
+  const k = cacheKey(db, fen);
   if (!cache.explorer[k]) {
-    cache.explorer[k] = await explore(db, fen, TOKEN);
+    cache.explorer[k] = await cachedExplore(db, fen, TOKEN);
     saveCache();
-    await new Promise((r) => setTimeout(r, 600)); // be polite to Lichess
   }
   return cache.explorer[k];
 }
@@ -169,76 +172,135 @@ async function checkEdge(rep: BuiltRepertoire, edge: Edge): Promise<MoveCheck> {
   };
 }
 
-const FOUR_KNIGHTS_KEY = positionKey('r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4');
-/** Only report in-scope gaps you'd meet at least this often (fraction of your Four Knights games). */
-const MIN_GAP_FREQUENCY = 0.01;
+/** Opponent replies you'd meet at least this often (fraction of the games that reach a repertoire's scope) must be answered. */
+const MIN_GAP_FREQUENCY = 0.005;
+/** Before any repertoire takes over, list unanswered replies reached in at least this share of your games with that colour. */
+const MIN_COVERAGE_FREQUENCY = 0.01;
 
 interface Gap {
   after: string;
   san: string;
   /** Share of club games in that position. */
   share: number;
-  /** How often you reach this gap, as a fraction of your Four Knights games. */
+  /** How often you reach this gap, as a fraction of the games that reach the scope (or, for coverage, of all your games). */
   frequency: number;
 }
 
+/** The position key after a space-separated list of SAN moves from the start. */
+function keyAfter(moves: string): string {
+  const chess = new Chess();
+  for (const san of moves.split(/\s+/).filter(Boolean)) chess.move(san);
+  return positionKey(chess.fen());
+}
+
+/** Does another repertoire of the same colour answer `uci` in this position? */
+const answeredElsewhere = (others: BuiltRepertoire[], key: string, uci: string) =>
+  others.some((o) => o.edgesByKey.get(key)?.some((e) => sanMatchesCastle(uci, uciOf(e))));
+
 /**
- * Walk the repertoire from the start, tracking how often each position is reached
- * (the product of the club shares of the opponent's moves along the way).
- * Opponent replies that aren't covered become gaps, weighted by how often you'd face them.
- * Anything before 3…Nf6 is a different opening and is reported separately.
+ * How often each opponent reply comes up, counted from the repertoire's scope: a position's reach is the sum,
+ * over every way the repertoire gets there, of the club shares of the opponent's moves along the way (so
+ * transpositions add up). Replies that aren't answered, here or by another repertoire of the same colour,
+ * become gaps. Positions before the scope belong to the coverage report instead.
  */
-async function findGaps(rep: BuiltRepertoire) {
-  const inScope: Gap[] = [];
-  const otherOpenings: Gap[] = [];
+async function findGaps(rep: BuiltRepertoire, all: BuiltRepertoire[]): Promise<Gap[]> {
+  const root = keyAfter(rep.spec.scope);
+  const rootEdges = rep.edgesByKey.get(root);
+  if (!rootEdges) throw new Error(`${rep.spec.name}: no line reaches its scope (${rep.spec.scope})`);
+  const others = all.filter((o) => o !== rep && o.side === rep.side);
+
+  // The positions in scope, each with the first path that reaches it and how many moves lead into it.
+  const firstLine = rep.lineById.get(rootEdges[0].lineIds[0])!.plies;
+  const pathTo = new Map<string, Edge[]>([[root, firstLine.slice(0, firstLine.indexOf(rootEdges[0]))]]);
+  const incoming = new Map<string, number>();
+  const queue = [root];
+  while (queue.length) {
+    const key = queue.shift()!;
+    for (const e of rep.edgesByKey.get(key) ?? []) {
+      const next = positionKey(e.fenAfter);
+      incoming.set(next, (incoming.get(next) ?? 0) + 1);
+      if (pathTo.has(next)) continue;
+      pathTo.set(next, [...pathTo.get(key)!, e]);
+      queue.push(next);
+    }
+  }
+
+  // Visit parents before children (Kahn's algorithm), adding each move's share of the reach to its child.
+  const reach = new Map<string, number>([[root, 1]]);
+  const ready = [root];
+  const gaps: Gap[] = [];
+  let visited = 0;
+  while (ready.length) {
+    const key = ready.shift()!;
+    visited++;
+    const edges = rep.edgesByKey.get(key) ?? [];
+    const here = reach.get(key) ?? 0;
+    let shareOf = (_e: Edge) => 1;
+    if (edges.length && edges[0].mover !== rep.side) {
+      const r = await explorer('lichess', edges[0].fenBefore);
+      const games = r ? total(r) : 0;
+      for (const m of r?.moves ?? []) {
+        if (edges.some((e) => sanMatchesCastle(m.uci, uciOf(e))) || answeredElsewhere(others, key, m.uci)) continue;
+        const share = total(m) / games;
+        if (here * share >= MIN_GAP_FREQUENCY) gaps.push({ after: movesText(pathTo.get(key)!), san: m.san, share, frequency: here * share });
+      }
+      shareOf = (e) => {
+        const m = r?.moves.find((x) => sanMatchesCastle(x.uci, uciOf(e)));
+        return m && games ? total(m) / games : 0;
+      };
+    }
+    for (const e of edges) {
+      const next = positionKey(e.fenAfter);
+      reach.set(next, (reach.get(next) ?? 0) + here * shareOf(e));
+      incoming.set(next, incoming.get(next)! - 1);
+      if (incoming.get(next) === 0) ready.push(next);
+    }
+  }
+  // A line that repeats a position would leave it (or the scope itself) waiting forever, and everything after it unchecked.
+  if (visited < pathTo.size || incoming.has(root)) throw new Error(`${rep.spec.name}: a line repeats a position, so its reach can't be counted`);
+  return gaps.sort((a, b) => b.frequency - a.frequency);
+}
+
+/** "- **1.2 in 100** — after `1.e4 e5`: **Nf3** (64% of club games in that position)" */
+const gapLine = (g: Gap) =>
+  `- **${(100 * g.frequency).toFixed(1)} in 100** — after ${g.after ? `\`${g.after}\`` : 'the start'}: **${g.san}** (${pct(g.share)} of club games in that position)`;
+
+/** "1.e4 e5 2.Nf3 Nc6 3.Bc4". */
+const movesText = (plies: Edge[]) => plies.map((e, i) => formatMove(e, i === 0)).join(' ');
+
+/**
+ * Before any repertoire of a colour takes over (1.e4, 1.e4 e5 2.Nf3 …), which opponent replies does none of
+ * them answer yet? Reach is a share of all your games with that colour.
+ */
+async function findUncovered(side: 'white' | 'black', reps: BuiltRepertoire[]): Promise<Gap[]> {
+  const mine = reps.filter((r) => r.side === side);
+  const roots = new Set(mine.map((r) => keyAfter(r.spec.scope)));
+  const uncovered: Gap[] = [];
   const visited = new Set<string>();
 
-  const walk = async (fen: string, path: string[], reach: number, inFourKnights: boolean): Promise<void> => {
+  const walk = async (fen: string, path: Edge[], reach: number): Promise<void> => {
     const key = positionKey(fen);
-    if (visited.has(key)) return;
+    if (visited.has(key) || roots.has(key)) return;
     visited.add(key);
-    if (key === FOUR_KNIGHTS_KEY) {
-      inFourKnights = true;
-      reach = 1;
-    }
-    const edges = rep.edgesByKey.get(key) ?? [];
-    if (!edges.length) return; // the line ends here on purpose
-    const label = (e: Edge) => (e.mover === 'white' || path.length === 0 ? formatMove(e) : e.san);
-    if (edges[0].mover === rep.side) {
-      for (const e of edges) await walk(e.fenAfter, [...path, label(e)], reach, inFourKnights);
+    const edges = mine.flatMap((r) => r.edgesByKey.get(key) ?? []);
+    const unique = edges.filter((e, i) => edges.findIndex((x) => x.san === e.san) === i);
+    if (!unique.length) return;
+    if (unique[0].mover === side) {
+      for (const e of unique) await walk(e.fenAfter, [...path, e], reach);
       return;
     }
     const r = await explorer('lichess', fen);
-    const all = r ? total(r) : 0;
-    const shareOf = (uci: string) => {
-      const m = r?.moves.find((x) => sanMatchesCastle(x.uci, uci));
-      return m && all ? total(m) / all : 0;
-    };
+    const games = r ? total(r) : 0;
     for (const m of r?.moves ?? []) {
-      const share = total(m) / all;
-      if (edges.some((e) => sanMatchesCastle(m.uci, uciOf(e))) || total(m) < 50 || share < 0.05) continue;
-      const gap = { after: path.join(' '), san: m.san, share, frequency: reach * share };
-      if (inFourKnights) {
-        if (gap.frequency >= MIN_GAP_FREQUENCY) inScope.push(gap);
-      } else if (share >= GAP_SHARE) {
-        otherOpenings.push(gap);
-      }
+      const share = total(m) / games;
+      const e = unique.find((x) => sanMatchesCastle(m.uci, uciOf(x)));
+      if (e) await walk(e.fenAfter, [...path, e], reach * share);
+      else if (reach * share >= MIN_COVERAGE_FREQUENCY) uncovered.push({ after: movesText(path), san: m.san, share, frequency: reach * share });
     }
-    for (const e of edges) await walk(e.fenAfter, [...path, label(e)], reach * shareOf(uciOf(e)), inFourKnights);
   };
 
-  await walk(new Chess().fen(), [], 1, false);
-  inScope.sort((a, b) => b.frequency - a.frequency);
-  return { inScope, otherOpenings };
-}
-
-function pathLabel(plies: Edge[], upTo: Edge) {
-  const out: string[] = [];
-  for (const e of plies) {
-    out.push(e.mover === 'white' || out.length === 0 ? formatMove(e) : e.san);
-    if (e === upTo) break;
-  }
-  return out.join(' ');
+  await walk(new Chess().fen(), [], 1);
+  return uncovered.sort((a, b) => b.frequency - a.frequency);
 }
 
 // ───────── strategy-note claims
@@ -329,6 +391,8 @@ async function main() {
   }
 
   const reps = ALL_REPERTOIRES.map(buildRepertoire);
+  const checked = ONLY_REP ? reps.filter((r) => r.spec.id === ONLY_REP) : reps;
+  if (!checked.length) throw new Error(`No repertoire with id "${ONLY_REP}"`);
   const out: string[] = [];
   const summary: string[] = [];
   const today = new Date().toISOString().slice(0, 10);
@@ -344,7 +408,7 @@ async function main() {
     '',
   );
 
-  for (const rep of reps) {
+  for (const rep of checked) {
     console.log(`\n${rep.spec.name}`);
     const seen = new Set<Edge>();
     const checks = new Map<Edge, MoveCheck>();
@@ -371,7 +435,7 @@ async function main() {
       const last = line.plies[line.plies.length - 1];
       const endEval = (await analyse(last.fenAfter))[0];
       repOut.push(`### ${line.spec.name}`, '');
-      repOut.push(`\`${pathLabel(line.plies, last)}\``, '');
+      repOut.push(`\`${movesText(line.plies)}\``, '');
       repOut.push(
         `**Final position:** ${evalText(endEval, last.fenAfter)} (Stockfish continues ${pvSan(last.fenAfter, endEval.pv)})`,
         '',
@@ -384,20 +448,56 @@ async function main() {
     }
 
     if (TOKEN) {
-      const { inScope, otherOpenings } = await findGaps(rep);
+      const gaps = await findGaps(rep, reps);
       repOut.push('### Gaps: common club replies not covered', '');
-      repOut.push('"Frequency" is roughly how many of every 100 Four Knights games (with you playing this repertoire) reach that reply.', '');
-      if (!inScope.length) repOut.push('None found.', '');
-      for (const g of inScope) {
-        const freq = (100 * g.frequency).toFixed(1);
-        repOut.push(`- **${freq} in 100** — after \`${g.after}\`: **${g.san}** (${pct(g.share)} of club games in that position)`);
-        if (g.frequency >= 0.02) summary.push(`- 🕳️ ${freq} in 100 games — ${rep.spec.name}, after ${g.after}: ${g.san}`);
+      repOut.push(
+        `"Frequency" is roughly how many of every 100 games that reach \`${rep.spec.scope}\` (with you playing this repertoire) reach that reply. ` +
+          `Every reply at 0.5 in 100 or more should be answered, here or in another repertoire of the same colour.`,
+        '',
+      );
+      if (!gaps.length) repOut.push('None found.');
+      for (const g of gaps) {
+        repOut.push(gapLine(g));
       }
-      repOut.push('', '### Before the Four Knights (other openings)', '');
-      for (const g of otherOpenings) repOut.push(`- After \`${g.after || 'the start'}\`: ${g.san} (${pct(g.share)} of club games)`);
       repOut.push('');
+      if (gaps.length) {
+        summary.push(
+          `- 🕳️ ${rep.spec.name}: ${gaps.length} unanswered ${gaps.length === 1 ? 'reply' : 'replies'} at 0.5 in 100 or more ` +
+            `(largest ${(100 * gaps[0].frequency).toFixed(1)} in 100: ${gaps[0].after} ${gaps[0].san})`,
+        );
+      }
     }
     out.push(...repOut);
+  }
+
+  if (ONLY_REP) {
+    const file = `scripts/.cache/verify-${ONLY_REP}.md`;
+    writeFileSync(file, [...out.slice(0, 6), '## Summary', '', ...(summary.length ? summary : ['Nothing flagged.']), '', ...out.slice(6)].join('\n'));
+    console.log(`\n\nWrote ${file} (${summary.length} flags)`);
+    engine.quit();
+    return;
+  }
+
+  if (TOKEN) {
+    out.push('## Coverage', '');
+    out.push(
+      'Opponent replies that no repertoire answers yet, before any repertoire takes over. ' +
+        '"Frequency" is how many of every 100 of your games with that colour reach the reply; replies under 1 in 100 are left out.',
+      '',
+    );
+    for (const side of ['white', 'black'] as const) {
+      const uncovered = await findUncovered(side, reps);
+      out.push(`### As ${side === 'white' ? 'White' : 'Black'}`, '');
+      if (!uncovered.length) out.push('Everything at 1 in 100 or more is answered.');
+      for (const g of uncovered) {
+        out.push(gapLine(g));
+      }
+      out.push('');
+      if (uncovered.length) {
+        const total = uncovered.reduce((sum, g) => sum + g.frequency, 0);
+        summary.push(`- 🧭 As ${side === 'white' ? 'White' : 'Black'}: ${uncovered.length} replies not answered yet, ${(100 * total).toFixed(1)} in 100 games in all (see Coverage)`);
+      }
+    }
   }
 
   console.log('\nStrategy notes');
