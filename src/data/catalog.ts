@@ -6,6 +6,7 @@
  * Tests and scripts use index.ts, which has every repertoire up front.
  */
 import roots from './explorer/roots.json';
+import { blackBerlinMeta } from './black-berlin.meta';
 import { blackItalianMeta } from './black-italian.meta';
 import { blackMeta } from './black.meta';
 import { italianMeta } from './italian.meta';
@@ -14,7 +15,7 @@ import type { ExplorerSlice, Repertoire, RepertoireMeta } from './types';
 import { spanishMeta } from './white.meta';
 
 /** Every repertoire, in the order shown in the app. */
-export const CATALOG: RepertoireMeta[] = [spanishMeta, scotchMeta, italianMeta, blackMeta, blackItalianMeta];
+export const CATALOG: RepertoireMeta[] = [spanishMeta, scotchMeta, italianMeta, blackMeta, blackItalianMeta, blackBerlinMeta];
 
 const LINES: Record<string, () => Promise<Repertoire>> = {
   [spanishMeta.id]: () => import('./white').then((m) => m.spanishRepertoire),
@@ -22,6 +23,7 @@ const LINES: Record<string, () => Promise<Repertoire>> = {
   [italianMeta.id]: () => import('./italian').then((m) => m.italianRepertoire),
   [blackMeta.id]: () => import('./black').then((m) => m.blackRepertoire),
   [blackItalianMeta.id]: () => import('./black-italian').then((m) => m.blackItalianRepertoire),
+  [blackBerlinMeta.id]: () => import('./black-berlin').then((m) => m.blackBerlinRepertoire),
 };
 
 /** A repertoire with its lines. */

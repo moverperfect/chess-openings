@@ -373,8 +373,43 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
   },
   "Ruy Lopez: Berlin Defense": {
     idea: "3…Nf6 counterattacks e4. Its main line leads to a queenless middlegame where Black has given up castling but is very solid.",
-    white: "4.O-O Nxe4 5.d4 Nd6 6.Bxc6 dxc6 7.dxe5 Nf5 8.Qxd8+ Kxd8 gives you a kingside pawn majority. 4.d3 keeps queens on.",
-    black: "4…Nxe4 is the main line: the queenless ending is hard to crack thanks to your bishop pair. Against 4.d3, …Bc5 and …d6 are solid.",
+    white: "4.O-O Nxe4 5.d4 Nd6 6.Bxc6 dxc6 7.dxe5 Nf5 8.Qxd8+ Kxd8 gives you a kingside pawn majority. 4.d3 keeps queens on. After 4.Bxc6 dxc6, don't grab e5 at once: 5.Nxe5?! Qd4 wins it back, and Black is clearly better.",
+    black: "4…Nxe4 is the main line: the queenless ending is hard to crack thanks to your bishop pair. Against 4.d3, …Bc5 and …d6 are solid. Against 4.Bxc6, recapture with the d-pawn and meet Nxe5 with …Qd4.",
+  },
+  "Ruy Lopez: Berlin Defense, Rio Gambit Accepted": {
+    idea: "Black takes the e4 pawn that 4.O-O left unguarded. White wins it back with d4 or Re1; the question is how much activity that buys.",
+    white: "5.d4 is the main move, heading for the Berlin endgame after 5…Nd6. 5.Re1 Nd6 6.Nxe5 is calmer and leads to level, symmetrical play.",
+    black: "When the knight is attacked, drop it to d6, where it hits the b5 bishop. Against 5.d4, avoid 5…exd4?!: 6.Re1 pins the knight.",
+  },
+  "Ruy Lopez: Berlin Defense, l'Hermet Variation": {
+    idea: "After 5.d4 the knight drops to d6 and hits the b5 bishop. White usually swaps on c6 and takes on e5, and the queens come off.",
+    white: "6.Bxc6 dxc6 7.dxe5 Nf5 8.Qxd8+ Kxd8 is the main line. 8.Qe2 keeps the queens on, and 6.dxe5 Nxb5 7.a4 gives up the bishop for quick development.",
+    black: "Recapture 6…dxc6, not 6…bxc6?, and put the knight on f5 after 7.dxe5. Against 8.Qe2, 8…Nd4 hits the queen and swaps knights.",
+  },
+  "Ruy Lopez: Berlin Defense, l'Hermet Variation, Berlin Wall Defense": {
+    idea: "The Berlin endgame. Black has the bishop pair and a solid position but can no longer castle; White has four pawns against three on the kingside. With best play it is level.",
+    white: "Develop with Nc3, h3, Rd1 and Bf4, then push the kingside pawns, starting with g4 to chase the f5 knight. Trade a pair of minor pieces to blunt the bishops.",
+    black: "Bring the king to e8, or to c8 behind …Bd7, and play …h6, which keeps White's pieces off g5, or …h5 against g4. 9.Nc3 Ke8 is sound, and after 9.Rd1+ the king goes to e8 too: 9…Bd7? 10.g4 drives the f5 knight to h6.",
+  },
+  "Ruy Lopez: Open Berlin Defense, l'Hermet Variation": {
+    idea: "White takes on e5 and lets Black have the b5 bishop, hoping that quick development will matter more than the bishop pair.",
+    white: "After 6…Nxb5, 7.a4 drives the knight back. Open files and checks on the e-file are your compensation for the bishop pair.",
+    black: "Take with 6…Nxb5, then 7…Nbd4, swap knights and free the game with …d5. Once the queens come off, the bishop pair counts.",
+  },
+  "Ruy Lopez: Open Berlin Defense, Showalter Variation": {
+    idea: "6.Ba4 keeps the bishop but gives up the centre: Black takes on d4, and is still a pawn up after White recaptures.",
+    white: "After 6…exd4 7.Re1+ Be7 8.Nxd4 you are still a pawn down, and Black is slightly better. After 8…O-O, drop the knight back with 9.Nf3 before Nc3: 9.Nc3? at once is met by 9…Nxd4 10.Qxd4 c6.",
+    black: "Take with 6…exd4 and block 7.Re1+ with …Be7, then castle. Against 9.Nf3, develop with …Bf6, and …a5 and …b5 drive the a4 bishop back.",
+  },
+  "Ruy Lopez: Berlin Defense, Anti-Berlin Variation": {
+    idea: "4.d3 guards e4 and steers clear of the Berlin endgame. The queens stay on and the game is slow.",
+    white: "Castle, then c3, h3 and Re1, and d4 when you are ready. Look for Bxc6 and Nxe5 whenever e5 is short of guards.",
+    black: "4…Bc5 and 5…d6, then castle. Against 5.O-O, …d6 has to come first: 5…O-O?! 6.Bxc6 bxc6 7.Nxe5 wins a pawn. When c3 comes, castle, then drop the bishop to b6.",
+  },
+  "Ruy Lopez: Berlin Defense, Anti-Berlin Variation, Kaufmann Variation": {
+    idea: "5.Be3 offers to swap the dark-squared bishops at once.",
+    white: "After 5…Bxe3 6.fxe3 your e-pawns are doubled, but the e3 pawn covers d4 and f4. Castle, and your rook lands on the half-open f-file at once.",
+    black: "Take with 5…Bxe3: the doubled e-pawns are hard to move. Then …d6, castle and …Ne7–g6.",
   },
   "Ruy Lopez: Bird Variation": {
     idea: "3…Nd4 offers to swap knights. After Nxd4 exd4, Black gets a pawn on d4 that cramps White, but has spent time.",

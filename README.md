@@ -1,6 +1,6 @@
 # Opening Coach
 
-A small web app for learning chess openings, **with the reason behind every move**. It covers the Four Knights Game (1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6) from both sides: as White there are three systems (Spanish 4.Bb5, Scotch 4.d4, Italian 4.Bc4), and as Black an answer to every common 4th move. As Black it also meets the Italian (3.Bc4) with 3…Bc5.
+A small web app for learning chess openings, **with the reason behind every move**. It covers the Four Knights Game (1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6) from both sides: as White there are three systems (Spanish 4.Bb5, Scotch 4.d4, Italian 4.Bc4), and as Black an answer to every common 4th move. As Black it also meets the Italian (3.Bc4) with 3…Bc5 and the Ruy Lopez (3.Bb5) with 3…Nf6, the Berlin Defence.
 
 ```bash
 npm install

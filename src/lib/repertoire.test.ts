@@ -54,6 +54,15 @@ describe.each(ALL_REPERTOIRES)('$name', (spec) => {
     }
   });
 
+  it('ends every line where its book ends, not partway along another of its lines (or its plan card never shows)', () => {
+    for (const line of rep.lines) {
+      const longer = rep.lines.filter(
+        (other) => other !== line && other.plies.length > line.plies.length && line.plies.every((e, i) => other.plies[i] === e),
+      );
+      expect(longer.map((l) => l.spec.id), line.spec.id).toEqual([]);
+    }
+  });
+
   it('ends every line after at least one of your moves', () => {
     for (const line of rep.lines) {
       expect(line.plies.some((p) => p.mover === spec.side), line.spec.id).toBe(true);
