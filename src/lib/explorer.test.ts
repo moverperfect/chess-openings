@@ -1,12 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { Chess } from 'chess.js';
-import { ALL_REPERTOIRES } from '../data';
 import { STRATEGIES } from '../data/strategies';
 import {
   candidatesAt,
   groupHits,
   linesEndingAt,
-  nameAndParents,
   repertoireHits,
   strategyFor,
   toOpening,
@@ -14,9 +12,12 @@ import {
   treeNodes,
   walk,
 } from './explorer';
-import { buildRepertoire, positionKey } from './repertoire';
+import { positionKey } from './repertoire';
+import { nameAndParents } from './strategy';
+import { buildAll, loadAllSlices } from '../test/eager';
 
-const reps = ALL_REPERTOIRES.map(buildRepertoire);
+loadAllSlices();
+const reps = buildAll();
 const fenOf = (key: string) => `${key} 0 1`;
 
 describe('club move snapshot', () => {
@@ -86,11 +87,11 @@ describe('walk', () => {
 });
 
 describe('repertoire hits', () => {
-  it('group the three White repertoires when they share an explanation', () => {
+  it('group the four White repertoires when they share an explanation', () => {
     const key = positionKey(new Chess().fen());
     const groups = groupHits(repertoireHits(reps, key, 'e4'));
     const own = groups.filter((g) => g.own);
-    expect(own.flatMap((g) => g.reps).filter((r) => r.side === 'white')).toHaveLength(3);
+    expect(own.flatMap((g) => g.reps).filter((r) => r.side === 'white')).toHaveLength(4);
   });
 
   it('find where each line hands over to its plan, unless it transposes into another line', () => {

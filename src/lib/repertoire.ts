@@ -1,5 +1,5 @@
 import { Chess } from 'chess.js';
-import type { ArrowSpec, LineSpec, Repertoire, Side } from '../data/types';
+import type { ArrowSpec, LineSpec, Repertoire, RepertoireMeta, Side } from '../data/types';
 
 /** One move in the repertoire. Moves reached by different lines through the same position share an edge. */
 export interface Edge {
@@ -27,6 +27,11 @@ export interface BuiltLine {
 
 export interface BuiltRepertoire {
   spec: Repertoire;
+  /**
+   * True for the stand-in the app shows until a repertoire's lines load: one line holding just its trunk, so the
+   * trunk badges work. It has no real lines, so it never offers a plan or a line to practise.
+   */
+  stub?: boolean;
   side: Side;
   lines: BuiltLine[];
   lineById: Map<string, BuiltLine>;
@@ -37,9 +42,29 @@ export interface BuiltRepertoire {
   problems: string[];
 }
 
+/** The trunk as text, e.g. "e4 e5 Nf3 Nc6 Bc4": the moves to the position where the repertoire takes over. */
+export function scopeOf(rep: Pick<RepertoireMeta, 'trunk'>): string {
+  return rep.trunk.map((m) => m.san).join(' ');
+}
+
 /** Position identity ignoring move counters, so transpositions merge. */
 export function positionKey(fen: string): string {
   return fen.split(' ').slice(0, 4).join(' ');
+}
+
+/** The position keys from the start through each move of `sans`, stopping at the first illegal move. */
+export function pathKeys(sans: string[]): string[] {
+  const chess = new Chess();
+  const keys = [positionKey(chess.fen())];
+  for (const san of sans) {
+    try {
+      chess.move(san);
+    } catch {
+      break;
+    }
+    keys.push(positionKey(chess.fen()));
+  }
+  return keys;
 }
 
 export function formatMove(edge: Pick<Edge, 'san' | 'mover' | 'moveNumber'>, alwaysNumber = true): string {
@@ -194,8 +219,8 @@ export function followEdge(
 }
 
 /** Short label for buttons and messages: the name without its colour, e.g. "Scotch 4.d4" or "Italian 3…Bc5". */
-export function shortName(rep: BuiltRepertoire): string {
-  return rep.spec.name.replace(/^(White|Black): /, '');
+export function shortName(rep: BuiltRepertoire | RepertoireMeta): string {
+  return ('spec' in rep ? rep.spec.name : rep.name).replace(/^(White|Black): /, '');
 }
 
 export interface Elsewhere {

@@ -16,7 +16,9 @@ import {
   type RepHit,
   type Step,
 } from '../lib/explorer';
+import { ensureSlicesFor, sliceLoadFailed, slicesReadyFor, useExplorerData } from '../lib/explorer-store';
 import type { BuiltRepertoire } from '../lib/repertoire';
+import { ensureRepertoiresOnPath, repertoireLoadFailed, repertoiresOnPath, repertoiresReadyOnPath } from '../lib/repertoire-store';
 import { Board } from './Board';
 
 /** Where the explorer is: the moves on the board (and any ahead of the cursor), and which way up. */
@@ -37,13 +39,27 @@ export function Explorer({
   onPosition: (p: ExplorerPosition) => void;
   onPractise: (repId: string, lineId: string) => void;
 }) {
-  const steps = useMemo(() => walk(reps, position.sans), [reps, position.sans]);
+  // Load the explorer slices and repertoires these moves pass through; until they arrive, the move table says so.
+  // `data` changes as slices load, and `reps` as repertoires do: the memos below depend on both.
+  const data = useExplorerData();
+  useEffect(() => {
+    const sans = position.sans;
+    // Repertoires by scope can load at once; the slices then tag any that a transposition reaches.
+    ensureRepertoiresOnPath(sans).catch((err) => console.error(err));
+    ensureSlicesFor(sans)
+      .then(() => ensureRepertoiresOnPath(sans))
+      .catch((err) => console.error(err));
+  }, [position.sans]);
+  /* eslint-disable react-hooks/exhaustive-deps */
+  const loading = useMemo(() => !slicesReadyFor(position.sans) || !repertoiresReadyOnPath(position.sans), [position.sans, data, reps]);
+  const steps = useMemo(() => walk(reps, position.sans), [reps, position.sans, data]);
   const cursor = Math.min(position.cursor, steps.length);
   const last = cursor > 0 ? steps[cursor - 1] : undefined;
   const fen = last ? last.fenAfter : START_FEN;
   const opening = last?.opening;
   const toMove: Side = fen.split(' ')[1] === 'w' ? 'white' : 'black';
-  const candidates = useMemo(() => candidatesAt(reps, fen, opening), [reps, fen, opening]);
+  const candidates = useMemo(() => candidatesAt(reps, fen, opening), [reps, fen, opening, data]);
+  /* eslint-enable react-hooks/exhaustive-deps */
   const endings = useMemo(() => linesEndingAt(reps, fen), [reps, fen]);
   const [hover, setHover] = useState<Candidate | null>(null);
   useEffect(() => setHover(null), [fen]);
@@ -70,7 +86,7 @@ export function Explorer({
       else if (e.key === 'Home') goTo(0);
       else if (e.key === 'End') goTo(steps.length);
       else if (e.key === 'f') flip();
-      else if (/^[1-9]$/.test(e.key) && candidates[Number(e.key) - 1]) play(candidates[Number(e.key) - 1].san);
+      else if (/^[1-9]$/.test(e.key) && !loading && candidates[Number(e.key) - 1]) play(candidates[Number(e.key) - 1].san);
       else return;
       e.preventDefault();
     };
@@ -133,7 +149,14 @@ export function Explorer({
             </tr>
           </thead>
           <tbody>
-            {candidates.map((c, i) => (
+            {loading && (
+              <tr className="replies-empty">
+                <td colSpan={4}>
+                  {sliceLoadFailed(position.sans) || repertoireLoadFailed(repertoiresOnPath(position.sans)) ? "Couldn't load the explorer data. Reload the page to try again." : 'Loading…'}
+                </td>
+              </tr>
+            )}
+            {!loading && candidates.map((c, i) => (
               <tr
                 key={c.san}
                 className={c.hits.some((h) => h.own) ? 'own' : ''}
@@ -156,7 +179,7 @@ export function Explorer({
                 <td className="replies-results">{c.share > 0 && <ResultBar result={c.result} />}</td>
               </tr>
             ))}
-            {candidates.length === 0 && (
+            {!loading && candidates.length === 0 && (
               <tr className="replies-empty">
                 <td colSpan={4}>
                   {inSnapshot(fen)

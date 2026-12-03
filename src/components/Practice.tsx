@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Chess } from 'chess.js';
 import type { BuiltRepertoire, Edge } from '../lib/repertoire';
 import { findElsewhere, formatMove, groupLines, quizOptions, shortName } from '../lib/repertoire';
+import { ensureRepertoiresOnPath } from '../lib/repertoire-store';
 import { describeDue, pickNext, type Progress } from '../lib/srs';
 import { Board } from './Board';
 import { MasteryDots } from './common';
@@ -49,7 +50,7 @@ export function Practice({
   onStudy,
 }: {
   rep: BuiltRepertoire;
-  /** Every repertoire, to say which one a stray move belongs to. */
+  /** The repertoires loaded so far, to say which one a stray move belongs to. */
   allReps: BuiltRepertoire[];
   progress: Progress;
   initialLineId: string | null;
@@ -64,6 +65,10 @@ export function Practice({
   const recorded = useRef(false);
 
   const line = rep.lineById.get(run.lineId)!;
+  // The other repertoires this line passes through, so a slip into one of their moves can say so (findElsewhere).
+  useEffect(() => {
+    ensureRepertoiresOnPath(line.plies.map((e) => e.san)).catch((err) => console.error(err));
+  }, [line]);
   const plies = line.plies;
   const lastEdge = run.ply > 0 ? plies[run.ply - 1] : undefined;
   const expected = plies[run.ply] as Edge | undefined;
