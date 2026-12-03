@@ -5,5 +5,5 @@ import { blackRepertoire } from './black';
 import { blackItalianRepertoire } from './black-italian';
 import type { Repertoire } from './types';
 
-/** Every repertoire, in the order shown in the app. */
+/** Every repertoire with its lines, in the order shown in the app, for tests and scripts. The app loads them through catalog.ts. */
 export const ALL_REPERTOIRES: Repertoire[] = [spanishRepertoire, scotchRepertoire, italianRepertoire, blackRepertoire, blackItalianRepertoire];

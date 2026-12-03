@@ -1,12 +1,8 @@
 import type { Repertoire } from './types';
-import { blackTrunk } from './black';
+import { blackItalianMeta } from './black-italian.meta';
 
 export const blackItalianRepertoire: Repertoire = {
-  id: 'black-italian',
-  name: 'Black: Italian 3…Bc5',
-  side: 'black',
-  scope: 'e4 e5 Nf3 Nc6 Bc4',
-  tagline: 'Meeting the Italian (3.Bc4) with 3…Bc5, the Giuoco Piano',
+  ...blackItalianMeta,
   intro:
     'Against 3.Bc4 you put your bishop on c5 too. This avoids the Two Knights, where 4.Ng5 forces you to give a pawn. ' +
     'Most of the time White plays slowly (c3, d3, castle) and you answer with the same calm setup: …Nf6, …d6, …O-O, …a6 and …Ba7. ' +
@@ -42,12 +38,7 @@ export const blackItalianRepertoire: Repertoire = {
       story:
         'White builds a centre with c3 and d4. You take, check on b4, trade bishops and strike with …d5. White is left with an isolated d-pawn and your knight sits on d5.',
       moves: [
-        ...blackTrunk,
-        {
-          san: 'Bc4',
-          why: 'The Italian: the bishop aims at f7, the weak point next to your king.',
-          arrows: ['c4f7:r'],
-        },
+        ...blackItalianMeta.trunk,
         {
           san: 'Bc5',
           why: 'Mirror White: put your bishop on its best diagonal, aiming at f2.',

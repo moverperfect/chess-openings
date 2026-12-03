@@ -1,12 +1,10 @@
 import type { Repertoire } from './types';
-import { steinitzA6, steinitzA6Plan, steinitzBd7, steinitzBd7Plan, steinitzExd4, steinitzExd4Plan, whiteTrunk } from './white';
+import { scotchMeta } from './scotch.meta';
+import { steinitzA6, steinitzA6Plan, steinitzBd7, steinitzBd7Plan, steinitzExd4, steinitzExd4Plan } from './steinitz';
+import { whiteTrunk } from './trunks';
 
 export const scotchRepertoire: Repertoire = {
-  id: 'white-scotch-four-knights',
-  name: 'White: Scotch 4.d4',
-  side: 'white',
-  scope: 'e4 e5 Nf3 Nc6 Nc3 Nf6',
-  tagline: 'The Scotch Four Knights — 4.d4',
+  ...scotchMeta,
   intro:
     'You open the centre straight away with 4.d4. After …exd4 Nxd4 you usually swap on c6, then Bd3, O-O and Bg5. ' +
     'The position is open and your pieces come out fast. Several natural-looking Black moves lose material to Qg4 or dxe5 tricks.',
@@ -45,7 +43,7 @@ export const scotchRepertoire: Repertoire = {
       story:
         'Black pins your c3 knight. You swap on c6, guard e4 with Bd3, and after …d5 exd5 cxd5 you castle and pin with Bg5, then bring the queen to f3.',
       moves: [
-        ...whiteTrunk,
+        ...scotchMeta.trunk,
         {
           san: 'd4',
           why: 'The Scotch Four Knights: open the centre before Black is ready.',

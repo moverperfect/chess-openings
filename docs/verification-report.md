@@ -7,14 +7,14 @@ Evaluations are from White's point of view (+ is good for White). "Loss" is how 
 ## Summary
 
 - ⚠️ 0.31 worse than Nxe5 — White: Spanish 4.Bb5, *2…Nf6: back to the Four Knights*, 3.Nc3
-- 🕳️ White: Spanish 4.Bb5: 23 unanswered replies at 0.5 in 100 or more (largest 3.1 in 100: 1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Bd6)
+- 🕳️ White: Spanish 4.Bb5: 26 unanswered replies at 0.5 in 100 or more (largest 15.2 in 100: 1.e4 e5 2.Nf3 d6)
 - 🕳️ White: Scotch 4.d4: 24 unanswered replies at 0.5 in 100 or more (largest 1.6 in 100: 1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.d4 exd4 5.Nxd4 Be7)
 - 🕳️ White: Italian 4.Bc4: 24 unanswered replies at 0.5 in 100 or more (largest 1.9 in 100: 1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bc4 Nxe4 5.Nxe4 d5 6.Bd3 dxe4 7.Bxe4 f5)
 - 🕳️ Black: Four Knights: 30 unanswered replies at 0.5 in 100 or more (largest 2.7 in 100: 1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 a3)
 - ⚠️ 0.38 worse than d5 — Black: Italian 3…Bc5, *4.d3 Nf6 5.Ng5*, 6…h6
 - ⚠️ 0.43 worse than d5 — Black: Italian 3…Bc5, *4.Nc3 Nf6 5.Nxe5?!*, 7…O-O
 - ⚠️ rarely played — Black: Italian 3…Bc5, *4.Bxf7+?!*, 7…d5
-- 🧭 As White: 14 replies not answered yet, 77.8 in 100 games in all (see Coverage)
+- 🧭 As White: 9 replies not answered yet, 64.5 in 100 games in all (see Coverage)
 - 🧭 As Black: 15 replies not answered yet, 76.3 in 100 games in all (see Coverage)
 
 ## White: Spanish 4.Bb5
@@ -299,31 +299,34 @@ Evaluations are from White's point of view (+ is good for White). "Loss" is how 
 
 ### Gaps: common club replies not covered
 
-"Frequency" is roughly how many of every 100 games that reach `e4 e5 Nf3 Nc6 Nc3 Nf6` (with you playing this repertoire) reach that reply. Every reply at 0.5 in 100 or more should be answered, here or in another repertoire of the same colour.
+"Frequency" is roughly how many of every 100 games that reach `e4 e5 Nf3` (with you playing this repertoire) reach that reply. Every reply at 0.5 in 100 or more should be answered, here or in another repertoire of the same colour.
 
-- **3.1 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5`: **Bd6** (3% of club games in that position)
-- **2.0 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5`: **Be7** (2% of club games in that position)
-- **1.9 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Bb4 5.O-O d6 6.Nd5`: **Bc5** (50% of club games in that position)
-- **1.8 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Bb4 5.O-O O-O 6.d3`: **Bxc3** (22% of club games in that position)
-- **1.7 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 a6 5.Bxc6 dxc6 6.Nxe5`: **Bd6** (19% of club games in that position)
-- **1.6 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Bc5 5.O-O`: **a6** (6% of club games in that position)
-- **1.5 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 d6 5.d4 Bd7 6.Bxc6`: **bxc6** (20% of club games in that position)
-- **1.2 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Bc5 5.O-O O-O 6.Nxe5`: **Bxf2+** (14% of club games in that position)
-- **1.2 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 a6 5.Bxc6 dxc6 6.Nxe5`: **Bc5** (13% of club games in that position)
-- **1.2 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 a6 5.Bxc6 dxc6 6.Nxe5`: **Qe7** (13% of club games in that position)
-- **1.1 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 d6 5.d4`: **Bg4** (4% of club games in that position)
-- **1.0 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Bb4 5.O-O O-O 6.d3 d6 7.Bg5`: **h6** (21% of club games in that position)
-- **0.9 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5`: **d5** (1% of club games in that position)
-- **0.8 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Bb4 5.O-O O-O 6.d3 d6 7.Bg5`: **Bg4** (17% of club games in that position)
-- **0.8 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Bb4 5.O-O d6 6.Nd5`: **Ba5** (21% of club games in that position)
-- **0.7 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Nd4 5.Nxd4 exd4 6.e5 dxc3 7.exf6 Qxf6 8.dxc3`: **Be7** (10% of club games in that position)
-- **0.7 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Bc5 5.O-O`: **Ng4** (3% of club games in that position)
-- **0.7 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Bb4 5.O-O O-O 6.d3 d6 7.Bg5 Bxc3 8.bxc3`: **h6** (30% of club games in that position)
-- **0.6 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Bc5 5.O-O O-O 6.Nxe5 Nxe5 7.d4 Bd6 8.f4`: **Neg4** (29% of club games in that position)
-- **0.6 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 a6 5.Bxc6 dxc6 6.Nxe5`: **Bb4** (7% of club games in that position)
-- **0.6 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Bc5 5.O-O O-O 6.Nxe5 Nxe5 7.d4`: **c6** (9% of club games in that position)
-- **0.6 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Bc5 5.O-O`: **Nd4** (2% of club games in that position)
-- **0.5 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Bb4 5.O-O O-O 6.d3`: **h6** (7% of club games in that position)
+- **15.2 in 100** — after `1.e4 e5 2.Nf3`: **d6** (15% of club games in that position)
+- **8.0 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Bc5 4.Nxe5`: **Bxf2+** (44% of club games in that position)
+- **6.5 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3`: **d6** (10% of club games in that position)
+- **4.5 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3`: **Bb4** (7% of club games in that position)
+- **4.3 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Bc5 4.Nxe5 Nxe5 5.d4`: **Bxd4** (47% of club games in that position)
+- **2.3 in 100** — after `1.e4 e5 2.Nf3`: **d5** (2% of club games in that position)
+- **2.1 in 100** — after `1.e4 e5 2.Nf3`: **Bc5** (2% of club games in that position)
+- **2.0 in 100** — after `1.e4 e5 2.Nf3 Nf6 3.Nc3`: **Bc5** (18% of club games in that position)
+- **1.6 in 100** — after `1.e4 e5 2.Nf3 Nf6 3.Nc3`: **Bb4** (15% of club games in that position)
+- **1.2 in 100** — after `1.e4 e5 2.Nf3`: **Qf6** (1% of club games in that position)
+- **1.2 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5`: **Bd6** (3% of club games in that position)
+- **1.1 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3`: **f5** (2% of club games in that position)
+- **1.1 in 100** — after `1.e4 e5 2.Nf3`: **f5** (1% of club games in that position)
+- **1.0 in 100** — after `1.e4 e5 2.Nf3 Nf6 3.Nc3`: **d6** (10% of club games in that position)
+- **1.0 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3`: **a6** (1% of club games in that position)
+- **1.0 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Bc5 4.Nxe5 Nxe5 5.d4`: **Bb4** (11% of club games in that position)
+- **0.8 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3`: **h6** (1% of club games in that position)
+- **0.7 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5`: **Be7** (2% of club games in that position)
+- **0.7 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3`: **Be7** (1% of club games in that position)
+- **0.7 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Bb4 5.O-O d6 6.Nd5`: **Bc5** (50% of club games in that position)
+- **0.7 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Bb4 5.O-O O-O 6.d3`: **Bxc3** (22% of club games in that position)
+- **0.7 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 a6 5.Bxc6 dxc6 6.Nxe5`: **Bd6** (19% of club games in that position)
+- **0.6 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Bc5 4.Nxe5 Nxe5 5.d4`: **Bb6** (7% of club games in that position)
+- **0.6 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Bc5 5.O-O`: **a6** (6% of club games in that position)
+- **0.6 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 d6 5.d4 Bd7 6.Bxc6`: **bxc6** (20% of club games in that position)
+- **0.5 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3`: **g6** (1% of club games in that position)
 
 ## White: Scotch 4.d4
 
@@ -2311,15 +2314,10 @@ Opponent replies that no repertoire answers yet, before any repertoire takes ove
 - **11.3 in 100** — after `1.e4`: **e6** (11% of club games in that position)
 - **8.7 in 100** — after `1.e4`: **d5** (9% of club games in that position)
 - **8.5 in 100** — after `1.e4`: **c6** (8% of club games in that position)
-- **5.3 in 100** — after `1.e4 e5 2.Nf3`: **d6** (15% of club games in that position)
 - **3.9 in 100** — after `1.e4`: **d6** (4% of club games in that position)
 - **3.1 in 100** — after `1.e4`: **g6** (3% of club games in that position)
-- **2.8 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Bc5 4.Nxe5`: **Bxf2+** (44% of club games in that position)
-- **2.3 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3`: **d6** (10% of club games in that position)
 - **1.8 in 100** — after `1.e4`: **Nf6** (2% of club games in that position)
 - **1.8 in 100** — after `1.e4`: **b6** (2% of club games in that position)
-- **1.6 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3`: **Bb4** (7% of club games in that position)
-- **1.5 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Bc5 4.Nxe5 Nxe5 5.d4`: **Bxd4** (47% of club games in that position)
 - **1.4 in 100** — after `1.e4`: **Nc6** (1% of club games in that position)
 
 ### As Black

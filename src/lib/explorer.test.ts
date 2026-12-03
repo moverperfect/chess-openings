@@ -1,12 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { Chess } from 'chess.js';
-import { ALL_REPERTOIRES } from '../data';
 import { STRATEGIES } from '../data/strategies';
 import {
   candidatesAt,
   groupHits,
   linesEndingAt,
-  nameAndParents,
   repertoireHits,
   strategyFor,
   toOpening,
@@ -14,9 +12,12 @@ import {
   treeNodes,
   walk,
 } from './explorer';
-import { buildRepertoire, positionKey } from './repertoire';
+import { positionKey } from './repertoire';
+import { nameAndParents } from './strategy';
+import { buildAll, loadAllSlices } from '../test/eager';
 
-const reps = ALL_REPERTOIRES.map(buildRepertoire);
+loadAllSlices();
+const reps = buildAll();
 const fenOf = (key: string) => `${key} 0 1`;
 
 describe('club move snapshot', () => {

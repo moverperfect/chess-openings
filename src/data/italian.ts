@@ -1,12 +1,9 @@
 import type { Repertoire } from './types';
-import { whiteTrunk } from './white';
+import { italianMeta } from './italian.meta';
+import { whiteTrunk } from './trunks';
 
 export const italianRepertoire: Repertoire = {
-  id: 'white-italian-four-knights',
-  name: 'White: Italian 4.Bc4',
-  side: 'white',
-  scope: 'e4 e5 Nf3 Nc6 Nc3 Nf6',
-  tagline: 'The Italian Four Knights — 4.Bc4',
+  ...italianMeta,
   intro:
     'Your bishop aims at f7 and you build a quiet Italian setup: d3, O-O, h3 and a3/a4. It\'s a slow, manoeuvring game. ' +
     'The one thing to know by heart is Black\'s fork trick, 4…Nxe4, and how to meet it.',
@@ -40,7 +37,7 @@ export const italianRepertoire: Repertoire = {
       group: '4…Bc5 — the Italian',
       story: 'Black puts the bishop on c5 too. You play the quiet setup: d3, castle, and h3 to take away g4.',
       moves: [
-        ...whiteTrunk,
+        ...italianMeta.trunk,
         {
           san: 'Bc4',
           why: 'The Italian Four Knights: the bishop aims at f7, the weakest point in Black\'s camp.',

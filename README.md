@@ -19,7 +19,14 @@ Keyboard shortcuts: in Learn, ← → Home End step through the moves, 1–9 pla
 
 ## Adding content
 
-Repertoires live in `src/data/`, one file each (`white.ts` is the Spanish, `black.ts` the Four Knights as Black, `black-italian.ts` the Italian as Black, and so on). A line is a list of SAN moves. A move can be a plain string if another line already explains it, or an object:
+Repertoires live in `src/data/`, two files each (`white.ts` is the Spanish, `black.ts` the Four Knights as Black, `black-italian.ts` the Italian as Black, and so on):
+
+- a small **meta** module, `black-italian.meta.ts`, with the id, name, side, tagline and **trunk**: the moves from the start to the position where the repertoire takes over, each explained as the lines explain it. The app ships every meta up front, so the switcher and the trunk badges (★ on 1.e4, ✓ on 1…e5) work before any lines load.
+- the **lines** module, `black-italian.ts`, which spreads the meta and adds the intro, principles and lines. The app loads the selected repertoire's lines just after the first screen appears, whichever tab is open, and in Learn any repertoire whose trunk's last position you reach (or whose lines a transposition reaches).
+
+Every line starts with the trunk: the first line spreads `...blackItalianMeta.trunk`, and the others can use plain SAN strings for those moves. `scopeOf(rep)` gives the trunk as text (`'e4 e5 Nf3 Nc6 Bc4'`). That's where `npm run verify` starts counting how often each opponent reply comes up, and where the explorer starts a slice for the repertoire (see below).
+
+A line is a list of SAN moves. A move can be a plain string if another line already explains it, or an object:
 
 ```ts
 {
@@ -31,19 +38,26 @@ Repertoires live in `src/data/`, one file each (`white.ts` is the Spanish, `blac
 }
 ```
 
-Positions are matched by FEN, so transpositions (e.g. 2…Nf6 3.Nc3 Nc6) join up with existing lines automatically. To add a new opening, create another `Repertoire` file and add it to `ALL_REPERTOIRES` in `src/data/index.ts`. Its `scope` is the moves where it takes over (`'e4 e5 Nf3 Nc6 Bc4'`), which is where `npm run verify` starts counting how often each opponent reply comes up. `npm test` will flag illegal moves, missing explanations, bad arrow squares, and positions where your side has two different book moves.
+Positions are matched by FEN, so transpositions (e.g. 2…Nf6 3.Nc3 Nc6) join up with existing lines automatically. To add a new opening:
+
+1. Create its meta and lines modules.
+2. Add the repertoire to `ALL_REPERTOIRES` in `src/data/index.ts` (everything up front, for tests and scripts), and its meta and loader to `src/data/catalog.ts` (what the app uses), in the same order.
+3. Run `npm run build-explorer`, so its scope position gets a slice of its own.
+
+`npm test` will flag illegal moves, missing explanations, bad arrow squares, lines that don't start with the trunk, positions where your side has two different book moves, and app code that imports `src/data` other than through `catalog.ts`.
 
 ## Opening names, strategies and club moves
 
-- `src/data/explorer.json` is a snapshot of what club players play from every position reached in at least 1% of games, plus every position in your repertoires, with the [Lichess opening names](https://github.com/lichess-org/chess-openings) (CC0). Rebuild it with `npm run build-explorer` (needs `LICHESS_TOKEN`, see below; `MIN_REACH=0.005` goes deeper). Lichess answers are cached in `scripts/.cache`.
-- `src/data/strategies/` holds the strategy notes, keyed by the exact Lichess name. A variation without its own note uses its parent's ("Four Knights Game: Spanish Variation" → "Four Knights Game"), but every opening a repertoire line reaches needs a note of its own. `npm test` checks both, and that every key is a real name.
+- `src/data/explorer/` is a snapshot of what club players play from every position reached in at least 1% of games, plus every position in your repertoires, with the [Lichess opening names](https://github.com/lichess-org/chess-openings) (CC0) and the strategy notes those names use. Rebuild it with `npm run build-explorer` (needs `LICHESS_TOKEN`, see below; `MIN_REACH=0.005` goes deeper). Lichess answers are cached in `scripts/.cache`, so a rebuild only asks Lichess about positions it hasn't seen.
+- The snapshot is split into **slices**, which the app loads as you play through the moves. Each slice starts at a root: the start position (`core.json`), every position two plies in (`e4-e5.json`, `d4-d5.json`, …), and every repertoire's scope position (`e4-e5-nf3-nc6-bc4.json`). `roots.json` maps each root's position key to its slice. A slice holds every position reachable from its root without passing through another root (a transposition reachable from two roots is in both), the opening names of those positions and of the positions their moves lead to, and the strategy note each of those names uses. Each position past a repertoire's trunk also lists the repertoires that play a move or end a line there, so Learn loads a repertoire when a transposition reaches its lines without passing its scope. `where.json` maps every position and named leaf to a slice; the app loads it only when a line of moves leaves the club tree and comes back into it past another root.
+- `src/data/strategies/` holds the strategy notes, keyed by the exact Lichess name. A variation without its own note uses its parent's ("Four Knights Game: Spanish Variation" → "Four Knights Game"), but every opening a repertoire line reaches needs a note of its own. `npm test` checks both, and that every key is a real name. The app reads the notes from the slices, so **after editing a note, run `npm run build-explorer`**; `npm test` fails until you do.
 
 ## Checking the theory
 
 `npm run verify` checks every move against **Stockfish** and the **Lichess opening explorer**, and writes [`docs/verification-report.md`](docs/verification-report.md):
 
 - **Your moves** are flagged if they are more than 0.30 pawns worse than Stockfish's top choice.
-- **Gaps** are opponent replies that club players (Lichess, rated 1600–2200) play but the repertoire doesn't answer, ranked by how many of every 100 games that reach the repertoire's `scope` would reach them. Every reply at 0.5 in 100 or more should be answered, in that repertoire or another of the same colour.
+- **Gaps** are opponent replies that club players (Lichess, rated 1600–2200) play but the repertoire doesn't answer, ranked by how many of every 100 games that reach the repertoire's scope (the position after its trunk) would reach them. Every reply at 0.5 in 100 or more should be answered, in that repertoire or another of the same colour.
 - **Coverage** lists the replies no repertoire answers yet before any of them takes over (1…c5 against 1.e4, say), as a share of all your games with that colour.
 - **Final positions** get an evaluation, so the claims in each line's plan can be checked.
 - **Strategy notes:** every concrete claim in the opening strategy notes (a trap, "this loses", a recommended reply, "White is clearly better") is recorded in `src/data/strategies/*.claims.ts` with the moves that reach it, and checked against fixed bands (level under 0.30, slightly better to 0.60, clearly better to 1.50, then winning). Each claim quotes its note word for word, so `npm test` fails when a note changes without its claims. `npm run verify -- --strategies` checks only these.

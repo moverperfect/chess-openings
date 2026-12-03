@@ -1,126 +1,10 @@
-import type { MoveEntry, MoveSpec, Repertoire } from './types';
-
-/** 1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6, explained from White's side. Shared by all White repertoires. */
-export const whiteTrunk: MoveSpec[] = [
-  {
-    san: 'e4',
-    why: 'Claim the centre and open lines for the queen and the f1 bishop.',
-    arrows: ['e4d5', 'e4f5', 'd1h5:b', 'f1b5:b'],
-  },
-  {
-    san: 'e5',
-    why: 'Black stakes an equal claim to the centre.',
-    arrows: ['e5d4', 'e5f4'],
-  },
-  {
-    san: 'Nf3',
-    why: 'Develop with a threat: the knight attacks e5.',
-    arrows: ['f3e5:r'],
-    detail: 'Every developing move you make with a threat forces Black to spend a move answering it.',
-  },
-  {
-    san: 'Nc6',
-    why: 'Black defends e5 and develops a piece at the same time.',
-    arrows: ['c6e5'],
-  },
-  {
-    san: 'Nc3',
-    why: 'The Four Knights move: develop and guard e4 before doing anything else.',
-    arrows: ['c3e4', 'c3d5'],
-    detail:
-      '3.Bb5 (the Ruy Lopez) is more direct. 3.Nc3 is the solid choice: e4 is protected, so Black\'s …Nxe4 tricks mostly stop working, and your plans stay flexible.',
-  },
-  {
-    san: 'Nf6',
-    why: 'Black copies: all four knights are out. This is the Four Knights Game.',
-    arrows: ['f6e4:r'],
-  },
-];
-
-/**
- * The Old Steinitz structure (…d6 against Bb5 + d4) arises from both 4.Bb5 d6 5.d4 and 4.d4 d6 5.Bb5.
- * These tails start from that position with Black to move.
- */
-export const steinitzExd4: MoveEntry[] = [
-  {
-    san: 'exd4',
-    why: 'Black gives up the centre to free the position.',
-  },
-  {
-    san: 'Nxd4',
-    why: 'Recapture with the knight, so it sits in the centre and hits c6 again.',
-    arrows: ['d4c6:r', 'b5c6:r'],
-  },
-  {
-    san: 'Bd7',
-    why: 'Black unpins the c6 knight.',
-  },
-  {
-    san: 'O-O',
-    why: 'Castle. Black is cramped and has no active plan.',
-  },
-];
-export const steinitzExd4Plan =
-  'You have more space. Nxc6 and Bxc6+ can leave Black with doubled c-pawns, or keep the pieces and build with Re1, Bf1 and f3. Black is cramped, so look for Nd5 and f4–e5 breaks. Stockfish about +0.7.';
-
-export const steinitzBd7: MoveEntry[] = [
-  {
-    san: 'Bd7',
-    why: 'Black breaks the pin so the c6 knight is properly defended.',
-    arrows: ['d7c6'],
-  },
-  {
-    san: 'Bxc6',
-    why: 'Take at once, before Black can free the position with …exd4.',
-    detail: 'Stockfish prefers this to castling first (+1.0 against +0.6). Without the c6 knight, e5 is only held by the d6 pawn.',
-    avoid: [
-      {
-        san: 'O-O',
-        why: 'Natural, but it lets Black keep the centre with …Be7 and …exd4. Taking on c6 first is stronger.',
-      },
-    ],
-  },
-  {
-    san: 'Bxc6',
-    why: 'Black recaptures with the bishop.',
-  },
-  {
-    san: 'Qd3',
-    why: 'Back up d4 and e4 and get ready for dxe5 or queenside castling.',
-    arrows: ['d3e4', 'd4e5:r'],
-  },
-];
-export const steinitzBd7Plan =
-  'Black can\'t hold the tension: dxe5 is coming, and after …dxe5 Qxd8+ or Nxe5 you win a pawn or get a much better ending. Bg5, O-O-O and Rhe1 keep up the pressure. Stockfish about +1.0.';
-
-export const steinitzA6: MoveEntry[] = [
-  {
-    san: 'a6',
-    why: 'Black asks the bishop to decide, but this loses time at a bad moment.',
-  },
-  {
-    san: 'Bxc6+',
-    why: 'Take with check so Black has to recapture with the b-pawn.',
-  },
-  {
-    san: 'bxc6',
-    why: 'Black recaptures.',
-  },
-  {
-    san: 'dxe5',
-    why: 'Double attack: the pawn hits the f6 knight, and d6 falls if Black moves it.',
-    arrows: ['e5f6:r', 'e5d6:r'],
-  },
-];
-export const steinitzA6Plan =
-  'Black\'s best is …Ng4, and after Bf4 and exd6 you are a clean pawn up with a better structure. Stockfish rates White about +3. Keep developing and trade pieces.';
+import type { Repertoire } from './types';
+import { spanishMeta } from './white.meta';
+import { whiteTrunk } from './trunks';
+import { steinitzA6, steinitzA6Plan, steinitzBd7, steinitzBd7Plan, steinitzExd4, steinitzExd4Plan } from './steinitz';
 
 export const spanishRepertoire: Repertoire = {
-  id: 'white-spanish-four-knights',
-  name: 'White: Spanish 4.Bb5',
-  side: 'white',
-  scope: 'e4 e5 Nf3 Nc6 Nc3 Nf6',
-  tagline: 'The Spanish Four Knights — 4.Bb5',
+  ...spanishMeta,
   intro:
     'You develop all your pieces toward the centre, castle quickly, and put pressure on e5 with Bb5. ' +
     'Nothing here needs memorising move-by-move if you remember the reasons: every move either develops, ' +
@@ -160,7 +44,8 @@ export const spanishRepertoire: Repertoire = {
       story:
         'Black copies you. You castle, play d3 and pin with Bg5. Black gives up the bishop for your c3 knight and unpins with …Qe7 and …Nd8–e6. You open the centre with d4 and keep both bishops.',
       moves: [
-        ...whiteTrunk,
+        ...spanishMeta.trunk,
+        ...whiteTrunk.slice(3),
         {
           san: 'Bb5',
           why: 'The Spanish Four Knights: attack the c6 knight, which is e5\'s only defender.',
