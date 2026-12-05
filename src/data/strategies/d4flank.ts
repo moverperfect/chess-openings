@@ -10,12 +10,52 @@ export const STRATEGIES_D4FLANK: Record<string, Strategy> = {
   "Queen's Pawn Game: Zukertort Variation": {
     idea: "1.d4 d5 2.Nf3 develops before committing: White keeps c4, the London (Bf4), Colle (e3) and Torre (Bg5) all in reserve.",
     white: "Pick a system: c4 for a Queen's Gambit, or e3, Bd3, Nbd2, O-O and e4 in Colle style, or Bf4 and c3 for a London.",
-    black: "…Nf6 and a quick …c5 or …Bf5/…Bg4 develop easily. Against a slow system, aim for …c5 and …Nc6 to pressure d4.",
+    black: "…Nf6, then …e6 and …c5 against the quiet systems, or …e6 and a Queen's Gambit Declined if White plays c4. …c5 and …Nc6 put pressure on d4.",
   },
   "Queen's Pawn Game: Symmetrical Variation": {
     idea: "1.d4 d5 2.Nf3 Nf6: both sides develop the king's knight. White now chooses between c4 and a quiet system.",
     white: "c4 gives a Queen's Gambit. Otherwise e3, Bd3, Nbd2, O-O and the e3–e4 break (Colle), or Bf4/Bg5 set-ups with e3 and c3.",
-    black: "Get the light-squared bishop out with …Bf5 or …Bg4 before …e6, and challenge d4 with …c5. Against the Colle, meet e4 with …dxe4 and …c5.",
+    black: "…e6 and …c5 is the simplest answer to every quiet system, with …Nc6, …Bd6 or …Be7 and castling to follow. Against the Colle, don't release the tension with …c4; when e4 comes, swap in the centre with …cxd4 or …dxe4.",
+  },
+  "Queen's Pawn Game: London System": {
+    idea: "The London set-up: Bf4, e3, Nf3, c3, Nbd2 and Bd3, a solid pyramid with the dark-squared bishop outside it. Easy to play, and it suits players who like the same position every game.",
+    white: "Finish the set-up with Bd3 and castle, then Qe2 and e4. If Black's bishop comes to d6, Bg3 keeps the London bishop.",
+    black: "…e6 and …c5, then …Nc6 and …Bd6 to offer the swap, and castle. Don't take a knight on e5 with the d6 bishop: dxe5 kicks your f6 knight, and Qg4 hits g7.",
+  },
+  "Queen's Pawn Game: London System, with e6": {
+    idea: "Black meets the London with …e6, keeping d5 solid and preparing …c5. The c8 bishop stays at home, where it guards b7.",
+    white: "e3, c3 and Nbd2, then Ne5, or Bd3 and e4. Against …c5, c3 holds d4, and Bb5 can pin a knight on c6 before Black castles.",
+    black: "…c5 and …Nc6 against d4, then …Bd6 and castle. Castle before …b6: otherwise Bb5 pins the c6 knight.",
+  },
+  "Queen's Pawn Game: Colle System": {
+    idea: "White builds with e3, Bd3, c3, Nbd2 and O-O, then breaks with e4. Solid, but the c1 bishop stays inside the pawn chain until e4 or b3 frees it.",
+    white: "Bd3, c3, Nbd2 and O-O, then e4, often after dxc5. With b3 and Bb2 instead of c3 it becomes the Colle-Zukertort.",
+    black: "…e6, …c5, …Nc6 and …Bd6, then castle. Keep the tension: …c4 lets e4 come with force.",
+  },
+  "Queen's Pawn Game: Colle System, Traditional Colle": {
+    idea: "The Colle proper: c3 holds d4, Nbd2 backs up e4, and the bishop on d3 aims at h7.",
+    white: "Nbd2 and O-O, then dxc5 and e4, or Qe2 and e4.",
+    black: "…Nc6, …Bd6 and castle. Answer dxc5 Bxc5 e4 with …Qc7. An early …cxd4 exd4 only frees White's c1 bishop.",
+  },
+  "Rubinstein Opening": {
+    idea: "The Colle-Zukertort: b3 and Bb2 put the dark-squared bishop on the long diagonal, aimed at Black's king once the centre opens.",
+    white: "Bb2 and O-O, then dxc5 and c4 to open the diagonal, or Nbd2 and Ne5 (the Zukertort attack).",
+    black: "…Nc6, …Bd6 and castle, then …b6 and …Bb7 to match White's bishop. Meet a knight on e5 with …Qc7: while your queen is still on d8, …Nd7?? walks into Nxc6, which hits the queen and wins material.",
+  },
+  "Queen's Pawn Game: Symmetrical Variation, Pseudo-Catalan": {
+    idea: "A Catalan without c4: the g2 bishop sits on the long diagonal behind the f3 knight, aimed at d5 and b7. White can still play c4 and turn it into a real Catalan.",
+    white: "Bg2 and O-O, then c4, or b3, Bb2 and Nbd2 for a slower game.",
+    black: "Strike with …c5 before White castles, then …e6, …Nc6 and castle. If White plays c4, …dxc4 makes White spend time winning the pawn back.",
+  },
+  "Queen's Pawn Game: Torre Attack": {
+    idea: "Bg5 against the f6 knight, with e3, c3 and Nbd2 behind it. Once Black plays …e6 the knight is pinned, and Bxf6 can damage Black's pawns.",
+    white: "e3, c3, Nbd2 and Bd3, then castle and play for e4.",
+    black: "…e6 and …c5, then …Nbd7 so Bxf6 can be met by …Nxf6, …Bd6 or …Be7, and castle. …h6 asks the bishop to choose.",
+  },
+  "Queen's Pawn Game: Veresov Attack, Classical Defense": {
+    idea: "With Nc3 and Bg5 White pins the f6 knight and aims for e4, a Queen's Gambit Declined set-up without c4.",
+    white: "e3, Bd3 and O-O, or Bxf6 and e4 at once to grab the centre.",
+    black: "…Be7 breaks the pin, and after Bxf6 Bxf6 you have the two bishops. Castle, then hit back with …c5.",
   },
   "Queen's Pawn Game: Anti-Torre": {
     idea: "2…Bg4 eyes the f3 knight and develops the bishop before …e6 can shut it in, but it leaves b7 less protected.",
@@ -32,10 +72,45 @@ export const STRATEGIES_D4FLANK: Record<string, Strategy> = {
     white: "Aim for e4: f3 and e4, or Bg5 and f3. If Black lets White build a full centre, attack on the kingside with Qd2 and long castling.",
     black: "Stop e4 with …Nf6 and …Bf5, or counter with …c5. Black's c-pawn is free while White's is blocked, so …c5 is a natural break.",
   },
+  "Rapport-Jobava System": {
+    idea: "The Jobava London: Nc3 with Bf4. The knight can jump to b5 and, with the bishop, hit c7.",
+    white: "Nb5 at once if Black allows it, or e3, Bd3 and Nf3.",
+    black: "…e6, then …Bb4 against e3, pinning the knight, or …Na6 against Nb5 to guard c7. Don't play an early …c5 while Nb5 and Bf4 can both hit c7.",
+  },
+  "Richter-Veresov Attack": {
+    idea: "White develops Nc3 and Bg5, aiming for f3 and e4, or for Bxf6 to damage Black's pawns. The c-pawn is blocked, so White rarely plays c4.",
+    white: "f3 and e4, or Nf3, e3 and Bd3. Bxf6 when it doubles Black's pawns.",
+    black: "…Nbd7, so Bxf6 can be met by …Nxf6 and your pawns stay whole. Then …c5 against f3, or …e6, …Be7 and castle. …e6 at once lets the bishop pin the knight to the queen.",
+  },
+  "Queen's Pawn Game: Hübsch Gambit": {
+    idea: "3.e4 offers the e-pawn. After …dxe4 and f3 it becomes the Blackmar-Diemer Gambit.",
+    white: "f3 to reach the Blackmar-Diemer, playing for quick development and the f-file.",
+    black: "Take with …dxe4: e4 is attacked twice and guarded once. After f3, take again with …exf3.",
+  },
+  "Queen's Pawn Game: Levitsky Attack": {
+    idea: "2.Bg5 develops the bishop at once and eyes e7. If Black plays …Nf6, Bxf6 doubles Black's f-pawns.",
+    white: "e3, Nd2 and Ngf3, or Bxf6 when the knight comes to f6, then c4 to open lines against the doubled pawns.",
+    black: "…Nf6, and if Bxf6, …exf6: the bishop pair and open lines for your pieces. …h6, …c5 and …f6 are good too.",
+  },
+  "Queen's Pawn Game: Mason Attack": {
+    idea: "2.f4 grabs e5 at once: a Stonewall with the e-pawn still at home. It leaves e4 without pawn cover.",
+    white: "Nf3, e3 and Bd3 for the Stonewall, aiming at Black's kingside.",
+    black: "…Nf6 and …Bf5 before …e6, then …c5 and …Nc6. A knight on e4 can't be driven away by a pawn.",
+  },
+  "Bird Opening: Double Duck Formation": {
+    idea: "Both sides play the Stonewall: pawns on d4 and f4 against d5 and f5. The e4 and e5 squares are holes for the knights.",
+    white: "Nf3, e3, Bd3 and O-O. The fight is for the e5 and e4 squares.",
+    black: "…Nf6, …e6, …Bd6 and castle, then …Ne4: mirror White's set-up and use the hole on e4.",
+  },
+  "Queen's Pawn Game: Stonewall Attack": {
+    idea: "White aims for c3, d4, e3 and f4 with the bishop on d3: a clamp on e5 and play against Black's king. The price is a hole on e4 and a c1 bishop shut in behind its own pawns.",
+    white: "Against …c5 and …Nc6, Nf3 and O-O (the Colle) is sounder than f4, which allows …Bg4 hitting the queen.",
+    black: "…c5 and …Nc6, then …Bg4 against the queen to get the light-squared bishop out before …e6. Playing …e6 first shuts it in, and …Bf5 simply drops the bishop to Bxf5.",
+  },
   "Queen's Pawn Game: Accelerated London System": {
     idea: "1.d4 d5 2.Bf4 develops the dark-squared bishop before e3 locks it in, aiming for the London pyramid c3, d4, e3.",
     white: "e3, Nf3, c3, Bd3, Nbd2 and O-O. Ne5 and a kingside attack follow if Black is slow. Keep h3 or h4 ready so the bishop can retreat.",
-    black: "Strike with …c5 and …Qb6 at b2, which the bishop no longer guards. …Nc6 and …Bf5 or …Bd6 to swap off White's good bishop work well.",
+    black: "…Nf6, …e6 and …c5 hit d4, the base of the London pyramid. Then …Nc6, and …Bd6 to offer a swap of White's good bishop, and castle.",
   },
   "Queen's Pawn Game: Accelerated London System, Steinitz Countergambit": {
     idea: "2…c5 hits d4 before White has played e3 or Nf3, using the fact that the bishop has left b2 unguarded.",
@@ -51,6 +126,31 @@ export const STRATEGIES_D4FLANK: Record<string, Strategy> = {
     idea: "2.e4 dxe4 3.Nc3 Nf6 4.f3 gives a pawn for quick development and an open f-file aimed at Black's king. Risky but dangerous at club level.",
     white: "After 4…exf3 5.Nxf3: Bd3, O-O, Qe1–h4 and Ne5 or Ng5, attacking f7 and h7. Play fast; if the attack fails, the pawn is simply lost.",
     black: "Accept and develop safely: …c6, …g6 or …e6, then castle. Give a pawn back if it kills the attack. Declining with 4…Bf5 is fine too.",
+  },
+  "Blackmar-Diemer Gambit Accepted": {
+    idea: "Black takes the second pawn. White recaptures on f3, usually with the knight, and plays for a quick attack down the half-open f-file.",
+    white: "Nxf3, then Bd3 or Bg5 and castling, with the half-open f-file. Qxf3, the Ryder Gambit, gives up the d4 pawn as well.",
+    black: "…e6 (the Euwe), …c6 or …g6, then castle. You are a pawn up: develop first, and give the pawn back only if it stops the attack.",
+  },
+  "Blackmar-Diemer Gambit Accepted: Euwe Defense": {
+    idea: "5…e6 builds a solid wall in front of the king and opens the f8 bishop. The c8 bishop stays at home for a while.",
+    white: "Bd3 and Be3 (or Bg5), then castling, with quick development and the half-open f-file for the pawn.",
+    black: "…c5 to hit d4, then …cxd4 and …Bb4 or …Be7, and castle. Don't play …Bb4 before …c5: a3 makes you retreat it or give up the bishop pair.",
+  },
+  "Blackmar-Diemer Gambit Accepted: Euwe Defense, Duthilleul Gambit": {
+    idea: "6.Bd3 aims the bishop at h7 and prepares castling, after which White's rooks use the half-open f-file.",
+    white: "Be3 to guard d4, then O-O and Kh1.",
+    black: "…c5 at once, then …cxd4 when it gains time, …Be7 or …Bb4, and castle.",
+  },
+  "Blackmar-Diemer Gambit Accepted: Ryder Gambit": {
+    idea: "5.Qxf3 takes back with the queen and leaves d4 unguarded: White gives a second pawn for development, the d-file and the half-open f-file.",
+    white: "Be3 to gain time on the queen, and Qf2 to dodge the queen swap, then Nf3.",
+    black: "Take with …Qxd4, then …Qg4 to offer the queen swap. Watch b7: …Bg4 allows Qxb7.",
+  },
+  "Blackmar-Diemer Gambit Declined": {
+    idea: "Black doesn't take on f3 and keeps the f-file closed, though the e4 pawn usually goes back to White.",
+    white: "Win the e4 pawn back with a big centre and quick development, often with g4 against …Bf5.",
+    black: "…Bf5 (the Vienna) is the solid way. 4…e5, the Elbert Countergambit, is a mistake: dxe5 kicks the f6 knight and leaves White clearly better.",
   },
   "Queen's Gambit": {
     idea: "2.c4 offers a wing pawn to lure Black's d5 pawn from the centre. It's not a real gambit: White can usually win the pawn back.",
@@ -117,6 +217,11 @@ export const STRATEGIES_D4FLANK: Record<string, Strategy> = {
     idea: "1…Nf6 stops e4 and stays flexible. Black can still choose the King's Indian, Nimzo-Indian, Queen's Indian or Grünfeld.",
     white: "c4 and Nc3 to fight for e4, or a quiet system (London, Torre, Trompowsky) to avoid Black's main defences.",
     black: "Pick a set-up: …g6 and …d6 (King's Indian), …e6 and …Bb4 (Nimzo), …b6 (Queen's Indian), or …g6 with …d5 (Grünfeld).",
+  },
+  "Neo-Grünfeld Defense: with Nf3": {
+    idea: "Black plays …g6 and …d5 against c4, d4 and Nf3, but White hasn't played Nc3, so the usual Grünfeld swap of knights on c3 isn't there. Black works against the centre from the long diagonal.",
+    white: "cxd5 at once is the most testing: if …Nxd5, e4 kicks the knight and White has a big centre. g3 and Bg2 is the quieter way.",
+    black: "…Bg7 and castle, then …c5 or …dxc4 against the centre. After an early cxd5, …Bg7 gives up the pawn for quick development: Qa4+ c6 dxc6 Nxc6 leaves White a pawn up but behind in development. That is still better than …Nxd5.",
   },
   "Indian Defense: Normal Variation": {
     idea: "2.c4 is the main line: White grabs queenside space and prepares Nc3 and e4. Black now decides which Indian defence to play.",

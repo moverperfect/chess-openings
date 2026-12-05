@@ -21,8 +21,9 @@ Evaluations are from White's point of view (+ is good for White). "Loss" is how 
 - ⚠️ 0.38 worse than d5 — Black: Italian 3…Bc5, *4.d3 Nf6 5.Ng5*, 6…h6
 - ⚠️ 0.43 worse than d5 — Black: Italian 3…Bc5, *4.Nc3 Nf6 5.Nxe5?!*, 7…O-O
 - ⚠️ rarely played — Black: Italian 3…Bc5, *4.Bxf7+?!*, 7…d5
+- ⚠️ 0.36 worse than Nh5 — Black: 1.d4 d5 systems, *2.Bf4: 6.Bd3 Be7 7.Nbd2*, 6…Be7
 - 🧭 As White: 8 replies not answered yet, 40.6 in 100 games in all (see Coverage)
-- 🧭 As Black: 14 replies not answered yet, 66.4 in 100 games in all (see Coverage)
+- 🧭 As Black: 13 replies not answered yet, 39.6 in 100 games in all (see Coverage)
 
 ## White: Spanish 4.Bb5
 
@@ -5057,6 +5058,533 @@ None found.
 
 None found.
 
+## Black: 1.d4 d5 systems
+
+### 2.Bf4: 6.Nbd2 Bd6 7.Bg3, the main line
+
+`1.d4 d5 2.Bf4 Nf6 3.e3 e6 4.Nf3 c5 5.c3 Nc6 6.Nbd2 Bd6 7.Bg3 O-O`
+
+**Final position:** +0.16 (Stockfish continues Bd3 a5 O-O b6 Qe2 Bb7)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 1.d4 | +0.19 | e4 +0.22 |  | 1029878 (36%) | 688204378 (27%, scores 53%) |  |
+| **1…d5** | +0.25 | Nf6 +0.18 | 0.07 | 280085 (26%) | 274337260 (40%, scores 46%) |  |
+| 2.Bf4 | +0.08 | c4 +0.21 |  | 7583 (3%) | 46358505 (17%, scores 53%) |  |
+| **2…Nf6** | +0.07 | c5 -0.02 | 0.09 | 4353 (57%) | 13916670 (30%, scores 47%) |  |
+| 3.e3 | +0.12 | Nf3 +0.15 |  | 6445 (90%) | 13773337 (67%, scores 53%) |  |
+| **3…e6** | +0.08 | e6 +0.08 | 0.00 | 1813 (28%) | 4144649 (30%, scores 46%) |  |
+| 4.Nf3 | +0.10 | Nf3 +0.10 |  | 1059 (47%) | 4389991 (49%, scores 54%) |  |
+| **4…c5** | +0.15 | Bd6 +0.08 | 0.07 | 1762 (43%) | 3229123 (29%, scores 47%) |  |
+| 5.c3 | +0.08 | Nbd2 +0.16 |  | 1367 (52%) | 2633965 (70%, scores 54%) |  |
+| **5…Nc6** | +0.12 | Bd6 +0.02 | 0.10 | 1188 (67%) | 1883452 (56%, scores 47%) |  |
+| 6.Nbd2 | +0.15 | Nbd2 +0.15 |  | 1696 (91%) | 1130700 (40%, scores 54%) |  |
+| **6…Bd6** | +0.17 | Be7 +0.08 | 0.09 | 2427 (55%) | 673681 (37%, scores 47%) |  |
+| 7.Bg3 | +0.22 | Bg3 +0.22 |  | 2143 (88%) | 377294 (55%, scores 55%) |  |
+| **7…O-O** | +0.13 | O-O +0.13 | 0.00 | 1974 (83%) | 307621 (57%, scores 46%) |  |
+
+### 2.Bf4: 6.Nbd2 Bd6 7.Ne5
+
+`1.d4 d5 2.Bf4 Nf6 3.e3 e6 4.Nf3 c5 5.c3 Nc6 6.Nbd2 Bd6 7.Ne5 O-O`
+
+**Final position:** +0.10 (Stockfish continues Bd3 Qc7 Ndf3 Bd7 O-O a5)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 7.Ne5 | -0.06 | Bg3 +0.22 |  | 73 (3%) | 149071 (22%, scores 52%) |  |
+| **7…O-O** | +0.10 | Qc7 -0.05 | 0.15 | 13 (16%) | 68882 (35%, scores 47%) |  |
+
+### 2.Bf4: 6.Bd3 Be7 7.Nbd2
+
+`1.d4 d5 2.Bf4 Nf6 3.e3 e6 4.Nf3 c5 5.c3 Nc6 6.Bd3 Be7 7.Nbd2 O-O`
+
+**Final position:** +0.24 (Stockfish continues Ne5 Nd7 h4 f5 Ndf3 Ndxe5)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 6.Bd3 | -0.19 | Nbd2 +0.15 |  | 103 (6%) | 980233 (35%, scores 53%) |  |
+| **6…Be7** | +0.14 | Nh5 -0.22 | 0.36 | 18 (16%) | 182842 (15%, scores 45%) | ⚠️ 0.36 worse than Nh5 |
+| 7.Nbd2 | +0.10 | h3 +0.14 |  | 20 (69%) | 140545 (65%, scores 56%) |  |
+| **7…O-O** | +0.29 | Nh5 +0.00 | 0.29 | 80 (28%) | 214427 (59%, scores 42%) |  |
+
+### 2.Bf4: 6.Bd3 Be7 7.O-O
+
+`1.d4 d5 2.Bf4 Nf6 3.e3 e6 4.Nf3 c5 5.c3 Nc6 6.Bd3 Be7 7.O-O O-O`
+
+**Final position:** +0.30 (Stockfish continues Ne5 Bd6 Qf3 Qc7 Nxc6 Bxf4)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 7.O-O | +0.08 | h3 +0.14 |  | 1 (3%) | 40329 (19%, scores 55%) |  |
+| **7…O-O** | +0.27 | c4 +0.10 | 0.17 | 0 (0%) | 26501 (64%, scores 45%) |  |
+
+### 2.Bf4: 6.Bb5
+
+`1.d4 d5 2.Bf4 Nf6 3.e3 e6 4.Nf3 c5 5.c3 Nc6 6.Bb5 Bd6`
+
+**Final position:** -0.02 (Stockfish continues O-O O-O Bxc6 bxc6 Bxd6 Qxd6)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 6.Bb5 | -0.10 | Nbd2 +0.15 |  | 6 (0%) | 254331 (9%, scores 49%) |  |
+| **6…Bd6** | +0.02 | Qb6 -0.12 | 0.14 | 1 (17%) | 44181 (16%, scores 53%) |  |
+
+### 2.Bf4: 6.Be2
+
+`1.d4 d5 2.Bf4 Nf6 3.e3 e6 4.Nf3 c5 5.c3 Nc6 6.Be2 Bd6`
+
+**Final position:** +0.02 (Stockfish continues Bg3 O-O Nbd2 b6 Rc1 Bb7)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 6.Be2 | -0.01 | Nbd2 +0.15 |  | 20 (1%) | 162312 (6%, scores 52%) |  |
+| **6…Bd6** | +0.00 | Bd6 +0.00 | 0.00 | 14 (64%) | 65741 (35%, scores 51%) |  |
+
+### 2.Bf4: 5.Nbd2
+
+`1.d4 d5 2.Bf4 Nf6 3.e3 e6 4.Nf3 c5 5.Nbd2 Nc6`
+
+**Final position:** +0.12 (Stockfish continues c3 Nh5 Bg5 f6 Bh4 cxd4)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 5.Nbd2 | +0.16 | Nbd2 +0.16 |  | 1106 (42%) | 280982 (7%, scores 54%) |  |
+| **5…Nc6** | +0.11 | Qb6 +0.03 | 0.08 | 801 (63%) | 239038 (58%, scores 46%) |  |
+
+### 2.Bf4: 5.c4
+
+`1.d4 d5 2.Bf4 Nf6 3.e3 e6 4.Nf3 c5 5.c4 Nc6`
+
+**Final position:** +0.02 (Stockfish continues Nc3 cxd4 exd4 Bb4 Bd3 O-O)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 5.c4 | -0.08 | Nbd2 +0.16 |  | 7 (0%) | 212576 (6%, scores 49%) |  |
+| **5…Nc6** | +0.07 | cxd4 -0.04 | 0.11 | 4 (33%) | 150610 (46%, scores 51%) |  |
+
+### 2.Bf4: 4.Bd3
+
+`1.d4 d5 2.Bf4 Nf6 3.e3 e6 4.Bd3 c5`
+
+**Final position:** -0.02 (Stockfish continues Nf3 Qb6 b3 Bd6 Bg3 O-O)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 4.Bd3 | +0.04 | Nf3 +0.10 |  | 53 (2%) | 1433375 (16%, scores 54%) |  |
+| **4…c5** | -0.02 | c5 -0.02 | 0.00 | 27 (51%) | 435183 (30%, scores 47%) |  |
+
+### 2.Bf4: 4.Nd2
+
+`1.d4 d5 2.Bf4 Nf6 3.e3 e6 4.Nd2 c5`
+
+**Final position:** +0.04 (Stockfish continues c3 Bd6 Ngf3 O-O Bg3 Qc7)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 4.Nd2 | +0.06 | Nf3 +0.10 |  | 1002 (45%) | 1111146 (12%, scores 56%) |  |
+| **4…c5** | +0.05 | Bd6 +0.04 | 0.01 | 448 (44%) | 359552 (31%, scores 44%) |  |
+
+### 2.Bf4: 4.c3
+
+`1.d4 d5 2.Bf4 Nf6 3.e3 e6 4.c3 c5`
+
+**Final position:** +0.06 (Stockfish continues Nd2 Bd6 Ngf3 O-O Ne5 Qc7)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 4.c3 | +0.04 | Nf3 +0.10 |  | 77 (3%) | 888084 (10%, scores 53%) |  |
+| **4…c5** | +0.04 | Bd6 +0.02 | 0.02 | 49 (37%) | 333255 (31%, scores 47%) |  |
+
+### 2.Bf4: 3.Nf3 e6 4.e3
+
+`1.d4 d5 2.Bf4 Nf6 3.Nf3 e6 4.e3 c5`
+
+**Final position:** +0.16 (Stockfish continues Nbd2 Qb6 Rb1 Bd6 dxc5 Qxc5)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 3.Nf3 | +0.15 | Nf3 +0.15 |  | 456 (6%) | 4685824 (23%, scores 52%) |  |
+| **3…e6** | +0.04 | e6 +0.04 | 0.00 | 1942 (21%) | 3631500 (29%, scores 46%) |  |
+| 4.e3 | +0.09 | e3 +0.09 |  | 3019 (92%) | 6847234 (80%, scores 54%) |  |
+
+### 2.Bf4: 3.Nf3 e6 4.Nbd2
+
+`1.d4 d5 2.Bf4 Nf6 3.Nf3 e6 4.Nbd2 c5`
+
+**Final position:** +0.15 (Stockfish continues e3 Qb6 Rb1 Bd6 dxc5 Qxc5)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 4.Nbd2 | +0.03 | e3 +0.09 |  | 207 (6%) | 514942 (6%, scores 54%) |  |
+| **4…c5** | +0.11 | Be7 +0.11 | 0.00 | 90 (43%) | 164502 (30%, scores 47%) |  |
+
+### 2.Bf4: 3.Nc3
+
+`1.d4 d5 2.Bf4 Nf6 3.Nc3 e6`
+
+**Final position:** -0.03 (Stockfish continues Nb5 Na6 e3 Be7 Nf3 O-O)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 3.Nc3 | +0.00 | Nf3 +0.15 |  | 231 (3%) | 1009565 (5%, scores 51%) |  |
+| **3…e6** | -0.06 | e6 -0.06 | 0.00 | 1370 (32%) | 1529153 (24%, scores 48%) |  |
+
+### 2.c4 e6: the Queen's Gambit Declined
+
+`1.d4 d5 2.c4 e6`
+
+**Final position:** +0.28 (Stockfish continues Nc3 Nf6 cxd5 exd5 Bg5 c6)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 2.c4 | +0.21 | c4 +0.21 |  | 215703 (77%) | 119724243 (44%, scores 54%) |  |
+| **2…e6** | +0.25 | e6 +0.25 | 0.00 | 76269 (35%) | 36822598 (31%, scores 46%) |  |
+
+### 2.Nc3: 3.Bf4 e6 4.e3 Bb4, the Jobava
+
+`1.d4 d5 2.Nc3 Nf6 3.Bf4 e6 4.e3 Bb4 5.Bd3 O-O`
+
+**Final position:** -0.10 (Stockfish continues Ne2 Nh5 Bg3 Be7 Nf4 Nxf4)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 2.Nc3 | -0.01 | c4 +0.21 |  | 2824 (1%) | 13918469 (5%, scores 53%) |  |
+| **2…Nf6** | +0.01 | Nf6 +0.01 | 0.00 | 2437 (74%) | 6942419 (43%, scores 48%) |  |
+| 3.Bf4 | +0.00 | Bf4 +0.00 |  | 4111 (49%) | 5384377 (46%, scores 53%) |  |
+| 4.e3 | -0.15 | Nb5 -0.03 |  | 460 (32%) | 1383697 (46%, scores 52%) |  |
+| **4…Bb4** | -0.24 | Bb4 -0.24 | 0.00 | 208 (44%) | 219376 (14%, scores 50%) |  |
+| 5.Bd3 | -0.18 | Ne2 -0.22 |  | 111 (51%) | 120986 (44%, scores 51%) |  |
+| **5…O-O** | -0.20 | c5 -0.31 | 0.11 | 7 (6%) | 42183 (35%, scores 48%) |  |
+
+### 2.Nc3: 3.Bf4 e6 4.Nb5
+
+`1.d4 d5 2.Nc3 Nf6 3.Bf4 e6 4.Nb5 Na6 5.e3 Be7`
+
+**Final position:** -0.07 (Stockfish continues Nf3 O-O Be2 Nh5 Be5 f6)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 4.Nb5 | -0.03 | Nb5 -0.03 |  | 962 (67%) | 735211 (24%, scores 53%) |  |
+| **4…Na6** | -0.07 | Na6 -0.07 | 0.00 | 814 (85%) | 424131 (58%, scores 47%) |  |
+| 5.e3 | -0.12 | e3 -0.12 |  | 749 (92%) | 347545 (82%, scores 54%) |  |
+| **5…Be7** | -0.09 | Be7 -0.09 | 0.00 | 489 (65%) | 36068 (10%, scores 50%) |  |
+
+### 2.Nc3: 3.Bg5 Nbd7, the Veresov
+
+`1.d4 d5 2.Nc3 Nf6 3.Bg5 Nbd7`
+
+**Final position:** -0.15 (Stockfish continues Nf3 e6 e4 h6 Bxf6 Nxf6)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 3.Bg5 | -0.14 | Bf4 +0.00 |  | 3957 (47%) | 2365648 (20%, scores 52%) |  |
+| **3…Nbd7** | -0.11 | h6 -0.20 | 0.09 | 2057 (50%) | 282058 (11%, scores 51%) |  |
+
+### 2.Nc3: 3.e4
+
+`1.d4 d5 2.Nc3 Nf6 3.e4 dxe4 4.f3 exf3`
+
+**Final position:** -0.65 (Stockfish continues Nxf3 c6 Be3 Bf5 Bd3 Bxd3)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 3.e4 | -0.60 | Bf4 +0.00 |  | 150 (2%) | 1328947 (11%, scores 52%) |  |
+| **3…dxe4** | -0.59 | Nxe4 -0.64 | 0.05 | 92 (57%) | 1148421 (74%, scores 47%) |  |
+| 4.f3 | -0.57 | f3 -0.57 |  | 248 (92%) | 3025486 (74%, scores 54%) |  |
+| **4…exf3** | -0.67 | exf3 -0.67 | 0.00 | 248 (79%) | 2542221 (78%, scores 45%) |  |
+
+### 2.Nc3: 3.Nf3
+
+`1.d4 d5 2.Nc3 Nf6 3.Nf3 e6`
+
+**Final position:** -0.17 (Stockfish continues Bf4 Bb4 Qd3 c5 dxc5 Ne4)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 3.Nf3 | -0.06 | Bf4 +0.00 |  | 93 (1%) | 1285485 (11%, scores 47%) |  |
+| **3…e6** | -0.18 | c5 -0.19 | 0.01 | 37 (18%) | 753176 (25%, scores 53%) |  |
+
+### 2.Nf3: 3.Bf4
+
+`1.d4 d5 2.Nf3 Nf6 3.Bf4 e6`
+
+**Final position:** +0.09 (Stockfish continues e3 c5 Nbd2 Qb6 Rb1 Bd6)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 2.Nf3 | +0.20 | c4 +0.21 |  | 49657 (18%) | 50565612 (18%, scores 54%) |  |
+| **2…Nf6** | +0.24 | Nf6 +0.24 | 0.00 | 56154 (73%) | 20917396 (34%, scores 47%) |  |
+| 3.Bf4 | +0.04 | c4 +0.20 |  | 8789 (11%) | 7871316 (25%, scores 53%) |  |
+
+### 2.Nf3: 3.c4, a Queen's Gambit
+
+`1.d4 d5 2.Nf3 Nf6 3.c4 e6`
+
+**Final position:** +0.24 (Stockfish continues Nc3 Bb4 Bg5 h6 Qa4+ Nc6)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 3.c4 | +0.20 | c4 +0.20 |  | 54072 (70%) | 7223866 (23%, scores 55%) |  |
+| **3…e6** | +0.22 | dxc4 +0.17 | 0.05 | 25185 (47%) | 3693465 (38%, scores 45%) |  |
+
+### 2.Nf3: 3.e3, the Colle
+
+`1.d4 d5 2.Nf3 Nf6 3.e3 e6 4.Bd3 c5 5.c3 Nc6 6.Nbd2 Bd6 7.O-O O-O`
+
+**Final position:** +0.07 (Stockfish continues dxc5 Bxc5 b4 Bd6 Bb2 Ne5)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 3.e3 | +0.06 | c4 +0.20 |  | 5663 (7%) | 6244461 (20%, scores 52%) |  |
+| **3…e6** | +0.13 | b6 +0.09 | 0.04 | 1906 (33%) | 2331341 (26%, scores 47%) |  |
+| 4.Bd3 | +0.07 | Nbd2 +0.09 |  | 2340 (73%) | 3093458 (49%, scores 55%) |  |
+| **4…c5** | +0.07 | c5 +0.07 | 0.00 | 1433 (61%) | 1356629 (40%, scores 46%) |  |
+| 5.c3 | +0.00 | b3 +0.11 |  | 500 (23%) | 692201 (47%, scores 56%) |  |
+| **5…Nc6** | +0.12 | b6 -0.11 | 0.23 | 400 (57%) | 506254 (52%, scores 45%) |  |
+| 6.Nbd2 | +0.02 | O-O +0.12 |  | 361 (72%) | 408777 (58%, scores 56%) |  |
+| **6…Bd6** | +0.15 | b6 +0.01 | 0.14 | 390 (64%) | 188484 (34%, scores 46%) |  |
+| 7.O-O | +0.09 | dxc5 +0.13 |  | 346 (84%) | 136617 (64%, scores 54%) |  |
+| **7…O-O** | +0.09 | O-O +0.09 | 0.00 | 458 (95%) | 140349 (69%, scores 46%) |  |
+
+### 2.Nf3: 3.e3 e6 4.Bd3 c5 5.b3, the Zukertort
+
+`1.d4 d5 2.Nf3 Nf6 3.e3 e6 4.Bd3 c5 5.b3 Nc6`
+
+**Final position:** +0.06 (Stockfish continues O-O b6 dxc5 Bxc5 Bb2 O-O)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 5.b3 | +0.11 | b3 +0.11 |  | 1381 (64%) | 432793 (29%, scores 54%) |  |
+| **5…Nc6** | +0.05 | Nc6 +0.05 | 0.00 | 979 (68%) | 279942 (60%, scores 46%) |  |
+
+### 2.Nf3: 3.e3 e6 4.c4
+
+`1.d4 d5 2.Nf3 Nf6 3.e3 e6 4.c4 Be7`
+
+**Final position:** +0.06 (Stockfish continues b3 c5 dxc5 O-O Nc3 Bxc5)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 4.c4 | +0.00 | Nbd2 +0.09 |  | 454 (14%) | 1126296 (18%, scores 51%) |  |
+| **4…Be7** | +0.00 | Be7 +0.00 | 0.00 | 1670 (32%) | 985704 (24%, scores 50%) |  |
+
+### 2.Nf3: 3.e3 e6 4.Be2
+
+`1.d4 d5 2.Nf3 Nf6 3.e3 e6 4.Be2 c5`
+
+**Final position:** +0.06 (Stockfish continues O-O Nc6 c4 dxc4 Bxc4 cxd4)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 4.Be2 | -0.08 | Nbd2 +0.09 |  | 35 (1%) | 727538 (11%, scores 52%) |  |
+| **4…c5** | +0.06 | Bd6 -0.08 | 0.14 | 13 (36%) | 295925 (37%, scores 48%) |  |
+
+### 2.Nf3: 3.g3
+
+`1.d4 d5 2.Nf3 Nf6 3.g3 c5 4.Bg2 e6 5.O-O Nc6`
+
+**Final position:** +0.29 (Stockfish continues c4 dxc4 dxc5 Qxd1 Rxd1 Bxc5)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 3.g3 | +0.12 | c4 +0.20 |  | 4666 (6%) | 3598554 (11%, scores 54%) |  |
+| **3…c5** | +0.09 | Bf5 +0.01 | 0.08 | 842 (16%) | 376240 (10%, scores 49%) |  |
+| 4.Bg2 | +0.12 | Bg2 +0.12 |  | 685 (79%) | 309195 (73%, scores 53%) |  |
+| **4…e6** | +0.21 | cxd4 +0.02 | 0.19 | 39 (5%) | 59323 (14%, scores 45%) |  |
+| 5.O-O | +0.08 | c4 +0.29 |  | 595 (73%) | 735445 (60%, scores 56%) |  |
+| **5…Nc6** | +0.26 | cxd4 +0.13 | 0.13 | 544 (49%) | 520737 (59%, scores 44%) |  |
+
+### 2.Nf3: 3.Bg5, the Torre
+
+`1.d4 d5 2.Nf3 Nf6 3.Bg5 e6 4.e3 c5 5.c3 Nbd7`
+
+**Final position:** +0.06 (Stockfish continues Bd3 Bd6 O-O O-O Nbd2 h6)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 3.Bg5 | -0.10 | c4 +0.20 |  | 1817 (2%) | 2957533 (9%, scores 52%) |  |
+| **3…e6** | +0.03 | Ne4 -0.11 | 0.14 | 398 (20%) | 1060504 (33%, scores 46%) |  |
+| 4.e3 | +0.06 | e3 +0.06 |  | 852 (64%) | 1303569 (56%, scores 54%) |  |
+| **4…c5** | +0.02 | c5 +0.02 | 0.00 | 233 (26%) | 211433 (15%, scores 48%) |  |
+| 5.c3 | +0.00 | Nbd2 +0.00 |  | 181 (47%) | 146645 (61%, scores 54%) |  |
+| **5…Nbd7** | +0.00 | h6 +0.00 | 0.00 | 151 (36%) | 22194 (8%, scores 48%) |  |
+
+### 2.Nf3: 3.Nc3
+
+`1.d4 d5 2.Nf3 Nf6 3.Nc3 e6 4.Bg5 Be7`
+
+**Final position:** -0.08 (Stockfish continues Bxf6 Bxf6 e4 O-O Qd2 c5)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 3.Nc3 | -0.11 | c4 +0.20 |  | 50 (0%) | 1356098 (4%, scores 48%) |  |
+| 4.Bg5 | -0.17 | Bf4 -0.17 |  | 82 (73%) | 841831 (48%, scores 49%) |  |
+| **4…Be7** | -0.16 | Be7 -0.16 | 0.00 | 56 (50%) | 647984 (59%, scores 51%) |  |
+
+### 2.Nf3: 3.c3
+
+`1.d4 d5 2.Nf3 Nf6 3.c3 e6`
+
+**Final position:** +0.11 (Stockfish continues Bf4 Bd6 e3 O-O Bd3 c5)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 3.c3 | +0.01 | c4 +0.20 |  | 1458 (2%) | 917112 (3%, scores 53%) |  |
+| **3…e6** | +0.09 | c5 +0.03 | 0.06 | 508 (32%) | 340790 (23%, scores 46%) |  |
+
+### 2.e3: 3.Bd3 c5 4.c3 Nc6 5.f4, the Stonewall
+
+`1.d4 d5 2.e3 Nf6 3.Bd3 c5 4.c3 Nc6 5.f4 Bg4 6.Nf3 e6`
+
+**Final position:** -0.80 (Stockfish continues O-O Bd6 h3 Bh5 Nbd2 cxd4)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 2.e3 | +0.11 | c4 +0.21 |  | 439 (0%) | 21210205 (8%, scores 53%) |  |
+| **2…Nf6** | +0.05 | Nf6 +0.05 | 0.00 | 336 (74%) | 7417362 (31%, scores 48%) |  |
+| 3.Bd3 | -0.16 | Nf3 +0.06 |  | 228 (54%) | 2962175 (29%, scores 53%) |  |
+| **3…c5** | -0.15 | c5 -0.15 | 0.00 | 115 (50%) | 486086 (16%, scores 50%) |  |
+| 4.c3 | -0.19 | dxc5 -0.12 |  | 101 (87%) | 420640 (82%, scores 52%) |  |
+| **4…Nc6** | -0.14 | Nc6 -0.14 | 0.00 | 66 (62%) | 306985 (60%, scores 51%) |  |
+| 5.f4 | -0.71 | dxc5 -0.14 |  | 54 (81%) | 233209 (64%, scores 52%) |  |
+| **5…Bg4** | -0.81 | Bg4 -0.81 | 0.00 | 33 (60%) | 161940 (53%, scores 50%) |  |
+| 6.Nf3 | -0.89 | Ne2 -0.75 |  | 32 (97%) | 152527 (94%, scores 50%) |  |
+| **6…e6** | -0.83 | e6 -0.83 | 0.00 | 31 (97%) | 157836 (70%, scores 50%) |  |
+
+### 2.e3: 3.Nf3
+
+`1.d4 d5 2.e3 Nf6 3.Nf3 e6`
+
+**Final position:** +0.09 (Stockfish continues Nbd2 b6 Bb5+ c6 Bd3 c5)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 3.Nf3 | +0.06 | Nf3 +0.06 |  | 82 (19%) | 2618974 (26%, scores 51%) |  |
+
+### 2.e3: 3.c4
+
+`1.d4 d5 2.e3 Nf6 3.c4 e6`
+
+**Final position:** +0.13 (Stockfish continues Nc3 Be7 Nf3 O-O b3 c5)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 3.c4 | +0.05 | Nf3 +0.06 |  | 52 (12%) | 1713426 (17%, scores 51%) |  |
+| **3…e6** | +0.00 | e6 +0.00 | 0.00 | 27 (50%) | 1193030 (35%, scores 48%) |  |
+
+### 2.e3: 3.f4
+
+`1.d4 d5 2.e3 Nf6 3.f4 Bf5 4.Nf3 e6`
+
+**Final position:** -0.48 (Stockfish continues Bd3 Be7 Bxf5 exf5 Qd3 Qc8)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 3.f4 | -0.48 | Nf3 +0.06 |  | 37 (9%) | 1127653 (11%, scores 55%) |  |
+| **3…Bf5** | -0.45 | Bf5 -0.45 | 0.00 | 18 (39%) | 421013 (25%, scores 48%) |  |
+| 4.Nf3 | -0.41 | Nf3 -0.41 |  | 12 (67%) | 379595 (66%, scores 52%) |  |
+| **4…e6** | -0.46 | e6 -0.46 | 0.00 | 25 (100%) | 380822 (62%, scores 49%) |  |
+
+### 2.e4 dxe4 3.Nc3 Nf6 4.f3 exf3 5.Nxf3 e6, the Euwe Defence
+
+`1.d4 d5 2.e4 dxe4 3.Nc3 Nf6 4.f3 exf3 5.Nxf3 e6 6.Bd3 c5`
+
+**Final position:** -0.25 (Stockfish continues Be3 cxd4 Nxd4 Bb4 O-O O-O)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 2.e4 | -0.61 | c4 +0.21 |  | 231 (0%) | 6574845 (2%, scores 54%) |  |
+| **2…dxe4** | -0.60 | dxe4 -0.60 | 0.00 | 235 (75%) | 6818720 (71%, scores 47%) |  |
+| 3.Nc3 | -0.63 | Nc3 -0.63 |  | 229 (97%) | 4881082 (72%, scores 54%) |  |
+| **3…Nf6** | -0.64 | Nf6 -0.64 | 0.00 | 179 (78%) | 2959983 (61%, scores 46%) |  |
+| 5.Nxf3 | -0.65 | Nxf3 -0.65 |  | 244 (98%) | 1585651 (62%, scores 56%) |  |
+| **5…e6** | -0.42 | c6 -0.62 | 0.20 | 40 (16%) | 449243 (28%, scores 40%) |  |
+| 6.Bd3 | -0.33 | Bd3 -0.33 |  | 11 (27%) | 341019 (59%, scores 63%) |  |
+| **6…c5** | -0.26 | c5 -0.26 | 0.00 | 7 (64%) | 22624 (7%, scores 50%) |  |
+
+### 2.e4: 5.Qxf3, the Ryder Gambit
+
+`1.d4 d5 2.e4 dxe4 3.Nc3 Nf6 4.f3 exf3 5.Qxf3 Qxd4 6.Be3 Qg4`
+
+**Final position:** -1.61 (Stockfish continues Qf2 Qf5 Qd2 Bd7 O-O-O Nc6)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 5.Qxf3 | -1.89 | Nxf3 -0.65 |  | 4 (2%) | 952231 (37%, scores 53%) |  |
+| **5…Qxd4** | -1.86 | Qxd4 -1.86 | 0.00 | 2 (50%) | 129476 (13%, scores 45%) |  |
+| 6.Be3 | -1.94 | Be3 -1.94 |  | 1 (50%) | 124422 (93%, scores 55%) |  |
+| **6…Qg4** | -1.74 | Qh4+ -1.91 | 0.17 | 1 (100%) | 41194 (33%, scores 51%) |  |
+
+### 2.Bg5 Nf6 3.Bxf6 exf6
+
+`1.d4 d5 2.Bg5 Nf6 3.Bxf6 exf6 4.e3 Bd6`
+
+**Final position:** -0.11 (Stockfish continues Nf3 Nd7 c4 dxc4 Bxc4 O-O)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 2.Bg5 | -0.23 | c4 +0.21 |  | 2853 (1%) | 5464479 (2%, scores 56%) | ℹ️ rare at club level |
+| **2…Nf6** | +0.00 | f6 -0.23 | 0.23 | 425 (15%) | 1247258 (22%, scores 46%) |  |
+| 3.Bxf6 | +0.00 | e3 +0.00 |  | 2764 (41%) | 1006131 (40%, scores 54%) |  |
+| **3…exf6** | -0.17 | exf6 -0.17 | 0.00 | 1862 (67%) | 727205 (72%, scores 46%) |  |
+| 4.e3 | -0.11 | e3 -0.11 |  | 1793 (96%) | 499048 (69%, scores 55%) |  |
+| **4…Bd6** | -0.16 | Bd6 -0.16 | 0.00 | 967 (54%) | 210841 (42%, scores 45%) |  |
+
+### 2.Bg5 Nf6 3.e3
+
+`1.d4 d5 2.Bg5 Nf6 3.e3 e6`
+
+**Final position:** +0.03 (Stockfish continues Nd2 Nbd7 Ngf3 c5 Be2 h6)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 3.e3 | +0.00 | e3 +0.00 |  | 2495 (37%) | 680740 (27%, scores 53%) |  |
+| **3…e6** | +0.02 | c5 +0.00 | 0.02 | 293 (12%) | 231208 (34%, scores 46%) |  |
+
+### 2.c3
+
+`1.d4 d5 2.c3 Nf6 3.Nf3 e6`
+
+**Final position:** +0.11 (Stockfish continues Bf4 Bd6 e3 O-O Bd3 c5)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 2.c3 | -0.01 | c4 +0.21 |  | 275 (0%) | 3128350 (1%, scores 52%) | ℹ️ rare at club level |
+| **2…Nf6** | +0.00 | Nf6 +0.00 | 0.00 | 195 (61%) | 1195772 (32%, scores 49%) |  |
+| 3.Nf3 | +0.01 | Nf3 +0.01 |  | 96 (21%) | 530190 (29%, scores 52%) |  |
+
+### 2.g3
+
+`1.d4 d5 2.g3 Nf6 3.Bg2 c5`
+
+**Final position:** +0.00 (Stockfish continues Nf3 cxd4 O-O h6 b3 e6)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 2.g3 | -0.03 | c4 +0.21 |  | 402 (0%) | 2356759 (1%, scores 52%) | ℹ️ rare at club level |
+| **2…Nf6** | +0.04 | Bf5 +0.04 | 0.00 | 279 (61%) | 820706 (31%, scores 49%) |  |
+| 3.Bg2 | -0.05 | Nf3 +0.05 |  | 1024 (72%) | 1073899 (89%, scores 51%) |  |
+| **3…c5** | +0.05 | Bf5 -0.04 | 0.09 | 110 (10%) | 90588 (7%, scores 53%) |  |
+
+### 2.f4
+
+`1.d4 d5 2.f4 Nf6 3.Nf3 Bf5`
+
+**Final position:** -0.53 (Stockfish continues e3 e6 Bd3 a6 b3 c5)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 2.f4 | -0.63 | c4 +0.21 |  | 19 (0%) | 1932369 (1%, scores 54%) | ℹ️ rare at club level |
+| **2…Nf6** | -0.46 | Bf5 -0.51 | 0.05 | 12 (50%) | 764433 (23%, scores 47%) |  |
+| 3.Nf3 | -0.48 | e3 -0.46 |  | 16 (64%) | 584408 (50%, scores 53%) |  |
+| **3…Bf5** | -0.42 | Bf5 -0.42 | 0.00 | 8 (44%) | 163631 (20%, scores 51%) |  |
+
+### Gaps: common club replies not covered
+
+"Frequency" is roughly how many of every 100 games that reach `d4 d5` (with you playing this repertoire) reach that reply. Every reply at 0.5 in 100 or more should be answered, here or in another repertoire of the same colour.
+
+None found.
+
 ## Coverage
 
 Opponent replies that no repertoire answers yet, before any repertoire takes over. "Frequency" is how many of every 100 of your games with that colour reach the reply; replies under 1 in 100 are left out.
@@ -5074,7 +5602,6 @@ Opponent replies that no repertoire answers yet, before any repertoire takes ove
 
 ### As Black
 
-- **26.7 in 100** — after the start: **d4** (27% of club games in that position)
 - **7.1 in 100** — after `1.e4 e5 2.Nf3 Nc6`: **d4** (19% of club games in that position)
 - **5.9 in 100** — after `1.e4 e5`: **Bc4** (10% of club games in that position)
 - **5.4 in 100** — after `1.e4 e5`: **f4** (9% of club games in that position)
@@ -5093,7 +5620,7 @@ Opponent replies that no repertoire answers yet, before any repertoire takes ove
 
 Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`), checked at depth 22. Bands in pawns: level 0.00–0.30, slightly better 0.30–0.60, clearly better 0.60–1.50, winning 1.50 and up, with 0.15 slack at each edge. Moves: "sound" within 0.30 of best, "playable" within 0.60 of best, "dubious" more than 0.30 worse, "a mistake" more than 0.70 worse, "a blunder" more than 2.00 worse.
 
-**1325 of 1325 claims hold.**
+**1491 of 1491 claims hold.**
 
 | Opening | Claim | Position | Expected | Stockfish | |
 |---|---|---|---|---|---|
@@ -6141,12 +6668,19 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Nimzowitsch Defense: Kennedy Variation (black) | "keep the knight active (it can drop to g6)" | `e4 e5 d4 Nc6 dxe5 Nxe5 f4` | Ng6 is sound | Ng6 +0.67, within 0.03 of best | ✅ |
 | Sicilian Defense: Bowdler Attack (black) | "If White already has Nc3 in, prepare …d5" | `e4 c5 Bc4 e6 Nc3` | d5 is dubious | d5 loses 2.08 (+1.93; best a6 -0.15) | ✅ |
 | French Defense: Advance Variation (black) | "so …Nxd4 just drops a piece" | `e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4` | Nxd4 is a blunder | Nxd4 loses 5.49 (+5.49; best Bd7 +0.00) | ✅ |
-| Queen's Pawn Game (black) | "Either meet it head-on with 1…d5" | `d4` | d5 is sound | d5 +0.23, within 0.00 of best | ✅ |
+| Queen's Pawn Game (black) | "Either meet it head-on with 1…d5" | `d4` | d5 is sound | d5 +0.23, within 0.05 of best | ✅ |
 | Queen's Pawn Game (black) | "or play 1…Nf6" | `d4` | Nf6 is sound | Nf6 +0.27, within 0.00 of best | ✅ |
-| Queen's Pawn Game: Zukertort Variation (black) | "…Nf6 and a quick …c5 or …Bf5/…Bg4 develop easily" | `d4 d5 Nf3` | Nf6 is sound | Nf6 +0.26, within 0.00 of best | ✅ |
-| Queen's Pawn Game: Symmetrical Variation (black) | "Get the light-squared bishop out with …Bf5 or …Bg4 before …e6" | `d4 d5 Nf3 Nf6 e3` | Bf5 is sound | Bf5 +0.24, within 0.13 of best | ✅ |
-| Queen's Pawn Game: Symmetrical Variation (black) | "Get the light-squared bishop out with …Bf5 or …Bg4 before …e6" | `d4 d5 Nf3 Nf6 e3` | Bg4 is sound | Bg4 +0.29, within 0.18 of best | ✅ |
-| Queen's Pawn Game: Symmetrical Variation (black) | "Against the Colle, meet e4 with …dxe4" | `d4 d5 Nf3 Nf6 e3 Bg4 c3 e6 Nbd2 Nbd7 Bd3 Bd6 O-O O-O e4` | dxe4 is sound | dxe4 +0.00, within 0.13 of best | ✅ |
+| Queen's Pawn Game: Zukertort Variation (black) | "…Nf6, then …e6 and …c5 against the quiet systems" | `d4 d5 Nf3` | Nf6 is sound | Nf6 +0.26, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Zukertort Variation (black) | "…Nf6, then …e6 and …c5 against the quiet systems" | `d4 d5 Nf3 Nf6 e3` | e6 is sound | e6 +0.12, within 0.03 of best | ✅ |
+| Queen's Pawn Game: Zukertort Variation (black) | "…Nf6, then …e6 and …c5 against the quiet systems" | `d4 d5 Nf3 Nf6 e3 e6 Bd3` | c5 is sound | c5 +0.13, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Zukertort Variation (black) | "…e6 and a Queen's Gambit Declined if White plays c4" | `d4 d5 Nf3 Nf6 c4` | e6 is sound | e6 +0.20, within 0.03 of best | ✅ |
+| Queen's Pawn Game: Zukertort Variation (black) | "…c5 and …Nc6 put pressure on d4" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3` | Nc6 is sound | Nc6 +0.12, within 0.23 of best | ✅ |
+| Queen's Pawn Game: Symmetrical Variation (black) | "…e6 and …c5 is the simplest answer to every quiet system" | `d4 d5 Nf3 Nf6 e3` | e6 is sound | e6 +0.12, within 0.03 of best | ✅ |
+| Queen's Pawn Game: Symmetrical Variation (black) | "…e6 and …c5 is the simplest answer to every quiet system" | `d4 d5 Nf3 Nf6 Bf4` | e6 is sound | e6 +0.07, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Symmetrical Variation (black) | "…e6 and …c5 is the simplest answer to every quiet system" | `d4 d5 Nf3 Nf6 e3 e6 Bd3` | c5 is sound | c5 +0.13, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Symmetrical Variation (black) | "Against the Colle, don't release the tension with …c4" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2` | c4 is dubious | c4 loses 0.79 (+0.80; best b6 +0.01) | ✅ |
+| Queen's Pawn Game: Symmetrical Variation (black) | "when e4 comes, swap in the centre with …cxd4 or …dxe4" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O e4` | cxd4 is sound | cxd4 -0.02, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Symmetrical Variation (black) | "when e4 comes, swap in the centre with …cxd4 or …dxe4" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O e4` | dxe4 is sound | dxe4 +0.10, within 0.12 of best | ✅ |
 | Queen's Pawn Game: Anti-Torre (white) | "Hit the bishop with Ne5" | `d4 d5 Nf3 Bg4` | Ne5 is sound | Ne5 +0.76, within 0.00 of best | ✅ |
 | Queen's Pawn Game: Anti-Torre (white) | "play c4 and Qb3 to attack b7 and d5" | `d4 d5 Nf3 Bg4` | c4 is sound | c4 +0.68, within 0.00 of best | ✅ |
 | Queen's Pawn Game: Anti-Torre (white) | "play c4 and Qb3 to attack b7 and d5" | `d4 d5 Nf3 Bg4 c4 e6` | Qb3 is playable | Qb3 loses 0.32 (+0.82; best Ne5 +1.14) | ✅ |
@@ -6158,38 +6692,188 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Queen's Pawn Game: Krause Variation (black) | "(or …Qa5+)" | `d4 d5 Nf3 c5 dxc5` | Qa5+ is sound | Qa5+ +0.49, within 0.27 of best | ✅ |
 | Queen's Pawn Game: Krause Variation (black) | "Otherwise …Nc6 and …Nf6 keep pressure on d4" | `d4 d5 Nf3 c5 e3` | Nc6 is sound | Nc6 +0.16, within 0.10 of best | ✅ |
 | Queen's Pawn Game: Chigorin Variation (black) | "Stop e4 with …Nf6 and …Bf5" | `d4 d5 Nc3` | Nf6 is sound | Nf6 -0.03, within 0.00 of best | ✅ |
-| Queen's Pawn Game: Chigorin Variation (black) | "or counter with …c5" | `d4 d5 Nc3` | c5 is sound | c5 +0.20, within 0.17 of best | ✅ |
-| Queen's Pawn Game: Accelerated London System (black) | "Strike with …c5 and …Qb6 at b2" | `d4 d5 Bf4` | c5 is sound | c5 +0.06, within 0.00 of best | ✅ |
-| Queen's Pawn Game: Accelerated London System (black) | "Strike with …c5 and …Qb6 at b2" | `d4 d5 Bf4 c5 e3 Nc6 c3` | Qb6 is sound | Qb6 +0.04, within 0.01 of best | ✅ |
+| Queen's Pawn Game: Chigorin Variation (black) | "or counter with …c5" | `d4 d5 Nc3` | c5 is sound | c5 +0.20, within 0.19 of best | ✅ |
+| Queen's Pawn Game: Accelerated London System (black) | "…Nf6, …e6 and …c5 hit d4" | `d4 d5 Bf4` | Nf6 is sound | Nf6 +0.07, within 0.09 of best | ✅ |
+| Queen's Pawn Game: Accelerated London System (black) | "…Nf6, …e6 and …c5 hit d4" | `d4 d5 Bf4 Nf6 e3` | e6 is sound | e6 +0.08, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Accelerated London System (black) | "…Nf6, …e6 and …c5 hit d4" | `d4 d5 Bf4 Nf6 e3 e6 Nf3` | c5 is sound | c5 +0.09, within 0.01 of best | ✅ |
+| Queen's Pawn Game: Accelerated London System (black) | "Then …Nc6, and …Bd6 to offer a swap of White's good bishop" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3` | Nc6 is sound | Nc6 +0.12, within 0.10 of best | ✅ |
+| Queen's Pawn Game: Accelerated London System (black) | "Then …Nc6, and …Bd6 to offer a swap of White's good bishop" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2` | Bd6 is sound | Bd6 +0.10, within 0.02 of best | ✅ |
 | Queen's Pawn Game: Accelerated London System, Steinitz Countergambit (white) | "e3 and c3 to hold d4" | `d4 d5 Bf4 c5` | e3 is sound | e3 +0.05, within 0.00 of best | ✅ |
 | Queen's Pawn Game: Accelerated London System, Steinitz Countergambit (white) | "Meet …Qb6 by covering b2 with Qb3 or Qc1" | `d4 d5 Bf4 c5 e3 Nc6 c3 Qb6` | Qb3 is sound | Qb3 -0.17, within 0.26 of best | ✅ |
 | Queen's Pawn Game: Accelerated London System, Steinitz Countergambit (white) | "Meet …Qb6 by covering b2 with Qb3 or Qc1" | `d4 d5 Bf4 c5 e3 Nc6 c3 Qb6` | Qc1 is sound | Qc1 -0.13, within 0.22 of best | ✅ |
 | Queen's Pawn Game: Accelerated London System, Steinitz Countergambit (black) | "…Nc6 and …Qb6 against b2 and d4" | `d4 d5 Bf4 c5 e3` | Nc6 is sound | Nc6 +0.06, within 0.02 of best | ✅ |
 | Queen's Pawn Game: Accelerated London System, Steinitz Countergambit (black) | "If White takes on c5, regain with …e6 and …Bxc5" | `d4 d5 Bf4 c5 dxc5` | e6 is sound | e6 +0.00, within 0.00 of best | ✅ |
+| Queen's Pawn Game: London System (white) | "If Black's bishop comes to d6, Bg3 keeps the London bishop" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6` | Bg3 is sound | Bg3 +0.20, within 0.00 of best | ✅ |
+| Queen's Pawn Game: London System (black) | "…e6 and …c5" | `d4 d5 Nf3 Nf6 Bf4` | e6 is sound | e6 +0.07, within 0.00 of best | ✅ |
+| Queen's Pawn Game: London System (black) | "…e6 and …c5" | `d4 d5 Nf3 Nf6 Bf4 e6 e3` | c5 is sound | c5 +0.09, within 0.01 of best | ✅ |
+| Queen's Pawn Game: London System (black) | "then …Nc6 and …Bd6 to offer the swap" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3` | Nc6 is sound | Nc6 +0.12, within 0.10 of best | ✅ |
+| Queen's Pawn Game: London System (black) | "then …Nc6 and …Bd6 to offer the swap" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2` | Bd6 is sound | Bd6 +0.10, within 0.02 of best | ✅ |
+| Queen's Pawn Game: London System (black) | "Don't take a knight on e5 with the d6 bishop" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Ne5` | Bxe5 is a mistake | Bxe5 loses 0.88 (+0.83; best Qc7 -0.05) | ✅ |
+| Queen's Pawn Game: London System (black) | "dxe5 kicks your f6 knight, and Qg4 hits g7" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Ne5 Bxe5 dxe5 Nd7` | Qg4 is sound | Qg4 +1.09, within 0.00 of best | ✅ |
+| Queen's Pawn Game: London System, with e6 (white) | "Against …c5, c3 holds d4" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5` | c3 is sound | c3 +0.05, within 0.11 of best | ✅ |
+| Queen's Pawn Game: London System, with e6 (white) | "Bb5 can pin a knight on c6 before Black castles" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6` | Bb5 is playable | Bb5 -0.10, within 0.25 of best | ✅ |
+| Queen's Pawn Game: London System, with e6 (black) | "…c5 and …Nc6 against d4" | `d4 d5 Nf3 Nf6 Bf4 e6 e3` | c5 is sound | c5 +0.09, within 0.01 of best | ✅ |
+| Queen's Pawn Game: London System, with e6 (black) | "…c5 and …Nc6 against d4" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3` | Nc6 is sound | Nc6 +0.12, within 0.10 of best | ✅ |
+| Queen's Pawn Game: London System, with e6 (black) | "then …Bd6 and castle" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2` | Bd6 is sound | Bd6 +0.10, within 0.02 of best | ✅ |
+| Queen's Pawn Game: London System, with e6 (black) | "then …Bd6 and castle" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3` | O-O is sound | O-O +0.16, within 0.00 of best | ✅ |
+| Queen's Pawn Game: London System, with e6 (black) | "Castle before …b6" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3` | b6 is dubious | b6 loses 0.55 (+0.68; best O-O +0.13) | ✅ |
+| Queen's Pawn Game: London System, with e6 (black) | "otherwise Bb5 pins the c6 knight" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 b6` | Bb5 is sound | Bb5 +0.59, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Colle System (white) | "Bd3, c3, Nbd2 and O-O" | `d4 d5 Nf3 Nf6 e3 e6` | Bd3 is sound | Bd3 +0.07, within 0.02 of best | ✅ |
+| Queen's Pawn Game: Colle System (white) | "then e4, often after dxc5" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O` | e4 is sound | e4 +0.00, within 0.07 of best | ✅ |
+| Queen's Pawn Game: Colle System (white) | "then e4, often after dxc5" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O` | dxc5 is sound | dxc5 +0.04, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Colle System (black) | "…e6, …c5, …Nc6 and …Bd6" | `d4 d5 Nf3 Nf6 e3` | e6 is sound | e6 +0.12, within 0.03 of best | ✅ |
+| Queen's Pawn Game: Colle System (black) | "…e6, …c5, …Nc6 and …Bd6" | `d4 d5 Nf3 Nf6 e3 e6 Bd3` | c5 is sound | c5 +0.13, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Colle System (black) | "…e6, …c5, …Nc6 and …Bd6" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3` | Nc6 is sound | Nc6 +0.12, within 0.23 of best | ✅ |
+| Queen's Pawn Game: Colle System (black) | "…e6, …c5, …Nc6 and …Bd6" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2` | Bd6 is sound | Bd6 +0.07, within 0.06 of best | ✅ |
+| Queen's Pawn Game: Colle System (black) | "Keep the tension: …c4 lets e4 come with force" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2` | c4 is dubious | c4 loses 0.79 (+0.80; best b6 +0.01) | ✅ |
+| Queen's Pawn Game: Colle System, Traditional Colle (white) | "Nbd2 and O-O" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6` | Nbd2 is sound | Nbd2 +0.03, within 0.09 of best | ✅ |
+| Queen's Pawn Game: Colle System, Traditional Colle (white) | "then dxc5 and e4" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O dxc5 Bxc5` | e4 is sound | e4 +0.00, within 0.06 of best | ✅ |
+| Queen's Pawn Game: Colle System, Traditional Colle (black) | "…Nc6, …Bd6 and castle" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3` | Nc6 is sound | Nc6 +0.12, within 0.23 of best | ✅ |
+| Queen's Pawn Game: Colle System, Traditional Colle (black) | "…Nc6, …Bd6 and castle" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2` | Bd6 is sound | Bd6 +0.07, within 0.06 of best | ✅ |
+| Queen's Pawn Game: Colle System, Traditional Colle (black) | "Answer dxc5 Bxc5 e4 with …Qc7" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O dxc5 Bxc5 e4` | Qc7 is sound | Qc7 +0.00, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Colle System, Traditional Colle (black) | "An early …cxd4 exd4 only frees White's c1 bishop" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3` | cxd4 is dubious | cxd4 loses 0.54 (+0.43; best b6 -0.11) | ✅ |
+| Rubinstein Opening (black) | "…Nc6, …Bd6 and castle" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3` | Nc6 is sound | Nc6 +0.15, within 0.00 of best | ✅ |
+| Rubinstein Opening (black) | "…Nc6, …Bd6 and castle" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 Bb2` | Bd6 is sound | Bd6 +0.25, within 0.18 of best | ✅ |
+| Rubinstein Opening (black) | "then …b6 and …Bb7 to match White's bishop" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 Bb2` | b6 is sound | b6 +0.02, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Symmetrical Variation, Pseudo-Catalan (white) | "Bg2 and O-O" | `d4 d5 Nf3 Nf6 g3 c5` | Bg2 is sound | Bg2 +0.12, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Symmetrical Variation, Pseudo-Catalan (black) | "Strike with …c5 before White castles" | `d4 d5 Nf3 Nf6 g3` | c5 is sound | c5 +0.06, within 0.05 of best | ✅ |
+| Queen's Pawn Game: Symmetrical Variation, Pseudo-Catalan (black) | "then …e6, …Nc6 and castle" | `d4 d5 Nf3 Nf6 g3 c5 Bg2` | e6 is sound | e6 +0.20, within 0.18 of best | ✅ |
+| Queen's Pawn Game: Symmetrical Variation, Pseudo-Catalan (black) | "then …e6, …Nc6 and castle" | `d4 d5 Nf3 Nf6 g3 c5 Bg2 e6 O-O` | Nc6 is sound | Nc6 +0.20, within 0.07 of best | ✅ |
+| Queen's Pawn Game: Symmetrical Variation, Pseudo-Catalan (black) | "If White plays c4, …dxc4" | `d4 d5 Nf3 Nf6 g3 c5 Bg2 e6 O-O Nc6 c4` | dxc4 is sound | dxc4 +0.16, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Torre Attack (white) | "e3, c3, Nbd2 and Bd3" | `d4 d5 Nf3 Nf6 Bg5 e6` | e3 is sound | e3 +0.06, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Torre Attack (black) | "…e6 and …c5" | `d4 d5 Nf3 Nf6 Bg5` | e6 is sound | e6 +0.03, within 0.14 of best | ✅ |
+| Queen's Pawn Game: Torre Attack (black) | "…e6 and …c5" | `d4 d5 Nf3 Nf6 Bg5 e6 e3` | c5 is sound | c5 +0.04, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Torre Attack (black) | "then …Nbd7 so Bxf6 can be met by …Nxf6" | `d4 d5 Nf3 Nf6 Bg5 e6 e3 c5 c3` | Nbd7 is sound | Nbd7 -0.01, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Torre Attack (black) | "…h6 asks the bishop to choose" | `d4 d5 Nf3 Nf6 Bg5 e6 e3 c5 c3` | h6 is sound | h6 +0.00, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Veresov Attack, Classical Defense (white) | "e3, Bd3 and O-O" | `d4 d5 Nf3 Nf6 Nc3 e6 Bg5 Be7` | e3 is sound | e3 -0.16, within 0.08 of best | ✅ |
+| Queen's Pawn Game: Veresov Attack, Classical Defense (white) | "or Bxf6 and e4 at once" | `d4 d5 Nf3 Nf6 Nc3 e6 Bg5 Be7` | Bxf6 is sound | Bxf6 -0.14, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Veresov Attack, Classical Defense (black) | "…Be7 breaks the pin" | `d4 d5 Nf3 Nf6 Nc3 e6 Bg5` | Be7 is sound | Be7 -0.12, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Veresov Attack, Classical Defense (black) | "Castle, then hit back with …c5" | `d4 d5 Nf3 Nf6 Nc3 e6 Bg5 Be7 Bxf6 Bxf6 e4` | O-O is sound | O-O -0.12, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Veresov Attack, Classical Defense (black) | "Castle, then hit back with …c5" | `d4 d5 Nf3 Nf6 Nc3 e6 Bg5 Be7 Bxf6 Bxf6 e4 O-O Qd2` | c5 is sound | c5 -0.11, within 0.00 of best | ✅ |
+| Rapport-Jobava System (white) | "Nb5 at once if Black allows it" | `d4 d5 Nc3 Nf6 Bf4 e6` | Nb5 is sound | Nb5 -0.01, within 0.00 of best | ✅ |
+| Rapport-Jobava System (white) | "or e3, Bd3 and Nf3" | `d4 d5 Nc3 Nf6 Bf4 e6` | e3 is sound | e3 -0.26, within 0.23 of best | ✅ |
+| Rapport-Jobava System (black) | "…e6, then …Bb4 against e3" | `d4 d5 Nc3 Nf6 Bf4` | e6 is sound | e6 -0.04, within 0.00 of best | ✅ |
+| Rapport-Jobava System (black) | "…e6, then …Bb4 against e3" | `d4 d5 Nc3 Nf6 Bf4 e6 e3` | Bb4 is sound | Bb4 -0.29, within 0.00 of best | ✅ |
+| Rapport-Jobava System (black) | "or …Na6 against Nb5 to guard c7" | `d4 d5 Nc3 Nf6 Bf4 e6 Nb5` | Na6 is sound | Na6 -0.10, within 0.00 of best | ✅ |
+| Rapport-Jobava System (black) | "Don't play an early …c5" | `d4 d5 Nc3 Nf6 Bf4 e6 e3` | c5 is dubious | c5 loses 0.59 (+0.35; best Bb4 -0.24) | ✅ |
+| Richter-Veresov Attack (white) | "f3 and e4" | `d4 d5 Nc3 Nf6 Bg5 Nbd7` | f3 is sound | f3 -0.27, within 0.12 of best | ✅ |
+| Richter-Veresov Attack (white) | "or Nf3, e3 and Bd3" | `d4 d5 Nc3 Nf6 Bg5 Nbd7` | Nf3 is sound | Nf3 -0.14, within 0.00 of best | ✅ |
+| Richter-Veresov Attack (white) | "or Nf3, e3 and Bd3" | `d4 d5 Nc3 Nf6 Bg5 Nbd7` | e3 is sound | e3 -0.11, within 0.00 of best | ✅ |
+| Richter-Veresov Attack (black) | "…Nbd7, so Bxf6 can be met by …Nxf6" | `d4 d5 Nc3 Nf6 Bg5` | Nbd7 is sound | Nbd7 -0.12, within 0.08 of best | ✅ |
+| Richter-Veresov Attack (black) | "Then …c5 against f3" | `d4 d5 Nc3 Nf6 Bg5 Nbd7 f3` | c5 is sound | c5 -0.32, within 0.06 of best | ✅ |
+| Richter-Veresov Attack (black) | "or …e6, …Be7 and castle" | `d4 d5 Nc3 Nf6 Bg5 Nbd7 Nf3` | e6 is sound | e6 -0.08, within 0.00 of best | ✅ |
+| Richter-Veresov Attack (black) | "…e6 at once lets the bishop pin the knight to the queen" | `d4 d5 Nc3 Nf6 Bg5` | e6 is dubious | e6 loses 0.48 (+0.28; best h6 -0.20) | ✅ |
+| Queen's Pawn Game: Hübsch Gambit (white) | "f3 to reach the Blackmar-Diemer" | `d4 d5 Nc3 Nf6 e4 dxe4` | f3 is sound | f3 -0.69, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Hübsch Gambit (black) | "Take with …dxe4" | `d4 d5 Nc3 Nf6 e4` | dxe4 is sound | dxe4 -0.67, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Hübsch Gambit (black) | "After f3, take again with …exf3" | `d4 d5 Nc3 Nf6 e4 dxe4 f3` | exf3 is sound | exf3 -0.70, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Levitsky Attack (white) | "e3, Nd2 and Ngf3" | `d4 d5 Bg5 Nf6` | e3 is sound | e3 +0.03, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Levitsky Attack (white) | "or Bxf6 when the knight comes to f6" | `d4 d5 Bg5 Nf6` | Bxf6 is sound | Bxf6 +0.00, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Levitsky Attack (white) | "then c4 to open lines" | `d4 d5 Bg5 Nf6 Bxf6 exf6 e3 Bd6` | c4 is sound | c4 -0.10, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Levitsky Attack (black) | "…Nf6, and if Bxf6, …exf6" | `d4 d5 Bg5` | Nf6 is sound | Nf6 +0.00, within 0.23 of best | ✅ |
+| Queen's Pawn Game: Levitsky Attack (black) | "…Nf6, and if Bxf6, …exf6" | `d4 d5 Bg5 Nf6 Bxf6` | exf6 is sound | exf6 -0.13, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Levitsky Attack (black) | "…h6, …c5 and …f6 are good too" | `d4 d5 Bg5` | h6 is sound | h6 -0.16, within 0.07 of best | ✅ |
+| Queen's Pawn Game: Levitsky Attack (black) | "…h6, …c5 and …f6 are good too" | `d4 d5 Bg5` | c5 is sound | c5 -0.17, within 0.06 of best | ✅ |
+| Queen's Pawn Game: Levitsky Attack (black) | "…h6, …c5 and …f6 are good too" | `d4 d5 Bg5` | f6 is sound | f6 -0.24, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Mason Attack (white) | "Nf3, e3 and Bd3" | `d4 d5 f4 Nf6` | Nf3 is sound | Nf3 -0.48, within 0.02 of best | ✅ |
+| Queen's Pawn Game: Mason Attack (white) | "Nf3, e3 and Bd3" | `d4 d5 f4 Nf6` | e3 is sound | e3 -0.50, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Mason Attack (black) | "…Nf6 and …Bf5 before …e6" | `d4 d5 f4` | Nf6 is sound | Nf6 -0.49, within 0.02 of best | ✅ |
+| Queen's Pawn Game: Mason Attack (black) | "…Nf6 and …Bf5 before …e6" | `d4 d5 f4 Nf6 Nf3` | Bf5 is sound | Bf5 -0.46, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Mason Attack (black) | "then …c5 and …Nc6" | `d4 d5 f4 Nf6 Nf3 Bf5 e3 e6 Bd3` | c5 is sound | c5 -0.44, within 0.05 of best | ✅ |
+| Bird Opening: Double Duck Formation (white) | "Nf3, e3, Bd3 and O-O" | `d4 d5 f4 f5` | Nf3 is sound | Nf3 +0.08, within 0.06 of best | ✅ |
+| Bird Opening: Double Duck Formation (white) | "Nf3, e3, Bd3 and O-O" | `d4 d5 f4 f5` | e3 is sound | e3 +0.05, within 0.00 of best | ✅ |
+| Bird Opening: Double Duck Formation (black) | "…Nf6, …e6, …Bd6 and castle" | `d4 d5 f4 f5 Nf3` | Nf6 is sound | Nf6 +0.05, within 0.00 of best | ✅ |
+| Bird Opening: Double Duck Formation (black) | "…Nf6, …e6, …Bd6 and castle" | `d4 d5 f4 f5 Nf3 Nf6 e3` | e6 is sound | e6 +0.10, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Stonewall Attack (white) | "Nf3 and O-O (the Colle) is sounder than f4" | `d4 d5 e3 Nf6 Bd3 c5 c3 Nc6` | Nf3 is sound | Nf3 -0.29, within 0.15 of best | ✅ |
+| Queen's Pawn Game: Stonewall Attack (white) | "Nf3 and O-O (the Colle) is sounder than f4" | `d4 d5 e3 Nf6 Bd3 c5 c3 Nc6` | f4 is dubious | f4 loses 0.57 (-0.71; best dxc5 -0.14) | ✅ |
+| Queen's Pawn Game: Stonewall Attack (white) | "which allows …Bg4 hitting the queen" | `d4 d5 e3 Nf6 Bd3 c5 c3 Nc6 f4` | Bg4 is sound | Bg4 -0.90, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Stonewall Attack (black) | "…c5 and …Nc6" | `d4 d5 e3 Nf6 Bd3` | c5 is sound | c5 -0.19, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Stonewall Attack (black) | "…c5 and …Nc6" | `d4 d5 e3 Nf6 Bd3 c5 c3` | Nc6 is sound | Nc6 -0.16, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Stonewall Attack (black) | "then …Bg4 against the queen" | `d4 d5 e3 Nf6 Bd3 c5 c3 Nc6 f4` | Bg4 is sound | Bg4 -0.90, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Stonewall Attack (black) | "Playing …e6 first shuts it in" | `d4 d5 e3 Nf6 Bd3 c5 c3 Nc6 f4` | e6 is dubious | e6 loses 0.55 (-0.26; best Bg4 -0.81) | ✅ |
+| Queen's Pawn Game: Stonewall Attack (black) | "…Bf5 simply drops the bishop to Bxf5" | `d4 d5 e3 Nf6 Bd3 c5 c3 Nc6 f4` | Bf5 is a blunder | Bf5 loses 8.22 (+7.41; best Bg4 -0.81) | ✅ |
+| Queen's Pawn Game: Stonewall Attack (black) | "…Bf5 simply drops the bishop to Bxf5" | `d4 d5 e3 Nf6 Bd3 c5 c3 Nc6 f4 Bf5` | Bxf5 is sound | Bxf5 +7.16, within 0.00 of best | ✅ |
 | Queen's Pawn Game: Modern Defense (white) | "Take the centre with c4 and e4 (or e4 alone)" | `d4 g6` | e4 is sound | e4 +0.65, within 0.00 of best | ✅ |
 | Queen's Pawn Game: Modern Defense (white) | "Take the centre with c4 and e4 (or e4 alone)" | `d4 g6` | c4 is sound | c4 +0.31, within 0.21 of best | ✅ |
 | Blackmar-Diemer Gambit (black) | "Accept and develop safely" | `d4 d5 e4 dxe4 Nc3 Nf6 f3` | exf3 is sound | exf3 -0.70, within 0.00 of best | ✅ |
 | Blackmar-Diemer Gambit (black) | "…c6, …g6 or …e6, then castle" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3` | c6 is sound | c6 -0.63, within 0.00 of best | ✅ |
-| Blackmar-Diemer Gambit (black) | "…c6, …g6 or …e6, then castle" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3` | e6 is playable | e6 loses 0.36 (-0.29; best c6 -0.65) | ✅ |
-| Blackmar-Diemer Gambit (black) | "…c6, …g6 or …e6, then castle" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3` | g6 is sound | g6 -0.51, within 0.14 of best | ✅ |
-| Blackmar-Diemer Gambit (black) | "Declining with 4…Bf5 is fine too" | `d4 d5 e4 dxe4 Nc3 Nf6 f3` | Bf5 is sound | Bf5 -0.45, within 0.17 of best | ✅ |
+| Blackmar-Diemer Gambit (black) | "…c6, …g6 or …e6, then castle" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3` | e6 is playable | e6 loses 0.33 (-0.29; best c6 -0.62) | ✅ |
+| Blackmar-Diemer Gambit (black) | "…c6, …g6 or …e6, then castle" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3` | g6 is sound | g6 -0.51, within 0.11 of best | ✅ |
+| Blackmar-Diemer Gambit (black) | "Declining with 4…Bf5 is fine too" | `d4 d5 e4 dxe4 Nc3 Nf6 f3` | Bf5 is sound | Bf5 -0.45, within 0.22 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted (white) | "Nxf3, then Bd3" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3` | Nxf3 is sound | Nxf3 -0.68, within 0.00 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted (white) | "Qxf3, the Ryder Gambit, gives up the d4 pawn as well" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Qxf3` | Qxd4 is sound | Qxd4 -1.95, within 0.00 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted (black) | "…e6 (the Euwe), …c6 or …g6" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3` | e6 is playable | e6 loses 0.33 (-0.29; best c6 -0.62) | ✅ |
+| Blackmar-Diemer Gambit Accepted (black) | "…e6 (the Euwe), …c6 or …g6" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3` | c6 is sound | c6 -0.63, within 0.00 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted (black) | "…e6 (the Euwe), …c6 or …g6" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3` | g6 is sound | g6 -0.51, within 0.11 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted: Euwe Defense (black) | "…c5 to hit d4" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3` | c5 is sound | c5 -0.26, within 0.00 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted: Euwe Defense (black) | "a3 makes you retreat it or give up the bishop pair" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3 Bb4` | a3 is sound | a3 +0.28, within 0.00 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted: Euwe Defense, Duthilleul Gambit (white) | "Be3 to guard d4" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3 c5` | Be3 is sound | Be3 -0.29, within 0.00 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted: Euwe Defense, Duthilleul Gambit (black) | "…c5 at once" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3` | c5 is sound | c5 -0.26, within 0.00 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted: Euwe Defense, Duthilleul Gambit (black) | "then …cxd4 when it gains time" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3 c5 Be3` | cxd4 is sound | cxd4 -0.28, within 0.00 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted: Ryder Gambit (white) | "Be3 to gain time on the queen" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Qxf3 Qxd4` | Be3 is sound | Be3 -2.02, within 0.00 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted: Ryder Gambit (white) | "Qf2 to dodge the queen swap" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Qxf3 Qxd4 Be3 Qg4` | Qf2 is sound | Qf2 -1.74, within 0.00 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted: Ryder Gambit (black) | "Take with …Qxd4" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Qxf3` | Qxd4 is sound | Qxd4 -1.95, within 0.00 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted: Ryder Gambit (black) | "then …Qg4 to offer the queen swap" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Qxf3 Qxd4 Be3` | Qg4 is sound | Qg4 -1.70, within 0.21 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted: Ryder Gambit (black) | "Watch b7: …Bg4 allows Qxb7" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Qxf3` | Bg4 is a blunder | Bg4 loses 2.16 (+0.30; best Qxd4 -1.86) | ✅ |
+| Blackmar-Diemer Gambit Accepted: Ryder Gambit (black) | "Watch b7: …Bg4 allows Qxb7" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Qxf3 Bg4` | Qxb7 is sound | Qxb7 +0.48, within 0.00 of best | ✅ |
+| Blackmar-Diemer Gambit Declined (white) | "often with g4 against …Bf5" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 Bf5` | g4 is sound | g4 -0.53, within 0.00 of best | ✅ |
+| Blackmar-Diemer Gambit Declined (black) | "…Bf5 (the Vienna) is the solid way" | `d4 d5 e4 dxe4 Nc3 Nf6 f3` | Bf5 is sound | Bf5 -0.45, within 0.22 of best | ✅ |
+| Blackmar-Diemer Gambit Declined (black) | "4…e5, the Elbert Countergambit, is a mistake" | `d4 d5 e4 dxe4 Nc3 Nf6 f3` | e5 is a mistake | e5 loses 1.93 (+1.26; best exf3 -0.67) | ✅ |
+| Blackmar-Diemer Gambit Declined (black) | "dxe5 kicks the f6 knight and leaves White clearly better" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 e5` | dxe5 is sound | dxe5 +1.22, within 0.00 of best | ✅ |
+| Blackmar-Diemer Gambit Declined (black) | "dxe5 kicks the f6 knight and leaves White clearly better" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 e5 dxe5` | White clearly better | +1.26 (Nfd7 f4 Bb4 Ne2) | ✅ |
+| Queen's Pawn Game: Colle System, Traditional Colle (white) | "or Qe2 and e4" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O` | Qe2 is sound | Qe2 +0.01, within 0.06 of best | ✅ |
+| Queen's Pawn Game: Colle System, Traditional Colle (white) | "or Qe2 and e4" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O Qe2 Qc7` | e4 is sound | e4 -0.12, within 0.15 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted: Euwe Defense, Duthilleul Gambit (white) | "then O-O and Kh1" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3 c5 Be3 cxd4 Nxd4 Bb4` | O-O is sound | O-O -0.23, within 0.00 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted: Euwe Defense, Duthilleul Gambit (white) | "then O-O and Kh1" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3 c5 Be3 cxd4 Nxd4 Bb4 O-O O-O` | Kh1 is sound | Kh1 -0.43, within 0.25 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted: Euwe Defense, Duthilleul Gambit (black) | "…Be7 or …Bb4, and castle" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3 c5 Be3 cxd4 Nxd4` | Be7 is sound | Be7 -0.15, within 0.08 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted: Euwe Defense, Duthilleul Gambit (black) | "…Be7 or …Bb4, and castle" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3 c5 Be3 cxd4 Nxd4` | Bb4 is sound | Bb4 -0.19, within 0.00 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted: Euwe Defense, Duthilleul Gambit (black) | "…Be7 or …Bb4, and castle" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3 c5 Be3 cxd4 Nxd4 Bb4 O-O` | O-O is sound | O-O -0.12, within 0.12 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted: Ryder Gambit (white) | "then Nf3" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Qxf3 Qxd4 Be3 Qg4 Qf2 Qf5` | Nf3 is sound | Nf3 -1.70, within 0.00 of best | ✅ |
+| Queen's Pawn Game: London System (white) | "Finish the set-up with Bd3 and castle" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O` | Bd3 is sound | Bd3 +0.16, within 0.00 of best | ✅ |
+| Queen's Pawn Game: London System (white) | "Finish the set-up with Bd3 and castle" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3 a5` | O-O is sound | O-O +0.17, within 0.00 of best | ✅ |
+| Queen's Pawn Game: London System (white) | "then Qe2 and e4" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3 a5 O-O b6` | Qe2 is sound | Qe2 +0.12, within 0.00 of best | ✅ |
+| Queen's Pawn Game: London System (white) | "then Qe2 and e4" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3 a5 O-O b6 Qe2 Bb7` | e4 is sound | e4 -0.08, within 0.22 of best | ✅ |
+| Queen's Pawn Game: London System, with e6 (white) | "then Ne5, or Bd3 and e4" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6` | Ne5 is playable | Ne5 -0.06, within 0.28 of best | ✅ |
+| Queen's Pawn Game: London System, with e6 (white) | "then Ne5, or Bd3 and e4" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O` | Bd3 is sound | Bd3 +0.16, within 0.00 of best | ✅ |
+| Queen's Pawn Game: London System, with e6 (white) | "then Ne5, or Bd3 and e4" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3 b6` | e4 is sound | e4 +0.35, within 0.00 of best | ✅ |
+| Rubinstein Opening (white) | "Bb2 and O-O" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6` | Bb2 is sound | Bb2 +0.14, within 0.00 of best | ✅ |
+| Rubinstein Opening (white) | "then dxc5 and c4 to open the diagonal" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 Bb2 Bd6 O-O O-O` | dxc5 is sound | dxc5 +0.25, within 0.00 of best | ✅ |
+| Rubinstein Opening (white) | "then dxc5 and c4 to open the diagonal" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 Bb2 Bd6 O-O O-O dxc5 Bxc5` | c4 is sound | c4 +0.00, within 0.18 of best | ✅ |
+| Rubinstein Opening (white) | "or Nbd2 and Ne5 (the Zukertort attack)" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 Bb2 Bd6 O-O O-O` | Nbd2 is sound | Nbd2 +0.08, within 0.11 of best | ✅ |
+| Rubinstein Opening (white) | "or Nbd2 and Ne5 (the Zukertort attack)" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 Bb2 Bd6 O-O O-O Nbd2 cxd4 exd4 b6` | Ne5 is sound | Ne5 +0.03, within 0.05 of best | ✅ |
+| Rubinstein Opening (black) | "Meet a knight on e5 with …Qc7" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 Bb2 Bd6 O-O O-O Nbd2 cxd4 exd4 b6 Ne5` | Qc7 is sound | Qc7 +0.07, within 0.00 of best | ✅ |
+| Rubinstein Opening (black) | "while your queen is still on d8, …Nd7?? walks into Nxc6, which hits the queen and wins material" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 Bb2 Bd6 O-O O-O Nbd2 cxd4 exd4 b6 Ne5` | Nd7 is a blunder | Nd7 loses 6.50 (+6.60; best Nb4 +0.10) | ✅ |
+| Queen's Pawn Game: Torre Attack (white) | "then castle and play for e4" | `d4 d5 Nf3 Nf6 Bg5 e6 e3 c5 c3 Nbd7 Nbd2 Bd6 Bd3 O-O` | O-O is sound | O-O +0.02, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Torre Attack (white) | "then castle and play for e4" | `d4 d5 Nf3 Nf6 Bg5 e6 e3 c5 c3 Nbd7 Nbd2 Bd6 Bd3 O-O O-O Qc7` | e4 is sound | e4 -0.11, within 0.23 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted: Euwe Defense (white) | "Bd3 and Be3 (or Bg5)" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6` | Bd3 is sound | Bd3 -0.36, within 0.00 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted: Euwe Defense (white) | "Bd3 and Be3 (or Bg5)" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3 c5` | Be3 is sound | Be3 -0.29, within 0.00 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted: Euwe Defense (white) | "Bd3 and Be3 (or Bg5)" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6` | Bg5 is sound | Bg5 -0.51, within 0.18 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted: Euwe Defense (white) | "then castling" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3 c5 Be3 cxd4 Nxd4 Bb4` | O-O is sound | O-O -0.23, within 0.00 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted: Euwe Defense (black) | "then …cxd4 and …Bb4 or …Be7, and castle" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3 c5 Be3` | cxd4 is sound | cxd4 -0.28, within 0.00 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted: Euwe Defense (black) | "then …cxd4 and …Bb4 or …Be7, and castle" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3 c5 Be3 cxd4 Nxd4` | Bb4 is sound | Bb4 -0.19, within 0.00 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted: Euwe Defense (black) | "then …cxd4 and …Bb4 or …Be7, and castle" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3 c5 Be3 cxd4 Nxd4` | Be7 is sound | Be7 -0.15, within 0.08 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted: Euwe Defense (black) | "then …cxd4 and …Bb4 or …Be7, and castle" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3 c5 Be3 cxd4 Nxd4 Bb4 O-O` | O-O is sound | O-O -0.12, within 0.12 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted: Euwe Defense (black) | "Don't play …Bb4 before …c5" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3` | Bb4 is dubious | Bb4 loses 0.51 (+0.25; best c5 -0.26) | ✅ |
+| Blackmar-Diemer Gambit Accepted (white) | "Nxf3, then Bd3 or Bg5 and castling" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6` | Bd3 is sound | Bd3 -0.36, within 0.00 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted (white) | "Nxf3, then Bd3 or Bg5 and castling" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6` | Bg5 is sound | Bg5 -0.51, within 0.18 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted (white) | "Nxf3, then Bd3 or Bg5 and castling" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3 c5 Be3 cxd4 Nxd4 Bb4` | O-O is sound | O-O -0.23, within 0.00 of best | ✅ |
+| Neo-Grünfeld Defense: with Nf3 (black) | "leaves White a pawn up but behind in development" | `d4 d5 Nf3 Nf6 c4 g6 cxd5 Bg7 Qa4+ c6 dxc6 Nxc6` | White slightly better | +0.70 (Nc3 Bf5 e3 a6) | ✅ |
 | Queen's Gambit (white) | "play e4 for the ideal centre (or the quieter e3)" | `d4 d5 c4 dxc4` | e3 is sound | e3 +0.29, within 0.05 of best | ✅ |
 | Queen's Gambit (white) | "play e4 for the ideal centre (or the quieter e3)" | `d4 d5 c4 dxc4` | e4 is sound | e4 +0.30, within 0.00 of best | ✅ |
 | Queen's Gambit (black) | "hold d5 with …e6 (Declined)" | `d4 d5 c4` | e6 is sound | e6 +0.24, within 0.00 of best | ✅ |
 | Queen's Gambit (black) | "or …c6 (Slav)" | `d4 d5 c4` | c6 is sound | c6 +0.25, within 0.00 of best | ✅ |
-| Queen's Gambit (black) | "or take with …dxc4 (Accepted)" | `d4 d5 c4` | dxc4 is sound | dxc4 +0.28, within 0.01 of best | ✅ |
+| Queen's Gambit (black) | "or take with …dxc4 (Accepted)" | `d4 d5 c4` | dxc4 is sound | dxc4 +0.28, within 0.03 of best | ✅ |
 | Queen's Gambit (black) | "Don't try to hang on to the c4 pawn" | `d4 d5 c4 dxc4 e3` | b5 is dubious | b5 loses 0.68 (+0.91; best c5 +0.23) | ✅ |
 | Queen's Gambit Accepted (white) | "e3 or e4, then Bxc4 and Nf3" | `d4 d5 c4 dxc4` | e3 is sound | e3 +0.29, within 0.05 of best | ✅ |
 | Queen's Gambit Accepted (white) | "e3 or e4, then Bxc4 and Nf3" | `d4 d5 c4 dxc4` | e4 is sound | e4 +0.30, within 0.00 of best | ✅ |
 | Queen's Gambit Accepted (white) | "3.e3 b5?!" | `d4 d5 c4 dxc4 e3` | b5 is dubious | b5 loses 0.68 (+0.91; best c5 +0.23) | ✅ |
 | Queen's Gambit Accepted (white) | "5.axb5 cxb5??" | `d4 d5 c4 dxc4 e3 b5 a4 c6 axb5` | cxb5 is a blunder | cxb5 loses 4.04 (+5.90; best e6 +1.86) | ✅ |
 | Queen's Gambit Accepted (white) | "6.Qf3 wins material" | `d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5 Qf3` | White winning | +5.88 (Nc6 Qxc6+ Bd7 Qa6) | ✅ |
-| Queen's Gambit Declined: Queen's Knight Variation (white) | "Bg5 to pin a knight on f6" | `d4 d5 c4 e6 Nc3 Nf6` | Bg5 is sound | Bg5 +0.21, within 0.13 of best | ✅ |
-| Queen's Gambit Declined: Queen's Knight Variation (white) | "Or cxd5 exd5" | `d4 d5 c4 e6 Nc3 Nf6` | cxd5 is sound | cxd5 +0.23, within 0.11 of best | ✅ |
-| Queen's Gambit Declined: Queen's Knight Variation (black) | "…Nf6 and …Be7 is the classical way" | `d4 d5 c4 e6 Nc3` | Nf6 is sound | Nf6 +0.22, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Queen's Knight Variation (black) | "…c6 aims for the Semi-Slav" | `d4 d5 c4 e6 Nc3` | c6 is playable | c6 loses 0.32 (+0.54; best Bb4 +0.22) | ✅ |
+| Queen's Gambit Declined: Queen's Knight Variation (white) | "Bg5 to pin a knight on f6" | `d4 d5 c4 e6 Nc3 Nf6` | Bg5 is sound | Bg5 +0.21, within 0.02 of best | ✅ |
+| Queen's Gambit Declined: Queen's Knight Variation (white) | "Or cxd5 exd5" | `d4 d5 c4 e6 Nc3 Nf6` | cxd5 is sound | cxd5 +0.23, within 0.00 of best | ✅ |
+| Queen's Gambit Declined: Queen's Knight Variation (black) | "…Nf6 and …Be7 is the classical way" | `d4 d5 c4 e6 Nc3` | Nf6 is sound | Nf6 +0.22, within 0.02 of best | ✅ |
+| Queen's Gambit Declined: Queen's Knight Variation (black) | "…c6 aims for the Semi-Slav" | `d4 d5 c4 e6 Nc3` | c6 is playable | c6 loses 0.34 (+0.54; best Bb4 +0.20) | ✅ |
 | Queen's Gambit Declined: Queen's Knight Variation (black) | "…Bb4 pins the knight" | `d4 d5 c4 e6 Nc3` | Bb4 is sound | Bb4 +0.34, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Albin Countergambit (idea) | "Sharp and objectively dubious" | `d4 d5 c4` | e5 is dubious | e5 loses 0.47 (+0.74; best e6 +0.27) | ✅ |
+| Queen's Gambit Declined: Albin Countergambit (idea) | "Sharp and objectively dubious" | `d4 d5 c4` | e5 is dubious | e5 loses 0.49 (+0.74; best e6 +0.25) | ✅ |
 | Queen's Gambit Declined: Albin Countergambit (white) | "Nf3, g3, Bg2, O-O and Nbd2" | `d4 d5 c4 e5 dxe5 d4` | Nf3 is sound | Nf3 +0.80, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Albin Countergambit (white) | "Avoid 4.e3?" | `d4 d5 c4 e5 dxe5 d4` | e3 is a mistake | e3 loses 0.89 (-0.05; best Nf3 +0.84) | ✅ |
 | Queen's Gambit Declined: Albin Countergambit (white) | "6.Bxb4?? exf2+, winning" | `d4 d5 c4 e5 dxe5 d4 e3 Bb4+ Bd2 dxe3` | Bxb4 is a blunder | Bxb4 loses 8.10 (-8.10; best fxe3 +0.00) | ✅ |
@@ -6205,7 +6889,7 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Queen's Gambit Declined: Chigorin Defense (white) | "then Nc3 gains time on the queen" | `d4 d5 c4 Nc6 cxd5 Qxd5 e3 e5` | Nc3 is sound | Nc3 +0.50, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Chigorin Defense (white) | "(4.Nc3? Qxd4)" | `d4 d5 c4 Nc6 cxd5 Qxd5` | Nc3 is a mistake | Nc3 loses 1.42 (-0.95; best e3 +0.47) | ✅ |
 | Queen's Gambit Declined: Chigorin Defense (black) | "…Bg4 and …Bxf3" | `d4 d5 c4 Nc6 Nf3` | Bg4 is sound | Bg4 +0.86, within 0.30 of best | ✅ |
-| Queen's Gambit Declined: Marshall Defense (idea) | "so it's considered dubious" | `d4 d5 c4` | Nf6 is dubious | Nf6 loses 0.31 (+0.58; best e6 +0.27) | ✅ |
+| Queen's Gambit Declined: Marshall Defense (idea) | "so it's considered dubious" | `d4 d5 c4` | Nf6 is dubious | Nf6 loses 0.33 (+0.58; best e6 +0.25) | ✅ |
 | Queen's Gambit Declined: Marshall Defense (white) | "3.cxd5 Nxd5 4.e4" | `d4 d5 c4 Nf6` | cxd5 is sound | cxd5 +0.60, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Marshall Defense (white) | "3.cxd5 Nxd5 4.e4" | `d4 d5 c4 Nf6 cxd5 Nxd5` | e4 is sound | e4 +0.79, within 0.15 of best | ✅ |
 | Queen's Gambit Declined: Marshall Defense (black) | "If allowed, recapture …Nxd5" | `d4 d5 c4 Nf6 cxd5` | Nxd5 is sound | Nxd5 +0.87, within 0.30 of best | ✅ |
@@ -6233,8 +6917,17 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Slav Defense: Modern Line (black) | "or …a6 with …b5" | `d4 d5 c4 c6 Nf3 Nf6 Nc3` | a6 is sound | a6 +0.31, within 0.03 of best | ✅ |
 | Catalan Opening (white) | "then Qc2 or Qa4 to regain c4 if taken" | `d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 Be7 O-O O-O` | Qc2 is sound | Qc2 +0.13, within 0.00 of best | ✅ |
 | Catalan Opening (white) | "then Qc2 or Qa4 to regain c4 if taken" | `d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 Be7 O-O O-O` | Qa4 is sound | Qa4 +0.09, within 0.10 of best | ✅ |
-| Catalan Opening (black) | "Take on c4" | `d4 Nf6 c4 e6 g3 d5 Bg2` | dxc4 is sound | dxc4 +0.27, within 0.19 of best | ✅ |
-| Catalan Opening (black) | "or stay solid with …Be7" | `d4 Nf6 c4 e6 g3 d5 Bg2` | Be7 is sound | Be7 +0.12, within 0.00 of best | ✅ |
+| Catalan Opening (black) | "Take on c4" | `d4 Nf6 c4 e6 g3 d5 Bg2` | dxc4 is sound | dxc4 +0.27, within 0.24 of best | ✅ |
+| Catalan Opening (black) | "or stay solid with …Be7" | `d4 Nf6 c4 e6 g3 d5 Bg2` | Be7 is sound | Be7 +0.12, within 0.09 of best | ✅ |
+| Neo-Grünfeld Defense: with Nf3 (white) | "cxd5 at once is the most testing" | `d4 d5 Nf3 Nf6 c4 g6` | cxd5 is sound | cxd5 +0.51, within 0.00 of best | ✅ |
+| Neo-Grünfeld Defense: with Nf3 (white) | "if …Nxd5, e4 kicks the knight" | `d4 d5 Nf3 Nf6 c4 g6 cxd5 Nxd5` | e4 is sound | e4 +1.18, within 0.00 of best | ✅ |
+| Neo-Grünfeld Defense: with Nf3 (white) | "g3 and Bg2 is the quieter way" | `d4 d5 Nf3 Nf6 c4 g6` | g3 is playable | g3 loses 0.46 (+0.12; best cxd5 +0.58) | ✅ |
+| Neo-Grünfeld Defense: with Nf3 (black) | "…Bg7 and castle" | `d4 d5 Nf3 Nf6 c4 g6 g3` | Bg7 is sound | Bg7 +0.28, within 0.08 of best | ✅ |
+| Neo-Grünfeld Defense: with Nf3 (black) | "…Bg7 and castle" | `d4 d5 Nf3 Nf6 c4 g6 g3 Bg7 Bg2` | O-O is sound | O-O +0.22, within 0.12 of best | ✅ |
+| Neo-Grünfeld Defense: with Nf3 (black) | "then …c5 or …dxc4 against the centre" | `d4 d5 Nf3 Nf6 c4 g6 g3 Bg7 Bg2 O-O O-O` | c5 is sound | c5 +0.23, within 0.10 of best | ✅ |
+| Neo-Grünfeld Defense: with Nf3 (black) | "then …c5 or …dxc4 against the centre" | `d4 d5 Nf3 Nf6 c4 g6 g3 Bg7 Bg2 O-O O-O` | dxc4 is sound | dxc4 +0.16, within 0.03 of best | ✅ |
+| Neo-Grünfeld Defense: with Nf3 (black) | "After an early cxd5, …Bg7 gives up the pawn for quick development" | `d4 d5 Nf3 Nf6 c4 g6 cxd5` | Bg7 is sound | Bg7 +0.55, within 0.00 of best | ✅ |
+| Neo-Grünfeld Defense: with Nf3 (black) | "That is still better than …Nxd5" | `d4 d5 Nf3 Nf6 c4 g6 cxd5` | Nxd5 is dubious | Nxd5 loses 0.57 (+1.10; best Bg7 +0.53) | ✅ |
 | Indian Defense (white) | "c4 and Nc3 to fight for e4" | `d4 Nf6` | c4 is sound | c4 +0.20, within 0.00 of best | ✅ |
 | Indian Defense (white) | "(London, Torre, Trompowsky)" | `d4 Nf6` | Bg5 is sound | Bg5 +0.09, within 0.08 of best | ✅ |
 | Indian Defense: Normal Variation (black) | "…e6 (Nimzo or Queen's Indian)" | `d4 Nf6 c4` | e6 is sound | e6 +0.20, within 0.00 of best | ✅ |
@@ -6249,7 +6942,7 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Indian Defense: Knights Variation (black) | "an early …c5 and …Qb6 at b2 is a good way to test White" | `d4 Nf6 Nf3 e6 Bf4 c5 e3` | Qb6 is sound | Qb6 +0.39, within 0.25 of best | ✅ |
 | Indian Defense: Accelerated London System (black) | "…c5 and …Qb6 targets b2" | `d4 Nf6 Bf4` | c5 is sound | c5 +0.23, within 0.13 of best | ✅ |
 | Indian Defense: Accelerated London System (black) | "…c5 and …Qb6 targets b2" | `d4 Nf6 Bf4 c5 e3` | Qb6 is sound | Qb6 +0.17, within 0.05 of best | ✅ |
-| Indian Defense: Accelerated London System (black) | "…d5 with …e6 and …Bd6 to challenge the bishop is also good" | `d4 Nf6 Bf4 d5 e3 e6 Nf3` | Bd6 is sound | Bd6 +0.18, within 0.02 of best | ✅ |
+| Indian Defense: Accelerated London System (black) | "…d5 with …e6 and …Bd6 to challenge the bishop is also good" | `d4 Nf6 Bf4 d5 e3 e6 Nf3` | Bd6 is sound | Bd6 +0.18, within 0.00 of best | ✅ |
 | Indian Defense: Accelerated London System (black) | "…d5 with …e6 and …Bd6 to challenge the bishop is also good" | `d4 Nf6 Bf4` | d5 is sound | d5 +0.16, within 0.06 of best | ✅ |
 | Indian Defense: Anti-Nimzo-Indian (black) | "…b6 and …Bb7 or …Ba6 (Queen's Indian)" | `d4 Nf6 c4 e6 Nf3` | b6 is sound | b6 +0.23, within 0.00 of best | ✅ |
 | Indian Defense: Anti-Nimzo-Indian (black) | "…Bb4+ (Bogo-Indian)" | `d4 Nf6 c4 e6 Nf3` | Bb4+ is sound | Bb4+ +0.40, within 0.12 of best | ✅ |
@@ -6291,7 +6984,7 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Old Indian Defense (black) | "…Nbd7, …e5" | `d4 Nf6 c4 d6 Nc3` | e5 is sound | e5 +0.68, within 0.10 of best | ✅ |
 | Pseudo Queen's Indian Defense (white) | "g3 and Bg2 to oppose the b7 bishop" | `d4 Nf6 Nf3 b6` | g3 is sound | g3 +0.32, within 0.00 of best | ✅ |
 | Pseudo Queen's Indian Defense (white) | "or e3, Bd3, O-O and c4/e4" | `d4 Nf6 Nf3 b6` | e3 is sound | e3 +0.08, within 0.22 of best | ✅ |
-| Trompowsky Attack (white) | "Take on f6 to damage Black's structure" | `d4 Nf6 Bg5 d5` | Bxf6 is sound | Bxf6 +0.00, within 0.04 of best | ✅ |
+| Trompowsky Attack (white) | "Take on f6 to damage Black's structure" | `d4 Nf6 Bg5 d5` | Bxf6 is sound | Bxf6 +0.00, within 0.00 of best | ✅ |
 | Trompowsky Attack (white) | "Or meet …Ne4 with Bf4 or h4" | `d4 Nf6 Bg5 Ne4` | Bf4 is sound | Bf4 +0.22, within 0.00 of best | ✅ |
 | Trompowsky Attack (white) | "Or meet …Ne4 with Bf4 or h4" | `d4 Nf6 Bg5 Ne4` | h4 is sound | h4 +0.02, within 0.24 of best | ✅ |
 | Trompowsky Attack (black) | "…Ne4 to chase the bishop" | `d4 Nf6 Bg5` | Ne4 is sound | Ne4 +0.29, within 0.29 of best | ✅ |
@@ -6308,7 +7001,7 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Benoni Defense: Old Benoni (black) | "Blocking with …e5 (and …f5 later) is passive" | `d4 c5 d5` | e5 is dubious | e5 loses 0.65 (+1.33; best Nf6 +0.68) | ✅ |
 | Benoni Defense: Benoni Gambit Accepted (black) | "…e6 and …Bxc5" | `d4 c5 dxc5` | e6 is sound | e6 +0.15, within 0.00 of best | ✅ |
 | Benoni Defense: Benoni Gambit Accepted (black) | "or …Qa5+ to take back at once" | `d4 c5 dxc5` | Qa5+ is playable | Qa5+ loses 0.51 (+0.57; best e6 +0.06) | ✅ |
-| Englund Gambit (idea) | "It's dubious" | `d4` | e5 is dubious | e5 loses 0.93 (+1.23; best Nf6 +0.30) | ✅ |
+| Englund Gambit (idea) | "It's dubious" | `d4` | e5 is dubious | e5 loses 1.05 (+1.23; best Nf6 +0.18) | ✅ |
 | Englund Gambit (white) | "6.Bc3?? is a trap" | `d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2` | Bc3 is a blunder | Bc3 loses 10.44 (-7.06; best Nc3 +3.38) | ✅ |
 | Englund Gambit (white) | "…Bb4 and …Qc1 mate" | `d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Bc3 Bb4` | Black winning | -7.13 (Bxb4 Nxb4 Na3 Qc3+) | ✅ |
 | Englund Gambit (white) | "Play 6.Nc3 instead" | `d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2` | Nc3 is sound | Nc3 +3.59, within 0.00 of best | ✅ |
