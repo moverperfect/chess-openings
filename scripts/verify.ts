@@ -15,7 +15,7 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { Chess } from 'chess.js';
 import { ALL_REPERTOIRES } from '../src/data';
-import { buildRepertoire, formatMove, positionKey, type BuiltRepertoire, type Edge } from '../src/lib/repertoire';
+import { buildRepertoire, formatMove, positionKey, scopeOf, type BuiltRepertoire, type Edge } from '../src/lib/repertoire';
 import { Engine, type EngineLine } from './engine';
 import { cacheKey, cachedExplore, writeFileAtomic } from './cache';
 import { total, type ExplorerDb, type ExplorerResult } from './explorer';
@@ -204,9 +204,9 @@ const answeredElsewhere = (others: BuiltRepertoire[], key: string, uci: string) 
  * become gaps. Positions before the scope belong to the coverage report instead.
  */
 async function findGaps(rep: BuiltRepertoire, all: BuiltRepertoire[]): Promise<Gap[]> {
-  const root = keyAfter(rep.spec.scope);
+  const root = keyAfter(scopeOf(rep.spec));
   const rootEdges = rep.edgesByKey.get(root);
-  if (!rootEdges) throw new Error(`${rep.spec.name}: no line reaches its scope (${rep.spec.scope})`);
+  if (!rootEdges) throw new Error(`${rep.spec.name}: no line reaches its scope (${scopeOf(rep.spec)})`);
   const others = all.filter((o) => o !== rep && o.side === rep.side);
 
   // The positions in scope, each with the first path that reaches it and how many moves lead into it.
@@ -274,7 +274,7 @@ const movesText = (plies: Edge[]) => plies.map((e, i) => formatMove(e, i === 0))
  */
 async function findUncovered(side: 'white' | 'black', reps: BuiltRepertoire[]): Promise<Gap[]> {
   const mine = reps.filter((r) => r.side === side);
-  const roots = new Set(mine.map((r) => keyAfter(r.spec.scope)));
+  const roots = new Set(mine.map((r) => keyAfter(scopeOf(r.spec))));
   const uncovered: Gap[] = [];
   const visited = new Set<string>();
 
@@ -451,7 +451,7 @@ async function main() {
       const gaps = await findGaps(rep, reps);
       repOut.push('### Gaps: common club replies not covered', '');
       repOut.push(
-        `"Frequency" is roughly how many of every 100 games that reach \`${rep.spec.scope}\` (with you playing this repertoire) reach that reply. ` +
+        `"Frequency" is roughly how many of every 100 games that reach \`${scopeOf(rep.spec)}\` (with you playing this repertoire) reach that reply. ` +
           `Every reply at 0.5 in 100 or more should be answered, here or in another repertoire of the same colour.`,
         '',
       );

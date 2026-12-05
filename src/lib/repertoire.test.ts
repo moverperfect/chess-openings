@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Chess } from 'chess.js';
 import { ALL_REPERTOIRES } from '../data';
-import { buildRepertoire, findElsewhere, followEdge, movesAfter, positionKey, shortName } from './repertoire';
+import { buildRepertoire, findElsewhere, followEdge, movesAfter, positionKey, scopeOf, shortName } from './repertoire';
 import { grade, pickNext, statusOf } from './srs';
 
 const SQUARE = /^[a-h][1-8]$/;
@@ -41,8 +41,26 @@ describe.each(ALL_REPERTOIRES)('$name', (spec) => {
 
   it('reaches its scope and plays on from there', () => {
     const chess = new Chess();
-    for (const san of spec.scope.split(/\s+/).filter(Boolean)) chess.move(san);
-    expect(rep.edgesByKey.has(positionKey(chess.fen())), spec.scope).toBe(true);
+    for (const san of scopeOf(spec).split(/\s+/).filter(Boolean)) chess.move(san);
+    expect(rep.edgesByKey.has(positionKey(chess.fen())), scopeOf(spec)).toBe(true);
+  });
+
+  it('starts every line with its trunk', () => {
+    const trunk = spec.trunk.map((m) => m.san);
+    expect(trunk.length).toBeGreaterThan(0);
+    for (const line of spec.lines) {
+      const sans = line.moves.slice(0, trunk.length).map((m) => (typeof m === 'string' ? m : m.san));
+      expect(sans, line.id).toEqual(trunk);
+    }
+  });
+
+  it('ends every line where its book ends, not partway along another of its lines (or its plan card never shows)', () => {
+    for (const line of rep.lines) {
+      const longer = rep.lines.filter(
+        (other) => other !== line && other.plies.length > line.plies.length && line.plies.every((e, i) => other.plies[i] === e),
+      );
+      expect(longer.map((l) => l.spec.id), line.spec.id).toEqual([]);
+    }
   });
 
   it('ends every line after at least one of your moves', () => {

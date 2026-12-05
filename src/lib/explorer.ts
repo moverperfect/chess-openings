@@ -1,33 +1,21 @@
 /**
- * The opening explorer's data: what club players play from each position (src/data/explorer.json,
- * built by scripts/build-explorer.ts), the opening names, the strategy notes, and where your
- * repertoires come in.
+ * The opening explorer's data: what club players play from each position (the slices in src/data/explorer/,
+ * built by scripts/build-explorer.ts), the opening names, the strategy notes, and where your repertoires come
+ * in. It reads whatever the explorer store has loaded: call `ensureSlicesFor` first.
  */
 import { Chess } from 'chess.js';
-import tree from '../data/explorer.json';
-import { STRATEGIES, type Strategy } from '../data/strategies';
-import type { Side } from '../data/types';
+import type { OpeningName, Side, Strategy, TreeNode } from '../data/types';
+import { names as NAMES, nodes as NODES, notes as NOTES } from './explorer-store';
 import { positionKey, shortName, type BuiltLine, type BuiltRepertoire, type Edge } from './repertoire';
+import { findStrategy } from './strategy';
+
 
 export const START_FEN = new Chess().fen();
 
-export interface TreeMove {
-  san: string;
-  uci: string;
-  /** Share of club games from this position that played it (0–1). */
-  share: number;
-  white: number;
-  draws: number;
-  black: number;
-}
-
-const NODES = tree.nodes as Record<string, { games: number; moves: TreeMove[] }>;
-const NAMES = tree.names as Record<string, { eco: string; name: string }>;
-
-/** Every position in the snapshot, by position key. */
-export const treeNodes = (): Readonly<typeof NODES> => NODES;
-/** Every named position in the snapshot, by position key. */
-export const treeNames = (): Readonly<typeof NAMES> => NAMES;
+/** Every loaded position in the snapshot, by position key. */
+export const treeNodes = (): Readonly<Record<string, TreeNode>> => NODES;
+/** Every loaded named position in the snapshot, by position key. */
+export const treeNames = (): Readonly<Record<string, OpeningName>> => NAMES;
 
 export interface Opening {
   eco: string;
@@ -41,7 +29,7 @@ export interface Opening {
   short: string;
 }
 
-export function toOpening(n: { eco: string; name: string }): Opening {
+export function toOpening(n: OpeningName): Opening {
   const [family, variation] = n.name.split(': ');
   const parts = variation ? variation.split(', ') : [];
   return { eco: n.eco, name: n.name, family, variation, short: parts.length ? parts[parts.length - 1] : family };
@@ -53,21 +41,9 @@ export function namedAt(key: string): Opening | undefined {
   return n && toOpening(n);
 }
 
-/** The opening name and its parents, most specific first: "A: B, C", "A: B", "A". */
-export function nameAndParents(name: string): string[] {
-  const [family, variation] = name.split(': ');
-  const parts = variation ? variation.split(', ') : [];
-  const out: string[] = [];
-  for (let i = parts.length; i > 0; i--) out.push(`${family}: ${parts.slice(0, i).join(', ')}`);
-  out.push(family);
-  return out;
-}
-
 /** The strategy for an opening: its own note, or the nearest parent's. `from` says which name it came from. */
 export function strategyFor(name: string | undefined): { strategy: Strategy; from: string } | undefined {
-  if (!name) return undefined;
-  for (const n of nameAndParents(name)) if (STRATEGIES[n]) return { strategy: STRATEGIES[n], from: n };
-  return undefined;
+  return findStrategy(NOTES, name);
 }
 
 export interface RepHit {
@@ -198,12 +174,12 @@ export const inSnapshot = (fen: string) => Boolean(NODES[positionKey(fen)]);
 
 /**
  * Repertoire lines whose book runs out at this position, so the plan takes over. A line that ends by
- * transposing into another line (the repertoire still has a move here) doesn't count.
+ * transposing into another line (the repertoire still has a move here) doesn't count, and nor does a stub's.
  */
 export function linesEndingAt(reps: BuiltRepertoire[], fen: string): { rep: BuiltRepertoire; line: BuiltLine }[] {
   const key = positionKey(fen);
   return reps.flatMap((rep) =>
-    rep.edgesByKey.has(key)
+    rep.stub || rep.edgesByKey.has(key)
       ? []
       : rep.lines.filter((l) => l.plies.length && positionKey(l.plies[l.plies.length - 1].fenAfter) === key).map((line) => ({ rep, line })),
   );
