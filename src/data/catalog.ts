@@ -14,15 +14,17 @@ import { scotchMeta } from './scotch.meta';
 import type { ExplorerSlice, Repertoire, RepertoireMeta } from './types';
 import { spanishMeta } from './white.meta';
 import { whitePhilidorMeta } from './white-philidor.meta';
+import { whiteSicilianMeta } from './white-sicilian.meta';
 
 /** Every repertoire, in the order shown in the app. */
-export const CATALOG: RepertoireMeta[] = [spanishMeta, scotchMeta, italianMeta, whitePhilidorMeta, blackMeta, blackItalianMeta, blackBerlinMeta];
+export const CATALOG: RepertoireMeta[] = [spanishMeta, scotchMeta, italianMeta, whitePhilidorMeta, whiteSicilianMeta, blackMeta, blackItalianMeta, blackBerlinMeta];
 
 const LINES: Record<string, () => Promise<Repertoire>> = {
   [spanishMeta.id]: () => import('./white').then((m) => m.spanishRepertoire),
   [scotchMeta.id]: () => import('./scotch').then((m) => m.scotchRepertoire),
   [italianMeta.id]: () => import('./italian').then((m) => m.italianRepertoire),
   [whitePhilidorMeta.id]: () => import('./white-philidor').then((m) => m.whitePhilidorRepertoire),
+  [whiteSicilianMeta.id]: () => import('./white-sicilian').then((m) => m.whiteSicilianRepertoire),
   [blackMeta.id]: () => import('./black').then((m) => m.blackRepertoire),
   [blackItalianMeta.id]: () => import('./black-italian').then((m) => m.blackItalianRepertoire),
   [blackBerlinMeta.id]: () => import('./black-berlin').then((m) => m.blackBerlinRepertoire),

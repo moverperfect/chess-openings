@@ -14,8 +14,33 @@ export const STRATEGIES_E4OTHER: Record<string, Strategy> = {
   },
   "Sicilian Defense: Alapin Variation": {
     idea: "2.c3 prepares d4, so White can recapture with the c-pawn and keep a full pawn centre, avoiding the Open Sicilian's theory.",
-    white: "Play d4 and meet …cxd4 with cxd4. If Black plays …d5, an isolated d-pawn often arises: use it for piece play and a kingside attack with Bd3, Qe2 and Nc3.",
+    white: "Play d4 and meet …cxd4 with cxd4. Against 2…d5, take on d5 and play d4 and Nf3, then develop with Be2 and castling; h3 asks a bishop on g4, and c4 or Nc3 gains time on the queen. With an isolated d-pawn, play for piece activity and a kingside attack with Nc3, Bd3, castling and Re1. Against 2…Nf6, push e5, build with d4 and Nf3, and hit the knight with Bc4.",
     black: "Hit e4 before d4 arrives: 2…d5 (recapturing with the queen) or 2…Nf6 (3.e5 Nd5). Against an isolated d-pawn, blockade d5 and trade pieces.",
+  },
+  "Sicilian Defense: Alapin Variation, Anti-Alapin Gambit": {
+    idea: "3…Nf6 leaves the pawn on d5 for a move and plans to take back with the knight, so there is no early queen for White to chase.",
+    white: "4.Nf3 and 5.d4 keep the usual c3–d4 plan once Black has taken on d5. 4.Qa4+ and 4.Bb5+ are sharper ways to make Black's development awkward.",
+    black: "Take back with …Nxd5 next, then …cxd4 or …e6 and quick development. If White holds the pawn with c4, play …e6 and open lines.",
+  },
+  "Sicilian Defense: Alapin Variation, Barmen Defense": {
+    idea: "2…d5 3.exd5 Qxd5 takes back with the queen. Black develops quickly, and White can't hit the queen with Nc3 while the c3 pawn stands in the way.",
+    white: "Play d4 and Nf3, then Be2 and castle. If Black swaps on d4, take back with the c-pawn: c3 is then free, and Nc3 gains time on the queen. Against …Bg4 and …e6, h3 and c4 drive the bishop and queen back.",
+    black: "Develop with …Nf6 or …Nc6, then …Bg4 or …e6 and castle. Swapping on d4 gives White an isolated d-pawn but frees c3 for White's knight.",
+  },
+  "Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange": {
+    idea: "Black swaps on d4, develops the knight to c6 and pins the f3 knight: three pieces against White's isolated d-pawn.",
+    white: "Unpin with Be2, or play the sharper 7.Nc3, which gives up d4 for active pieces. After Be2, Nc3 gains time on the queen and castling follows. If Black swaps on f3, take back with the bishop: …Qxd4?? then loses the queen to Bxc6+.",
+    black: "…e6, then …Bb4 or …Qa5 and …Nf6, with a blockade on d5. Don't take on f3 and then grab d4.",
+  },
+  "Sicilian Defense: Alapin Variation, Barmen Defense, Modern Line": {
+    idea: "Black develops the king's knight, then pins the f3 knight with …Bg4, keeping the tension on d4.",
+    white: "Be2 and castle, then h3 to ask the bishop. If Black plays …Nc6 before …e6, h3 at once is strong: after …Bh5, c4 hits the queen.",
+    black: "…e6, …Nc6 and …Be7, then castle. Taking on d4 gives White an isolated d-pawn but frees c3 for White's knight.",
+  },
+  "Sicilian Defense: Alapin Variation, Smith-Morra Declined": {
+    idea: "After 2.c3 Nf6 3.e5 Nd5 4.d4, Black swaps on d4. White takes back with the c-pawn and keeps pawns on d4 and e5, and the d5 knight becomes a target.",
+    white: "5.cxd4, then Nf3 and Bc4 to hit the d5 knight. After …d6, …Nc6 and …Nb6, Bb5 pins the c6 knight. If Black takes on e5, take back with the d-pawn or the knight.",
+    black: "…d6 and …Nc6 to attack e5, or …e6 for a solid French-style set-up. The d5 knight stands well until Bc4 hits it.",
   },
   "Sicilian Defense: Bowdler Attack": {
     idea: "2.Bc4 points the bishop at f7, but it is easily blunted by …e6 and …d5, so this is an offbeat, slightly toothless sideline.",
@@ -36,6 +61,11 @@ export const STRATEGIES_E4OTHER: Record<string, Strategy> = {
     idea: "The classic Closed Sicilian set-up: no early d4 from White, both sides fianchetto, and play happens on opposite wings.",
     white: "g3, Bg2, d3, Be3, Qd2 and Nge2, then f4–f5 to attack the king. Bh6 to swap off Black's fianchettoed bishop is a common idea.",
     black: "…g6, …Bg7, …d6, then …e6 or …e5 and …Nge7. Use the knight outpost on d4, and push the queenside pawns with …Rb8, …b5–b4.",
+  },
+  "Sicilian Defense: Delayed Alapin Variation": {
+    idea: "Two positions after 2.Nf3 e6 3.c3 d5 4.exd5: 4…Qxd5 5.d4 Nf6, which 2.c3 d5 3.exd5 Qxd5 4.d4 Nf6 5.Nf3 e6 also reaches, and 4…exd5 5.Bb5+ Nc6 6.O-O Bd6 7.d4. In both the fight is over d4.",
+    white: "With the queen on d5, develop with Be2 and castle, then c4 hits it and gains space. If Black swaps on d4, take back with the c-pawn and use the isolated d-pawn for active play.",
+    black: "With the queen on d5, play …Nc6 and …Be7 and castle, then blockade d5 and swap pieces: an isolated d-pawn is weak in an endgame.",
   },
   "Sicilian Defense: Delayed Alapin Variation, with d6": {
     idea: "3.c3 after 2…d6 prepares d4 with a pawn recapture. Black's …d6 means …d5 now costs an extra move, so Black usually hits e4 with the knight instead.",
@@ -143,6 +173,21 @@ export const STRATEGIES_E4OTHER: Record<string, Strategy> = {
     idea: "3.e5 locks the centre and gains kingside space. The fight is over the d4 pawn, the base of White's chain.",
     white: "c3 and Nf3 to hold d4, then Bd3 or Be2 and kingside play. Black's …Qb6 hits b2 and d4, so keep them covered.",
     black: "…c5, …Nc6, …Qb6 and …Nge7–f5 pile up on d4; …f6 later attacks e5. Trap: after Bd3 and …cxd4 cxd4, …Nxd4?? Nxd4 Qxd4 loses the queen to Bb5+, so …Nxd4 just drops a piece.",
+  },
+  "French Defense: Advance Variation, Euwe Variation": {
+    idea: "5…Bd7 develops the bishop before anything else, ready for …Qb6, …Rc8 or …Nge7. It keeps Black's options open.",
+    white: "Be2 and castle, with Na3–c2 to add a guard to d4. Don't hurry: the e5 pawn gives you space, and Black has to find a plan first.",
+    black: "…Nge7 heading for f5 or g6, then more pressure on d4. …f6 later hits e5.",
+  },
+  "French Defense: Advance Variation, Main Line": {
+    idea: "6.a3 prepares b4, which gains space and asks Black to decide about the c5 pawn. It also takes b4 away from Black's knight and bishop.",
+    white: "b4 if Black allows it, then Bb2 and Bd3 or Be2. If Black closes the queenside with …c4, the knight goes to d2 and you play on the kingside.",
+    black: "…Nh6 heading for f5, …a5 to stop b4, …c4 to lock the queenside, or the quiet …Bd7.",
+  },
+  "French Defense: Advance Variation, Paulsen Attack": {
+    idea: "5.Nf3 adds a third guard to d4, after the c3 pawn and the queen. Black piles up on it with …Qb6 or …Bd7 and a knight on f5.",
+    white: "Against …Qb6, a3 prepares b4 and keeps the knight off b4. Against …Bd7, Be2 and Na3–c2 hold d4. Keep d4 guarded before you start anything on the kingside.",
+    black: "…Qb6 or …Bd7, then …Nge7–f5 or …Nh6–f5 against d4, and …f6 later against e5.",
   },
   "French Defense: Exchange Variation": {
     idea: "3.exd5 exd5 gives a symmetrical structure with an open e-file. The c8 bishop is freed, so Black's usual French problem disappears.",
