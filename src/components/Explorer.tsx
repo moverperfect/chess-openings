@@ -20,6 +20,8 @@ import { ensureSlicesFor, sliceLoadFailed, slicesReadyFor, useExplorerData } fro
 import type { BuiltRepertoire } from '../lib/repertoire';
 import { ensureRepertoiresOnPath, repertoireLoadFailed, repertoiresOnPath, repertoiresReadyOnPath } from '../lib/repertoire-store';
 import { Board } from './Board';
+import { PrototypeRepBadges, PrototypeTag, PrototypeWhere } from '../prototype/prototype-badges';
+import { usePrototypeVariant } from '../prototype/prototype-variant';
 
 /** Where the explorer is: the moves on the board (and any ahead of the cursor), and which way up. */
 export interface ExplorerPosition {
@@ -137,7 +139,7 @@ export function Explorer({
           </div>
         )}
 
-        {last && last.hits.length > 0 && <WhyCard step={last} />}
+        {last && last.hits.length > 0 && <WhyCard step={last} plies={cursor} />}
 
         <table className="replies">
           <thead>
@@ -174,7 +176,7 @@ export function Explorer({
                 </td>
                 <td>
                   {c.renamed ? <span className="replies-name">{c.opening?.short}</span> : <span className="muted">same opening</span>}
-                  <RepBadges hits={c.hits} />
+                  <RepBadges hits={c.hits} plies={cursor + 1} />
                 </td>
                 <td className="replies-results">{c.share > 0 && <ResultBar result={c.result} />}</td>
               </tr>
@@ -240,13 +242,18 @@ export function Explorer({
 }
 
 /** Why the last move was played, from your repertoires, once per distinct explanation. */
-function WhyCard({ step }: { step: Step }) {
+function WhyCard({ step, plies }: { step: Step; plies: number }) {
+  const variant = usePrototypeVariant(); // PROTOTYPE: each picker variant labels the badges its own way
   return (
     <div className="card why-card">
       {groupHits(step.hits).map((g) => (
         <div key={g.edge.why} className="why-group">
           <p>
-            <span className={`tag ${g.own ? 'tag-own' : 'tag-prep'}`}>{g.own ? '★' : '✓'} {repLabel(g.reps)}</span>{' '}
+            {variant ? (
+              <PrototypeTag variant={variant} own={g.own} reps={g.reps} plies={plies} />
+            ) : (
+              <span className={`tag ${g.own ? 'tag-own' : 'tag-prep'}`}>{g.own ? '★' : '✓'} {repLabel(g.reps)}</span>
+            )}{' '}
             <b>{moveLabel(step)}</b> {g.edge.why}
           </p>
           {g.own && g.edge.detail && <p className="detail">{g.edge.detail}</p>}
@@ -256,13 +263,16 @@ function WhyCard({ step }: { step: Step }) {
                 <strong>Don't play {a.san}:</strong> {a.why}
               </p>
             ))}
+          {variant === 'C' && <PrototypeWhere own={g.own} reps={g.reps} />}
         </div>
       ))}
     </div>
   );
 }
 
-function RepBadges({ hits }: { hits: RepHit[] }) {
+function RepBadges({ hits, plies }: { hits: RepHit[]; plies: number }) {
+  const variant = usePrototypeVariant();
+  if (variant) return <PrototypeRepBadges variant={variant} hits={hits} plies={plies} />;
   const own = hits.filter((h) => h.own).map((h) => h.rep);
   const prep = hits.filter((h) => !h.own).map((h) => h.rep);
   return (

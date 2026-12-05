@@ -8,6 +8,8 @@ import { CATALOG, loadRepertoire } from '../data/catalog';
 import type { RepertoireMeta } from '../data/types';
 import { nodes } from './explorer-store';
 import { buildRepertoire, pathKeys, type BuiltRepertoire } from './repertoire';
+import { PROTO_CATALOG } from '../prototype/planned-repertoires';
+import { prototypeActive } from '../prototype/prototype-variant';
 
 /** A stand-in with one line, the trunk, and no plan: it gives the trunk badges and nothing else. */
 export function stubOf(meta: RepertoireMeta): BuiltRepertoire {
@@ -23,7 +25,9 @@ export function stubOf(meta: RepertoireMeta): BuiltRepertoire {
 /** Each repertoire's scope position: where it takes over, after its trunk. */
 const SCOPE_KEYS = new Map(CATALOG.map((m) => [m.id, pathKeys(m.trunk.map((t) => t.san)).at(-1)!]));
 
-let repertoires: BuiltRepertoire[] = CATALOG.map(stubOf);
+// PROTOTYPE: with the picker prototype on, the planned placeholders join as stubs too (they never load), so their
+// trunk badges show in Learn.
+let repertoires: BuiltRepertoire[] = (prototypeActive() ? PROTO_CATALOG : CATALOG).map(stubOf);
 const loading = new Map<string, Promise<BuiltRepertoire>>();
 const failedIds = new Set<string>();
 const listeners = new Set<() => void>();

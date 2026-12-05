@@ -48,6 +48,7 @@ export function Practice({
   allReps,
   onResult,
   onStudy,
+  onNext,
 }: {
   rep: BuiltRepertoire;
   /** The repertoires loaded so far, to say which one a stray move belongs to. */
@@ -56,6 +57,8 @@ export function Practice({
   initialLineId: string | null;
   onResult: (lineId: string, mistakes: number) => void;
   onStudy: (lineId: string) => void;
+  /** PROTOTYPE: picks the next line itself, for practice across several repertoires (src/prototype). */
+  onNext?: () => void;
 }) {
   const lineIds = useMemo(() => rep.lines.map((l) => l.spec.id), [rep]);
   const [mode, setMode] = useState<'auto' | string>(initialLineId ?? 'auto');
@@ -109,7 +112,7 @@ export function Practice({
     setResetToken((t) => t + 1);
   };
 
-  const nextLine = () => start(mode === 'auto' ? pickNext(lineIds, progress, run.lineId) : mode);
+  const nextLine = () => (onNext ? onNext() : start(mode === 'auto' ? pickNext(lineIds, progress, run.lineId) : mode));
 
   const handleMove = (from: string, to: string) => {
     if (run.phase !== 'yours' || !expected) return;
