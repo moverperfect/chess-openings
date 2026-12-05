@@ -6,6 +6,7 @@
 import { Chess } from 'chess.js';
 import type { OpeningName, Side, Strategy, TreeNode } from '../data/types';
 import { names as NAMES, nodes as NODES, notes as NOTES } from './explorer-store';
+import { groupLabel } from './library';
 import { positionKey, shortName, type BuiltLine, type BuiltRepertoire, type Edge } from './repertoire';
 import { findStrategy } from './strategy';
 
@@ -65,7 +66,7 @@ export function repertoireHits(reps: BuiltRepertoire[], key: string, san: string
 export interface HitGroup {
   own: boolean;
   edge: Edge;
-  reps: BuiltRepertoire[];
+  hits: RepHit[];
 }
 
 /** Merge hits that say the same thing, so three White repertoires sharing a move show once. */
@@ -73,8 +74,8 @@ export function groupHits(hits: RepHit[]): HitGroup[] {
   const out: HitGroup[] = [];
   for (const h of hits) {
     const g = out.find((x) => x.own === h.own && x.edge.why === h.edge.why);
-    if (g) g.reps.push(h.rep);
-    else out.push({ own: h.own, edge: h.edge, reps: [h.rep] });
+    if (g) g.hits.push(h);
+    else out.push({ own: h.own, edge: h.edge, hits: [h] });
   }
   return out;
 }
@@ -82,6 +83,38 @@ export function groupHits(hits: RepHit[]): HitGroup[] {
 /** "Spanish · Scotch · Italian": White repertoires by the first word of their short name, Black ones as "Black <short name>". */
 export function repLabel(reps: BuiltRepertoire[]): string {
   return reps.map((r) => (r.side === 'black' ? `Black ${shortName(r)}` : shortName(r).split(' ')[0])).join(' · ');
+}
+
+/** Where this move comes in the hit repertoire's trunk (0 for the first move), or -1 when it's in the lines past it. */
+function trunkIndex(h: RepHit): number {
+  const i = h.rep.lines[0]?.plies.indexOf(h.edge) ?? -1;
+  return i < h.rep.spec.trunk.length ? i : -1;
+}
+
+/**
+ * What a ★ or ✓ badge says for these hits on one move (all yours, or all prepared opponent moves, so one colour),
+ * among `all` your repertoires:
+ * - one repertoire: its name, "Sicilian 2.c3";
+ * - several, all playing it in their trunks: a group label naming the moves they share, when it names exactly them
+ *   (see `groupLabel`), "your 1.e4 repertoires", "your repertoires vs 1.e4";
+ * - otherwise, as when one reaches the move by transposition, the one with the longest trunk, the most specific, and
+ *   how many more, "Four Knights +1".
+ */
+export function badgeLabel(hits: RepHit[], all: readonly BuiltRepertoire[]): string {
+  if (hits.length === 1) return shortName(hits[0].rep);
+  const at = hits.map(trunkIndex);
+  const label = at.every((i) => i >= 0)
+    ? groupLabel({
+        side: hits[0].rep.side,
+        trunks: hits.map((h) => h.rep.spec.trunk.map((m) => m.san)),
+        plies: Math.min(...at) + 1,
+        ids: new Set(hits.map((h) => h.rep.spec.id)),
+        all: all.map((r) => r.spec),
+      })
+    : undefined;
+  if (label) return label;
+  const deepest = hits.reduce((a, b) => (b.rep.spec.trunk.length > a.rep.spec.trunk.length ? b : a)).rep;
+  return `${shortName(deepest)} +${hits.length - 1}`;
 }
 
 export interface Step {

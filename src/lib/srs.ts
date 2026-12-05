@@ -41,6 +41,14 @@ export function grade(prev: LineProgress | undefined, mistakes: number, now = Da
 }
 
 /**
+ * Every repertoire's progress with one line's result graded in: only that repertoire's progress changes, so a review
+ * across repertoires saves each line where it belongs. Nothing is changed in place.
+ */
+export function gradeIn(all: Record<string, Progress>, repId: string, lineId: string, mistakes: number, now = Date.now()): Record<string, Progress> {
+  return { ...all, [repId]: { ...all[repId], [lineId]: grade(all[repId]?.[lineId], mistakes, now) } };
+}
+
+/**
  * Choose what to practise next: overdue lines first (most overdue first),
  * then new lines in authoring order, then whatever is due soonest.
  */

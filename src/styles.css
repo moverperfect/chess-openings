@@ -62,6 +62,18 @@ button.primary:hover:not(:disabled) {
   background: #f0c357;
   border-color: #f0c357;
 }
+button.link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--blue);
+  text-decoration: underline;
+}
+button.link:hover:not(:disabled) {
+  border: none;
+  background: none;
+  color: #8fbdea;
+}
 button.wide {
   width: 100%;
   margin-top: 0.75rem;
@@ -127,7 +139,6 @@ p {
   font-size: 0.78rem;
   color: var(--muted);
 }
-.side-switch,
 .tabs {
   display: flex;
   background: var(--bg-2);
@@ -136,7 +147,6 @@ p {
   padding: 3px;
   gap: 3px;
 }
-.side-switch button,
 .tabs button {
   border: none;
   background: transparent;
@@ -145,7 +155,6 @@ p {
   align-items: center;
   gap: 0.45rem;
 }
-.side-switch button.active,
 .tabs button.active {
   background: var(--card-2);
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset;
@@ -154,6 +163,7 @@ p {
   color: var(--gold);
 }
 .side-dot {
+  flex-shrink: 0;
   width: 12px;
   height: 12px;
   border-radius: 50%;
@@ -174,6 +184,28 @@ p {
   padding: 0 0.45rem;
   min-width: 1.2rem;
   text-align: center;
+}
+
+/* ───────── Repertoire picker: the top-bar pill. The menu's styles load with the menu, from components/picker.css. */
+.picker-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  max-width: 100%;
+  background: var(--bg-2);
+  border-radius: 10px;
+  padding: 0.5rem 0.85rem;
+  font-weight: 600;
+}
+.picker-pill-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.picker-caret {
+  color: var(--muted);
+  font-size: 0.75rem;
 }
 
 main {
@@ -216,6 +248,9 @@ main {
   gap: 0.75rem;
   position: sticky;
   top: 5.5rem;
+}
+.board-frame:focus {
+  outline: none; /* it takes focus only after a move in Practise (Board focusOnMove), never from Tab */
 }
 .board-frame {
   width: min(100%, calc(100vh - 11rem), 680px);

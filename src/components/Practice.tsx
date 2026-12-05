@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Chess } from 'chess.js';
 import type { BuiltRepertoire, Edge } from '../lib/repertoire';
 import { findElsewhere, formatMove, groupLines, quizOptions, shortName } from '../lib/repertoire';
@@ -48,6 +48,7 @@ export function Practice({
   allReps,
   onResult,
   onStudy,
+  review,
 }: {
   rep: BuiltRepertoire;
   /** The repertoires loaded so far, to say which one a stray move belongs to. */
@@ -56,6 +57,11 @@ export function Practice({
   initialLineId: string | null;
   onResult: (lineId: string, mistakes: number) => void;
   onStudy: (lineId: string) => void;
+  /**
+   * Set when this is one line of a review across repertoires: the review picks the next line (`onNext`), and the
+   * toolbar shows `source` (which repertoire the line is from) instead of this repertoire's line picker.
+   */
+  review?: { onNext: () => void; source: ReactNode };
 }) {
   const lineIds = useMemo(() => rep.lines.map((l) => l.spec.id), [rep]);
   const [mode, setMode] = useState<'auto' | string>(initialLineId ?? 'auto');
@@ -109,7 +115,7 @@ export function Practice({
     setResetToken((t) => t + 1);
   };
 
-  const nextLine = () => start(mode === 'auto' ? pickNext(lineIds, progress, run.lineId) : mode);
+  const nextLine = () => (review ? review.onNext() : start(mode === 'auto' ? pickNext(lineIds, progress, run.lineId) : mode));
 
   const handleMove = (from: string, to: string) => {
     if (run.phase !== 'yours' || !expected) return;
@@ -175,7 +181,12 @@ export function Practice({
   // Keyboard: Enter/Space continues, 1–4 answers the quiz.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLSelectElement) return;
+      // Keys typed into a field or in the repertoire menu are theirs, and Enter or Space on a button or link presses
+      // it (Continue and Next line included). A move on the board takes focus off a button (Board focusOnMove).
+      const target = e.target instanceof Element ? e.target : null;
+      if (target?.closest('input, select, textarea, dialog')) return;
+      const control = target?.closest('button, a');
+      if (control && !(control instanceof HTMLButtonElement && control.disabled) && (e.key === 'Enter' || e.key === ' ')) return;
       if (run.phase === 'review' && (e.key === 'Enter' || e.key === ' ')) {
         e.preventDefault();
         continueRun();
@@ -218,6 +229,7 @@ export function Practice({
           arrows={arrows}
           onMove={run.phase === 'yours' ? handleMove : undefined}
           resetToken={resetToken}
+          focusOnMove
         />
         <div className="status-bar">
           {run.phase === 'yours' && <span className="turn-cue">Your move{expected ? ` (${expected.mover})` : ''}</span>}
@@ -234,25 +246,29 @@ export function Practice({
 
       <section className="panel practice-panel">
         <div className="practice-toolbar">
-          <select
-            value={mode}
-            onChange={(e) => {
-              const v = e.target.value;
-              setMode(v);
-              start(v === 'auto' ? pickNext(lineIds, progress) : v);
-            }}
-          >
-            <option value="auto">Smart review: due lines first</option>
-            {groupLines(rep).map((g) => (
-              <optgroup key={g.group} label={g.group}>
-                {g.lines.map((l) => (
-                  <option key={l.spec.id} value={l.spec.id}>
-                    {l.spec.name} · {describeDue(progress[l.spec.id])}
-                  </option>
-                ))}
-              </optgroup>
-            ))}
-          </select>
+          {review ? (
+            <div className="practice-source">{review.source}</div>
+          ) : (
+            <select
+              value={mode}
+              onChange={(e) => {
+                const v = e.target.value;
+                setMode(v);
+                start(v === 'auto' ? pickNext(lineIds, progress) : v);
+              }}
+            >
+              <option value="auto">Smart review: due lines first</option>
+              {groupLines(rep).map((g) => (
+                <optgroup key={g.group} label={g.group}>
+                  {g.lines.map((l) => (
+                    <option key={l.spec.id} value={l.spec.id}>
+                      {l.spec.name} · {describeDue(progress[l.spec.id])}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          )}
           <label className="toggle">
             <input type="checkbox" checked={quizOn} onChange={(e) => setQuizOn(e.target.checked)} />
             Ask me why
@@ -327,7 +343,7 @@ export function Practice({
           <div className="card done">
             <div className="done-head">
               <div>
-                <div className="eyebrow">{line.spec.group}</div>
+                <div className="eyebrow">{review ? `${shortName(rep)} · ${line.spec.group}` : line.spec.group}</div>
                 <h3>{line.spec.name}</h3>
               </div>
               <div className={`score ${run.mistakes === 0 ? 'clean' : ''}`}>

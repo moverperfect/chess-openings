@@ -1,0 +1,193 @@
+/* The repertoire picker's menu (a bottom sheet on phones), the line counts it shares with the review across
+   repertoires, and the review's "which repertoire" line in Practise. It loads with them, not with the first screen;
+   the tokens are styles.css's. */
+.picker-menu {
+  position: fixed;
+  inset: var(--menu-top) auto auto var(--menu-left);
+  margin: 0;
+  padding: 0;
+  width: min(440px, calc(100vw - 16px));
+  max-width: none;
+  max-height: calc(100vh - var(--menu-top) - 12px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+}
+.picker-menu::backdrop {
+  background: rgba(0, 0, 0, 0.3);
+}
+.picker-body {
+  padding-bottom: 0.4rem;
+}
+.picker-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--card);
+}
+.picker-head h2 {
+  font-size: 1rem;
+  margin-right: auto;
+}
+.picker-close {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  padding: 0.15rem 0.5rem;
+}
+.picker-review {
+  /* Side by side when both fit, stacked when they don't (long counts, narrow phones): never cut off. */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.75rem 0.9rem 0.35rem;
+}
+.picker-review button {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.45rem;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+/* The base button:hover rule outranks a plain class or attribute selector, so each state repeats under :hover. */
+.picker-review button[aria-pressed='true'],
+.picker-review button[aria-pressed='true']:hover:not(:disabled) {
+  border-color: var(--gold);
+}
+.picker-failed {
+  margin: 0.6rem 0.9rem 0;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  background: var(--red-soft);
+  font-size: 0.85rem;
+}
+.picker-colour h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.9rem 0.35rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.picker-group {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.4rem;
+  padding: 0.3rem 0.6rem 0.3rem 0.9rem;
+  border-top: 1px solid var(--line);
+}
+.picker-opp {
+  padding-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.picker-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.picker-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.45rem 0.6rem;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-left: 3px solid transparent;
+  border-radius: 8px;
+}
+.picker-row:hover:not(:disabled) {
+  background: #2c3240;
+  border-color: transparent;
+}
+.picker-row[aria-current='true'],
+.picker-row[aria-current='true']:hover:not(:disabled) {
+  background: var(--card-2);
+  border-left-color: var(--gold);
+}
+.picker-row-main {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.counts {
+  display: inline-flex;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+.count-due {
+  color: var(--gold);
+}
+.count-new {
+  color: var(--blue);
+}
+.count-failed {
+  color: var(--red);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.progress-bar {
+  display: flex;
+  height: 3px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--line);
+}
+.progress-bar .m {
+  background: var(--green);
+}
+.progress-bar .l {
+  background: var(--blue);
+}
+.progress-bar .d {
+  background: var(--gold);
+}
+@media (max-width: 640px) {
+  .picker-menu {
+    inset: auto 0 0 0;
+    width: 100%;
+    max-height: 85vh;
+    border-bottom: none;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+}
+.practice-source {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.75rem;
+  min-width: 0;
+}
+.practice-source-rep {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+}
