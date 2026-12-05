@@ -7,5 +7,8 @@
     "directory": "./dist"
   },
   // Forking? Change this to your own domain, or delete it to deploy to <name>.<account>.workers.dev.
-  "routes": [{ "pattern": "chess.moverperfect.com", "custom_domain": true }]
+  "routes": [{ "pattern": "chess.moverperfect.com", "custom_domain": true }],
+  // Cloudflare's Workers Builds deploys a preview of each pull request with `wrangler preview`, which needs this
+  // block. It can stay empty: assets and compatibility settings above apply to previews too.
+  "previews": {}
 }
