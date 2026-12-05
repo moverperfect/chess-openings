@@ -17,10 +17,80 @@ export const CLAIMS_E4OTHER: Claim[] = [
 
   // Black's second move isn't given; 2…e6 3.d4 cxd4 chosen.
   { opening: 'Sicilian Defense: Alapin Variation', field: 'white', quote: 'Play d4 and meet …cxd4 with cxd4', moves: 'e4 c5 c3 e6 d4 cxd4', check: { kind: 'good', san: 'cxd4' } },
+  { opening: 'Sicilian Defense: Alapin Variation', field: 'white', quote: 'Against 2…d5, take on d5', moves: 'e4 c5 c3 d5', check: { kind: 'good', san: 'exd5' } },
+  { opening: 'Sicilian Defense: Alapin Variation', field: 'white', quote: 'play d4 and Nf3', moves: 'e4 c5 c3 d5 exd5 Qxd5', check: { kind: 'good', san: 'd4' } },
+  { opening: 'Sicilian Defense: Alapin Variation', field: 'white', quote: 'play d4 and Nf3', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 Nf6', check: { kind: 'good', san: 'Nf3' } },
+  { opening: 'Sicilian Defense: Alapin Variation', field: 'white', quote: 'then develop with Be2 and castling', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4', check: { kind: 'good', san: 'Be2' } },
+  { opening: 'Sicilian Defense: Alapin Variation', field: 'white', quote: 'then develop with Be2 and castling', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4 Be2 e6', check: { kind: 'good', san: 'O-O' } },
+  // h3 against …Nc6, …Bg4 and …e6; c4 once the bishop is on h5; Nc3 once …cxd4 cxd4 has freed c3.
+  { opening: 'Sicilian Defense: Alapin Variation', field: 'white', quote: 'h3 asks a bishop on g4', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 Nc6 Nf3 Bg4 Be2 e6', check: { kind: 'good', san: 'h3' } },
+  { opening: 'Sicilian Defense: Alapin Variation', field: 'white', quote: 'c4 or Nc3 gains time on the queen', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 Nc6 Nf3 Bg4 Be2 e6 h3 Bh5', check: { kind: 'good', san: 'c4' } },
+  { opening: 'Sicilian Defense: Alapin Variation', field: 'white', quote: 'c4 or Nc3 gains time on the queen', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nf6', check: { kind: 'good', san: 'Nc3' } },
+  // The isolated d-pawn of 2…Nc6 3.d4 cxd4 4.cxd4 d5 5.exd5 Qxd5 6.Nf3 e6.
+  { opening: 'Sicilian Defense: Alapin Variation', field: 'white', quote: 'a kingside attack with Nc3, Bd3, castling and Re1', moves: 'e4 c5 c3 Nc6 d4 cxd4 cxd4 d5 exd5 Qxd5 Nf3 e6', check: { kind: 'good', san: 'Nc3' } },
+  { opening: 'Sicilian Defense: Alapin Variation', field: 'white', quote: 'a kingside attack with Nc3, Bd3, castling and Re1', moves: 'e4 c5 c3 Nc6 d4 cxd4 cxd4 d5 exd5 Qxd5 Nf3 e6 Nc3 Qd8', check: { kind: 'good', san: 'Bd3' } },
+  { opening: 'Sicilian Defense: Alapin Variation', field: 'white', quote: 'a kingside attack with Nc3, Bd3, castling and Re1', moves: 'e4 c5 c3 Nc6 d4 cxd4 cxd4 d5 exd5 Qxd5 Nf3 e6 Nc3 Qd8 Bd3 Nf6', check: { kind: 'good', san: 'O-O' } },
+  { opening: 'Sicilian Defense: Alapin Variation', field: 'white', quote: 'a kingside attack with Nc3, Bd3, castling and Re1', moves: 'e4 c5 c3 Nc6 d4 cxd4 cxd4 d5 exd5 Qxd5 Nf3 e6 Nc3 Qd8 Bd3 Nf6 O-O Be7', check: { kind: 'good', san: 'Re1' } },
+  { opening: 'Sicilian Defense: Alapin Variation', field: 'white', quote: 'Against 2…Nf6, push e5', moves: 'e4 c5 c3 Nf6', check: { kind: 'good', san: 'e5' } },
+  { opening: 'Sicilian Defense: Alapin Variation', field: 'white', quote: 'build with d4 and Nf3', moves: 'e4 c5 c3 Nf6 e5 Nd5', check: { kind: 'good', san: 'd4' } },
+  { opening: 'Sicilian Defense: Alapin Variation', field: 'white', quote: 'build with d4 and Nf3', moves: 'e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 cxd4 d6', check: { kind: 'good', san: 'Nf3' } },
+  { opening: 'Sicilian Defense: Alapin Variation', field: 'white', quote: 'hit the knight with Bc4', moves: 'e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 cxd4 d6 Nf3 Nc6', check: { kind: 'good', san: 'Bc4' } },
   { opening: 'Sicilian Defense: Alapin Variation', field: 'black', quote: '2…d5 (recapturing with the queen)', moves: 'e4 c5 c3', check: { kind: 'good', san: 'd5' } },
   { opening: 'Sicilian Defense: Alapin Variation', field: 'black', quote: '2…d5 (recapturing with the queen)', moves: 'e4 c5 c3 d5 exd5', check: { kind: 'good', san: 'Qxd5' } },
   { opening: 'Sicilian Defense: Alapin Variation', field: 'black', quote: '2…Nf6 (3.e5 Nd5)', moves: 'e4 c5 c3', check: { kind: 'good', san: 'Nf6' } },
   { opening: 'Sicilian Defense: Alapin Variation', field: 'black', quote: '2…Nf6 (3.e5 Nd5)', moves: 'e4 c5 c3 Nf6 e5', check: { kind: 'good', san: 'Nd5' } },
+
+  { opening: 'Sicilian Defense: Alapin Variation, Anti-Alapin Gambit', field: 'white', quote: '4.Nf3 and 5.d4', moves: 'e4 c5 c3 d5 exd5 Nf6', check: { kind: 'good', san: 'Nf3' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Anti-Alapin Gambit', field: 'white', quote: '4.Nf3 and 5.d4', moves: 'e4 c5 c3 d5 exd5 Nf6 Nf3 Nxd5', check: { kind: 'good', san: 'd4' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Anti-Alapin Gambit', field: 'white', quote: '4.Qa4+ and 4.Bb5+ are sharper ways', moves: 'e4 c5 c3 d5 exd5 Nf6', check: { kind: 'good', san: 'Qa4+' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Anti-Alapin Gambit', field: 'white', quote: '4.Qa4+ and 4.Bb5+ are sharper ways', moves: 'e4 c5 c3 d5 exd5 Nf6', check: { kind: 'good', san: 'Bb5+' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Anti-Alapin Gambit', field: 'black', quote: 'Take back with …Nxd5 next', moves: 'e4 c5 c3 d5 exd5 Nf6 Nf3', check: { kind: 'good', san: 'Nxd5' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Anti-Alapin Gambit', field: 'black', quote: 'then …cxd4 or …e6', moves: 'e4 c5 c3 d5 exd5 Nf6 Nf3 Nxd5 d4', check: { kind: 'good', san: 'cxd4' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Anti-Alapin Gambit', field: 'black', quote: 'then …cxd4 or …e6', moves: 'e4 c5 c3 d5 exd5 Nf6 Nf3 Nxd5 d4', check: { kind: 'good', san: 'e6' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Anti-Alapin Gambit', field: 'black', quote: 'If White holds the pawn with c4, play …e6', moves: 'e4 c5 c3 d5 exd5 Nf6 c4', check: { kind: 'good', san: 'e6' } },
+
+  { opening: 'Sicilian Defense: Alapin Variation, Barmen Defense', field: 'white', quote: 'Play d4 and Nf3', moves: 'e4 c5 c3 d5 exd5 Qxd5', check: { kind: 'good', san: 'd4' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Barmen Defense', field: 'white', quote: 'Play d4 and Nf3', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 Nc6', check: { kind: 'good', san: 'Nf3' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Barmen Defense', field: 'white', quote: 'then Be2 and castle', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6', check: { kind: 'good', san: 'Be2' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Barmen Defense', field: 'white', quote: 'then Be2 and castle', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6 Be2 Nc6', check: { kind: 'good', san: 'O-O' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Barmen Defense', field: 'white', quote: 'If Black swaps on d4, take back with the c-pawn', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 cxd4', check: { kind: 'good', san: 'cxd4' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Barmen Defense', field: 'white', quote: 'Nc3 gains time on the queen', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nf6', check: { kind: 'good', san: 'Nc3' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Barmen Defense', field: 'white', quote: 'Against …Bg4 and …e6, h3 and c4 drive the bishop and queen back', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 Nc6 Nf3 Bg4 Be2 e6', check: { kind: 'good', san: 'h3' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Barmen Defense', field: 'white', quote: 'Against …Bg4 and …e6, h3 and c4 drive the bishop and queen back', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 Nc6 Nf3 Bg4 Be2 e6 h3 Bh5', check: { kind: 'good', san: 'c4' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Barmen Defense', field: 'black', quote: 'Develop with …Nf6 or …Nc6', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4', check: { kind: 'good', san: 'Nf6' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Barmen Defense', field: 'black', quote: 'Develop with …Nf6 or …Nc6', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4', check: { kind: 'good', san: 'Nc6' } },
+
+  { opening: 'Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange', field: 'white', quote: 'Unpin with Be2, or play the sharper 7.Nc3', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4', check: { kind: 'playable', san: 'Be2' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange', field: 'white', quote: 'Unpin with Be2, or play the sharper 7.Nc3', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4', check: { kind: 'good', san: 'Nc3' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange', field: 'white', quote: 'After Be2, Nc3 gains time on the queen and castling follows', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4 Be2 e6', check: { kind: 'good', san: 'Nc3' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange', field: 'white', quote: 'After Be2, Nc3 gains time on the queen and castling follows', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4 Be2 e6 Nc3 Bb4', check: { kind: 'good', san: 'O-O' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange', field: 'white', quote: 'If Black swaps on f3, take back with the bishop', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4 Be2 Bxf3', check: { kind: 'good', san: 'Bxf3' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange', field: 'white', quote: '…Qxd4?? then loses the queen to Bxc6+', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4 Be2 Bxf3 Bxf3', check: { kind: 'blunder', san: 'Qxd4' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange', field: 'white', quote: '…Qxd4?? then loses the queen to Bxc6+', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4 Be2 Bxf3 Bxf3 Qxd4 Bxc6+', check: { kind: 'eval', band: 'winning', side: 'white' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange', field: 'black', quote: '…e6, then …Bb4 or …Qa5', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4 Be2', check: { kind: 'good', san: 'e6' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange', field: 'black', quote: '…e6, then …Bb4 or …Qa5', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4 Be2 e6 Nc3', check: { kind: 'good', san: 'Bb4' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange', field: 'black', quote: '…e6, then …Bb4 or …Qa5', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4 Be2 e6 Nc3', check: { kind: 'good', san: 'Qa5' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange', field: 'black', quote: "Don't take on f3 and then grab d4.", moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4 Be2', check: { kind: 'mistake', san: 'Bxf3' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange', field: 'black', quote: "Don't take on f3 and then grab d4.", moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4 Be2 Bxf3 Bxf3', check: { kind: 'blunder', san: 'Qxd4' } },
+
+  { opening: 'Sicilian Defense: Alapin Variation, Barmen Defense, Modern Line', field: 'white', quote: 'Be2 and castle', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4', check: { kind: 'good', san: 'Be2' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Barmen Defense, Modern Line', field: 'white', quote: 'Be2 and castle', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4 Be2 e6', check: { kind: 'good', san: 'O-O' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Barmen Defense, Modern Line', field: 'white', quote: 'then h3 to ask the bishop', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4 Be2 e6 O-O Nc6', check: { kind: 'good', san: 'h3' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Barmen Defense, Modern Line', field: 'white', quote: 'If Black plays …Nc6 before …e6, h3 at once is strong', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4 Be2 Nc6', check: { kind: 'good', san: 'h3' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Barmen Defense, Modern Line', field: 'white', quote: 'after …Bh5, c4 hits the queen', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4 Be2 Nc6 h3 Bh5', check: { kind: 'good', san: 'c4' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Barmen Defense, Modern Line', field: 'black', quote: '…e6, …Nc6 and …Be7', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4 Be2', check: { kind: 'good', san: 'e6' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Barmen Defense, Modern Line', field: 'black', quote: '…e6, …Nc6 and …Be7', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4 Be2 e6 O-O', check: { kind: 'good', san: 'Nc6' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Barmen Defense, Modern Line', field: 'black', quote: '…e6, …Nc6 and …Be7', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4 Be2 e6 O-O', check: { kind: 'good', san: 'Be7' } },
+
+  { opening: 'Sicilian Defense: Alapin Variation, Smith-Morra Declined', field: 'white', quote: '5.cxd4, then Nf3 and Bc4', moves: 'e4 c5 c3 Nf6 e5 Nd5 d4 cxd4', check: { kind: 'good', san: 'cxd4' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Smith-Morra Declined', field: 'white', quote: '5.cxd4, then Nf3 and Bc4', moves: 'e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 cxd4 d6', check: { kind: 'good', san: 'Nf3' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Smith-Morra Declined', field: 'white', quote: '5.cxd4, then Nf3 and Bc4', moves: 'e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 cxd4 d6 Nf3 Nc6', check: { kind: 'good', san: 'Bc4' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Smith-Morra Declined', field: 'white', quote: 'Bb5 pins the c6 knight', moves: 'e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 cxd4 d6 Nf3 Nc6 Bc4 Nb6', check: { kind: 'good', san: 'Bb5' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Smith-Morra Declined', field: 'white', quote: 'take back with the d-pawn or the knight', moves: 'e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 cxd4 d6 Nf3 dxe5', check: { kind: 'good', san: 'dxe5' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Smith-Morra Declined', field: 'white', quote: 'take back with the d-pawn or the knight', moves: 'e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 cxd4 d6 Nf3 dxe5', check: { kind: 'good', san: 'Nxe5' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Smith-Morra Declined', field: 'black', quote: '…d6 and …Nc6 to attack e5', moves: 'e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 cxd4', check: { kind: 'good', san: 'd6' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Smith-Morra Declined', field: 'black', quote: '…d6 and …Nc6 to attack e5', moves: 'e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 cxd4 d6 Nf3', check: { kind: 'good', san: 'Nc6' } },
+  { opening: 'Sicilian Defense: Alapin Variation, Smith-Morra Declined', field: 'black', quote: 'or …e6 for a solid French-style set-up', moves: 'e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 cxd4', check: { kind: 'good', san: 'e6' } },
 
   // "toothless" read as: White gets nothing, the position is level.
   { opening: 'Sicilian Defense: Bowdler Attack', field: 'idea', quote: 'this is an offbeat, slightly toothless sideline', moves: 'e4 c5 Bc4', check: { kind: 'eval', band: 'level' } },
@@ -35,6 +105,14 @@ export const CLAIMS_E4OTHER: Claim[] = [
 
   { opening: 'Sicilian Defense: Closed', field: 'black', quote: 'Develop flexibly with …Nc6', moves: 'e4 c5 Nc3', check: { kind: 'good', san: 'Nc6' } },
   { opening: 'Sicilian Defense: Closed', field: 'black', quote: 'or …e6 and …d5 to hit the centre', moves: 'e4 c5 Nc3', check: { kind: 'good', san: 'e6' } },
+
+  // The queen version: 2.c3 d5 3.exd5 Qxd5 4.d4 Nf6 5.Nf3 e6.
+  { opening: 'Sicilian Defense: Delayed Alapin Variation', field: 'white', quote: 'develop with Be2 and castle', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6', check: { kind: 'good', san: 'Be2' } },
+  { opening: 'Sicilian Defense: Delayed Alapin Variation', field: 'white', quote: 'develop with Be2 and castle', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6 Be2 Be7', check: { kind: 'good', san: 'O-O' } },
+  { opening: 'Sicilian Defense: Delayed Alapin Variation', field: 'white', quote: 'then c4 hits it and gains space', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6 Be2 Be7 O-O O-O', check: { kind: 'good', san: 'c4' } },
+  { opening: 'Sicilian Defense: Delayed Alapin Variation', field: 'white', quote: 'If Black swaps on d4, take back with the c-pawn', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6 Be2 Nc6 O-O cxd4', check: { kind: 'good', san: 'cxd4' } },
+  { opening: 'Sicilian Defense: Delayed Alapin Variation', field: 'black', quote: 'play …Nc6 and …Be7', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6 Be2', check: { kind: 'good', san: 'Nc6' } },
+  { opening: 'Sicilian Defense: Delayed Alapin Variation', field: 'black', quote: 'play …Nc6 and …Be7', moves: 'e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6 Be2', check: { kind: 'good', san: 'Be7' } },
 
   { opening: 'Sicilian Defense: Delayed Alapin Variation, with d6', field: 'idea', quote: 'Black usually hits e4 with the knight instead', moves: 'e4 c5 Nf3 d6 c3', check: { kind: 'good', san: 'Nf6' } },
   { opening: 'Sicilian Defense: Delayed Alapin Variation, with d6', field: 'black', quote: 'If White plays d4 anyway, take the pawn with …Nxe4', moves: 'e4 c5 Nf3 d6 c3 Nf6 d4', check: { kind: 'good', san: 'Nxe4' } },
@@ -155,6 +233,26 @@ export const CLAIMS_E4OTHER: Claim[] = [
   // The trap's move order isn't given; the standard 4.c3 Nc6 5.Nf3 Qb6 6.Bd3 cxd4 7.cxd4 Nxd4 8.Nxd4 is used.
   { opening: 'French Defense: Advance Variation', field: 'black', quote: '…Nxd4?? Nxd4 Qxd4 loses the queen to Bb5+', moves: 'e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4 Nxd4 Nxd4', check: { kind: 'blunder', san: 'Qxd4' } },
   { opening: 'French Defense: Advance Variation', field: 'black', quote: '…Nxd4?? Nxd4 Qxd4 loses the queen to Bb5+', moves: 'e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4 Nxd4 Nxd4 Qxd4 Bb5+', check: { kind: 'eval', band: 'winning', side: 'white' } },
+
+  // Reached here by 1.e4 c5 2.c3 e6 3.d4 d5 4.e5 Nc6 5.Nf3, the same position as the French move order.
+  { opening: 'French Defense: Advance Variation, Euwe Variation', field: 'white', quote: 'Be2 and castle', moves: 'e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Bd7', check: { kind: 'good', san: 'Be2' } },
+  { opening: 'French Defense: Advance Variation, Euwe Variation', field: 'white', quote: 'Be2 and castle', moves: 'e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Bd7 Be2 Nge7', check: { kind: 'good', san: 'O-O' } },
+  { opening: 'French Defense: Advance Variation, Euwe Variation', field: 'white', quote: 'with Na3–c2 to add a guard to d4', moves: 'e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Bd7 Be2 Nge7', check: { kind: 'good', san: 'Na3' } },
+  { opening: 'French Defense: Advance Variation, Euwe Variation', field: 'black', quote: '…Nge7 heading for f5 or g6', moves: 'e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Bd7 Be2', check: { kind: 'good', san: 'Nge7' } },
+
+  { opening: 'French Defense: Advance Variation, Main Line', field: 'white', quote: 'b4 if Black allows it', moves: 'e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Qb6 a3 Bd7', check: { kind: 'good', san: 'b4' } },
+  { opening: 'French Defense: Advance Variation, Main Line', field: 'white', quote: 'If Black closes the queenside with …c4, the knight goes to d2', moves: 'e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Qb6 a3 c4', check: { kind: 'good', san: 'Nbd2' } },
+  { opening: 'French Defense: Advance Variation, Main Line', field: 'black', quote: '…Nh6 heading for f5', moves: 'e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Qb6 a3', check: { kind: 'good', san: 'Nh6' } },
+  { opening: 'French Defense: Advance Variation, Main Line', field: 'black', quote: '…a5 to stop b4', moves: 'e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Qb6 a3', check: { kind: 'good', san: 'a5' } },
+  { opening: 'French Defense: Advance Variation, Main Line', field: 'black', quote: '…c4 to lock the queenside', moves: 'e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Qb6 a3', check: { kind: 'good', san: 'c4' } },
+  { opening: 'French Defense: Advance Variation, Main Line', field: 'black', quote: 'or the quiet …Bd7', moves: 'e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Qb6 a3', check: { kind: 'good', san: 'Bd7' } },
+
+  { opening: 'French Defense: Advance Variation, Paulsen Attack', field: 'white', quote: 'Against …Qb6, a3 prepares b4', moves: 'e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Qb6', check: { kind: 'good', san: 'a3' } },
+  { opening: 'French Defense: Advance Variation, Paulsen Attack', field: 'white', quote: 'Against …Bd7, Be2 and Na3–c2 hold d4', moves: 'e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Bd7', check: { kind: 'good', san: 'Be2' } },
+  { opening: 'French Defense: Advance Variation, Paulsen Attack', field: 'white', quote: 'Against …Bd7, Be2 and Na3–c2 hold d4', moves: 'e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Bd7 Be2 Nge7', check: { kind: 'good', san: 'Na3' } },
+  { opening: 'French Defense: Advance Variation, Paulsen Attack', field: 'black', quote: '…Qb6 or …Bd7', moves: 'e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3', check: { kind: 'good', san: 'Qb6' } },
+  { opening: 'French Defense: Advance Variation, Paulsen Attack', field: 'black', quote: '…Qb6 or …Bd7', moves: 'e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3', check: { kind: 'good', san: 'Bd7' } },
+  { opening: 'French Defense: Advance Variation, Paulsen Attack', field: 'black', quote: '…Nh6–f5 against d4', moves: 'e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Qb6 a3', check: { kind: 'good', san: 'Nh6' } },
 
   { opening: 'French Defense: Exchange Variation', field: 'black', quote: 'The position is level', moves: 'e4 e6 d4 d5 exd5 exd5', check: { kind: 'eval', band: 'level' } },
 
