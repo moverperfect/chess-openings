@@ -532,7 +532,22 @@ export const STRATEGIES_D4FLANK: Record<string, Strategy> = {
   "English Opening: Agincourt Defense": {
     idea: "1…e6 prepares …d5, aiming for Queen's Gambit Declined or Catalan-like positions.",
     white: "Nf3, g3, Bg2 and O-O for a Catalan structure, or Nc3 and e4 for a big centre if Black delays …d5.",
-    black: "…d5 and …Nf6, then …Be7 and …O-O. …Bb4 against Nc3 and …c5 are also common.",
+    black: "…d5, then …Nf6, …Be7 and …O-O against g3 or e3. Against Nc3, or b3 before Bb2 comes, while White's d- and e-pawns are still at home, …d4 gains space; once e3 is in or the bishop is on b2, …d4 just drops a pawn, so develop with …Be7 instead. …Bb4 against Nc3 and …c5 are also common.",
+  },
+  "English Opening: Neo-Catalan": {
+    idea: "White fianchettoes against …e6 and …d5 but keeps the d-pawn back: a Catalan without d4, aimed at d5 from the side.",
+    white: "Bg2 and O-O, then b3 and Bb2, or d4 for a real Catalan.",
+    black: "…Be7 and castle. Taking on c4 is also fine, but Qa4+ wins the pawn back.",
+  },
+  "English Opening: Neo-Catalan Declined": {
+    idea: "Black answers the Neo-Catalan with …Be7, keeping the pawn on d5 rather than taking on c4.",
+    white: "Castle, then choose between b3 with Bb2 and d4 for a closed Catalan.",
+    black: "Castle too. Then …c6 against d4, …b6 and …Bb7 against b3, and …exd5 if White takes on d5.",
+  },
+  "English Opening: Agincourt Defense, Neo-Catalan Declined": {
+    idea: "White castles in the Neo-Catalan Declined and keeps three plans: a double fianchetto with b3, a closed Catalan with d4, or cxd5.",
+    white: "b3 and Bb2 for the double fianchetto, or d4 for a closed Catalan. After cxd5 exd5 the game is level.",
+    black: "…b6 and …Bb7 against b3, …c6 against d4, and …exd5, not …Nxd5, against cxd5.",
   },
   "English Opening: Anglo-Scandinavian Defense": {
     idea: "1…d5 challenges c4 at once. After 2.cxd5 Black must recapture with the queen or knight.",
@@ -567,13 +582,18 @@ export const STRATEGIES_D4FLANK: Record<string, Strategy> = {
   },
   "Zukertort Opening: Old Indian Attack": {
     idea: "2.d3 prepares e4, aiming for a King's Indian Attack-type set-up.",
-    white: "Nbd2, e4, g3, Bg2 and O-O. Push e5 for space and attack on the kingside.",
-    black: "…Nf6, …c5, …Nc6 and …Bg4, or take the centre with …Nc6 and …e5 (not …e5 at once: Nxe5). Expand on the queenside with …b5.",
+    white: "g3, Bg2 and O-O for the King's Indian Attack, or Nbd2 and e4.",
+    black: "…Nf6, then …e6, …Be7 and castle against g3, as against the King's Indian Attack. Against Nbd2 and e4, play …c5 and …Nc6, and don't swap on e4: …dxe4 frees White's game. Not …e5 at once: Nxe5 wins a pawn.",
   },
   "Zukertort Opening: Pirc Invitation": {
     idea: "1…d6 invites 2.e4, reaching a Pirc or Philidor. Black can also aim for …Bg4 or …e5.",
     white: "2.e4 for a Pirc, or d4 and c4 for Old Indian-style positions.",
     black: "…Nf6, …g6 and …Bg7, or …e5. …Bg4 hits the knight if White is slow.",
+  },
+  "Zukertort Opening: Reversed Mexican Defense": {
+    idea: "2.Nc3 develops the queen's knight in front of the c-pawn. White usually follows with d4.",
+    white: "d4 for a queen's pawn game, then Bg5 to pin the f6 knight.",
+    black: "…Nf6, then …e6 against d4, as in your 1.d4 d5 lines. 2…d4 is just as good: it kicks the knight.",
   },
   "Zukertort Opening: Queen's Gambit Invitation": {
     idea: "1…e6 invites d4 and c4, reaching a Queen's Gambit Declined after …d5.",
@@ -593,17 +613,22 @@ export const STRATEGIES_D4FLANK: Record<string, Strategy> = {
   "Zukertort Opening: Tennison Gambit": {
     idea: "With Nf3 and e4 against …d5, White gives up the e4 pawn for development and pressure on f7. Considered dubious.",
     white: "After …dxe4, Ng5, then d3 or Bc4 and Nc3. Trap: 3.Ng5 Nf6 4.d3 exd3 5.Bxd3 h6?? 6.Nxf7 Kxf7 7.Bg6+ wins the queen.",
-    black: "Take and develop carefully with …Nf6, …e5 or …Bf5, watching f7.",
+    black: "Take, then …Bf5 guards the e4 pawn. Against Bc4, block the diagonal to f7 with …e6; against Qe2, …Nc6 heads for d4, where the knight hits the queen. 3…Nf6? allows Bc4, hitting f7 twice.",
   },
   "Réti Opening": {
-    idea: "1.Nf3 d5 2.c4 attacks d5 from the side instead of supporting a centre, often with double fianchetto (g3, b3).",
-    white: "g3, Bg2, b3, Bb2 and O-O, pressuring d5 and the long diagonals. Take on d5 or push b4 to gain queenside space.",
-    black: "…c6 with …Bf5 or …Bg4 (Slav style), …e6 (QGD style), or …d4 to grab space. Keep the d5 pawn supported.",
+    idea: "1.Nf3 d5 2.c4 attacks d5 from the side instead of supporting it with d4. White often adds g3 or b3 and keeps the d-pawn back.",
+    white: "g3, Bg2 and O-O, pressing on d5 along the long diagonal. d4 later turns it into a Catalan or a Queen's Gambit.",
+    black: "…e6 keeps a pawn on d5, and after d4 it is a Queen's Gambit Declined. …c6, …d4 and …dxc4 are also good, but after …dxc4 you can't keep the pawn: e3 and Bxc4 win it back. …Bg4? leaves b7 loose: Qb3 hits it at once.",
   },
   "King's Indian Attack": {
-    idea: "White plays Nf3, g3, Bg2, O-O, d3, Nbd2 and e4 — a King's Indian with colours reversed and an extra tempo.",
-    white: "Push e5 for space, then attack the king with Nf1–h2–g4, h4 and Qe2. The plan works against almost any Black set-up.",
-    black: "…c5, …Nc6, …e6 and …Nf6, then queenside expansion with …b5–b4. Or …dxe4 to open the centre and play on the d-file.",
+    idea: "White plays Nf3, g3, Bg2, O-O, d3, Nbd2 and e4: a King's Indian Defence with the colours reversed and a move more. It works against almost any Black set-up.",
+    white: "Prepare e4 with d3 and Nbd2, then push e5 to drive away the f6 knight, and attack the king with Nf1, h4 and Nh2–g4.",
+    black: "…Nf6, …e6, …Be7 and castle, then …c5 and …Nc6, and attack on the queenside with …b5 and …b4.",
+  },
+  "King's Indian Attack, with e6": {
+    idea: "Black meets the King's Indian Attack with …e6, the set-up of a French Defence: the d5 pawn is backed up, and the c8 bishop waits behind it.",
+    white: "O-O, d3, Nbd2 and e4, then e5 and a kingside attack. d4 with c4 makes it a Catalan instead.",
+    black: "…Be7 and castle before the centre opens, then …c5, and meet e4 with …Nc6. Against d4 and c4, …c6 keeps a closed Catalan.",
   },
   "Nimzo-Larsen Attack": {
     idea: "1.b3 or an early b3 with Bb2 aims the bishop at e5 and the long diagonal, playing for central control from the side.",
