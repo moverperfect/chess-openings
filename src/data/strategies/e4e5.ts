@@ -97,6 +97,26 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
     white: "dxe5 dxe5 Qxd8+ Kxd8 trades queens and costs Black castling rights. Or play Nf3 and Nc3 for a Philidor with an extra choice.",
     black: "After the queen trade the king is safe enough: hold e5 with …Bd6 or …f6, and develop with …Be6 and …Nd7. Or answer Nf3 with …Nf6 and …Nbd7.",
   },
+  "King's Pawn Game: Wayward Queen Attack": {
+    idea: "2.Qh5 brings the queen out at once to hit e5 and, after Bc4, f7. It sets traps, but the queen can be chased and White loses time.",
+    white: "Play Bc4 next to threaten Qxf7 mate. When Black blocks with …g6, drop back to f3 to keep hitting f7, then develop the g1 knight to e2.",
+    black: "Guard e5 with 2…Nc6. Answer Bc4 with …g6 and Qf3 with …Nf6, then …Bg7 and castle. Never play …Nf6 while the queen is on h5 and the bishop on c4: Qxf7 is mate.",
+  },
+  "King's Pawn Game: Napoleon Attack": {
+    idea: "2.Qf3 guards e4 and eyes f7, hoping for Bc4 and Qxf7 mate. The queen also takes the f3 square from the g1 knight.",
+    white: "Bc4 next lines up on f7. Then develop the g1 knight to e2, where it covers d4.",
+    black: "2…Nf6 blocks the queen's path to f7 and develops, and …Nc6 follows. If White leaves d4 unguarded with d3 or Nc3, …Nd4 hits the queen and threatens …Nxc2+.",
+  },
+  "King's Pawn Game: Leonardis Variation": {
+    idea: "2.d3 guards e4 with a pawn and keeps White's options open. It is solid but passive: the d3 pawn blocks the f1 bishop's diagonal.",
+    white: "Develop with Nf3 and Be2 and castle, or play f4 for a King's Gambit set-up with e4 already guarded.",
+    black: "Develop with …Nf6 and …Nc6, then take the centre with …d5. Against f4, take with …exf4 and follow up with …d5.",
+  },
+  "King's Pawn Game: MacLeod Attack": {
+    idea: "2.c3 prepares d4 without developing a piece. It also takes c3 from the b1 knight, so nothing guards e4.",
+    white: "Against …Nf6, play Nf3 (a Ponziani if Black answers …Nc6) or d3 to guard e4.",
+    black: "2…d5 is the most direct reply. 2…Nf6, hitting e4, is also fine, and 3.Nf3 Nc6 turns it into a Ponziani. Against 3.d4, take on e4 and hold the knight with …d5.",
+  },
 
   // ─────────────────────────────── Centre Game
   "Center Game": {
@@ -114,7 +134,7 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
   "Bishop's Opening": {
     idea: "2.Bc4 aims at f7 before committing the knights. It often transposes to an Italian or a Vienna.",
     white: "Play d3, Nf3, c3 and O-O for a slow Italian-style game, or Nc3 and f4 for something sharper. Keep e4 guarded.",
-    black: "2…Nf6 hits e4 and is the most testing reply. Develop with …Nc6, …Bc5 or …c6 and …d5 to take the centre.",
+    black: "2…Nf6 hits e4 at once, and 2…Nc6 heads for the Italian after Nf3: both are sound. Against an early Qh5 or Qf3, guard f7 first. When White plays slowly with c3 and d3, …d5 takes the centre.",
   },
   "Bishop's Opening: Berlin Defense": {
     idea: "2…Nf6 counterattacks e4 at once, asking White how to defend it.",
@@ -130,6 +150,11 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
     idea: "2…c6 prepares …d5, hitting the c4 bishop and taking the centre.",
     white: "3.d4 is the sharp answer: after …d5 exd5 cxd5 Bb5+, Black can be left with an isolated d-pawn. Nf3 and d4 is also good.",
     black: "Play …d5 as soon as possible: …Nf6 first lets White win e5 or take over the centre. Once …d5 is in, you have a free game and the c4 bishop is blunted.",
+  },
+  "Bishop's Opening: Vienna Hybrid": {
+    idea: "White has a bishop on c4, a knight on c3 and a pawn on d3. With e4 firmly guarded, the fork trick is off and both sides develop quietly.",
+    white: "Develop with Nf3, f4 or Bg5. Don't play Nge2 while Black's bishop is on c5: …Ng4 hits f2 twice.",
+    black: "Play …Bc5, then …d6 and castle. Against Bg5, ask with …h6, and if Nd5 piles onto the pinned knight, break the pin with …g5 before castling. Against f4, …d6 holds e5, and your bishop stops White castling short. Against Nge2, …Ng4! attacks f2.",
   },
 
   // ─────────────────────────────── Vienna
@@ -152,6 +177,46 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
     idea: "2…Nc6 is a flexible reply that keeps …Nf6 and …Bc5 in reserve.",
     white: "f4 gives a sharp King's Gambit-style game; Bc4 aims at f7; Nf3 transposes to the Three Knights.",
     black: "Develop with …Nf6 or …Bc5. Against f4, taking with …exf4 leads to sharp gambits, so know a line before you go in.",
+  },
+  "Vienna Game: Stanley Variation": {
+    idea: "3.Bc4 aims at f7 and leaves e4 guarded only by the c3 knight, which invites …Nxe4 tactics.",
+    white: "Play d3 to guard e4, or Nf3 for a Four Knights. If Black takes on e4, the Frankenstein-Dracula Variation, Qh5 leads to sharp play.",
+    black: "3…Nc6 is solid and keeps the fork trick ready: if Nf3, …Nxe4 and …d5. 3…Bc5 is also good, and 3…Nxe4 leads to wild play.",
+  },
+  "Vienna Game: Stanley Variation, Three Knights Variation": {
+    idea: "With 3…Nc6, Black develops and waits. If White plays Nf3, it is the Four Knights' Italian Variation, where the fork trick works.",
+    white: "4.d3 guards e4 and keeps the game quiet; then Nf3, f4 or Bg5. 4.Nf3 allows …Nxe4 and …d5.",
+    black: "Against 4.d3, play …Bc5, or …Na5 to swap off the c4 bishop. Against 4.Nf3, take on e4: …d5 next wins the piece back.",
+  },
+  "Vienna Game: Mieses Variation": {
+    idea: "3.g3 prepares Bg2: a slow fianchetto, with d3 and f4 to follow.",
+    white: "Play Bg2, then d3 or Nge2, and castle.",
+    black: "Develop with …Bc5, then castle or play …Nc6. …d5 at once is also playable.",
+  },
+  "Vienna Game: Vienna Gambit": {
+    idea: "3.f4 is a King's Gambit with the b1 knight already guarding e4. White wants to open the f-file and push e5.",
+    white: "Against …exf4, e5 drives the knight back. Against …d5, take on e5, then play Qf3 to hit the e4 knight, or Nf3.",
+    black: "3…d5 is the answer: it hits e4, and after fxe5 Nxe4 your knight is strong. Taking with …exf4 lets e5 kick your knight back.",
+  },
+  "Vienna Game: Vienna Gambit, Main Line": {
+    idea: "After 3…d5, Black hits back in the centre. White usually takes on e5, and Black's knight lands on e4.",
+    white: "Take on e5, then develop with Nf3 or hit the e4 knight with Qf3.",
+    black: "After fxe5, take on e4 with the knight. Meet Qf3 with …Nc6 or …f5, and Nf3 with …Be7 or …Bc5. If White swaps on e4, …dxe4 leaves you slightly better.",
+  },
+  "Vienna Game: Vienna Gambit, Paulsen Attack": {
+    idea: "5.Qf3 hits the e4 knight and lines up on f7. White hopes the knight runs out of good squares.",
+    white: "Against …Nc6, Bb5 pins the knight; against …f5, d3 kicks the e4 knight.",
+    black: "Develop with 5…Nc6, hitting e5, or prop up the knight with 5…f5. After 5…Nc6 6.Bb5, swap on c3 and check on h4 and e4 to trade queens. If 6.Nxe4, …Nd4! hits the queen before you take back.",
+  },
+  "Vienna Game: Vienna Gambit, Breyer Variation": {
+    idea: "5.Nf3 Be7 is the quiet main line: Black develops and castles before deciding how to attack White's e5 pawn.",
+    white: "Build a centre with d4 and Bd3, then castle. Qe2, hitting the e4 knight, is an alternative.",
+    black: "Castle, then hit back with …f5, or with …Nxc3 and …c5 against d4.",
+  },
+  "Vienna Game: Vienna Gambit, Modern Variation": {
+    idea: "5.d3 kicks the e4 knight with a pawn at once. It costs White time, and the knight can swap itself off on c3.",
+    white: "After …Nxc3 bxc3, meet …d4 with c4, then develop and castle.",
+    black: "Swap on c3 first, then …d4 cramps White and hits the c3 pawn. You are slightly better.",
   },
 
   // ─────────────────────────────── King's Gambit
@@ -221,6 +286,11 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
     idea: "3.c3 prepares d4 to build a full pawn centre, but it takes the c3 square from the b1 knight.",
     white: "Play d4 next. Against …Nf6, d4 keeps the initiative; against …d5, Qa4 pins the c6 knight and puts pressure on e4.",
     black: "Strike at once: …Nf6 hits e4, which the b1 knight can no longer guard from c3, and …d5 opens the centre before White is ready.",
+  },
+  "Ponziani Opening: Jaenisch Counterattack": {
+    idea: "3…Nf6 hits e4 at once, and no White piece guards it. White chooses between d4, giving up e4 for now, and the quieter d3.",
+    white: "4.d4 is the main line: after 4…exd4, e5 kicks the knight; after 4…Nxe4, d5 is sharp. 4.d3 is solid but slow.",
+    black: "4…exd4 5.e5 Nd5 keeps it calm: check on b4, swap bishops, castle and hit e5 with …d6. If White takes back on d4 with the c-pawn, …Nxe4 wins a pawn. Against 4.d3, …d5 takes the centre.",
   },
   "Ponziani Opening: Neumann Gambit": {
     idea: "In the Two Knights, 4.c3 prepares d4 but leaves e4 unprotected, offering the pawn.",
