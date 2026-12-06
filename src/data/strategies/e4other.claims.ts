@@ -240,7 +240,30 @@ export const CLAIMS_E4OTHER: Claim[] = [
   { opening: 'French Defense: Advance Variation, Euwe Variation', field: 'white', quote: 'with Na3–c2 to add a guard to d4', moves: 'e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Bd7 Be2 Nge7', check: { kind: 'good', san: 'Na3' } },
   { opening: 'French Defense: Advance Variation, Euwe Variation', field: 'black', quote: '…Nge7 heading for f5 or g6', moves: 'e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Bd7 Be2', check: { kind: 'good', san: 'Nge7' } },
 
+  { opening: 'French Defense: Advance Variation, Extended Bishop Swap', field: 'white', quote: 'Develop with Nf3.', moves: 'e4 e6 d4 d5 e5 Bd7', check: { kind: 'good', san: 'Nf3' } },
+  { opening: 'French Defense: Advance Variation, Extended Bishop Swap', field: 'white', quote: '4…Bb5? loses the bishop to 5.Bxb5+', moves: 'e4 e6 d4 d5 e5 Bd7 Nf3', check: { kind: 'blunder', san: 'Bb5' } },
+  { opening: 'French Defense: Advance Variation, Extended Bishop Swap', field: 'white', quote: '4…Bb5? loses the bishop to 5.Bxb5+', moves: 'e4 e6 d4 d5 e5 Bd7 Nf3 Bb5', check: { kind: 'good', san: 'Bxb5+' } },
+  // White's fifth move after 4…a6 isn't given; 5.Be2 is used.
+  { opening: 'French Defense: Advance Variation, Extended Bishop Swap', field: 'white', quote: 'let the bishops swap', moves: 'e4 e6 d4 d5 e5 Bd7 Nf3 a6 Be2 Bb5', check: { kind: 'good', san: 'Bxb5+' } },
+  { opening: 'French Defense: Advance Variation, Extended Bishop Swap', field: 'black', quote: '…a6 first', moves: 'e4 e6 d4 d5 e5 Bd7 Nf3', check: { kind: 'good', san: 'a6' } },
+  { opening: 'French Defense: Advance Variation, Extended Bishop Swap', field: 'black', quote: 'then …Bb5', moves: 'e4 e6 d4 d5 e5 Bd7 Nf3 a6 Be2', check: { kind: 'good', san: 'Bb5' } },
+  { opening: 'French Defense: Advance Variation, Extended Bishop Swap', field: 'black', quote: 'Or play …c5 and …Nc6', moves: 'e4 e6 d4 d5 e5 Bd7 Nf3', check: { kind: 'good', san: 'c5' } },
+  { opening: 'French Defense: Advance Variation, Extended Bishop Swap', field: 'black', quote: 'Or play …c5 and …Nc6', moves: 'e4 e6 d4 d5 e5 Bd7 Nf3 c5 c3', check: { kind: 'good', san: 'Nc6' } },
+
+  { opening: 'French Defense: Advance Variation, Lputian Variation', field: 'white', quote: '7.b4 gains space', moves: 'e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 Nh6', check: { kind: 'good', san: 'b4' } },
+  { opening: 'French Defense: Advance Variation, Lputian Variation', field: 'white', quote: 'Bb2 guards d4', moves: 'e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 Nh6 b4 cxd4 cxd4 Nf5', check: { kind: 'good', san: 'Bb2' } },
+  { opening: 'French Defense: Advance Variation, Lputian Variation', field: 'white', quote: 'Then h4', moves: 'e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 Nh6 b4 cxd4 cxd4 Nf5 Bb2 Be7', check: { kind: 'good', san: 'h4' } },
+  { opening: 'French Defense: Advance Variation, Lputian Variation', field: 'white', quote: 'with g4 to chase the knight', moves: 'e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 Nh6 b4 cxd4 cxd4 Nf5 Bb2 Be7 h4 a6', check: { kind: 'good', san: 'g4' } },
+  { opening: 'French Defense: Advance Variation, Lputian Variation', field: 'white', quote: 'Don\'t take on h6 while your bishop guards b2', moves: 'e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 Nh6', check: { kind: 'mistake', san: 'Bxh6' } },
+  { opening: 'French Defense: Advance Variation, Lputian Variation', field: 'white', quote: '…Qxb2 wins a pawn', moves: 'e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 Nh6 Bxh6', check: { kind: 'good', san: 'Qxb2' } },
+  { opening: 'French Defense: Advance Variation, Lputian Variation', field: 'black', quote: '…cxd4 and …Nf5', moves: 'e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 Nh6 b4', check: { kind: 'good', san: 'cxd4' } },
+  { opening: 'French Defense: Advance Variation, Lputian Variation', field: 'black', quote: '…cxd4 and …Nf5', moves: 'e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 Nh6 b4 cxd4 cxd4', check: { kind: 'good', san: 'Nf5' } },
+  { opening: 'French Defense: Advance Variation, Lputian Variation', field: 'black', quote: 'then …Bd7 and castle', moves: 'e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 Nh6 b4 cxd4 cxd4 Nf5 Bb2', check: { kind: 'good', san: 'Bd7' } },
+
   { opening: 'French Defense: Advance Variation, Main Line', field: 'white', quote: 'b4 if Black allows it', moves: 'e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Qb6 a3 Bd7', check: { kind: 'good', san: 'b4' } },
+  { opening: 'French Defense: Advance Variation, Main Line', field: 'white', quote: 'Against …cxd4, take back with the pawn', moves: 'e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 cxd4', check: { kind: 'good', san: 'cxd4' } },
+  { opening: 'French Defense: Advance Variation, Main Line', field: 'white', quote: 'bring the knight to c3 and a4 to hit the queen', moves: 'e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 cxd4 cxd4 Nge7', check: { kind: 'good', san: 'Nc3' } },
+  { opening: 'French Defense: Advance Variation, Main Line', field: 'white', quote: 'bring the knight to c3 and a4 to hit the queen', moves: 'e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 cxd4 cxd4 Nge7 Nc3 Nf5', check: { kind: 'good', san: 'Na4' } },
   { opening: 'French Defense: Advance Variation, Main Line', field: 'white', quote: 'If Black closes the queenside with …c4, the knight goes to d2', moves: 'e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Qb6 a3 c4', check: { kind: 'good', san: 'Nbd2' } },
   { opening: 'French Defense: Advance Variation, Main Line', field: 'black', quote: '…Nh6 heading for f5', moves: 'e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Qb6 a3', check: { kind: 'good', san: 'Nh6' } },
   { opening: 'French Defense: Advance Variation, Main Line', field: 'black', quote: '…a5 to stop b4', moves: 'e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Qb6 a3', check: { kind: 'good', san: 'a5' } },
@@ -254,10 +277,20 @@ export const CLAIMS_E4OTHER: Claim[] = [
   { opening: 'French Defense: Advance Variation, Paulsen Attack', field: 'black', quote: '…Qb6 or …Bd7', moves: 'e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3', check: { kind: 'good', san: 'Bd7' } },
   { opening: 'French Defense: Advance Variation, Paulsen Attack', field: 'black', quote: '…Nh6–f5 against d4', moves: 'e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Qb6 a3', check: { kind: 'good', san: 'Nh6' } },
 
+  { opening: 'French Defense: Advance Variation, Wade Variation', field: 'white', quote: '6.a3', moves: 'e4 e6 d4 d5 e5 c5 c3 Qb6 Nf3 Bd7', check: { kind: 'good', san: 'a3' } },
+  { opening: 'French Defense: Advance Variation, Wade Variation', field: 'white', quote: '7.Bxb5+ Qxb5 8.b4 gains space', moves: 'e4 e6 d4 d5 e5 c5 c3 Qb6 Nf3 Bd7 a3 Bb5', check: { kind: 'good', san: 'Bxb5+' } },
+  { opening: 'French Defense: Advance Variation, Wade Variation', field: 'white', quote: '7.Bxb5+ Qxb5 8.b4 gains space', moves: 'e4 e6 d4 d5 e5 c5 c3 Qb6 Nf3 Bd7 a3 Bb5 Bxb5+ Qxb5', check: { kind: 'good', san: 'b4' } },
+  { opening: 'French Defense: Advance Variation, Wade Variation', field: 'white', quote: 'recapture with the c-pawn', moves: 'e4 e6 d4 d5 e5 c5 c3 Qb6 Nf3 Bd7 a3 Bb5 Bxb5+ Qxb5 b4 cxd4', check: { kind: 'good', san: 'cxd4' } },
+  // Black's ninth move isn't given; 9…Nd7 is used.
+  { opening: 'French Defense: Advance Variation, Wade Variation', field: 'white', quote: 'Nc3 hits the queen', moves: 'e4 e6 d4 d5 e5 c5 c3 Qb6 Nf3 Bd7 a3 Bb5 Bxb5+ Qxb5 b4 cxd4 cxd4 Nd7', check: { kind: 'good', san: 'Nc3' } },
+  { opening: 'French Defense: Advance Variation, Wade Variation', field: 'black', quote: '6…Bb5 swaps off the bad bishop', moves: 'e4 e6 d4 d5 e5 c5 c3 Qb6 Nf3 Bd7 a3', check: { kind: 'good', san: 'Bb5' } },
+  { opening: 'French Defense: Advance Variation, Wade Variation', field: 'black', quote: 'After 8.b4, …cxd4 cxd4 opens the c-file', moves: 'e4 e6 d4 d5 e5 c5 c3 Qb6 Nf3 Bd7 a3 Bb5 Bxb5+ Qxb5 b4', check: { kind: 'good', san: 'cxd4' } },
+
   { opening: 'French Defense: Exchange Variation', field: 'black', quote: 'The position is level', moves: 'e4 e6 d4 d5 exd5 exd5', check: { kind: 'eval', band: 'level' } },
 
   { opening: 'French Defense: Franco-Sicilian Defense', field: 'white', quote: '3.Nf3 cxd4 4.Nxd4 gives an Open Sicilian', moves: 'e4 c5 d4 e6', check: { kind: 'good', san: 'Nf3' } },
   { opening: 'French Defense: Franco-Sicilian Defense', field: 'white', quote: '3.d5 grabs space', moves: 'e4 c5 d4 e6', check: { kind: 'good', san: 'd5' } },
+  { opening: 'French Defense: Franco-Sicilian Defense', field: 'white', quote: '3.c3 leads to the Alapin Sicilian', moves: 'e4 c5 d4 e6', check: { kind: 'playable', san: 'c3' } },
   { opening: 'French Defense: Franco-Sicilian Defense', field: 'black', quote: 'Answer Nf3 with …cxd4', moves: 'e4 c5 d4 e6 Nf3', check: { kind: 'good', san: 'cxd4' } },
   // "or play …d5" read as the alternative answer to 3.Nf3.
   { opening: 'French Defense: Franco-Sicilian Defense', field: 'black', quote: 'or play …d5 for French-type positions', moves: 'e4 c5 d4 e6 Nf3', check: { kind: 'playable', san: 'd5' } },
@@ -274,6 +307,27 @@ export const CLAIMS_E4OTHER: Claim[] = [
 
   { opening: 'French Defense: La Bourdonnais Variation', field: 'black', quote: '2…d5, and if 3.e5', moves: 'e4 e6 f4', check: { kind: 'good', san: 'd5' } },
   { opening: 'French Defense: La Bourdonnais Variation', field: 'black', quote: 'if 3.e5, then …c5', moves: 'e4 e6 f4 d5 e5', check: { kind: 'good', san: 'c5' } },
+
+  { opening: 'French Defense: Mediterranean Defense', field: 'white', quote: '3.e5 Nd5 4.c4 chases the knight a second time', moves: 'e4 e6 d4 Nf6', check: { kind: 'good', san: 'e5' } },
+  { opening: 'French Defense: Mediterranean Defense', field: 'white', quote: '3.e5 Nd5 4.c4 chases the knight a second time', moves: 'e4 e6 d4 Nf6 e5 Nd5', check: { kind: 'good', san: 'c4' } },
+  { opening: 'French Defense: Mediterranean Defense', field: 'white', quote: 'develop with Nf3, Nc3 and Bd3', moves: 'e4 e6 d4 Nf6 e5 Nd5 c4 Nb6', check: { kind: 'good', san: 'Nf3' } },
+  { opening: 'French Defense: Mediterranean Defense', field: 'white', quote: 'develop with Nf3, Nc3 and Bd3', moves: 'e4 e6 d4 Nf6 e5 Nd5 c4 Nb6', check: { kind: 'good', san: 'Nc3' } },
+  { opening: 'French Defense: Mediterranean Defense', field: 'white', quote: 'develop with Nf3, Nc3 and Bd3', moves: 'e4 e6 d4 Nf6 e5 Nd5 c4 Nb6', check: { kind: 'good', san: 'Bd3' } },
+  { opening: 'French Defense: Mediterranean Defense', field: 'black', quote: '…Nd5, and after c4, …Ne7 or …Nb6', moves: 'e4 e6 d4 Nf6 e5', check: { kind: 'good', san: 'Nd5' } },
+  { opening: 'French Defense: Mediterranean Defense', field: 'black', quote: '…Nd5, and after c4, …Ne7 or …Nb6', moves: 'e4 e6 d4 Nf6 e5 Nd5 c4', check: { kind: 'good', san: 'Ne7' } },
+  { opening: 'French Defense: Mediterranean Defense', field: 'black', quote: '…Nd5, and after c4, …Ne7 or …Nb6', moves: 'e4 e6 d4 Nf6 e5 Nd5 c4', check: { kind: 'playable', san: 'Nb6' } },
+  { opening: 'French Defense: Mediterranean Defense', field: 'black', quote: 'Then …d6 or …d5', moves: 'e4 e6 d4 Nf6 e5 Nd5 c4 Nb6 Nf3', check: { kind: 'good', san: 'd6' } },
+  { opening: 'French Defense: Mediterranean Defense', field: 'black', quote: 'Then …d6 or …d5', moves: 'e4 e6 d4 Nf6 e5 Nd5 c4 Nb6 Nf3', check: { kind: 'good', san: 'd5' } },
+
+  { opening: 'French Defense: Normal Variation', field: 'white', quote: '3.e5 locks the centre', moves: 'e4 e6 d4 d5', check: { kind: 'good', san: 'e5' } },
+  { opening: 'French Defense: Normal Variation', field: 'white', quote: '3.Nc3 and 3.Nd2 defend e4', moves: 'e4 e6 d4 d5', check: { kind: 'good', san: 'Nc3' } },
+  { opening: 'French Defense: Normal Variation', field: 'white', quote: '3.Nc3 and 3.Nd2 defend e4', moves: 'e4 e6 d4 d5', check: { kind: 'good', san: 'Nd2' } },
+  { opening: 'French Defense: Normal Variation', field: 'white', quote: 'develop with Nf3 and Bd3', moves: 'e4 e6 d4 d6', check: { kind: 'good', san: 'Nf3' } },
+  { opening: 'French Defense: Normal Variation', field: 'white', quote: 'develop with Nf3 and Bd3', moves: 'e4 e6 d4 b6', check: { kind: 'good', san: 'Bd3' } },
+  { opening: 'French Defense: Normal Variation', field: 'black', quote: '2…d5 is the main move', moves: 'e4 e6 d4', check: { kind: 'good', san: 'd5' } },
+  { opening: 'French Defense: Normal Variation', field: 'black', quote: '2…c5 3.c3 leads to an Alapin Sicilian', moves: 'e4 e6 d4 c5', check: { kind: 'playable', san: 'c3' } },
+  { opening: 'French Defense: Normal Variation', field: 'black', quote: '2…b6 or 2…d6 give White more space and a clearly better game', moves: 'e4 e6 d4 b6', check: { kind: 'eval', band: 'clear', side: 'white' } },
+  { opening: 'French Defense: Normal Variation', field: 'black', quote: '2…b6 or 2…d6 give White more space and a clearly better game', moves: 'e4 e6 d4 d6', check: { kind: 'eval', band: 'clear', side: 'white' } },
 
   { opening: 'French Defense: Paulsen Variation', field: 'black', quote: 'Pin with …Bb4', moves: 'e4 e6 d4 d5 Nc3', check: { kind: 'good', san: 'Bb4' } },
   { opening: 'French Defense: Paulsen Variation', field: 'black', quote: 'or play …Nf6 to pressure e4', moves: 'e4 e6 d4 d5 Nc3', check: { kind: 'good', san: 'Nf6' } },
@@ -298,6 +352,14 @@ export const CLAIMS_E4OTHER: Claim[] = [
   { opening: 'French Defense: Schlechter Variation', field: 'black', quote: '3…c5 hits d4 at once', moves: 'e4 e6 d4 d5 Bd3', check: { kind: 'good', san: 'c5' } },
   { opening: 'French Defense: Schlechter Variation', field: 'black', quote: '…dxe4 Bxe4 …Nf6 gains time on the bishop', moves: 'e4 e6 d4 d5 Bd3', check: { kind: 'good', san: 'dxe4' } },
   { opening: 'French Defense: Schlechter Variation', field: 'black', quote: '…dxe4 Bxe4 …Nf6 gains time on the bishop', moves: 'e4 e6 d4 d5 Bd3 dxe4 Bxe4', check: { kind: 'good', san: 'Nf6' } },
+
+  { opening: 'French Defense: St. George Defense', field: 'white', quote: 'Develop with Nf3, Bd3 and castling', moves: 'e4 e6 d4 a6', check: { kind: 'good', san: 'Nf3' } },
+  { opening: 'French Defense: St. George Defense', field: 'white', quote: 'Develop with Nf3, Bd3 and castling', moves: 'e4 e6 d4 a6', check: { kind: 'good', san: 'Bd3' } },
+  { opening: 'French Defense: St. George Defense', field: 'white', quote: 'If Black plays …d5, e5 gives an Advance structure', moves: 'e4 e6 d4 a6 Nf3 d5', check: { kind: 'good', san: 'e5' } },
+  { opening: 'French Defense: St. George Defense', field: 'black', quote: 'is riskier and leaves White clearly better', moves: 'e4 e6 d4 a6 Nf3 b5', check: { kind: 'eval', band: 'clear', side: 'white' } },
+  { opening: 'French Defense: St. George Defense', field: 'black', quote: '…b5 and …Bb7', moves: 'e4 e6 d4 a6 Nf3', check: { kind: 'dubious', san: 'b5' } },
+  { opening: 'French Defense: St. George Defense', field: 'black', quote: 'with …c5 to hit the centre from the side', moves: 'e4 e6 d4 a6 Nf3', check: { kind: 'good', san: 'c5' } },
+  { opening: 'French Defense: St. George Defense', field: 'black', quote: '…d5 is the best reply', moves: 'e4 e6 d4 a6 Nf3', check: { kind: 'good', san: 'd5' } },
 
   { opening: 'French Defense: Steiner Variation', field: 'black', quote: '2…d5 opens the position', moves: 'e4 e6 c4', check: { kind: 'good', san: 'd5' } },
   // "exchange on d5" could be exd5 or cxd5; exd5 chosen.
@@ -410,6 +472,12 @@ export const CLAIMS_E4OTHER: Claim[] = [
   { opening: 'Scandinavian Defense: Modern Variation', field: 'black', quote: '…Bg4 first is also possible after 3.d4', moves: 'e4 d5 exd5 Nf6 d4', check: { kind: 'good', san: 'Bg4' } },
 
   { opening: 'Scandinavian Defense: Valencian Variation', field: 'white', quote: 'd4, Nf3, Bc4 or Bd3, and castle', moves: 'e4 d5 exd5 Qxd5 Nc3 Qd8', check: { kind: 'good', san: 'd4' } },
+
+  // ─── Alekhine ────────────────────────────────────────────────────────────
+  { opening: 'Alekhine Defense', field: 'white', quote: 'Push 2.e5 and take space', moves: 'e4 Nf6', check: { kind: 'good', san: 'e5' } },
+  { opening: 'Alekhine Defense', field: 'white', quote: '3.d4 builds the centre behind it', moves: 'e4 Nf6 e5 Nd5', check: { kind: 'good', san: 'd4' } },
+  { opening: 'Alekhine Defense', field: 'white', quote: 'c4 can chase the knight again', moves: 'e4 Nf6 e5 Nd5 d4 d6', check: { kind: 'good', san: 'c4' } },
+  { opening: 'Alekhine Defense', field: 'black', quote: 'After 2.e5 Nd5 3.d4, …d6 hits the head of the chain', moves: 'e4 Nf6 e5 Nd5 d4', check: { kind: 'good', san: 'd6' } },
 
   // ─── Pirc, Modern, Rat and Nimzowitsch ───────────────────────────────────
   { opening: 'Pirc Defense', field: 'white', quote: 'd4 and Nc3, then choose', moves: 'e4 d6', check: { kind: 'good', san: 'd4' } },
