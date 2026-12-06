@@ -2208,7 +2208,7 @@ export const whiteSicilianRepertoire: Repertoire = {
         },
       ],
       plan:
-        'b4 gains space on the queenside; Bd3 or Be2 and castle. If Black closes with …c4, the queenside is locked and you play on the kingside. Black\'s plans are …Nh6–f5 against d4 and …f6 against e5.',
+        'b4 gains space if Black allows it, and Bb2 is ready to guard d4 once the c-pawns have been swapped. If Black swaps on d4, take back with the pawn and bring the knight to c3 and a4 to hit the queen. If Black closes with …c4, the queenside is locked and you play on the kingside. Black\'s plans are …Nh6–f5 against d4 and …f6 against e5.',
     },
     {
       id: 'ws-e6-adv-bd7',

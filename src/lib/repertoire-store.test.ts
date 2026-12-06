@@ -16,7 +16,7 @@ import {
 
 const full = buildAll();
 const stubs = CATALOG.map(stubOf);
-const [spanish, scotch, italian, philidor, sicilian, blackFourKnights, blackItalian] = CATALOG.map((m) => m.id);
+const [spanish, scotch, italian, philidor, sicilian, french, scandinavian, caroKann, pirc, modern, blackFourKnights, blackItalian, , blackE5Quiet, blackE5Gambits] = CATALOG.map((m) => m.id);
 
 describe('repertoire stubs', () => {
   it('give every trunk move the badge and explanation the full repertoire gives it', () => {
@@ -52,21 +52,27 @@ describe('repertoire store', () => {
   });
 
   it('loads the repertoires whose scope position is on the path', () => {
-    expect(repertoiresOnPath(['e4', 'e5'])).toEqual([]);
-    expect(repertoiresOnPath(['e4', 'e5', 'Nf3', 'Nc6'])).toEqual([spanish]);
-    expect(repertoiresOnPath(['e4', 'e5', 'Nf3', 'd6'])).toEqual([spanish, philidor]);
+    // The Black 1…e5 sidelines and gambits take over at 1.e4 e5, so every path through it needs them.
+    expect(repertoiresOnPath(['e4', 'e5'])).toEqual([blackE5Quiet, blackE5Gambits]);
+    expect(repertoiresOnPath(['e4', 'e5', 'Nf3', 'Nc6'])).toEqual([spanish, blackE5Quiet, blackE5Gambits]);
+    expect(repertoiresOnPath(['e4', 'e5', 'Nf3', 'd6'])).toEqual([spanish, philidor, blackE5Quiet, blackE5Gambits]);
     expect(repertoiresOnPath(['e4', 'c5'])).toEqual([sicilian]);
-    expect(repertoiresOnPath(['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Bc5'])).toEqual([spanish, blackItalian]);
+    expect(repertoiresOnPath(['e4', 'e6'])).toEqual([french]);
+    expect(repertoiresOnPath(['e4', 'd5'])).toEqual([scandinavian]);
+    expect(repertoiresOnPath(['e4', 'c6'])).toEqual([caroKann]);
+    expect(repertoiresOnPath(['e4', 'd6'])).toEqual([pirc]);
+    expect(repertoiresOnPath(['e4', 'g6'])).toEqual([modern]);
+    expect(repertoiresOnPath(['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Bc5'])).toEqual([spanish, blackItalian, blackE5Quiet, blackE5Gambits]);
     // The Four Knights by transposition, through the Petroff.
-    expect(repertoiresOnPath(['e4', 'e5', 'Nf3', 'Nf6', 'Nc3', 'Nc6', 'Bb5'])).toEqual([spanish, scotch, italian, blackFourKnights]);
+    expect(repertoiresOnPath(['e4', 'e5', 'Nf3', 'Nf6', 'Nc3', 'Nc6', 'Bb5'])).toEqual([spanish, scotch, italian, blackFourKnights, blackE5Quiet, blackE5Gambits]);
   });
 
   it('also loads, once the slices on the path are in, the repertoires a transposition reaches', () => {
     // The Italian Four Knights through the Two Knights: neither the Italian's nor the Black Four Knights' scope is on the path.
     const path = ['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Nf6', 'Nc3'];
-    expect(repertoiresOnPath(path)).toEqual([spanish, blackItalian]);
+    expect(repertoiresOnPath(path)).toEqual([spanish, blackItalian, blackE5Quiet, blackE5Gambits]);
     loadAllSlices();
-    expect(repertoiresOnPath(path)).toEqual([spanish, italian, blackFourKnights, blackItalian]);
+    expect(repertoiresOnPath(path)).toEqual([spanish, italian, blackFourKnights, blackItalian, blackE5Quiet, blackE5Gambits]);
     // Only past a repertoire's trunk: 1.e4 alone loads nothing.
     expect(repertoiresOnPath(['e4'])).toEqual([]);
   });
