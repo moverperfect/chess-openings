@@ -12,6 +12,7 @@ import { blackEnglishMeta } from './black-english.meta';
 import { blackE5QuietMeta } from './black-e5-quiet.meta';
 import { blackItalianMeta } from './black-italian.meta';
 import { blackMeta } from './black.meta';
+import { blackNf3Meta } from './black-nf3.meta';
 import { blackQgdMeta } from './black-qgd.meta';
 import { italianMeta } from './italian.meta';
 import { scotchMeta } from './scotch.meta';
@@ -21,7 +22,7 @@ import { whitePhilidorMeta } from './white-philidor.meta';
 import { whiteSicilianMeta } from './white-sicilian.meta';
 
 /** Every repertoire, in the order shown in the app. */
-export const CATALOG: RepertoireMeta[] = [spanishMeta, scotchMeta, italianMeta, whitePhilidorMeta, whiteSicilianMeta, blackMeta, blackItalianMeta, blackBerlinMeta, blackE5QuietMeta, blackD4Meta, blackQgdMeta, blackEnglishMeta];
+export const CATALOG: RepertoireMeta[] = [spanishMeta, scotchMeta, italianMeta, whitePhilidorMeta, whiteSicilianMeta, blackMeta, blackItalianMeta, blackBerlinMeta, blackE5QuietMeta, blackD4Meta, blackQgdMeta, blackEnglishMeta, blackNf3Meta];
 
 const LINES: Record<string, () => Promise<Repertoire>> = {
   [spanishMeta.id]: () => import('./white').then((m) => m.spanishRepertoire),
@@ -36,6 +37,7 @@ const LINES: Record<string, () => Promise<Repertoire>> = {
   [blackD4Meta.id]: () => import('./black-d4').then((m) => m.blackD4Repertoire),
   [blackQgdMeta.id]: () => import('./black-qgd').then((m) => m.blackQgdRepertoire),
   [blackEnglishMeta.id]: () => import('./black-english').then((m) => m.blackEnglishRepertoire),
+  [blackNf3Meta.id]: () => import('./black-nf3').then((m) => m.blackNf3Repertoire),
 };
 
 /** A repertoire with its lines. */
