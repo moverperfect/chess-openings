@@ -3,6 +3,7 @@ import { Chess } from 'chess.js';
 import type { Side } from '../data/types';
 import {
   START_FEN,
+  badgeLabel,
   candidatesAt,
   groupHits,
   inSnapshot,
@@ -17,7 +18,7 @@ import {
   type Step,
 } from '../lib/explorer';
 import { ensureSlicesFor, sliceLoadFailed, slicesReadyFor, useExplorerData } from '../lib/explorer-store';
-import type { BuiltRepertoire } from '../lib/repertoire';
+import { shortName, type BuiltRepertoire } from '../lib/repertoire';
 import { ensureRepertoiresOnPath, repertoireLoadFailed, repertoiresOnPath, repertoiresReadyOnPath } from '../lib/repertoire-store';
 import { Board } from './Board';
 
@@ -137,7 +138,7 @@ export function Explorer({
           </div>
         )}
 
-        {last && last.hits.length > 0 && <WhyCard step={last} />}
+        {last && last.hits.length > 0 && <WhyCard step={last} all={reps} />}
 
         <table className="replies">
           <thead>
@@ -174,7 +175,7 @@ export function Explorer({
                 </td>
                 <td>
                   {c.renamed ? <span className="replies-name">{c.opening?.short}</span> : <span className="muted">same opening</span>}
-                  <RepBadges hits={c.hits} />
+                  <RepBadges hits={c.hits} all={reps} />
                 </td>
                 <td className="replies-results">{c.share > 0 && <ResultBar result={c.result} />}</td>
               </tr>
@@ -240,13 +241,13 @@ export function Explorer({
 }
 
 /** Why the last move was played, from your repertoires, once per distinct explanation. */
-function WhyCard({ step }: { step: Step }) {
+function WhyCard({ step, all }: { step: Step; all: BuiltRepertoire[] }) {
   return (
     <div className="card why-card">
       {groupHits(step.hits).map((g) => (
         <div key={g.edge.why} className="why-group">
           <p>
-            <span className={`tag ${g.own ? 'tag-own' : 'tag-prep'}`}>{g.own ? '★' : '✓'} {repLabel(g.reps)}</span>{' '}
+            <Badge own={g.own} hits={g.hits} all={all} />{' '}
             <b>{moveLabel(step)}</b> {g.edge.why}
           </p>
           {g.own && g.edge.detail && <p className="detail">{g.edge.detail}</p>}
@@ -262,22 +263,24 @@ function WhyCard({ step }: { step: Step }) {
   );
 }
 
-function RepBadges({ hits }: { hits: RepHit[] }) {
-  const own = hits.filter((h) => h.own).map((h) => h.rep);
-  const prep = hits.filter((h) => !h.own).map((h) => h.rep);
+function RepBadges({ hits, all }: { hits: RepHit[]; all: BuiltRepertoire[] }) {
+  const own = hits.filter((h) => h.own);
+  const prep = hits.filter((h) => !h.own);
   return (
     <>
-      {own.length > 0 && (
-        <span className="tag tag-own" title="Your move in these repertoires">
-          ★ {repLabel(own)}
-        </span>
-      )}
-      {prep.length > 0 && (
-        <span className="tag tag-prep" title="You have an answer prepared in these repertoires">
-          ✓ {repLabel(prep)}
-        </span>
-      )}
+      {own.length > 0 && <Badge own hits={own} all={all} />}
+      {prep.length > 0 && <Badge own={false} hits={prep} all={all} />}
     </>
+  );
+}
+
+/** ★ for your move, ✓ for an opponent move you've prepared for, labelled by `badgeLabel`; the title names every repertoire. */
+function Badge({ own, hits, all }: { own: boolean; hits: RepHit[]; all: BuiltRepertoire[] }) {
+  const names = hits.map((h) => shortName(h.rep)).join(', ');
+  return (
+    <span className={`tag ${own ? 'tag-own' : 'tag-prep'}`} title={own ? `Your move in: ${names}` : `You have an answer prepared in: ${names}`}>
+      {own ? '★' : '✓'} {badgeLabel(hits, all)}
+    </span>
   );
 }
 

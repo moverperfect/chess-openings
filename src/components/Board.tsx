@@ -18,7 +18,16 @@ interface BoardProps {
   onMove?: (from: string, to: string) => void;
   /** Bump to force the board back to `fen` (e.g. after rejecting a move). */
   resetToken?: number;
+  /**
+   * Practise: after each move, take focus from a button or link clicked before (chessground keeps a click on the
+   * board from moving it), so Enter goes to Practise's shortcuts rather than pressing that button again. Never from a
+   * field, whose keys are its own. (While the repertoire menu is open, the board behind it can't be played.)
+   */
+  focusOnMove?: boolean;
 }
+
+/** Where focus stays when a move is played: fields you type or choose in (a checkbox is a button for this). */
+const KEEPS_FOCUS = 'input:not([type=checkbox]), select, textarea';
 
 const BRUSHES: Record<string, string> = { g: 'green', r: 'red', b: 'blue', y: 'yellow' };
 
@@ -41,11 +50,13 @@ function legalDests(chess: Chess): Map<Key, Key[]> {
   return dests;
 }
 
-export function Board({ fen, orientation, lastMove, arrows, onMove, resetToken }: BoardProps) {
+export function Board({ fen, orientation, lastMove, arrows, onMove, resetToken, focusOnMove }: BoardProps) {
   const el = useRef<HTMLDivElement>(null);
   const api = useRef<Api | null>(null);
   const onMoveRef = useRef(onMove);
   onMoveRef.current = onMove;
+  const focusRef = useRef(focusOnMove);
+  focusRef.current = focusOnMove;
 
   useEffect(() => {
     if (!el.current) return;
@@ -55,7 +66,13 @@ export function Board({ fen, orientation, lastMove, arrows, onMove, resetToken }
       movable: {
         free: false,
         showDests: true,
-        events: { after: (from, to) => onMoveRef.current?.(from, to) },
+        events: {
+          after: (from, to) => {
+            onMoveRef.current?.(from, to);
+            const frame = el.current?.parentElement;
+            if (focusRef.current && frame && !document.activeElement?.closest(KEEPS_FOCUS)) frame.focus({ preventScroll: true });
+          },
+        },
       },
       premovable: { enabled: false },
       drawable: { enabled: true, eraseOnClick: true },
@@ -93,7 +110,7 @@ export function Board({ fen, orientation, lastMove, arrows, onMove, resetToken }
   }, [fen, orientation, lastKey, arrowKey, interactive, resetToken]);
 
   return (
-    <div className="board-frame">
+    <div className="board-frame" tabIndex={focusOnMove ? -1 : undefined}>
       <div ref={el} className="board" />
     </div>
   );

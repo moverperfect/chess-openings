@@ -1,13 +1,21 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { CATALOG } from './data/catalog';
-import { shortName } from './lib/repertoire';
-import { ensureRepertoire, repertoireLoadFailed, useRepertoires } from './lib/repertoire-store';
-import { grade, loadProgress, saveProgress, statusOf, type Progress } from './lib/srs';
+import type { Side } from './data/types';
+import { countLines } from './lib/library';
+import type { BuiltRepertoire } from './lib/repertoire';
+import { ensureRepertoire, useRepertoires } from './lib/repertoire-store';
+import { retrying } from './lib/retry';
+import { gradeIn, loadProgress, saveProgress, type Progress } from './lib/srs';
+import { LoadFailed, Loading, useChunk } from './components/common';
 import { Explorer, type ExplorerPosition } from './components/Explorer';
 import { Practice } from './components/Practice';
 import { MapView } from './components/MapView';
+import { RepertoirePicker } from './components/RepertoirePicker';
 
 type Tab = 'learn' | 'practice' | 'map';
+
+// A review across repertoires starts from the picker's menu, so it loads then, not with the first screen.
+const loadReview = retrying(() => import('./components/Review'));
 
 function usePersistentState<T>(key: string, initial: T) {
   const [value, setValue] = useState<T>(() => {
@@ -31,6 +39,14 @@ export function App() {
   const meta = CATALOG.find((m) => m.id === repId) ?? CATALOG[0];
   /** The selected repertoire: a stub until its lines load. */
   const rep = reps.find((r) => r.spec.id === meta.id)!;
+  /**
+   * On Practise, the colour being reviewed across every repertoire of it ("Review White"), instead of `rep`. Each
+   * click on Review starts a new session, even of the same colour (after "All caught up", say).
+   */
+  const [review, setReview] = useState<{ side: Side; session: number } | null>(null);
+  const sessions = useRef(0);
+  const reviewChunk = useChunk(loadReview);
+  const Review = reviewChunk.module?.Review;
 
   // Practise and Map work on the selected repertoire's lines, and the Practise badge counts them. On Learn they only
   // feed the badge, so wait until the first screen has painted. A tab change retries a failed load.
@@ -40,21 +56,17 @@ export function App() {
     return afterFirstPaint(load);
   }, [meta.id, tab]);
 
-  const [progress, setProgress] = useState<Progress>(() => loadProgress(meta.id));
-  useEffect(() => {
-    setProgress(loadProgress(meta.id));
-  }, [meta.id]);
-
-  const recordResult = useCallback(
-    (lineId: string, mistakes: number) => {
-      setProgress((prev) => {
-        const next = { ...prev, [lineId]: grade(prev[lineId], mistakes) };
-        saveProgress(meta.id, next);
-        return next;
-      });
-    },
-    [meta.id],
-  );
+  // Every repertoire's progress, for the picker's counts and the review across repertoires. Each saves under its own key.
+  const [progress, setProgress] = useState<Record<string, Progress>>(() => Object.fromEntries(CATALOG.map((m) => [m.id, loadProgress(m.id)])));
+  const recordResult = useCallback((repertoireId: string, lineId: string, mistakes: number) => {
+    setProgress((prev) => {
+      const next = gradeIn(prev, repertoireId, lineId, mistakes);
+      saveProgress(repertoireId, next[repertoireId]);
+      return next;
+    });
+  }, []);
+  const repProgress = progress[meta.id] ?? {};
+  const recordRepResult = useCallback((lineId: string, mistakes: number) => recordResult(meta.id, lineId, mistakes), [meta.id, recordResult]);
 
   const [position, setPosition] = usePersistentState<ExplorerPosition>('opening-coach:explorer', {
     sans: [],
@@ -63,25 +75,35 @@ export function App() {
   });
   const [practiceTarget, setPracticeTarget] = useState<string | null>(null);
 
+  /** Show a tab. A review across repertoires belongs to Practise, so leaving it ends the review. */
+  const showTab = (t: Tab) => {
+    if (t !== 'practice') setReview(null);
+    setTab(t);
+  };
   /** Open a repertoire line in the explorer, `ply` moves in, with the rest of the line ahead. */
-  const openLearn = (lineId: string, ply = 0) => {
-    const line = rep.lineById.get(lineId);
-    if (line) setPosition({ sans: line.plies.map((e) => e.san), cursor: ply, orientation: rep.side });
-    setTab('learn');
+  const openLearn = (lineId: string, ply = 0, inRep: BuiltRepertoire = rep) => {
+    const line = inRep.lineById.get(lineId);
+    if (line) setPosition({ sans: line.plies.map((e) => e.san), cursor: ply, orientation: inRep.side });
+    showTab('learn');
     window.scrollTo(0, 0);
   };
   const openPractice = (lineId: string | null, repertoireId = meta.id) => {
     setRepId(repertoireId);
     setPracticeTarget(lineId);
+    setReview(null);
+    setTab('practice');
+    window.scrollTo(0, 0);
+  };
+  const startReview = (side: Side) => {
+    setReview({ side, session: ++sessions.current });
+    if (!Review) reviewChunk.get().catch(() => {});
     setTab('practice');
     window.scrollTo(0, 0);
   };
 
-  const counts = useMemo(() => {
-    const c = { new: 0, due: 0, learning: 0, mastered: 0 };
-    if (!rep.stub) for (const l of rep.lines) c[statusOf(progress[l.spec.id])]++;
-    return c;
-  }, [rep, progress]);
+  const counts = countLines(rep.lines.map((l) => l.spec.id), repProgress);
+  // What's waiting in the selected repertoire. A review across repertoires shows its own counts, by the board.
+  const waiting = review || rep.stub ? null : counts;
 
   return (
     <div className="app">
@@ -94,36 +116,31 @@ export function App() {
           </div>
         </div>
 
-        {/* The explorer covers every repertoire at once; Practise and Map work on one. */}
+        {/* The explorer covers every repertoire at once; Practise and Map work on one, or Practise on a colour. */}
         {tab !== 'learn' && (
-        <div className="side-switch" role="tablist" aria-label="Repertoire">
-          {CATALOG.map((m) => (
-            <button
-              key={m.id}
-              role="tab"
-              aria-selected={m === meta}
-              className={m === meta ? 'active' : ''}
-              onClick={() => {
-                setRepId(m.id);
-                setPracticeTarget(null);
-              }}
-            >
-              <span className={`side-dot side-dot-${m.side}`} />
-              {shortName(m)}
-            </button>
-          ))}
-        </div>
+          <RepertoirePicker
+            reps={reps}
+            progress={progress}
+            selectedId={meta.id}
+            review={review?.side ?? null}
+            onSelect={(id) => {
+              setRepId(id);
+              setPracticeTarget(null);
+              setReview(null);
+            }}
+            onReview={startReview}
+          />
         )}
 
         <nav className="tabs" role="tablist">
-          <button role="tab" aria-selected={tab === 'learn'} className={tab === 'learn' ? 'active' : ''} onClick={() => setTab('learn')}>
+          <button role="tab" aria-selected={tab === 'learn'} className={tab === 'learn' ? 'active' : ''} onClick={() => showTab('learn')}>
             Learn
           </button>
-          <button role="tab" aria-selected={tab === 'practice'} className={tab === 'practice' ? 'active' : ''} onClick={() => openPractice(null)}>
+          <button role="tab" aria-selected={tab === 'practice'} className={tab === 'practice' ? 'active' : ''} onClick={() => tab !== 'practice' && openPractice(null)}>
             Practise
-            {counts.due + counts.new > 0 && <span className="badge">{counts.due + counts.new}</span>}
+            {waiting && waiting.due + waiting.new > 0 && <span className="badge">{waiting.due + waiting.new}</span>}
           </button>
-          <button role="tab" aria-selected={tab === 'map'} className={tab === 'map' ? 'active' : ''} onClick={() => setTab('map')}>
+          <button role="tab" aria-selected={tab === 'map'} className={tab === 'map' ? 'active' : ''} onClick={() => showTab('map')}>
             Map &amp; Ideas
           </button>
         </nav>
@@ -139,20 +156,36 @@ export function App() {
           />
         )}
         {tab === 'practice' &&
-          (rep.stub ? (
-            <Loading id={meta.id} />
+          (review ? (
+            Review ? (
+              <Review
+                key={review.session}
+                side={review.side}
+                reps={reps}
+                progress={progress}
+                onResult={recordResult}
+                onStudy={(repertoireId, lineId) => openLearn(lineId, 0, reps.find((r) => r.spec.id === repertoireId))}
+              />
+            ) : reviewChunk.state === 'failed' ? (
+              <LoadFailed className="card muted" what="the review" onRetry={() => startReview(review.side)} />
+            ) : (
+              <div className="card muted">Loading…</div>
+            )
+          ) : rep.stub ? (
+            <Loading ids={[meta.id]} />
           ) : (
             <Practice
               key={rep.spec.id}
               rep={rep}
-              progress={progress}
+              progress={repProgress}
               initialLineId={practiceTarget}
               allReps={reps.filter((r) => !r.stub)}
-              onResult={recordResult}
+              onResult={recordRepResult}
               onStudy={(id) => openLearn(id)}
             />
           ))}
-        {tab === 'map' && (rep.stub ? <Loading id={meta.id} /> : <MapView rep={rep} progress={progress} counts={counts} onOpen={openLearn} />)}
+        {tab === 'map' &&
+          (rep.stub ? <Loading ids={[meta.id]} /> : <MapView rep={rep} progress={repProgress} counts={counts} onOpen={(lineId, ply) => openLearn(lineId, ply)} />)}
       </main>
     </div>
   );
@@ -190,12 +223,4 @@ function afterFirstPaint(fn: () => void): () => void {
     observer?.disconnect();
     clearTimeout(fallback);
   };
-}
-
-function Loading({ id }: { id: string }) {
-  return (
-    <div className="card muted">
-      {repertoireLoadFailed([id]) ? "Couldn't load this repertoire. Reload the page to try again." : 'Loading…'}
-    </div>
-  );
 }

@@ -34,7 +34,7 @@ export interface LineSpec {
   plan: string;
 }
 
-/** What the app knows about a repertoire before its lines load: enough for the switcher and the trunk badges. */
+/** What the app knows about a repertoire before its lines load: enough for the picker and the trunk badges. */
 export interface RepertoireMeta {
   id: string;
   name: string;
