@@ -389,10 +389,60 @@ export const CLAIMS_E4OTHER: Claim[] = [
   { opening: 'Caro-Kann Defense: Advance Variation', field: 'black', quote: '…Bf5, …e6, then …c5 against d4', moves: 'e4 c6 d4 d5 e5', check: { kind: 'good', san: 'Bf5' } },
   // White's moves aren't given; the calm line 4.Nf3 e6 5.Be2 c5 chosen.
   { opening: 'Caro-Kann Defense: Advance Variation', field: 'black', quote: '…Bf5, …e6, then …c5 against d4', moves: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2', check: { kind: 'good', san: 'c5' } },
-  { opening: 'Caro-Kann Defense: Advance Variation', field: 'white', quote: 'Calmly with Nf3, Be2, 0-0 and c3', moves: 'e4 c6 d4 d5 e5 Bf5', check: { kind: 'good', san: 'Nf3' } },
+  { opening: 'Caro-Kann Defense: Advance Variation', field: 'white', quote: 'Calmly with the Short set-up: Nf3, Be2 and castle', moves: 'e4 c6 d4 d5 e5 Bf5', check: { kind: 'good', san: 'Nf3' } },
+  { opening: 'Caro-Kann Defense: Advance Variation', field: 'white', quote: 'Calmly with the Short set-up: Nf3, Be2 and castle', moves: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6', check: { kind: 'good', san: 'Be2' } },
+  // Castling checked after 5…h6, where it is clearly best. After 5…Nd7 separate searches disagree (+0.45 to +1.0 for O-O and Nbd2).
+  { opening: 'Caro-Kann Defense: Advance Variation', field: 'white', quote: 'Calmly with the Short set-up: Nf3, Be2 and castle', moves: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 h6', check: { kind: 'good', san: 'O-O' } },
+  { opening: 'Caro-Kann Defense: Advance Variation', field: 'white', quote: 'then Be3 against an early …c5', moves: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5', check: { kind: 'good', san: 'Be3' } },
+  // "Often c4 once castled": checked after …Nd7, …Ne7 and …Qb6. After 5…a6 6.O-O c5, Be3 is better, hence "often".
+  { opening: 'Caro-Kann Defense: Advance Variation', field: 'white', quote: 'and often c4 against …c5 once you have castled', moves: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 Nd7 O-O c5', check: { kind: 'good', san: 'c4' } },
+  { opening: 'Caro-Kann Defense: Advance Variation', field: 'white', quote: 'and often c4 against …c5 once you have castled', moves: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 Ne7 O-O c5', check: { kind: 'good', san: 'c4' } },
+  { opening: 'Caro-Kann Defense: Advance Variation', field: 'white', quote: 'and often c4 against …c5 once you have castled', moves: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 Qb6 O-O c5', check: { kind: 'good', san: 'c4' } },
+  { opening: 'Caro-Kann Defense: Advance Variation', field: 'white', quote: 'Against 3…c5, c3 holds d4 as in the French.', moves: 'e4 c6 d4 d5 e5 c5', check: { kind: 'good', san: 'c3' } },
   { opening: 'Caro-Kann Defense: Advance Variation', field: 'white', quote: 'aggressively with Nc3 and g4 or h4', moves: 'e4 c6 d4 d5 e5 Bf5', check: { kind: 'playable', san: 'Nc3' } },
   // h4 read as playable straight away at move 4.
   { opening: 'Caro-Kann Defense: Advance Variation', field: 'white', quote: 'aggressively with Nc3 and g4 or h4', moves: 'e4 c6 d4 d5 e5 Bf5', check: { kind: 'good', san: 'h4' } },
+
+  { opening: 'Caro-Kann Defense: Advance Variation, Botvinnik-Carls Defense', field: 'white', quote: 'c3 holds d4', moves: 'e4 c6 d4 d5 e5 c5', check: { kind: 'good', san: 'c3' } },
+  { opening: 'Caro-Kann Defense: Advance Variation, Botvinnik-Carls Defense', field: 'white', quote: 'Be2 before Nf3 stops …Bg4 from pinning the knight', moves: 'e4 c6 d4 d5 e5 c5 c3 Nc6', check: { kind: 'good', san: 'Be2' } },
+  // The queen can reach b6 with the c5 pawn still there after 4…Qb6, 5…Qb6, 5…Bf5 6.Nf3 Qb6 and 5…Bf5 6.Nf3 e6 7.O-O Qb6.
+  { opening: 'Caro-Kann Defense: Advance Variation, Botvinnik-Carls Defense', field: 'white', quote: 'take on c5 and gain time on the queen or bishop with b4 or Be3', moves: 'e4 c6 d4 d5 e5 c5 c3 Qb6', check: { kind: 'good', san: 'dxc5' } },
+  { opening: 'Caro-Kann Defense: Advance Variation, Botvinnik-Carls Defense', field: 'white', quote: 'take on c5 and gain time on the queen or bishop with b4 or Be3', moves: 'e4 c6 d4 d5 e5 c5 c3 Qb6 dxc5 Qxc5', check: { kind: 'good', san: 'Be3' } },
+  { opening: 'Caro-Kann Defense: Advance Variation, Botvinnik-Carls Defense', field: 'white', quote: 'take on c5 and gain time on the queen or bishop with b4 or Be3', moves: 'e4 c6 d4 d5 e5 c5 c3 Nc6 Be2 Qb6', check: { kind: 'good', san: 'dxc5' } },
+  { opening: 'Caro-Kann Defense: Advance Variation, Botvinnik-Carls Defense', field: 'white', quote: 'take on c5 and gain time on the queen or bishop with b4 or Be3', moves: 'e4 c6 d4 d5 e5 c5 c3 Nc6 Be2 Qb6 dxc5 Qxc5', check: { kind: 'good', san: 'b4' } },
+  { opening: 'Caro-Kann Defense: Advance Variation, Botvinnik-Carls Defense', field: 'white', quote: 'take on c5 and gain time on the queen or bishop with b4 or Be3', moves: 'e4 c6 d4 d5 e5 c5 c3 Nc6 Be2 Bf5 Nf3 Qb6', check: { kind: 'good', san: 'dxc5' } },
+  { opening: 'Caro-Kann Defense: Advance Variation, Botvinnik-Carls Defense', field: 'white', quote: 'take on c5 and gain time on the queen or bishop with b4 or Be3', moves: 'e4 c6 d4 d5 e5 c5 c3 Nc6 Be2 Bf5 Nf3 Qb6 dxc5 Qxc5', check: { kind: 'good', san: 'b4' } },
+  { opening: 'Caro-Kann Defense: Advance Variation, Botvinnik-Carls Defense', field: 'white', quote: 'take on c5 and gain time on the queen or bishop with b4 or Be3', moves: 'e4 c6 d4 d5 e5 c5 c3 Nc6 Be2 Bf5 Nf3 e6 O-O Qb6', check: { kind: 'good', san: 'dxc5' } },
+  { opening: 'Caro-Kann Defense: Advance Variation, Botvinnik-Carls Defense', field: 'white', quote: 'take on c5 and gain time on the queen or bishop with b4 or Be3', moves: 'e4 c6 d4 d5 e5 c5 c3 Nc6 Be2 Bf5 Nf3 e6 O-O Qb6 dxc5 Bxc5', check: { kind: 'good', san: 'b4' } },
+  { opening: 'Caro-Kann Defense: Advance Variation, Botvinnik-Carls Defense', field: 'white', quote: '4.dxc5 is the sharper main line', moves: 'e4 c6 d4 d5 e5 c5', check: { kind: 'good', san: 'dxc5' } },
+  { opening: 'Caro-Kann Defense: Advance Variation, Botvinnik-Carls Defense', field: 'black', quote: '…Nc6 and …Bf5 before …e6', moves: 'e4 c6 d4 d5 e5 c5 c3', check: { kind: 'good', san: 'Nc6' } },
+  { opening: 'Caro-Kann Defense: Advance Variation, Botvinnik-Carls Defense', field: 'black', quote: '…Nc6 and …Bf5 before …e6', moves: 'e4 c6 d4 d5 e5 c5 c3 Nc6 Be2', check: { kind: 'good', san: 'Bf5' } },
+  { opening: 'Caro-Kann Defense: Advance Variation, Botvinnik-Carls Defense', field: 'black', quote: 'After 4.c3, 4…e6 is playable', moves: 'e4 c6 d4 d5 e5 c5 c3', check: { kind: 'playable', san: 'e6' } },
+
+  { opening: 'Caro-Kann Defense: Advance Variation, Short Variation', field: 'white', quote: 'Be2 rather than Bd3', moves: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6', check: { kind: 'good', san: 'Be2' } },
+  { opening: 'Caro-Kann Defense: Advance Variation, Short Variation', field: 'white', quote: 'Against an early …c5, Be3 guards d4', moves: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5', check: { kind: 'good', san: 'Be3' } },
+  { opening: 'Caro-Kann Defense: Advance Variation, Short Variation', field: 'white', quote: 'after …Qb6, Nc3 leaves b2 as bait', moves: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 Qb6', check: { kind: 'good', san: 'Nc3' } },
+  { opening: 'Caro-Kann Defense: Advance Variation, Short Variation', field: 'white', quote: '…Qxb2 is met by Qb1', moves: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 Qb6 Nc3', check: { kind: 'playable', san: 'Qxb2' } },
+  { opening: 'Caro-Kann Defense: Advance Variation, Short Variation', field: 'white', quote: '…Qxb2 is met by Qb1', moves: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 Qb6 Nc3 Qxb2', check: { kind: 'good', san: 'Qb1' } },
+  // After 7…Nc6 8.O-O Qxb2 the hunt only gets the queen back for the queen: Qe1, then Rb1 once …Bb4 has pinned the knight.
+  { opening: 'Caro-Kann Defense: Advance Variation, Short Variation', field: 'white', quote: 'or after castling by Qe1 and Rb1', moves: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 Qb6 Nc3 Nc6 O-O Qxb2', check: { kind: 'good', san: 'Qe1' } },
+  { opening: 'Caro-Kann Defense: Advance Variation, Short Variation', field: 'white', quote: 'or after castling by Qe1 and Rb1', moves: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 Qb6 Nc3 Nc6 O-O Qxb2 Qe1 cxd4 Bxd4 Nxd4 Nxd4 Bb4', check: { kind: 'good', san: 'Rb1' } },
+  { opening: 'Caro-Kann Defense: Advance Variation, Short Variation', field: 'white', quote: 'Once you have castled, c4 is often the best answer to …c5.', moves: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 Nd7 O-O c5', check: { kind: 'good', san: 'c4' } },
+  { opening: 'Caro-Kann Defense: Advance Variation, Short Variation', field: 'white', quote: 'Once you have castled, c4 is often the best answer to …c5.', moves: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 Ne7 O-O c5', check: { kind: 'good', san: 'c4' } },
+  { opening: 'Caro-Kann Defense: Advance Variation, Short Variation', field: 'white', quote: 'Once you have castled, c4 is often the best answer to …c5.', moves: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 Nd7 O-O Ne7 Nbd2 c5', check: { kind: 'good', san: 'c4' } },
+  { opening: 'Caro-Kann Defense: Advance Variation, Short Variation', field: 'white', quote: 'After …e6, Nh4?? drops the knight to …Qxh4 while the queen is on d8 and nothing stands on e7.', moves: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6', check: { kind: 'blunder', san: 'Nh4' } },
+  { opening: 'Caro-Kann Defense: Advance Variation, Short Variation', field: 'white', quote: 'After …e6, Nh4?? drops the knight to …Qxh4 while the queen is on d8 and nothing stands on e7.', moves: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Nh4', check: { kind: 'good', san: 'Qxh4' } },
+  { opening: 'Caro-Kann Defense: Advance Variation, Short Variation', field: 'black', quote: '…e6, then …c5', moves: 'e4 c6 d4 d5 e5 Bf5 Nf3', check: { kind: 'good', san: 'e6' } },
+  { opening: 'Caro-Kann Defense: Advance Variation, Short Variation', field: 'black', quote: '…e6, then …c5', moves: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2', check: { kind: 'good', san: 'c5' } },
+  // …Qb6 is the club main line, about 0.3 behind 6…cxd4 for Stockfish. …Nc6 is checked where Black plays it in the repertoire, after 6.Be3 Qb6 7.Nc3.
+  { opening: 'Caro-Kann Defense: Advance Variation, Short Variation', field: 'black', quote: '…c5 and …Nc6 against d4, with …Qb6 hitting b2', moves: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3', check: { kind: 'playable', san: 'Qb6' } },
+  { opening: 'Caro-Kann Defense: Advance Variation, Short Variation', field: 'black', quote: '…c5 and …Nc6 against d4, with …Qb6 hitting b2', moves: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 Qb6 Nc3', check: { kind: 'good', san: 'Nc6' } },
+  { opening: 'Caro-Kann Defense: Advance Variation, Short Variation', field: 'black', quote: 'a slower set-up with …Nd7, …Ne7 and …h6', moves: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2', check: { kind: 'good', san: 'Nd7' } },
+  { opening: 'Caro-Kann Defense: Advance Variation, Short Variation', field: 'black', quote: 'a slower set-up with …Nd7, …Ne7 and …h6', moves: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2', check: { kind: 'good', san: 'Ne7' } },
+  { opening: 'Caro-Kann Defense: Advance Variation, Short Variation', field: 'black', quote: 'a slower set-up with …Nd7, …Ne7 and …h6', moves: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2', check: { kind: 'good', san: 'h6' } },
+  { opening: 'Caro-Kann Defense: Advance Variation, Short Variation', field: 'black', quote: 'After 6.Be3 Qb6 7.Nc3 Nc6 8.O-O, …cxd4? loses material', moves: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 Qb6 Nc3 Nc6 O-O', check: { kind: 'blunder', san: 'cxd4' } },
+  { opening: 'Caro-Kann Defense: Advance Variation, Short Variation', field: 'black', quote: 'Nxd4 hits the f5 bishop and opens your bishop\'s line to the queen', moves: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 Qb6 Nc3 Nc6 O-O cxd4', check: { kind: 'good', san: 'Nxd4' } },
+  { opening: 'Caro-Kann Defense: Advance Variation, Short Variation', field: 'black', quote: '…Bg6 before castling costs time', moves: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 cxd4 Nxd4', check: { kind: 'dubious', san: 'Bg6' } },
 
   { opening: 'Caro-Kann Defense: Breyer Variation', field: 'black', quote: 'Take the centre with …d5 and …e5', moves: 'e4 c6 d3', check: { kind: 'good', san: 'd5' } },
 
