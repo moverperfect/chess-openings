@@ -6,6 +6,8 @@ import { whiteSicilianRepertoire } from './white-sicilian';
 import { whiteFrenchRepertoire } from './white-french';
 import { whiteScandinavianRepertoire } from './white-scandinavian';
 import { whiteCaroKannRepertoire } from './white-caro-kann';
+import { whitePircRepertoire } from './white-pirc';
+import { whiteModernRepertoire } from './white-modern';
 import { blackRepertoire } from './black';
 import { blackItalianRepertoire } from './black-italian';
 import { blackBerlinRepertoire } from './black-berlin';
@@ -16,4 +18,4 @@ import { blackE5GambitsRepertoire } from './black-e5-gambits';
 import type { Repertoire } from './types';
 
 /** Every repertoire with its lines, in the order shown in the app, for tests and scripts. The app loads them through catalog.ts. */
-export const ALL_REPERTOIRES: Repertoire[] = [spanishRepertoire, scotchRepertoire, italianRepertoire, whitePhilidorRepertoire, whiteSicilianRepertoire, whiteFrenchRepertoire, whiteScandinavianRepertoire, whiteCaroKannRepertoire, blackRepertoire, blackItalianRepertoire, blackBerlinRepertoire, blackE5QuietRepertoire, blackE5GambitsRepertoire, blackD4Repertoire, blackQgdRepertoire];
+export const ALL_REPERTOIRES: Repertoire[] = [spanishRepertoire, scotchRepertoire, italianRepertoire, whitePhilidorRepertoire, whiteSicilianRepertoire, whiteFrenchRepertoire, whiteScandinavianRepertoire, whiteCaroKannRepertoire, whitePircRepertoire, whiteModernRepertoire, blackRepertoire, blackItalianRepertoire, blackBerlinRepertoire, blackE5QuietRepertoire, blackE5GambitsRepertoire, blackD4Repertoire, blackQgdRepertoire];

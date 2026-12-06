@@ -91,11 +91,11 @@ describe('walk', () => {
 });
 
 describe('repertoire hits', () => {
-  it('group the eight White repertoires when they share an explanation', () => {
+  it('group the ten White repertoires when they share an explanation', () => {
     const key = positionKey(new Chess().fen());
     const groups = groupHits(repertoireHits(reps, key, 'e4'));
     const own = groups.filter((g) => g.own);
-    expect(own.flatMap((g) => g.hits).filter((h) => h.rep.side === 'white')).toHaveLength(8);
+    expect(own.flatMap((g) => g.hits).filter((h) => h.rep.side === 'white')).toHaveLength(10);
   });
 
   it('find where each line hands over to its plan, unless it transposes into another line', () => {

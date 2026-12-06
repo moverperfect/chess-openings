@@ -477,10 +477,100 @@ export const STRATEGIES_E4OTHER: Record<string, Strategy> = {
     white: "d4 and Nc3, then choose: f4 and e5 (Austrian Attack), Be3, Qd2 and Bh6 with h4–h5 (150 Attack), or Nf3, Be2 and 0-0 (Classical).",
     black: "Complete development quickly, then strike with …e5 or …c5, or play …c6 and …b5 on the queenside. Don't stay passive or White's e5 or f4–f5 will crush you.",
   },
+  "Pirc Defense: Classical Variation": {
+    idea: "4.Nf3 develops the king's knight instead of pushing f4 or playing Be3 and Qd2. It is the calm way to meet the Pirc: natural development behind a big centre.",
+    white: "Be2 and castle next. Then answer Black's set-up: d5 against …Nc6 or …c5, e5 against …Nbd7, h3 against …Bg4, and a4 against …c6 or …a6.",
+    black: "…Bg7 and castling first. Then Black needs a plan against the centre: …Nc6 is the most active, and …c6 or …c5 are also playable. Black is solid but has less space.",
+  },
+  "Pirc Defense: Classical Variation, Quiet System": {
+    idea: "5.Be2 completes the Classical set-up. White castles next, keeps the centre solid and chooses a plan once Black has shown a set-up.",
+    white: "Castle, unless Black's fifth move asks for more: e5 against …Nbd7, d5 against …Nc6, and h3 against …Bg4. Once Black has castled, e5 is premature: …dxe5 and the pawn becomes a target.",
+    black: "Castle first: …Nbd7 before castling runs into e5. After …0-0, the main plans are …Nc6; …c6 with …b5; or …c5.",
+  },
+  "Pirc Defense: Classical Variation, Quiet System, Chigorin Line": {
+    idea: "6…Nc6 brings the queen's knight against d4, with …e5 or …Bg4 to follow.",
+    white: "Push d5: the knight has to move again, and you gain space. After …Nb8, h3 or Be3, and a4 against …c6. After …Ne5, swap it off with Nxe5.",
+    black: "…Nb8 is the main retreat: the knight comes back via d7, with …c6 or …e5 to fight for the centre.",
+  },
+  "Pirc Defense: Classical Variation, Quiet System, Czech Defense": {
+    idea: "6…c6 prepares …b5 and keeps …Qc7 and …e5 in reserve.",
+    white: "a4 stops …b5; then h3 and Be3 complete your development.",
+    black: "…Nbd7, …Qc7 and …e5. …a5 fixes the queenside but is a little slow.",
+  },
+  "Pirc Defense: Classical Variation, Quiet System, Parma Defense": {
+    idea: "6…Bg4 hits the f3 knight, one of d4's guards, and is ready to swap it off.",
+    white: "h3 asks the bishop at once; after …Bxf3, take back with the bishop and you have the bishop pair. Be3 is also good.",
+    black: "…Bxf3, then …Nc6 or …Nbd7. Black gives up the bishop pair for quick pressure on d4.",
+  },
+  "Czech Defense": {
+    idea: "3…c6 keeps …g6 in reserve and prepares …Qa5 or …e5. With the queen on a5, the c3 knight is pinned to the king, so e4 loses a guard.",
+    white: "Nf3 is the Classical answer; f4 is sharper. Against …Qa5, unpin with Bd2: Be2? drops e4 to …Nxe4. Against …Bg4, h3 at once; after …Bh5 g4 Bg6, guard e4 with Qe2 before h4.",
+    black: "…g6, back into a Pirc set-up, is the soundest move. …Qa5 is the most popular, and …Bg4 is also played. …e5? is premature: dxe5 wins a pawn. Against Bd2, the queen often drops back to c7.",
+  },
+  "Lion Defense": {
+    idea: "3…Nbd7 prepares …e5, so that dxe5 can be met by …Nxe5. After …e5 and Nf3 it is the Philidor's Lion.",
+    white: "Nf3, and after …e5, Bc4 and castle: the Lion setup. f4 is a sharper try.",
+    black: "…e5 next, then …Be7 and …0-0. Against Bc4, play …Be7 before …c6: after a slow move, dxe5 and tricks on f7 win a pawn.",
+  },
   "Modern Defense": {
     idea: "1…g6 fianchettoes before …Nf6. Black delays the knight so White's e5 can't kick it, and keeps …c6, …d6 and …e5 or …c5 flexible.",
-    white: "A big centre with d4 and Nc3, then Be3, Qd2 and f3 or f4. Against a fianchetto, h4–h5 and Bh6 to swap the g7 bishop are typical attacking ideas.",
-    black: "…Bg7 and …d6, then hit d4 with …c5 or …e5, or expand with …c6, …a6 and …b5. The g7 bishop on the long diagonal is the key piece.",
+    white: "A big centre with d4 and Nc3, then either Nf3, Be2 and castling (the Classical) or the sharper Be3, Qd2 and f3 or f4. Bh6 to swap off the g7 bishop is a typical idea, but check that it doesn't leave d4 short.",
+    black: "…Bg7 and …d6, then …Nf6 for a Pirc, or …c6, …a6 and …b5 on the queenside. After Nf3, early …c5 or …e5 breaks run into dxc5 or dxe5. The g7 bishop on the long diagonal is the key piece.",
+  },
+  "Modern Defense: Standard Line": {
+    idea: "3.Nc3 develops the queen's knight, guards e4 and covers d5, and waits to see Black's set-up.",
+    white: "Nf3 against …d6, then Be2 and castle. Take the early breaks: dxc5 against …c5, dxe5 against …e5. Against …c6, h3 first; against …e6, h4; against …Nf6, e5.",
+    black: "…d6 is the main move, heading for a Pirc or a Modern. …c6 and …c5 are playable alternatives. …e6? lets White push h4 with a clear edge.",
+  },
+  "Modern Defense: Standard Defense": {
+    idea: "Black has the bishop on g7 and a pawn on d6 and keeps …Nf6 in reserve. Without a knight on f6, the g7 bishop hits d4.",
+    white: "Nf3 and Be2, the Classical set-up; Be3 is a little sharper. After …Nf6 it is the Pirc.",
+    black: "…Nf6 goes into the Pirc. …Nc6, …a6 and …c6 keep the knight back for now.",
+  },
+  "Modern Defense: Two Knights Variation": {
+    idea: "White develops both knights before choosing where the bishops go.",
+    white: "Against …Nf6, Be2 and castle: a Pirc. Without …Nf6, the g7 bishop hits d4, so against …Nc6 or …Bg4 play Be3 before castling: after Be2 and …Nc6 …Bg4, castling drops d4 to …Bxf3 and …Nxd4. With Be3 and Qd2 in, push d5 before Bh6: Bh6? lets …e5 hit d4.",
+    black: "…Nf6 is the main move. …Nc6 puts pressure on d4, and …Bg4 is playable; …a6 and …c6 keep options open.",
+  },
+  "Modern Defense: Two Knights Variation, Suttles Variation": {
+    idea: "4…c6 prepares …b5 or …Qb6 and keeps the king's knight back for now.",
+    white: "Be2 and castle; Be3 is a little sharper. After …Nf6 it is a Pirc with …c6. Against …Bg4, castle or play Be3: with no black knight on c6, d4 is safe.",
+    black: "…Nf6, …Bg4 or …Nd7 next, with …b5 later.",
+  },
+  "Modern Defense: Modern Pterodactyl": {
+    idea: "3…c5 hits d4 at once, with the g7 bishop behind it. Black is ready to give up the bishop with …Bxc3+ to break up White's pawns.",
+    white: "Take with dxc5. After …Qa5, Bd2, and when the queen takes on c5, Nd5. After …Bxc3+ bxc3 Qa5, Qd4 guards c5 and hits the h8 rook.",
+    black: "…Qa5 wins the pawn back; …Bxc3+ first gives up the bishop pair to double White's c-pawns. After …Bxc3+, the dark squares round Black's king get weaker; after …Qa5, Black keeps the bishop but spends time with the queen.",
+  },
+  "Pterodactyl Defense": {
+    idea: "Black plays …g6, …Bg7 and …c5, hitting d4 with a pawn and the bishop behind it, often followed by …Qa5 or …Bxc3+ to break up White's queenside.",
+    white: "With the knight on c3, take on c5: Black has to spend time winning the pawn back. After …Qa5, unpin with Bd2; after …Bxc3+ bxc3, you have the bishop pair, and the dark squares round Black's king are weak.",
+    black: "…Qa5 and …Qxc5, or …Bxc3+ first to double White's pawns. Black gets active play but gives up the dark-squared bishop or spends time with the queen.",
+  },
+  "Pterodactyl Defense: Eastern, Rhamphorhynchus": {
+    idea: "4…Qa5 pins the c3 knight and gets ready to take back on c5.",
+    white: "Bd2 unpins the knight. After …Qxc5, Nd5 eyes c7, and b4 or Bb4 will hit the queen again. Nb5? looks similar but achieves nothing after …a6.",
+    black: "…Qxc5 next. After Nd5, …Na6 covers b4 and c7, but the queen is still short of squares.",
+  },
+  "Pterodactyl Defense: Eastern, Pteranodon": {
+    idea: "Black gives up the g7 bishop with …Bxc3+ and hits c3 and c5 with the queen.",
+    white: "Qd4 guards c5 and hits the h8 rook. After …Nf6, Qb4 offers a queen trade that keeps the extra pawn, and the bishop pair is yours.",
+    black: "…Nf6 saves the rook and develops; against Qb4, …Nc6 keeps the game going.",
+  },
+  "Modern Defense: Mongredien Defense, with Nc3": {
+    idea: "3…b6 prepares …Bb7, so that both bishops aim at White's centre from the long diagonals.",
+    white: "Nf3, and after …Bb7, Be3 to guard d4. h4 is a sharper try.",
+    black: "…Bb7, then …d6; …e6 is also playable.",
+  },
+  "Modern Defense: Lizard Defense, Mittenberger Gambit": {
+    idea: "3…d5 hits e4 at once and offers a pawn: after exd5, Black plays …Nf6 to win it back.",
+    white: "Take with exd5 and guard the pawn with Bc4; then Nf3 and castle. Bb3 keeps the bishop safe from a knight on b6.",
+    black: "…Nf6 and …0-0, then …Nbd7 and …Nb6 to win d5 back. Black gets active pieces for the time spent.",
+  },
+  "Modern Defense: Norwegian Defense": {
+    idea: "2…Nf6 develops the knight before …Bg7 and invites e5. The knight goes to h5, ready to drop back to g7, or to d5.",
+    white: "Push e5. Against …Nh5, Be2 hits the knight (Nf3 is a fraction stronger); against …Nd5, c4 and c5 chase it.",
+    black: "After e5, …Nh5 or …Nd5. On h5 the knight can drop back to g7 when attacked; on d5 it is chased by c4 and c5.",
   },
   "Rat Defense": {
     idea: "Black plays …d6 (sometimes with …e6 or …Nd7) and delays …Nf6 and …g6, keeping a small, flexible centre to aim for …e5 or …c5 later.",
@@ -502,10 +592,25 @@ export const STRATEGIES_E4OTHER: Record<string, Strategy> = {
     white: "Use the extra space: Nf3, Nc3 and Bd3 (c4 is also playable), castle, and keep Black cramped.",
     black: "…Nf6, …Be7 and …0-0, then break with …e5 or …c5. Patience is needed; Black is solid but has less space.",
   },
+  "Rat Defense: Accelerated Gurgenidze": {
+    idea: "1…d6 2.d4 c6 3.Nc3 g6: Black combines …c6 and …g6 and keeps …Nf6 and …d5 in reserve.",
+    white: "Nf3, and after …Bg7, Be2 and castle: a Modern with …c6. Be3 is a fraction stronger.",
+    black: "…Bg7, then …Nd7 or …Nf6, with …b5 later.",
+  },
+  "Rat Defense: Balogh Defense": {
+    idea: "2…f5 hits e4 at once, a Dutch-style set-up with …d6. It loosens Black's kingside.",
+    white: "Take with exf5, and after …Bxf5, Nf3 and Bd3 to swap off the active bishop. Nc3 is just as good as exf5.",
+    black: "…Bxf5 and …Nf6 develop quickly. With the f-pawn gone, e6 is a weak square, and Black's king is a little loose.",
+  },
   "Nimzowitsch Defense": {
     idea: "1…Nc6 develops at once and puts pressure on d4. Black follows with …d5 or …e5, since the knight blocks the c-pawn.",
     white: "Build a centre with d4 and develop with Nc3 and Nf3. Against …d5, e5 or Nc3. Against …e5, 3.d5 or 3.dxe5 is stronger than 3.Nf3, which only transposes to a level Scotch.",
     black: "Challenge the centre with …d5 or …e5 right away and develop quickly. Without a c-pawn break, these two moves are Black's main ways to fight.",
+  },
+  "Nimzowitsch Defense: Mikenas Variation": {
+    idea: "Black develops the queen's knight against d4 and plays …d6, keeping …e5 in mind. The knight blocks the c-pawn, so …c5 isn't available.",
+    white: "Nf3 is simple; d5 is a little stronger and kicks the knight. Against …Bg4, push d5: after …Ne5, Nxe5! uncovers your queen on the g4 bishop, and …dxe5 Qxg4 wins a piece.",
+    black: "…Nf6 is the sound move, and …e5 is playable. …Bg4?! runs into d5.",
   },
   "Nimzowitsch Defense: Kennedy Variation": {
     idea: "After 1.e4 e5 2.d4 (or 1.e4 Nc6 2.d4 e5), Black defends e5 with …Nc6 instead of taking on d4. White can take on e5, push d5, or transpose to the Scotch.",
