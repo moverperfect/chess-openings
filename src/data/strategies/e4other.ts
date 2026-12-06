@@ -333,20 +333,70 @@ export const STRATEGIES_E4OTHER: Record<string, Strategy> = {
     white: "2.exd5, then Nc3 to gain time on the queen, d4, Nf3 and quick development. Use the lead in development and extra space.",
     black: "Get the queen to safety (a5, d6 or d8), then …Nf6, …c6, …Bf5 or …Bg4, and …e6. A solid structure with few weaknesses.",
   },
+  "Scandinavian Defense: Anderssen Counterattack": {
+    idea: "4…e5 hits d4 at once and frees Black's pieces, but if the centre opens, the e-file leads to Black's own king.",
+    white: "5.Nf3 hits e5 a second time and keeps the queens on. 5.dxe5?! lets Black win the pawn back with …Bb4 and swap queens.",
+    black: "Swap on d4 and develop fast with …Be6 and …Nc6; Black hopes the open lines make up for the exposed king.",
+  },
+  "Scandinavian Defense: Anderssen Counterattack, Goteborg System": {
+    idea: "5.Nf3 adds a second attacker on e5, so Black has to decide about the pawn at once.",
+    white: "After 5…exd4, take back with the queen, which stands well in the centre. After 5…Bg4, Bc4 aims at f7, and after 5…e4, Ng5 wins the pawn.",
+    black: "5…exd4 6.Qxd4 Be6 is the best try. 5…Bg4?! leaves f7 weak, and 5…e4?! drops the pawn to Ng5.",
+  },
+  "Scandinavian Defense: Blackburne Gambit": {
+    idea: "Black has given a pawn for quick development: the c6 knight and the half-open c- and d-files come into play at once.",
+    white: "4.Nf3, then Nc3 and Bb5 against …e5, or Be2 against …Bg4. Develop and castle; the extra pawn tells once your pieces are out.",
+    black: "…e5 and …Nf6, then …Bd6 and castle. Black has to keep the initiative going.",
+  },
   "Scandinavian Defense: Blackburne-Kloosterboer Gambit": {
     idea: "2…c6 offers a pawn: after 3.dxc6 Nxc6 Black gets quick development. It is dubious; White can keep the extra pawn with careful play.",
     white: "3.dxc6 Nxc6, then Nf3, d3 or d4, and develop quietly to keep the pawn. 3.d4 cxd5 transposes to a Caro-Kann Exchange structure.",
     black: "After 3.dxc6 Nxc6, develop fast with …e5, …Nf6 and …Bc5 or …Bf5. You must play actively; the extra development is your only compensation.",
+  },
+  "Scandinavian Defense: Boehnke Gambit": {
+    idea: "Black gives up the e-pawn for quick development; the bishop on e6 and the open e-file are the compensation.",
+    white: "Nf3 and d4, then Be2 or Bd3 and castle. You are a pawn up, and a quiet set-up keeps it.",
+    black: "…Nf6 and …c5 to hit d4, then …Nc6 and castle, using the open lines.",
+  },
+  "Scandinavian Defense: Bronstein Variation": {
+    idea: "5…a6 takes b5 from White's knights, so the queen on d6 is safe from Nb5, and prepares …b5.",
+    white: "6.g3, then Bg2 and Bf4 to hit the queen with the g3 pawn guarding the bishop. Against …Bg4, h3 first.",
+    black: "…Bg4 or …Nc6, then …e6 and castle. The queen has to watch out for Bf4.",
+  },
+  "Scandinavian Defense: Classical Variation": {
+    idea: "5…Bf5 develops the bishop outside the pawn chain before …c6 and …e6, Caro-Kann style.",
+    white: "6.Bd2, so that a knight jump from c3 uncovers an attack on the queen. After 6…c6 7.Bc4 you reach the main line: against …e6, Nd5 hits the queen, and against …Qc7, Ne5.",
+    black: "…c6, …e6 and …Nbd7. Watch for Nd5: if …cxd5, the queen falls to Bxa5.",
   },
   "Scandinavian Defense: Gubinsky-Melts Defense": {
     idea: "3…Qd6 puts the queen on a central square, away from the Bd2-and-Nd5 tricks that hit it on a5, though it can still be chased by Nb5 or Bf4.",
     white: "d4, Nf3, and develop; Nb5 or Bf4 gain time on the queen. Set-ups with g3/Bg2 or Be3, Qd2 and 0-0-0 are both common.",
     black: "…Nf6, then …a6 (to stop Nb5) or …c6, then …Bg4 or …Bf5, …e6 and castle short. The queen on d6 covers c7 and e5.",
   },
+  "Scandinavian Defense: Kloosterboer Gambit": {
+    idea: "3…e5 offers a second pawn: Black wants a bishop on b7 and quick development.",
+    white: "4.cxb7 Bxb7 5.Nf3: you are two pawns up, and the knight blocks the long diagonal. Develop and castle; giving one pawn back is fine if it gets your pieces out.",
+    black: "…Bxb7, …Nc6 and quick development, aiming at White's king along the open diagonals.",
+  },
+  "Scandinavian Defense: Lasker Variation": {
+    idea: "6.h3 asks the g4 bishop at once. Without …c6 the queen can't drop back to c7, so a chase gains White a lot of time.",
+    white: "After 6…Bh5, 7.g4 Bg6 8.Ne5, and Nc4 hits the queen. After 6…Bxf3, 7.Qxf3 hits b7. 6…Qh5? loses to 7.hxg4: if …Qxh1, the queen is trapped in the corner.",
+    black: "6…Bxf3 7.Qxf3 c6 is the safest: Black gives up the bishop pair but stays solid. After 6…Bh5 7.g4 Bg6 8.Ne5, …e6 is the best try, and …Nbd7 is playable.",
+  },
   "Scandinavian Defense: Main Line": {
     idea: "3…Qa5 puts the queen on a5, out of harm's way and ready to pin the c3 knight once White plays d4. Black aims for a Caro-Kann-like set-up with …c6, …Bf5 and …e6.",
     white: "d4, Nf3, Bc4 and Bd2, threatening Nd5 with a discovered attack on the queen. Castle and use the lead in development.",
     black: "…Nf6, …c6 (giving the queen the c7 retreat), …Bf5 or …Bg4, …e6 and …Nbd7. Watch Bd2 with Nd5 or b4 tricks against the queen on a5.",
+  },
+  "Scandinavian Defense: Main Line, Mieses Variation": {
+    idea: "4…Nf6 is Black's most natural set-up: the knight comes out before …c6, …Bf5 or …Bg4 decide where the c8 bishop goes.",
+    white: "5.Nf3, then Bc4 and Bd2. Against …Bg4, h3 at once; after …Bh5, g4 and Ne5 chase the bishop. Against …c6 and …Bf5, Bd2 sets up a knight jump to d5 that uncovers an attack on the queen.",
+    black: "…c6 first, giving the queen a way back to c7, then …Bf5 and …e6. Playing …Bg4 before …c6 is risky: the queen has no way back to c7 when Ne5 and Nc4 hit it.",
+  },
+  "Scandinavian Defense: Marshall Variation": {
+    idea: "Black takes back on d5 with the knight, so the queen stays at home, but the knight on d5 can be kicked by c4.",
+    white: "4.Nf3, then Be2 and castle; c4 comes when it kicks the knight with gain, for example after …Nc6 or …g6. 4.c4 at once is also possible.",
+    black: "…Bg4 or …g6 to put pressure on d4, or …Bf5 and …e6 for a solid set-up.",
   },
   "Scandinavian Defense: Mieses-Kotrč Variation": {
     idea: "2…Qxd5 recaptures with the queen at once. White will gain a tempo with Nc3; Black accepts that in return for a clean, solid position.",
@@ -355,13 +405,53 @@ export const STRATEGIES_E4OTHER: Record<string, Strategy> = {
   },
   "Scandinavian Defense: Modern Variation": {
     idea: "2…Nf6 delays recapturing on d5, planning …Nxd5 so the queen doesn't come out early.",
-    white: "3.d4 Nxd5 4.c4 kicks the knight and builds a big centre. Holding the pawn with 3.c4 lets Black open lines with …c6 or …e6 for quick development.",
+    white: "3.d4 Nxd5 4.Nf3 is the simple way, then Be2 and castling; c4 kicks the knight when it gains time. Holding the pawn with 3.c4 lets Black open lines with …c6 or …e6 for quick development.",
     black: "Regain the pawn with …Nxd5 (…Bg4 first is also possible after 3.d4), then pressure d4 with …g6, …Bg7 and …Nc6. Against c4 tries, develop fast rather than chasing material.",
+  },
+  "Scandinavian Defense: Modern Variation, Gipslis Variation": {
+    idea: "4…Bg4 pins the f3 knight, adding pressure on d4 before White has castled.",
+    white: "5.Be2 and castling is the safe way, with h3 to ask the bishop; 5.c4 is sharper. After …Bh5, c4 kicks the knight and Nc3 follows.",
+    black: "…e6, …Be7 and castle, or …Nc6 to hit d4. When c4 comes, the knight drops back to b6 or f6.",
+  },
+  "Scandinavian Defense: Portuguese Gambit": {
+    idea: "3…Bg4 hits White's queen and leaves the d5 pawn for later, hoping for quick development if White holds on to it.",
+    white: "4.Bb5+ first. After 4…Nbd7 5.Be2 Bxe2 6.Qxe2, the d7 knight blocks the d-file, so Black has to take back on d5 with the other knight, and c4 kicks it. After 4…c6 5.dxc6 you are a pawn up. Holding the pawn with 4.f3 is sharper.",
+    black: "…Nbd7 and …Nxd5, then …e6 and …Be7: solid but a little cramped. …c6 gives a pawn for development.",
+  },
+  "Scandinavian Defense: Portuguese Gambit, Elbow Variation": {
+    idea: "4…c6 blocks the check with a pawn and offers it for quick development.",
+    white: "5.dxc6. After 5…Nxc6, 6.Nf3 blocks the bishop's attack on your queen; after 5…bxc6, 6.Be2 does the same. Either way you are a pawn up.",
+    black: "Take back on c6, and …Qb6 hits d4 and the b5 bishop; the pawn is gone for good.",
+  },
+  "Scandinavian Defense: Portuguese Gambit, Lusophobe Variation": {
+    idea: "5.Be2 shields White's queen and offers a swap of bishops. With the knight on d7, Black's queen can't take back on d5.",
+    white: "After 5…Bxe2 6.Qxe2 Nxd5, 7.c4 kicks the knight; then Nf3, castle, Nc3 and Bf4.",
+    black: "5…Bxe2, then …Nxd5, …e6, …Be7 and castle. The d7 knight is passive, so free the game with …c5 later.",
+  },
+  "Scandinavian Defense: Richter Variation": {
+    idea: "Black fianchettoes the f8 bishop to press on d4 from g7.",
+    white: "After 3…Nxd5 4.Nf3 g6, 5.c4 kicks the knight; Nc3, Be2 and castling follow, and if …Nc6 hits d4, d5 kicks that knight too. After 3…g6 without …Nxd5, 4.c4 keeps the extra pawn.",
+    black: "…Bg7 and …O-O, then …Bg4 to press on d4. …Nc6 runs into d5.",
+  },
+  "Scandinavian Defense: Schiller-Pytel Variation": {
+    idea: "4…c6 gives the queen a way back to c7 and covers b5, so Nb5 no longer hits it.",
+    white: "5.Nf3, then Ne5 after …Nf6, or h3 against …Bg4. Nc4 can still hit the queen, but don't play Bf4 while nothing guards f4: …Qxf4 takes it.",
+    black: "…Nf6 first, then …Bf5, …e6 and …Nbd7. …Bg4 before …Nf6 runs into h3 and g4.",
   },
   "Scandinavian Defense: Valencian Variation": {
     idea: "3…Qd8 retreats the queen all the way home: very safe, but White gets a clear lead in development and space.",
     white: "d4, Nf3, Bc4 or Bd3, and castle. Use the space and development lead before Black finishes setting up.",
     black: "…Nf6, …c6, …Bf5 or …Bg4, …e6 and …Nbd7: a Caro-Kann-like position. Be patient; the position is solid but passive.",
+  },
+  "Scandinavian Defense: Valencian Variation, Ilundain Variation": {
+    idea: "5…c6 covers b5 and d5 and keeps the choice between …Bf5 and …Bg4.",
+    white: "6.Bc4 and castle, then Re1 and Bf4 or Bg5. If …b5 hits the bishop, drop it back to d3. Against …Bg4?, Ne5! hits the bishop, and if …Bxd1, Bxf7 is mate.",
+    black: "…b5 to kick the bishop, or …Bf5, then …e6 and …Nbd7: a Caro-Kann-like set-up.",
+  },
+  "Scandinavian Defense: Valencian Variation, Main Line": {
+    idea: "With the queen back on d8, Black pins the f3 knight to put pressure on d4.",
+    white: "6.h3 asks the bishop. After 6…Bh5, 7.g4 Bg6 8.Ne5 chases it, with Bg2 or h4–h5 to follow. After 6…Bxf3, 7.Qxf3 hits b7, and the bishop pair is yours.",
+    black: "6…Bxf3 7.Qxf3 c6 and …e6 is solid. Keeping the bishop with …Bh5 lets White's pawns gain time.",
   },
 
   // ─── Alekhine ────────────────────────────────────────────────────────────
