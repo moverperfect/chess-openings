@@ -137,6 +137,6 @@ describe('findElsewhere', () => {
   });
 
   it('finds nothing for a move no repertoire plays', () => {
-    expect(findElsewhere(reps, spanish, prefix, 'a3')).toEqual([]);
+    expect(findElsewhere(reps, spanish, prefix, 'b3')).toEqual([]);
   });
 });

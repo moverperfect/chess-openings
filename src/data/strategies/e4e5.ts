@@ -97,6 +97,26 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
     white: "dxe5 dxe5 Qxd8+ Kxd8 trades queens and costs Black castling rights. Or play Nf3 and Nc3 for a Philidor with an extra choice.",
     black: "After the queen trade the king is safe enough: hold e5 with …Bd6 or …f6, and develop with …Be6 and …Nd7. Or answer Nf3 with …Nf6 and …Nbd7.",
   },
+  "King's Pawn Game: Wayward Queen Attack": {
+    idea: "2.Qh5 brings the queen out at once to hit e5 and, after Bc4, f7. It sets traps, but the queen can be chased and White loses time.",
+    white: "Play Bc4 next to threaten Qxf7 mate. When Black blocks with …g6, drop back to f3 to keep hitting f7, then develop the g1 knight to e2.",
+    black: "Guard e5 with 2…Nc6. Answer Bc4 with …g6 and Qf3 with …Nf6, then …Bg7 and castle. Never play …Nf6 while the queen is on h5 and the bishop on c4: Qxf7 is mate.",
+  },
+  "King's Pawn Game: Napoleon Attack": {
+    idea: "2.Qf3 guards e4 and eyes f7, hoping for Bc4 and Qxf7 mate. The queen also takes the f3 square from the g1 knight.",
+    white: "Bc4 next lines up on f7. Then develop the g1 knight to e2, where it covers d4.",
+    black: "2…Nf6 blocks the queen's path to f7 and develops, and …Nc6 follows. If White leaves d4 unguarded with d3 or Nc3, …Nd4 hits the queen and threatens …Nxc2+.",
+  },
+  "King's Pawn Game: Leonardis Variation": {
+    idea: "2.d3 guards e4 with a pawn and keeps White's options open. It is solid but passive: the d3 pawn blocks the f1 bishop's diagonal.",
+    white: "Develop with Nf3 and Be2 and castle, or play f4 for a King's Gambit set-up with e4 already guarded.",
+    black: "Develop with …Nf6 and …Nc6, then take the centre with …d5. Against f4, take with …exf4 and follow up with …d5.",
+  },
+  "King's Pawn Game: MacLeod Attack": {
+    idea: "2.c3 prepares d4 without developing a piece. It also takes c3 from the b1 knight, so nothing guards e4.",
+    white: "Against …Nf6, play Nf3 (a Ponziani if Black answers …Nc6) or d3 to guard e4.",
+    black: "2…d5 is the most direct reply. 2…Nf6, hitting e4, is also fine, and 3.Nf3 Nc6 turns it into a Ponziani. Against 3.d4, take on e4 and hold the knight with …d5.",
+  },
 
   // ─────────────────────────────── Centre Game
   "Center Game": {
@@ -105,21 +125,98 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
     black: "Take: 2…exd4. Then develop with tempo on White's queen (…Nc6) and get your king castled before the centre opens.",
   },
   "Center Game Accepted": {
-    idea: "After 2…exd4 3.Qxd4, White's queen comes out early and Black gains a tempo with …Nc6.",
-    white: "Retreat to e3 after …Nc6, then Nc3, Bd2 and O-O-O, with f4 or Bc4 to follow. The queen on e3 backs up e4.",
-    black: "…Nc6, …Nf6, …Bb4, …O-O and …Re8 hit e4 hard. …d5 frees the position once your pieces are out.",
+    idea: "After 2…exd4 White chooses: win the pawn back at once with 3.Qxd4, offer another with 3.c3 (the Danish Gambit), or develop with 3.Nf3 or 3.Bc4 and take back on d4 later.",
+    white: "3.Qxd4 is the most direct, but …Nc6 gains a tempo on the queen. 3.c3 and 3.Bc4 give up material for fast development.",
+    black: "Against 3.Qxd4, …Nc6; against 3.c3, take with …dxc3; against 3.Nf3, …Bc5 guards d4; against 3.Bc4, …Nf6 hits e4.",
+  },
+  "Center Game: Normal Variation": {
+    idea: "3…Nc6 hits the queen at once, so White has to spend another move on it. 4.Qe3 is the main retreat; Qa4, Qd1, Qc4 and Qd3 are the alternatives.",
+    white: "4.Qe3 keeps the queen active and guards e4; then Nc3, Bd2 and O-O-O. Avoid 4.Qc3??: …Bb4 pins the queen to the king.",
+    black: "Develop with …Nf6 and …Bb4 or …Bc5, castle, and put a rook on e8 to hit e4. White has lost time with the queen.",
+  },
+  "Center Game: Paulsen Attack Variation": {
+    idea: "4.Qe3 is the main line: the queen guards e4 and stays out of reach of Black's knights. White usually follows with Nc3, Bd2 and O-O-O.",
+    white: "Develop with Nc3 and Bd2, castle long, then bring the f1 bishop to c4. After 4…Nf6, 5.e5?! lets …Ng4 hit the queen and the e5 pawn.",
+    black: "4…Nf6 is the main move. Against Nc3, pin with …Bb4, castle and play …Re8; against e5, …Ng4.",
+  },
+  "Center Game: Berger Variation": {
+    idea: "4…Nf6 develops and hits e4. White guards the pawn with Nc3, prepares to castle with Bd2, or pushes e5.",
+    white: "Nc3 is the main move, then Bd2 and O-O-O; Bd2 first is also good. 5.e5?! Ng4 gains time on the queen.",
+    black: "Against Nc3, …Bb4 pins the knight that guards e4; castle and add …Re8, and if the queen then goes to g3, …Nxe4 wins a pawn. Against Bd2, …Be7 and …d5.",
+  },
+  "Center Game: Hall Variation": {
+    idea: "4.Qc4 aims the queen at f7, but on c4 it can be hit by …d5 later.",
+    white: "Develop with Nc3 and Ne2, then castle. Keep an eye on …d5, which opens the centre with a gain of time.",
+    black: "Play …Nf6, then …Bb4 against Nc3 or …d5 against Nf3. Against Bg5, ask the bishop with …h6.",
+  },
+  "Center Game: Kieseritzky Variation": {
+    idea: "3.Nf3 develops first and takes back on d4 with the knight later. If Black answers …Nc6, it is a Scotch Game.",
+    white: "Against …Bc5, take back with Nxd4, develop with Bc4, or offer another pawn with c3.",
+    black: "3…Bc5 guards d4 and keeps the game simple; after Nxd4, …Nf6 and castle, but meet e5 with …Qe7, which pins the pawn. 3…Nf6?! 4.e5 kicks the knight with a better game for White.",
+  },
+  "Center Game: Lanc-Arnold Gambit": {
+    idea: "4.c3 offers a second pawn, Danish style, for quick development.",
+    white: "After …dxc3, take back with Nxc3 or play Bc4 at once, then castle and aim at f7.",
+    black: "Take with …dxc3, then …d6, …Nf6 and castle. If White pushes e5, …dxe5 and the queens come off.",
+  },
+  "Center Game: Lanc-Arnold Gambit, Schippler Gambit": {
+    idea: "5.Bc4 leaves the c3 pawn where it is and aims at f7 at once.",
+    white: "Castle or take back with Nxc3, and use the lead in development. Qb3 develops the queen while the bishop keeps up the pressure on f7.",
+    black: "…d6 and …Nf6, then castle. Against Qb3, …Qd7 guards f7.",
+  },
+  "Center Game: von der Lasa Gambit": {
+    idea: "3.Bc4 develops towards f7 and leaves d4 for later. After 3…Nf6 4.Nf3 it is the Urusov Gambit.",
+    white: "After …Nf6, Nf3 is best, leaving e4 to its fate; 4.e5 is met by …d5.",
+    black: "…Nf6 hits e4. Against Nf3, take it with …Nxe4; against e5, hit the bishop with …d5.",
+  },
+  "Center Game: Halasz-McDonnell Gambit": {
+    idea: "3.f4 supports e5 and leaves the d4 pawn for later, but it loosens White's kingside.",
+    white: "Nf3 next, to win the d4 pawn back.",
+    black: "Guard the pawn with …Nc6, then hit e4 with …d5. If White pushes e5, …Bc5 guards d4.",
+  },
+
+  // ─────────────────────────────── Danish Gambit
+  "Danish Gambit": {
+    idea: "3.c3 offers a second pawn for a big lead in development. If Black takes on c3 and b2, White's bishops on c4 and b2 rake the kingside.",
+    white: "After …dxc3, 4.Nxc3 is the safest; 4.Bc4 offers the b2 pawn as well.",
+    black: "Take with …dxc3. Against 4.Bc4, take on b2 as well and give one pawn back with …d5.",
+  },
+  "Danish Gambit Accepted": {
+    idea: "Black has taken one pawn. White chooses between 4.Bc4, offering b2 too, and the quieter 4.Nxc3.",
+    white: "4.Nxc3 keeps it simple, with Bc4 and Nf3 to follow. 4.Bc4 cxb2 5.Bxb2 gives two pawns for two bishops aimed at the kingside.",
+    black: "After 4.Nxc3, develop with …Nc6, …d6 and …Nf6. After 4.Bc4, take on b2 and play …d5 next move.",
+  },
+  "Danish Gambit Declined: Sörensen Defense": {
+    idea: "3…d5 declines the Danish: Black hits e4 at once instead of taking a second pawn.",
+    white: "4.exd5 Qxd5 5.cxd4 wins the pawn back, and the game is level.",
+    black: "After 4.exd5, take back with the queen, then develop with …Nc6, …Bb4+ and …Nf6. It is a solid way to avoid the gambit.",
+  },
+  "Danish Gambit Accepted: Schlechter Defense": {
+    idea: "5…d5 gives a pawn back to blunt the c4 bishop and open lines for Black's pieces.",
+    white: "6.Bxd5 Nf6 7.Bxf7+ Kxf7 8.Qxd8 Bb4+ 9.Qd2 Bxd2+ 10.Nxd2 leads to a level endgame; 9.Qd2 is forced, as anything else loses a piece. 6.exd5?! keeps more pieces on but gives Black the easier game.",
+    black: "After 6.Bxd5, …Nf6 hits the bishop; never …c6?? when Bxf7+ and Qxd8 win your queen. Against 7.Nc3, take the bishop with …Nxd5; against 7.Bxf6, …Qxf6 hits the a1 rook.",
   },
 
   // ─────────────────────────────── Bishop's Opening
   "Bishop's Opening": {
     idea: "2.Bc4 aims at f7 before committing the knights. It often transposes to an Italian or a Vienna.",
     white: "Play d3, Nf3, c3 and O-O for a slow Italian-style game, or Nc3 and f4 for something sharper. Keep e4 guarded.",
-    black: "2…Nf6 hits e4 and is the most testing reply. Develop with …Nc6, …Bc5 or …c6 and …d5 to take the centre.",
+    black: "2…Nf6 hits e4 at once, and 2…Nc6 heads for the Italian after Nf3: both are sound. Against an early Qh5 or Qf3, guard f7 first. When White plays slowly with c3 and d3, …d5 takes the centre.",
   },
   "Bishop's Opening: Berlin Defense": {
     idea: "2…Nf6 counterattacks e4 at once, asking White how to defend it.",
     white: "3.d3 is solid and leads to a quiet Italian-type game. 3.d4 exd4 4.Nf3 is the Urusov Gambit; 3.Nc3 heads into the Vienna.",
     black: "Against 3.d3, …c6 and …d5 build a strong centre. Against 3.d4, take on d4 and develop; …Nc6 and …Bc5 lead back to an Italian.",
+  },
+  "Bishop's Opening: Urusov Gambit": {
+    idea: "White gives up e4 for fast development: after …Nxe4, Qxd4 wins one pawn back and hits the knight.",
+    white: "After …Nxe4, Qxd4, then Nc3, Bg5 and O-O-O, with pressure down the e-file.",
+    black: "Take with …Nxe4 and drop the knight back to f6 after Qxd4. Against Nc3, play …Be7, castle, then …c6 and …d5. Or …Nc6 to hit the queen if White plays Bg5, then …d5.",
+  },
+  "Bishop's Opening: Urusov Gambit, Keidansky Gambit": {
+    idea: "5.Qxd4 wins back a pawn and hits the e4 knight.",
+    white: "Develop fast with Nc3, Bg5 and O-O-O, aiming at f7 and down the e-file.",
+    black: "5…Nf6 is the safe retreat. 5…Nd6? 6.O-O leaves you no good way to finish developing: …Be7 drops g7 to Qxg7, and most other moves let Re1+ in.",
   },
   "Bishop's Opening: Boi Variation": {
     idea: "2…Bc5 mirrors White's bishop, so both sides aim at f7 and f2.",
@@ -130,6 +227,11 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
     idea: "2…c6 prepares …d5, hitting the c4 bishop and taking the centre.",
     white: "3.d4 is the sharp answer: after …d5 exd5 cxd5 Bb5+, Black can be left with an isolated d-pawn. Nf3 and d4 is also good.",
     black: "Play …d5 as soon as possible: …Nf6 first lets White win e5 or take over the centre. Once …d5 is in, you have a free game and the c4 bishop is blunted.",
+  },
+  "Bishop's Opening: Vienna Hybrid": {
+    idea: "White has a bishop on c4, a knight on c3 and a pawn on d3. With e4 firmly guarded, the fork trick is off and both sides develop quietly.",
+    white: "Develop with Nf3, f4 or Bg5. Don't play Nge2 while Black's bishop is on c5: …Ng4 hits f2 twice.",
+    black: "Play …Bc5, then …d6 and castle. Against Bg5, ask with …h6, and if Nd5 piles onto the pinned knight, break the pin with …g5 before castling. Against f4, …d6 holds e5, and your bishop stops White castling short. Against Nge2, …Ng4! attacks f2.",
   },
 
   // ─────────────────────────────── Vienna
@@ -153,6 +255,46 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
     white: "f4 gives a sharp King's Gambit-style game; Bc4 aims at f7; Nf3 transposes to the Three Knights.",
     black: "Develop with …Nf6 or …Bc5. Against f4, taking with …exf4 leads to sharp gambits, so know a line before you go in.",
   },
+  "Vienna Game: Stanley Variation": {
+    idea: "3.Bc4 aims at f7 and leaves e4 guarded only by the c3 knight, which invites …Nxe4 tactics.",
+    white: "Play d3 to guard e4, or Nf3 for a Four Knights. If Black takes on e4, the Frankenstein-Dracula Variation, Qh5 leads to sharp play.",
+    black: "3…Nc6 is solid and keeps the fork trick ready: if Nf3, …Nxe4 and …d5. 3…Bc5 is also good, and 3…Nxe4 leads to wild play.",
+  },
+  "Vienna Game: Stanley Variation, Three Knights Variation": {
+    idea: "With 3…Nc6, Black develops and waits. If White plays Nf3, it is the Four Knights' Italian Variation, where the fork trick works.",
+    white: "4.d3 guards e4 and keeps the game quiet; then Nf3, f4 or Bg5. 4.Nf3 allows …Nxe4 and …d5.",
+    black: "Against 4.d3, play …Bc5, or …Na5 to swap off the c4 bishop. Against 4.Nf3, take on e4: …d5 next wins the piece back.",
+  },
+  "Vienna Game: Mieses Variation": {
+    idea: "3.g3 prepares Bg2: a slow fianchetto, with d3 and f4 to follow.",
+    white: "Play Bg2, then d3 or Nge2, and castle.",
+    black: "Develop with …Bc5, then castle or play …Nc6. …d5 at once is also playable.",
+  },
+  "Vienna Game: Vienna Gambit": {
+    idea: "3.f4 is a King's Gambit with the b1 knight already guarding e4. White wants to open the f-file and push e5.",
+    white: "Against …exf4, e5 drives the knight back. Against …d5, take on e5, then play Qf3 to hit the e4 knight, or Nf3.",
+    black: "3…d5 is the answer: it hits e4, and after fxe5 Nxe4 your knight is strong. Taking with …exf4 lets e5 kick your knight back.",
+  },
+  "Vienna Game: Vienna Gambit, Main Line": {
+    idea: "After 3…d5, Black hits back in the centre. White usually takes on e5, and Black's knight lands on e4.",
+    white: "Take on e5, then develop with Nf3 or hit the e4 knight with Qf3.",
+    black: "After fxe5, take on e4 with the knight. Meet Qf3 with …Nc6 or …f5, and Nf3 with …Be7 or …Bc5. If White swaps on e4, …dxe4 leaves you slightly better.",
+  },
+  "Vienna Game: Vienna Gambit, Paulsen Attack": {
+    idea: "5.Qf3 hits the e4 knight and lines up on f7. White hopes the knight runs out of good squares.",
+    white: "Against …Nc6, Bb5 pins the knight; against …f5, d3 kicks the e4 knight.",
+    black: "Develop with 5…Nc6, hitting e5, or prop up the knight with 5…f5. After 5…Nc6 6.Bb5, swap on c3 and check on h4 and e4 to trade queens. If 6.Nxe4, …Nd4! hits the queen before you take back.",
+  },
+  "Vienna Game: Vienna Gambit, Breyer Variation": {
+    idea: "5.Nf3 Be7 is the quiet main line: Black develops and castles before deciding how to attack White's e5 pawn.",
+    white: "Build a centre with d4 and Bd3, then castle. Qe2, hitting the e4 knight, is an alternative.",
+    black: "Castle, then hit back with …f5, or with …Nxc3 and …c5 against d4.",
+  },
+  "Vienna Game: Vienna Gambit, Modern Variation": {
+    idea: "5.d3 kicks the e4 knight with a pawn at once. It costs White time, and the knight can swap itself off on c3.",
+    white: "After …Nxc3 bxc3, meet …d4 with c4, then develop and castle.",
+    black: "Swap on c3 first, then …d4 cramps White and hits the c3 pawn. You are slightly better.",
+  },
 
   // ─────────────────────────────── King's Gambit
   "King's Gambit": {
@@ -162,8 +304,53 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
   },
   "King's Gambit Accepted": {
     idea: "2…exf4 takes the pawn. White gets the centre and the f-file; Black must decide whether to hold f4 or give it back.",
-    white: "Nf3 (or Bc4), then d4 and Bxf4 to win the pawn back with a big centre. Aim everything at f7.",
-    black: "Either hold f4 with …g5 (sharp and double-edged) or give it back with …d5 or …Nf6 and develop. 3…d5 is a solid, simpler choice.",
+    white: "Nf3 (or Bc4), then d4, and win the pawn back with Bxf4 once nothing guards it. Aim everything at f7.",
+    black: "Develop with …Nf6, which hits e4 against both 3.Nf3 and 3.Bc4. Against 3.Nf3, meet e5 with …Nh5 and …d5; against 3.Bc4, meet e5 with …d5 first, since …Nh5?? drops the knight to Qxh5. Or, against 3.Nf3, hold f4 with …g5, which is sharper.",
+  },
+  "King's Gambit Accepted: King's Knight's Gambit": {
+    idea: "3.Nf3 is the main line: the knight covers h4, so …Qh4+ is off, and White gets ready for d4 and Bxf4.",
+    white: "Against …Nf6, Nc3 guards e4, or e5 kicks the knight to h5.",
+    black: "3…Nf6, the Schallopp Defence, develops and hits e4. 3…g5 holds the pawn but leads to much sharper play.",
+  },
+  "King's Gambit Accepted: Schallopp Defense": {
+    idea: "3…Nf6 hits e4 at once instead of holding on to f4. White has to guard e4 or push it to e5.",
+    white: "Nc3 guards e4; e5 kicks the knight to h5, where it still guards f4. Then d4, but don't take on f4 with the bishop while the h5 knight guards it: …Nxf4 wins a piece.",
+    black: "After e5, …Nh5, then …d5 against d4 or Bc4, and …g5 against Be2. After Nc3, …d5 at once. Against 4.Bc4, take on e4; after O-O, …d5 hits the bishop. Don't retreat to d5 or g4 after e5: on h5 the knight guards f4.",
+  },
+  "King's Gambit Accepted: Bishop's Gambit": {
+    idea: "3.Bc4 develops towards f7 before the knight, so …Qh4+ is possible, and White's king would have to go to f1.",
+    white: "After …Nf6, Nc3 guards e4. After …Qh4+, Kf1 is the right reply.",
+    black: "3…Nf6 hits e4 and keeps the game simple; 3…Nc6 and 3…Qh4+ are sharper alternatives.",
+  },
+  "King's Gambit Accepted: Bishop's Gambit, Cozio Defense": {
+    idea: "3…Nf6 attacks e4. White guards it with Nc3, or pushes e5 and lets the knight move.",
+    white: "4.Nc3 is the main move. 4.e5? lets …d5 hit the bishop, and 4.Nf3 transposes to 3.Nf3 Nf6 4.Bc4.",
+    black: "Against Nc3, …c6 and …d5. Against e5, hit back with …d5 at once; against d3, …d5 or …Bb4+.",
+  },
+  "King's Gambit Accepted: Bishop's Gambit, Bogoljubow Variation": {
+    idea: "4.Nc3 guards e4 and keeps the bishop's pressure on f7. Black prepares …d5.",
+    white: "After …c6, d4 builds a centre and gets ready for Bxf4; Bb3 is also good.",
+    black: "4…c6, the Bogoljubow Defence, prepares …d5, which hits the bishop and e4. 4…Nc6 and 4…d5 are also fine.",
+  },
+  "King's Gambit Accepted: Bishop's Gambit, Bogoljubow Defense": {
+    idea: "4…c6 prepares …d5. Once it comes, the c4 bishop has to move and Black's pieces are free.",
+    white: "5.d4 d5 6.exd5 cxd5 7.Bb5+ Nc6 8.Bxf4 wins the pawn back.",
+    black: "Meet the main 5th moves, d4, e5, Nf3 and Bb3, with …d5. After exd5, take back with the c-pawn.",
+  },
+  "King's Gambit Accepted: Breyer Gambit": {
+    idea: "3.Qf3 attacks the f4 pawn at once, but the queen comes out early.",
+    white: "After …Nc6, Qxf4 wins the pawn back; c3, the most common move, lets …Qh4+ in.",
+    black: "3…Nc6 develops and eyes d4, where the knight would hit the queen. If c3 takes d4 away, check on h4.",
+  },
+  "King's Gambit Accepted: Mason-Keres Gambit": {
+    idea: "3.Nc3 guards e4 but leaves h4 open, so …Qh4+ is possible.",
+    white: "After …Qh4+, Ke2 is the only good move: g3? fxg3 costs material. Then, against …d5, Nxd5 is the main reply.",
+    black: "Check at once with 3…Qh4+. After Ke2, …d5 hits e4; against Nxd5, …Bg4+ and …Nc6, and against Nf3, step back with …Qe7.",
+  },
+  "King's Gambit Accepted: Villemson Gambit": {
+    idea: "3.d4 takes the centre but leaves h4 uncovered: …Qh4+ forces White's king to move.",
+    white: "After …Qh4+, Ke2 is the only good move: g3? fxg3 costs material, and Kd2 lets the queen in on f2.",
+    black: "Check at once with 3…Qh4+. After Ke2, …d5 hits e4, and …Bg4 pins a knight on f3 to the king.",
   },
   "King's Gambit Declined": {
     idea: "Black refuses the f4 pawn and develops instead, avoiding the sharpest lines.",
@@ -197,15 +384,30 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
     white: "Develop fast with Nc3, Be3 and Bc4 or Bd3. Against 4…Nf6, Nxc6 bxc6 e5 (the Mieses) is the main line.",
     black: "Hit the d4 knight with …Bc5 or e4 with …Nf6. Black's freeing move is …d5 once the pieces are out.",
   },
+  "Scotch Game: Schmidt Variation": {
+    idea: "4…Nf6 develops and hits e4, which nothing guards. White usually swaps knights, guards the pawn with Nc3 or pins the knight with Bg5.",
+    white: "5.Nxc6 bxc6 6.e5, the Mieses, gains space and kicks the knight; 6.Bd3 is quieter. 5.Nc3 guards e4 and leads into the Scotch Four Knights.",
+    black: "Against 5.Nxc6, take back with the b-pawn. Against 5.Nc3, pin with …Bb4. Against 5.Bg5, ask the bishop with …h6: after Bh4, …g5 and …Nxe4 win a pawn.",
+  },
+  "Scotch Game: Mieses Variation": {
+    idea: "6.e5 kicks the f6 knight before Black can play …d5. White gains space; Black gets quick piece play against the e5 pawn.",
+    white: "After 6…Qe7, defend e5 with 7.Qe2, then kick the knight from d5 with c4. Later b3 and Bb2 add a defender to e5, and g3 gets the f1 bishop out.",
+    black: "6…Qe7 pins the e5 pawn to White's king. After 7.Qe2 Nd5 8.c4, …Ba6 pins c4 to the queen; then …g6 and …Bg7 hit e5. If White guards e5 with Bf4 instead, …Nd5 and …Qb4+ win the b2 pawn.",
+  },
   "Scotch Game: Göring Gambit": {
     idea: "4.c3 offers a pawn (or two) for rapid development, like a Danish Gambit with Nf3 already out.",
     white: "After …dxc3 Nxc3, develop with Bc4, O-O and Qb3 or Re1, and aim at f7. You have no material back, so keep attacking.",
     black: "4…d5 is the safe way to decline: after exd5 Qxd5 cxd4, develop with …Bg4 or …Bb4+. Accepting is playable if you develop quickly.",
   },
+  "Scotch Game: Scotch Gambit, Göring Gambit Declined": {
+    idea: "4…d5 gives the pawn back to free Black's game: the queen takes back on d5 and the c8 bishop comes out.",
+    white: "5.exd5 Qxd5 6.cxd4 restores the material; then Be2 and Nc3. 5.e5 is a mistake: Black takes a second pawn with …dxc3.",
+    black: "After 5.exd5 Qxd5 6.cxd4, pin with …Bg4 and …Bb4+, take on f3 and play …Qc4, which stops White castling. Not …Qxd4??, which loses the queen to Bxc6+. Against 5.e5, take with …dxc3 and push …d4.",
+  },
   "Scotch Game: Scotch Gambit": {
     idea: "4.Bc4 leaves d4 for later and develops toward f7, often transposing to the Two Knights.",
     white: "Against …Nf6, e5 or O-O leads to sharp Two Knights lines. Against …Bc5, c3 or Ng5 against f7.",
-    black: "…Nf6 is principled: meet e5 with …d5 and …Ne4. …Bc5 is also fine but watch f7. Give the pawn back if it helps you develop.",
+    black: "4…Bc5 guards d4 and leads into the Italian: against c3, develop with …Nf6; against Ng5, guard f7 with …Nh6. 4…Nf6 is also good: meet e5 with …d5 and …Ne4.",
   },
   "Scotch Game: Haxo Gambit": {
     idea: "Black has taken on d4 and kept the bishop on c5. White can gambit with c3, castle, or hit f7 with Ng5.",
@@ -215,12 +417,22 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
   "Scotch Game: Scotch Gambit, Sarratt Variation": {
     idea: "5.Ng5 hits f7 with knight and bishop while Black's bishop is on c5.",
     white: "Nxf7 Nxf7 Bxf7+ Kxf7 Qh5+ and Qxc5 wins back the material, but Black's king is safe enough and the d4 pawn stays.",
-    black: "Guard f7 with …Nh6. After the swaps on f7 and Qh5+, block with …g6, then …d6 kicks the queen: material and chances are level.",
+    black: "Guard f7 with …Nh6. After the swaps on f7 and Qh5+, block with …g6, then …d6 kicks the queen: material and chances are level. If the queen comes to h5 or f3 instead, guard f7 again with …Qe7.",
+  },
+  "Scotch Game: Vitzthum Attack": {
+    idea: "6.Qh5 brings a third attacker to f7, alongside the g5 knight and the c4 bishop.",
+    white: "After …Qe7, castle and keep developing: taking on f7 only swaps pieces off. Either way, White is already worse.",
+    black: "Guard f7 again with …Qe7 or …Qf6; …Qe7 also hits e4. Then …Ne5 chases the bishop. 6…Ne5?? loses to 7.Ne6, which hits the queen and the c5 bishop.",
   },
   "Ponziani Opening": {
     idea: "3.c3 prepares d4 to build a full pawn centre, but it takes the c3 square from the b1 knight.",
     white: "Play d4 next. Against …Nf6, d4 keeps the initiative; against …d5, Qa4 pins the c6 knight and puts pressure on e4.",
     black: "Strike at once: …Nf6 hits e4, which the b1 knight can no longer guard from c3, and …d5 opens the centre before White is ready.",
+  },
+  "Ponziani Opening: Jaenisch Counterattack": {
+    idea: "3…Nf6 hits e4 at once, and no White piece guards it. White chooses between d4, giving up e4 for now, and the quieter d3.",
+    white: "4.d4 is the main line: after 4…exd4, e5 kicks the knight; after 4…Nxe4, d5 is sharp. 4.d3 is solid but slow.",
+    black: "4…exd4 5.e5 Nd5 keeps it calm: check on b4, swap bishops, castle and hit e5 with …d6. If White takes back on d4 with the c-pawn, …Nxe4 wins a pawn. Against 4.d3, …d5 takes the centre.",
   },
   "Ponziani Opening: Neumann Gambit": {
     idea: "In the Two Knights, 4.c3 prepares d4 but leaves e4 unprotected, offering the pawn.",
@@ -501,7 +713,7 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
 
   // ─────────────────────────────── Four Knights
   "Four Knights Game": {
-    idea: "All four knights are out. White picks the plan at move 4: Bb5 (Spanish), d4 (Scotch) or Bc4 (Italian); g3, a3 and Nxe5 are sidelines.",
+    idea: "All four knights are out. White picks the plan at move 4: Bb5 (Spanish), d4 (Scotch) or Bc4 (Italian); d3, a3, Be2, h3, g3 and Nxe5 are sidelines.",
     white: "Knights first, then bishops. Keep e4 guarded, castle early, and put pressure on e5 through the c6 knight.",
     black: "Each 4th move has a clear answer: …Nd4 against Bb5, …exd4 against d4, the …Nxe4 fork trick against Bc4, and …d5 against slow moves.",
   },
@@ -558,12 +770,12 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
   "Four Knights Game: Spanish Variation, Rubinstein Variation": {
     idea: "4…Nd4 jumps forward, hitting the b5 bishop and the f3 knight and offering the e5 pawn for activity. The most testing reply to 4.Bb5.",
     white: "5.Nxd4 is safe and leads to a level ending; 5.Ba4, 5.Bc4 and 5.O-O are alternatives. Avoid 5.Nxe5?! Qe7!, which gives Black the better game.",
-    black: "Against 5.Nxe5?! play …Qe7, hitting the knight and e4. Against 5.Ba4, …Bc5 and castle; against 5.O-O, …Nxb5 for the bishop pair.",
+    black: "Against 5.Nxe5?! play …Qe7, hitting the knight and e4. Against 5.Ba4, …Bc5 and castle: if White castles too and then takes on e5, …d6 and …Bg4 punish it. Against 5.Bc4, …Bc5, and …Qe7 if White grabs e5; against 5.O-O, …Nxb5 for the bishop pair.",
   },
   "Four Knights Game: Spanish Variation, Rubinstein Variation Accepted": {
     idea: "5.Nxd4 exd4 6.e5 dxc3 7.exf6 Qxf6 8.dxc3 Qe5+ 9.Qe2 Qxe2+ 10.Kxe2: a burst of captures leads to a level, queenless position.",
     white: "Trade queens and recapture with the king. Then Be3 or Bf4, Rhe1 and Rad1 on the open files. Safe and low-theory, not a winning try.",
-    black: "Trade queens and play …c6, …d5, …Bd6 and castle. Don't play 7…cxd2+?: Bxd2 gives White a big lead in development.",
+    black: "After 6.e5, trade queens if White offers, then play …c6 and …d5; against 9.Be2, castle behind …Bc5. Against 6.Ne2, …c6 kicks the bishop: if it goes to c4 or a4, take e4. Don't play 7…cxd2+?: Bxd2 gives White a big lead in development.",
   },
   "Four Knights Game: Spanish Variation, Rubinstein Variation, Henneberger Variation": {
     idea: "5.O-O ignores the knight and castles, giving up the b5 bishop for quick development.",
@@ -584,7 +796,7 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
   "Four Knights Game: Scotch Variation Accepted": {
     idea: "4…exd4 gives up the centre. White chooses between 5.Nxd4 (the main line) and 5.Nd5 (the Belgrade Gambit).",
     white: "5.Nxd4, then Nxc6 against …Bb4 or …Bc5. If Black swaps on d4, Qxd4 is strong; against a slow move, e5 kicks the f6 knight.",
-    black: "5…Bb4 is the main line: …bxc6 and …d5 give you a solid c6–d5 centre. 5…Nxd4? 6.Qxd4 leaves White clearly better: you must play …d6, or e5 is crushing.",
+    black: "5…Bb4 is the main line: …bxc6 and …d5 give you a solid c6–d5 centre; after 7.Bd3 d5 8.e5, …Ng4 hits the pawn. Meet 7.e5 and 7.Qd4 with …Qe7, and 7.Bg5 with …h6. 5…Nxd4? 6.Qxd4 leaves White clearly better: you must play …d6, or e5 is crushing.",
   },
   "Four Knights Game: Scotch Variation Accepted, Main Line": {
     idea: "After 7…d5 8.exd5, Black castles before recapturing. Both sides castle and Black takes back with …cxd5.",
@@ -610,7 +822,7 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
   "Four Knights Game: Italian Variation": {
     idea: "4.Bc4 aims at f7 but leaves e4 guarded only by the c3 knight, allowing the fork trick 4…Nxe4 5.Nxe4 d5.",
     white: "Against the fork trick play 6.Bd3, never 6.Bxd5?. Against …Bc5, …Bb4 or …Be7, the quiet setup: d3, O-O, h3 and a3 or a4.",
-    black: "4…Nxe4! 5.Nxe4 d5 forks bishop and knight and wins the piece back with full equality. Against 6.Bxd5? take with the queen. With …Bc5 already played (via 3.Bc4 Bc5 4.Nc3 Nf6), play …d6 and …a6; White's fork trick, Nxe5 and d4, fails to …Nxc4.",
+    black: "4…Nxe4! 5.Nxe4 d5 forks bishop and knight and wins the piece back with full equality. Against 6.Bxd5? take with the queen; if White leaves the e4 knight with 6.Bb3? or 6.Bb5?, take it. Against 5.d3, swap on c3 and play …d5. With …Bc5 already played (via 3.Bc4 Bc5 4.Nc3 Nf6), play …d6 and …a6; White's fork trick, Nxe5 and d4, fails to …Nxc4.",
   },
   "Four Knights Game: Italian Variation, Noa Gambit": {
     idea: "After 4…Nxe4, 5.Bxf7+ Kxf7 6.Nxe4 wins the knight back: material is level, but Black's king has lost castling.",
@@ -624,8 +836,8 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
   },
   "Four Knights Game: Gunsberg Variation": {
     idea: "4.a3 is a slow waiting move that takes b4 away from Black's bishop.",
-    white: "Follow with d4, Bc4 or g3. Against …Bc5, the fork trick works: Nxe5, and d4 forks bishop and knight.",
-    black: "As against every slow move, hit the centre with …d5. Avoid …Bc5 unless you have prepared …d6, because of the fork trick.",
+    white: "Against …d5, take with exd5 and play Bb5 after …Nxd5; Nxd5?! only brings Black's queen to the centre. Against …Bc5, the fork trick works: Nxe5, and d4 forks bishop and knight.",
+    black: "As against every slow move, hit the centre with …d5, and against 5.Bb5 push on with …d4. Avoid …Bc5 unless you have prepared …d6, because of the fork trick.",
   },
   "Four Knights Game: Halloween Gambit": {
     idea: "4.Nxe5 gives a whole knight for a pawn to chase Black's knights with a pawn storm. It is unsound.",
