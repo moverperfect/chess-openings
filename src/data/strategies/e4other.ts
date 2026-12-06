@@ -179,15 +179,30 @@ export const STRATEGIES_E4OTHER: Record<string, Strategy> = {
     white: "Be2 and castle, with Na3–c2 to add a guard to d4. Don't hurry: the e5 pawn gives you space, and Black has to find a plan first.",
     black: "…Nge7 heading for f5 or g6, then more pressure on d4. …f6 later hits e5.",
   },
+  "French Defense: Advance Variation, Extended Bishop Swap": {
+    idea: "3…Bd7 aims for …a6 and …Bb5, swapping off Black's bad light-squared bishop before …c5.",
+    white: "Develop with Nf3. 4…Bb5? loses the bishop to 5.Bxb5+, as nothing guards b5. If Black spends moves on …a6 and …Bb5, let the bishops swap and use the time.",
+    black: "…a6 first, then …Bb5. Or play …c5 and …Nc6, which leads back to the main Advance lines.",
+  },
+  "French Defense: Advance Variation, Lputian Variation": {
+    idea: "6…Nh6 brings the knight towards f5 by way of h6, leaving e7 free for the bishop. From f5 it hits d4.",
+    white: "7.b4 gains space, and after …cxd4 cxd4 Nf5, Bb2 guards d4. Then h4, with g4 to chase the knight. Don't take on h6 while your bishop guards b2: …Qxb2 wins a pawn.",
+    black: "…cxd4 and …Nf5, then …Bd7 and castle.",
+  },
   "French Defense: Advance Variation, Main Line": {
     idea: "6.a3 prepares b4, which gains space and asks Black to decide about the c5 pawn. It also takes b4 away from Black's knight and bishop.",
-    white: "b4 if Black allows it, then Bb2 and Bd3 or Be2. If Black closes the queenside with …c4, the knight goes to d2 and you play on the kingside.",
+    white: "b4 if Black allows it, then Bb2 and Bd3 or Be2. Against …cxd4, take back with the pawn and bring the knight to c3 and a4 to hit the queen. If Black closes the queenside with …c4, the knight goes to d2 and you play on the kingside.",
     black: "…Nh6 heading for f5, …a5 to stop b4, …c4 to lock the queenside, or the quiet …Bd7.",
   },
   "French Defense: Advance Variation, Paulsen Attack": {
     idea: "5.Nf3 adds a third guard to d4, after the c3 pawn and the queen. Black piles up on it with …Qb6 or …Bd7 and a knight on f5.",
     white: "Against …Qb6, a3 prepares b4 and keeps the knight off b4. Against …Bd7, Be2 and Na3–c2 hold d4. Keep d4 guarded before you start anything on the kingside.",
     black: "…Qb6 or …Bd7, then …Nge7–f5 or …Nh6–f5 against d4, and …f6 later against e5.",
+  },
+  "French Defense: Advance Variation, Wade Variation": {
+    idea: "5…Bd7 gets ready for …Bb5, swapping off Black's bad light-squared bishop while the queen is already on b6.",
+    white: "6.a3, and after 6…Bb5, 7.Bxb5+ Qxb5 8.b4 gains space. If Black then takes on d4, recapture with the c-pawn, and Nc3 hits the queen. 6…Nc6 leads back to the main line.",
+    black: "6…Bb5 swaps off the bad bishop. After 8.b4, …cxd4 cxd4 opens the c-file.",
   },
   "French Defense: Exchange Variation": {
     idea: "3.exd5 exd5 gives a symmetrical structure with an open e-file. The c8 bishop is freed, so Black's usual French problem disappears.",
@@ -196,7 +211,7 @@ export const STRATEGIES_E4OTHER: Record<string, Strategy> = {
   },
   "French Defense: Franco-Sicilian Defense": {
     idea: "After 1.e4 c5 2.d4, 2…e6 declines to take on d4 at once and keeps French-style …d5 ideas, avoiding a Smith-Morra Gambit.",
-    white: "3.Nf3 cxd4 4.Nxd4 gives an Open Sicilian. 3.d5 grabs space and gives a Benoni structure after …exd5 exd5.",
+    white: "3.Nf3 cxd4 4.Nxd4 gives an Open Sicilian. 3.d5 grabs space and gives a Benoni structure after …exd5 exd5. 3.c3 leads to the Alapin Sicilian, 1.e4 c5 2.c3 e6 3.d4.",
     black: "Answer Nf3 with …cxd4 for a normal Open Sicilian, or play …d5 for French-type positions. Against 3.d5, …exd5 exd5 and …d6 with …Nf6 and …g6.",
   },
   "French Defense: King's Indian Attack": {
@@ -214,6 +229,16 @@ export const STRATEGIES_E4OTHER: Record<string, Strategy> = {
     white: "Nf3, then e5 and d4 for an Advance French with f4 already played, or d3 and a King's Indian Attack set-up. f4–f5 is the long-term attacking idea.",
     black: "2…d5, and if 3.e5, then …c5, …Nc6 and …Qb6 to aim at d4 and g1. The weakened dark squares give Black good piece play.",
   },
+  "French Defense: Mediterranean Defense": {
+    idea: "2…Nf6 hits e4 with the knight instead of a pawn. White can push 3.e5, and the knight has to move again.",
+    white: "3.e5 Nd5 4.c4 chases the knight a second time and builds a big centre. After 4…Nb6, develop with Nf3, Nc3 and Bd3.",
+    black: "…Nd5, and after c4, …Ne7 or …Nb6. Then …d6 or …d5 hits back at the centre.",
+  },
+  "French Defense: Normal Variation": {
+    idea: "2.d4 builds a full pawn centre. Black's main answer is 2…d5, hitting e4, and White then decides how to meet the attack on e4.",
+    white: "After 2…d5, 3.e5 locks the centre and gains space on the kingside; 3.Nc3 and 3.Nd2 defend e4 instead. Against slower second moves, develop with Nf3 and Bd3 and keep the centre.",
+    black: "2…d5 is the main move. 2…c5 3.c3 leads to an Alapin Sicilian, and 2…b6 or 2…d6 give White more space and a clearly better game.",
+  },
   "French Defense: Paulsen Variation": {
     idea: "3.Nc3 defends e4 with the knight. Black chooses the Winawer (…Bb4), the Classical (…Nf6) or the Rubinstein (…dxe4).",
     white: "Against …Bb4, e5 and a3 to win the bishop pair; Qg4 attacks g7. Against …Nf6, Bg5 or e5. Against …dxe4, Nxe4 and quick development.",
@@ -228,6 +253,11 @@ export const STRATEGIES_E4OTHER: Record<string, Strategy> = {
     idea: "3.Bd3 defends e4 with the bishop. It is playable but slightly clumsy: the bishop can be hit and it blocks White's queen's view of d4.",
     white: "Ne2 and c3 to support d4, and castle quickly. The bishop on d3 points at h7 if Black castles short.",
     black: "3…c5 hits d4 at once, or …dxe4 Bxe4 …Nf6 gains time on the bishop. Both give Black easy play.",
+  },
+  "French Defense: St. George Defense": {
+    idea: "2…a6 gets ready for …b5 and …Bb7, a fianchetto on the queenside, before Black commits in the centre.",
+    white: "Develop with Nf3, Bd3 and castling, and keep the centre. If Black plays …d5, e5 gives an Advance structure.",
+    black: "…d5 is the best reply and leads to French structures. …b5 and …Bb7, with …c5 to hit the centre from the side, is riskier and leaves White clearly better.",
   },
   "French Defense: Steiner Variation": {
     idea: "2.c4 hinders …d5, but leaves d4 and d3 weak and invites Black to open the centre.",
@@ -332,6 +362,13 @@ export const STRATEGIES_E4OTHER: Record<string, Strategy> = {
     idea: "3…Qd8 retreats the queen all the way home: very safe, but White gets a clear lead in development and space.",
     white: "d4, Nf3, Bc4 or Bd3, and castle. Use the space and development lead before Black finishes setting up.",
     black: "…Nf6, …c6, …Bf5 or …Bg4, …e6 and …Nbd7: a Caro-Kann-like position. Be patient; the position is solid but passive.",
+  },
+
+  // ─── Alekhine ────────────────────────────────────────────────────────────
+  "Alekhine Defense": {
+    idea: "1…Nf6 tempts White's pawns forward to chase the knight, then attacks the centre they have built.",
+    white: "Push 2.e5 and take space; 3.d4 builds the centre behind it, and c4 can chase the knight again.",
+    black: "After 2.e5 Nd5 3.d4, …d6 hits the head of the chain. Then develop quickly and keep pressing on e5 and d4.",
   },
 
   // ─── Pirc, Modern, Rat and Nimzowitsch ───────────────────────────────────
