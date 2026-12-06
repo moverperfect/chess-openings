@@ -452,17 +452,72 @@ export const STRATEGIES_D4FLANK: Record<string, Strategy> = {
   "English Opening: King's English Variation, Reversed Sicilian": {
     idea: "2.Nc3 controls d5. After …Nf6, Nf3 and …Nc6 it's the English Four Knights, a reversed Four Knights Game.",
     white: "g3, Bg2 and Nf3, then d3 or d4. Aim for queenside play with b4 or a d4 break to open the centre.",
-    black: "…Nf6, …Nc6 and …Bb4 to pin and fight for d5 and e4, or …d5 for an open reversed Dragon.",
+    black: "…Nf6, …Nc6 and …Bb4 to put pressure on the c3 knight and fight for d5 and e4, or …d5 for an open reversed Dragon.",
+  },
+  "English Opening: King's English Variation, Two Knights Variation": {
+    idea: "2…Nf6 develops and covers d5 and e4. White now picks a set-up: Nf3 for the Four Knights, g3 for a fianchetto, or a pawn move such as e3, d3 or e4.",
+    white: "3.Nf3 and 3.g3 are the main moves; 3.e3 and 3.d3 keep things quiet.",
+    black: "…Nc6 against 3.Nf3 and 3.e3, and …Bb4 against 3.g3, 3.d3 and 3.e4. Against 3.Nf3, guard e5 with …Nc6 before …d5: otherwise cxd5 and Nxe5 win a pawn.",
+  },
+  "English Opening: Carls-Bremen System": {
+    idea: "3.g3 fianchettoes before the king's knight comes out, so the g2 bishop's diagonal stays open. The knight can go to f3, or to e2 after e3 or e4.",
+    white: "Bg2, then Nf3, or e4 and Nge2. The bishop on g2 aims down the long diagonal, but a knight on f3 or a pawn on e4 blocks it.",
+    black: "3…Bb4, the Smyslov System, and castle; or 3…d5 for the Reversed Dragon.",
+  },
+  "English Opening: King's English Variation, Two Knights Variation, Smyslov System": {
+    idea: "3…Bb4 develops the bishop before White's knight reaches f3, eyeing the c3 knight. Black castles, then strikes with …c6 and …d5, or takes on c3 to double White's pawns.",
+    white: "Bg2, then Nf3 for a Four Knights, or e4 and Nge2. Against a3, Black takes on c3; unless a knight on e2 can take back, White's c-pawns are doubled.",
+    black: "Castle first. Against Qb3, guard the bishop with …Nc6; if Nd5 then hits it a second time, take the knight. Against e3 and Nge2, …c6 and …d5; against e4, …Bxc3, then …c6 and …d5; against a3, …Bxc3. Against Nd5, take with …Nxd5: castling while the bishop is unguarded allows Nxb4.",
+  },
+  "English Opening: King's English Variation, Four Knights Variation": {
+    idea: "All four knights are out: the Four Knights Game with the colours reversed, and White a move up. White chooses between g3, e3, d4, e4, d3 and a3.",
+    white: "4.g3 with Bg2 is the main line; 4.e3, 4.e4 and 4.d4, opening the centre, are the other big choices.",
+    black: "…Bb4 against 4.g3, 4.e3 and 4.d3, eyeing the c3 knight. Against 4.d4, …exd4 and then …Bb4.",
+  },
+  "English Opening: King's English Variation, Four Knights Variation, Fianchetto Line": {
+    idea: "4.g3 puts the bishop on g2, behind the f3 knight: it comes to life on the long diagonal once that knight moves. Black chooses between 4…Bb4, aiming for …e4, and 4…d5, a Reversed Dragon.",
+    white: "Bg2 and castle. After …Bb4, …O-O and …e4, Ng5 hits the e4 pawn; once Black has taken on c3, Qc2, d3 or f3 attack it again.",
+    black: "4…Bb4, castle and …e4. When the knight jumps to g5, take on c3 at once and hold e4 with …Re8, then …Qe7 against Qc2. …d6 or …h6 before e4 is safe drops the pawn to Nxe4.",
+  },
+  "English Opening: King's English Variation, Four Knights Variation, Fianchetto Line, with Nb6": {
+    idea: "A Sicilian Dragon with the colours reversed: Black's knight has dropped back to b6, out of the g2 bishop's line, and the e5 pawn gives Black a share of the centre.",
+    white: "Castle, then a3 and b4 on the queenside, or d3 and Be3. The g2 bishop aims at c6 and b7 once the f3 knight moves.",
+    black: "…Be7 and castle, then …Be6, with …f6 to hold e5 or …f5 for space. Castle before …f6: an early …f6 runs into d4.",
+  },
+  "English Opening: King's English Variation, Four Knights Variation, Quiet Line": {
+    idea: "4.e3 prepares d4 and opens the f1 bishop. White often follows with Qc2, so that Nd5 can hit a bishop on b4.",
+    white: "Qc2 or Qb3 to guard the c3 knight, or d4 to open the centre. a3 against a bishop on b4 is a mistake: …Bxc3 and …e4 drive the f3 knight away.",
+    black: "…Bb4. Against Qc2, take on c3; against a3, take and push …e4; against Nd5, …e4 hits back. After Nd5, don't castle: Nxb4 and Nxe5 win a pawn.",
+  },
+  "English Opening: Four Knights System, Nimzowitsch Variation": {
+    idea: "4.e4 adds a second centre pawn. The pawns on c4 and e4 hold d5, but leave d4 as a hole for Black's knight.",
+    white: "d3 to guard e4, then a3 and b4 to chase a bishop on b4, or Be2 and castling.",
+    black: "…Bb4, hitting the c3 knight, which is all that guards e4; after d3, …d6 and castle. …Nxe4 doesn't work here: there is no bishop on c4 for …d5 to fork.",
+  },
+  "English Opening: King's English Variation, Four Knights Variation, Flexible Line": {
+    idea: "4.d3 is a quiet move that keeps g3, e3 and e4 all possible. With the d-pawn gone from d2, a bishop on b4 pins the c3 knight.",
+    white: "Bd2 to break the pin, then g3 or e3.",
+    black: "…Bb4, and castle against Bd2. Against g3, …e4 at once: after dxe4 Nxe4, the pinned knight on c3 is attacked twice.",
+  },
+  "English Opening: King's English Variation, Four Knights Variation, Korchnoi Line": {
+    idea: "4.a3 stops …Bb4 and prepares b4. It's a slow move, so Black can take the centre with …d5.",
+    white: "After …d5, cxd5 Nxd5, then Qc2 or e4: a reversed open Sicilian, with a3 playing the role of …a6.",
+    black: "…d5, and after cxd5 Nxd5, develop with …Be7 or …Be6 and castle. …e4 is premature: after Ng5 the pawn is hard to hold.",
+  },
+  "English Opening: King's English Variation, Three Knights System": {
+    idea: "Three knights are out. Black can complete the Four Knights with …Nf6 or keep the f-pawn free for …f5.",
+    white: "If …Nf6, g3, e3 or e4, as in the Four Knights.",
+    black: "…Nf6 is the simplest: it gives the Four Knights, where …Bb4 follows against g3, e3 and d3.",
   },
   "English Opening: King's English Variation, Nimzowitsch Variation": {
     idea: "2.Nf3 attacks e5 at once, asking Black to either defend it or push …e4 to kick the knight.",
     white: "If …e4, Nd4; against 3…Nc6 play e3 (or swap with Nxc6), then hit the e4 pawn with Nc3 or d3. Against …Nc6, Nc3 leads to normal English structures.",
-    black: "…Nc6 is solid. …e4 gains space and kicks the knight, but the pawn needs support from …Nf6, …d5 or …f5.",
+    black: "…Nc6 is solid. …e4 gains space and kicks the knight, but the pawn needs support from …Nf6, …d5 or …f5. Don't play …d5 at once: nothing guards e5, and Nxe5 wins it.",
   },
   "English Opening: The Whale": {
     idea: "1.c4 e5 2.e4 locks d5 with pawns on c4 and e4, but leaves a hole on d4 and a backward d-pawn.",
-    white: "Nc3, g3, Bg2, Nge2 and d3, then f4. Use control of d5 for a knight.",
-    black: "…Nc6, …Bc5, …Nf6 and …d6. Put a knight on d4, the hole White's pawns can't cover.",
+    white: "Nc3 and d3, then Nf3 and Be2, and castle. A knight on d5 is White's dream.",
+    black: "…Bc5, …Nc6 and …d6, then …Nge7 and a knight to d4, the hole White's pawns can't cover. …f5 hits e4.",
   },
   "English Opening: Symmetrical Variation": {
     idea: "1…c5 mirrors White. Play often stays symmetrical until someone breaks with d4 or …d5.",
@@ -554,6 +609,11 @@ export const STRATEGIES_D4FLANK: Record<string, Strategy> = {
     idea: "1.b3 or an early b3 with Bb2 aims the bishop at e5 and the long diagonal, playing for central control from the side.",
     white: "Bb2, e3, Nf3 and c4, putting pressure on e5 and d4. Keep flexible and break with c4 or d4 later.",
     black: "Build a central pawn presence with …e5 or …d5 and …c5, and blunt the b2 bishop.",
+  },
+  "Nimzo-Larsen Attack: Modern Variation": {
+    idea: "1.b3 e5: Black takes the centre at once, and the b2 bishop aims at the e5 pawn.",
+    white: "Bb2, then e3 and Nf3, or c4, pressing on e5. The d-pawn often stays back.",
+    black: "…Nc6 to guard e5, then …Nf6. Against e3, …d5 at once also works; once a knight on f3 hits e5, push …e4 first.",
   },
   "Nimzo-Larsen Attack: Classical Variation": {
     idea: "1.Nf3 d5 2.b3 fianchettoes the queen's bishop and aims to control e5 with a hypermodern set-up.",
