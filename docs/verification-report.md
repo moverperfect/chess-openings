@@ -49,7 +49,6 @@ Evaluations are from White's point of view (+ is good for White). "Loss" is how 
 - ⚠️ 0.33 worse than Bb5 — White: Nimzowitsch 2.Nf3, *2…d5 3.exd5 Qxd5 4.Nc3 Qa5 5.d4 Bg4 6.Bb5*, 5.d4
 - ⚠️ rarely played — White: Nimzowitsch 2.Nf3, *2…d5 3.exd5 Qxd5 4.Nc3 Qd6 5.d4 Bg4 6.d5 Ne5 7.Qd4 Nxf3+ 8.gxf3 Bxf3 9.Rg1*, 7.Qd4
 - ⚠️ 0.38 worse than Bb5 — White: Nimzowitsch 2.Nf3, *2…f5 3.exf5 d5 4.d4 Bxf5 5.Bb5*, 4.d4
-- 🕳️ Black: Four Knights: 25 unanswered replies at 0.5 in 100 or more (largest 2.7 in 100: 1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 a3)
 - ⚠️ 0.38 worse than d5 — Black: Italian 3…Bc5, *4.d3 Nf6 5.Ng5*, 6…h6
 - ⚠️ 0.43 worse than d5 — Black: Italian 3…Bc5, *4.Nc3 Nf6 5.Nxe5?!*, 7…O-O
 - ⚠️ rarely played — Black: Italian 3…Bc5, *4.Bxf7+?!*, 7…d5
@@ -9708,6 +9707,19 @@ None found.
 | 10.Kxe2 | +0.00 | Kxe2 +0.00 |  | 53 (28%) | 581 (30%, scores 50%) |  |
 | **10…c6** | +0.02 | c6 +0.02 | 0.00 | 41 (82%) | 416 (72%, scores 51%) |  |
 
+### Rubinstein vs 5.Nxd4 … 9.Be2
+
+`1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Nd4 5.Nxd4 exd4 6.e5 dxc3 7.exf6 Qxf6 8.dxc3 Qe5+ 9.Be2 Bc5 10.O-O O-O`
+
+**Final position:** +0.08 (Stockfish continues Re1 Qf6 Bf3 c6 Be3 Bxe3)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 9.Be2 | +0.00 | Qe2 +0.02 |  | 56 (23%) | 2233 (52%, scores 59%) |  |
+| **9…Bc5** | +0.09 | b6 +0.05 | 0.04 | 51 (86%) | 809 (34%, scores 44%) |  |
+| 10.O-O | +0.08 | O-O +0.08 |  | 51 (100%) | 797 (98%, scores 56%) |  |
+| **10…O-O** | +0.08 | O-O +0.08 | 0.00 | 51 (100%) | 752 (94%, scores 44%) |  |
+
 ### Rubinstein vs 5.Ba4
 
 `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Nd4 5.Ba4 Bc5 6.Nxe5 O-O 7.Nd3 Bb6 8.e5 Ne8`
@@ -9724,6 +9736,43 @@ None found.
 | **7…Bb6** | +0.00 | Bb6 +0.00 | 0.00 | 217 (99%) | 1691 (95%, scores 44%) |  |
 | 8.e5 | +0.01 | e5 +0.01 |  | 198 (91%) | 1283 (74%, scores 60%) |  |
 | **8…Ne8** | +0.00 | Ne8 +0.00 | 0.00 | 183 (92%) | 704 (55%, scores 46%) |  |
+
+### Rubinstein: 5.Ba4 Bc5 6.O-O O-O 7.Nxe5?
+
+`1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Nd4 5.Ba4 Bc5 6.O-O O-O 7.Nxe5 d6 8.Nd3 Bg4`
+
+**Final position:** -7.46 (Stockfish continues Nxc5 Bxd1 Nxb7 Qb8 Rxd1 Qxb7)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 6.O-O | -0.11 | Nxe5 -0.09 |  | 40 (12%) | 7763 (43%, scores 48%) |  |
+| **6…O-O** | -0.02 | c6 -0.05 | 0.03 | 33 (79%) | 6463 (70%, scores 54%) |  |
+| 7.Nxe5 | -1.70 | d3 -0.03 |  | 4 (12%) | 2885 (45%, scores 43%) |  |
+| **7…d6** | -1.68 | d6 -1.68 | 0.00 | 4 (100%) | 2536 (64%, scores 66%) |  |
+| 8.Nd3 | -7.11 | Nf3 -1.90 |  | 1 (25%) | 1962 (77%, scores 34%) |  |
+| **8…Bg4** | -7.43 | Bg4 -7.43 | 0.00 | 0 (0%) | 1220 (62%, scores 73%) |  |
+
+### Rubinstein vs 5.Ba4 Bc5 6.O-O
+
+`1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Nd4 5.Ba4 Bc5 6.O-O O-O 7.d3 c6`
+
+**Final position:** -0.25 (Stockfish continues Nxd4 exd4 Ne2 d5 exd5 Nxd5)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 7.d3 | -0.03 | d3 -0.03 |  | 28 (85%) | 2849 (44%, scores 49%) |  |
+| **7…c6** | -0.24 | c6 -0.24 | 0.00 | 10 (21%) | 278 (6%, scores 52%) |  |
+
+### Rubinstein vs 5.Ba4 Bc5 6.d3
+
+`1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Nd4 5.Ba4 Bc5 6.d3 O-O`
+
+**Final position:** -0.16 (Stockfish continues O-O a5 Nxd4 Bxd4 Bb3 Bxc3)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 6.d3 | -0.15 | Nxe5 -0.09 |  | 63 (18%) | 4933 (27%, scores 52%) |  |
+| **6…O-O** | -0.18 | O-O -0.18 | 0.00 | 31 (48%) | 3760 (64%, scores 50%) |  |
 
 ### Rubinstein: punishing 5.Nxe5?!
 
@@ -9787,6 +9836,47 @@ None found.
 | 7.Bd3 | -0.48 | Bd3 -0.48 |  | 1 (100%) | 12612 (46%, scores 43%) |  |
 | **7…d5** | -0.60 | d5 -0.60 | 0.00 | 1 (100%) | 3784 (30%, scores 67%) |  |
 
+### Rubinstein vs 6.Ne2 c6 7.Bc4
+
+`1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Nd4 5.Nxd4 exd4 6.Ne2 c6 7.Bc4 Nxe4 8.Nxd4 d5`
+
+**Final position:** -1.19 (Stockfish continues Bb3 Qf6 Nf3 Bd6 O-O O-O)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 7.Bc4 | -0.63 | Bd3 -0.48 |  | 0 (0%) | 8257 (30%, scores 41%) |  |
+| **7…Nxe4** | -0.88 | Nxe4 -0.88 | 0.00 | 0 (0%) | 4212 (47%, scores 70%) |  |
+| 8.Nxd4 | -1.26 | d3 -0.81 |  | 0 (0%) | 3110 (74%, scores 29%) |  |
+| **8…d5** | -1.20 | d5 -1.20 | 0.00 | 0 (0%) | 3516 (82%, scores 69%) |  |
+
+### Rubinstein vs 6.Ne2 c6 7.Ba4
+
+`1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Nd4 5.Nxd4 exd4 6.Ne2 c6 7.Ba4 Nxe4 8.Nxd4 Qf6`
+
+**Final position:** -0.75 (Stockfish continues Nf3 Nc5 Bb3 d5 d4 Nxb3)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 7.Ba4 | -0.71 | Bd3 -0.48 |  | 0 (0%) | 6290 (23%, scores 44%) |  |
+| **7…Nxe4** | -0.91 | Nxe4 -0.91 | 0.00 | 0 (0%) | 3333 (47%, scores 63%) |  |
+| 8.Nxd4 | -0.77 | Nxd4 -0.77 |  | 0 (0%) | 2346 (70%, scores 37%) |  |
+| **8…Qf6** | -0.74 | Qf6 -0.74 | 0.00 | 0 (0%) | 412 (10%, scores 73%) |  |
+
+### Rubinstein vs 5.Nxd4 exd4 6.Nd5
+
+`1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Nd4 5.Nxd4 exd4 6.Nd5 Nxd5 7.exd5 Be7 8.O-O O-O`
+
+**Final position:** -0.01 (Stockfish continues a4 d6 a5 a6 Be2 Re8)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 6.Nd5 | -0.03 | e5 +0.14 |  | 27 (4%) | 31369 (19%, scores 46%) |  |
+| **6…Nxd5** | -0.08 | Nxd5 -0.08 | 0.00 | 24 (89%) | 12229 (37%, scores 59%) |  |
+| 7.exd5 | -0.11 | exd5 -0.11 |  | 24 (100%) | 12229 (99%, scores 42%) |  |
+| **7…Be7** | -0.01 | Qe7+ -0.16 | 0.15 | 6 (25%) | 1036 (8%, scores 61%) |  |
+| 8.O-O | +0.04 | O-O +0.04 |  | 5 (83%) | 764 (69%, scores 42%) |  |
+| **8…O-O** | -0.09 | O-O -0.09 | 0.00 | 6 (100%) | 744 (93%, scores 59%) |  |
+
 ### Rubinstein vs 5.O-O
 
 `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Nd4 5.O-O Nxb5 6.Nxb5 c6 7.Nc3 d6 8.d4 Qc7`
@@ -9819,6 +9909,58 @@ None found.
 | 7.Nf3 | +0.00 | Nf3 +0.00 |  | 161 (84%) | 788 (18%, scores 49%) |  |
 | **7…d5** | +0.00 | d5 +0.00 | 0.00 | 160 (99%) | 553 (70%, scores 55%) |  |
 
+### Rubinstein: 5.Bc4 Bc5 6.Nxe5 Qe7 7.Nxf7?
+
+`1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Nd4 5.Bc4 Bc5 6.Nxe5 Qe7 7.Nxf7 d5 8.Nxh8 dxc4`
+
+**Final position:** -0.75 (Stockfish continues h3 Bd7 d3 O-O-O Be3 Rxh8)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 7.Nxf7 | -0.80 | Nf3 +0.00 |  | 0 (0%) | 2054 (46%, scores 34%) |  |
+| **7…d5** | -0.81 | d5 -0.81 | 0.00 | 0 (0%) | 1554 (71%, scores 77%) |  |
+| 8.Nxh8 | -0.71 | Nxh8 -0.71 |  | 0 (0%) | 930 (60%, scores 19%) |  |
+| **8…dxc4** | -0.64 | dxc4 -0.64 | 0.00 | 0 (0%) | 911 (98%, scores 82%) |  |
+
+### Rubinstein vs 5.Bc4 Bc5 6.O-O
+
+`1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Nd4 5.Bc4 Bc5 6.O-O d6 7.h3 O-O`
+
+**Final position:** -0.08 (Stockfish continues d3 c6 Nxd4 Bxd4 a4 a5)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 6.O-O | -0.08 | d3 +0.00 |  | 27 (6%) | 11523 (35%, scores 45%) |  |
+| **6…d6** | +0.00 | d6 +0.00 | 0.00 | 25 (81%) | 8935 (61%, scores 56%) |  |
+| 7.h3 | -0.24 | Nxd4 -0.02 |  | 7 (28%) | 5206 (58%, scores 48%) |  |
+| **7…O-O** | -0.11 | c6 -0.15 | 0.04 | 2 (29%) | 2632 (47%, scores 51%) |  |
+
+### Rubinstein vs 5.Bc4 Bc5 6.d3
+
+`1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Nd4 5.Bc4 Bc5 6.d3 d6 7.h3 O-O`
+
+**Final position:** +0.00 (Stockfish continues Nxd4 Bxd4 Qf3 Be6 Ne2 Bxc4)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 6.d3 | +0.00 | d3 +0.00 |  | 217 (47%) | 8514 (26%, scores 49%) |  |
+| **6…d6** | +0.08 | c6 +0.04 | 0.04 | 190 (83%) | 6170 (56%, scores 51%) |  |
+| 7.h3 | -0.05 | Na4 +0.09 |  | 58 (31%) | 3289 (52%, scores 50%) |  |
+| **7…O-O** | +0.00 | O-O +0.00 | 0.00 | 11 (18%) | 938 (23%, scores 50%) |  |
+
+### Rubinstein vs 5.Be2
+
+`1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Nd4 5.Be2 Nxf3+ 6.Bxf3 Bc5`
+
+**Final position:** +0.01 (Stockfish continues O-O a6 d3 O-O Qe2 d6)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 5.Be2 | -0.20 | Nxd4 +0.06 |  | 16 (1%) | 14342 (3%, scores 49%) |  |
+| **5…Nxf3+** | +0.00 | Bd6 -0.10 | 0.10 | 9 (53%) | 2300 (15%, scores 49%) |  |
+| 6.Bxf3 | -0.01 | Bxf3 -0.01 |  | 9 (100%) | 2259 (98%, scores 51%) |  |
+| **6…Bc5** | -0.01 | Bb4 -0.01 | 0.00 | 8 (89%) | 1376 (55%, scores 54%) |  |
+
 ### Scotch Four Knights
 
 `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.d4 exd4 5.Nxd4 Bb4 6.Nxc6 bxc6 7.Bd3 d5 8.exd5 cxd5 9.O-O O-O 10.Bg5 c6`
@@ -9841,6 +9983,93 @@ None found.
 | **9…O-O** | -0.02 | c6 -0.02 | 0.00 | 2735 (100%) | 287134 (90%, scores 47%) |  |
 | 10.Bg5 | -0.01 | Qf3 +0.00 |  | 2902 (64%) | 293879 (67%, scores 53%) |  |
 | **10…c6** | +0.00 | c6 +0.00 | 0.00 | 2528 (87%) | 209807 (71%, scores 49%) |  |
+
+### Scotch Four Knights: 10.h3
+
+`1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.d4 exd4 5.Nxd4 Bb4 6.Nxc6 bxc6 7.Bd3 d5 8.exd5 cxd5 9.O-O O-O 10.h3 c6`
+
+**Final position:** +0.04 (Stockfish continues Qf3 Re8 Bg5 h6 Bh4 Rb8)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 10.h3 | +0.00 | Qf3 +0.00 |  | 1457 (32%) | 76475 (17%, scores 56%) |  |
+| **10…c6** | +0.06 | Be6 +0.00 | 0.06 | 998 (62%) | 42495 (52%, scores 45%) |  |
+
+### Scotch Four Knights: 9.Bd2
+
+`1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.d4 exd4 5.Nxd4 Bb4 6.Nxc6 bxc6 7.Bd3 d5 8.exd5 cxd5 9.Bd2 O-O`
+
+**Final position:** -0.09 (Stockfish continues O-O h6 h3 c5 Bf4 Be6)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 9.Bd2 | -0.14 | O-O +0.00 |  | 2 (0%) | 35741 (9%, scores 45%) |  |
+| **9…O-O** | -0.13 | O-O -0.13 | 0.00 | 1 (50%) | 29997 (73%, scores 56%) |  |
+
+### Scotch Four Knights: 8.O-O
+
+`1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.d4 exd4 5.Nxd4 Bb4 6.Nxc6 bxc6 7.Bd3 d5 8.O-O Bxc3 9.bxc3 dxe4 10.Re1 O-O`
+
+**Final position:** -0.20 (Stockfish continues Bf1 Qd6 h3 a5 c4 Rd8)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 8.O-O | -0.10 | exd5 +0.05 |  | 5 (0%) | 47477 (7%, scores 45%) |  |
+| **8…Bxc3** | -0.20 | Bxc3 -0.20 | 0.00 | 2 (33%) | 23646 (47%, scores 61%) |  |
+| 9.bxc3 | -0.18 | bxc3 -0.18 |  | 2 (100%) | 23524 (100%, scores 39%) |  |
+| **9…dxe4** | -0.24 | dxe4 -0.24 | 0.00 | 2 (100%) | 21984 (90%, scores 62%) |  |
+| 10.Re1 | -0.15 | Re1 -0.15 |  | 0 (0%) | 11254 (51%, scores 36%) |  |
+| **10…O-O** | -0.15 | O-O -0.15 | 0.00 | 0 (0%) | 9091 (80%, scores 67%) |  |
+
+### Scotch Four Knights: 8.e5
+
+`1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.d4 exd4 5.Nxd4 Bb4 6.Nxc6 bxc6 7.Bd3 d5 8.e5 Ng4 9.O-O O-O`
+
+**Final position:** -0.50 (Stockfish continues Bf4 f6 exf6 Qxf6 Bg3 Bd6)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 8.e5 | -0.66 | exd5 +0.05 |  | 27 (1%) | 71040 (11%, scores 46%) |  |
+| **8…Ng4** | -0.59 | Ng4 -0.59 | 0.00 | 23 (82%) | 41593 (55%, scores 58%) |  |
+| 9.O-O | -0.56 | O-O -0.56 |  | 14 (61%) | 24323 (59%, scores 42%) |  |
+| **9…O-O** | -0.49 | O-O -0.49 | 0.00 | 12 (86%) | 16319 (67%, scores 63%) |  |
+
+### Scotch Four Knights: 7.Bg5
+
+`1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.d4 exd4 5.Nxd4 Bb4 6.Nxc6 bxc6 7.Bg5 h6 8.Bh4 O-O`
+
+**Final position:** -0.13 (Stockfish continues Bd3 d5 O-O Bxc3 bxc3 dxe4)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 7.Bg5 | -0.29 | Bd3 +0.11 |  | 4 (0%) | 90841 (5%, scores 46%) |  |
+| **7…h6** | -0.24 | h6 -0.24 | 0.00 | 5 (100%) | 48272 (50%, scores 58%) |  |
+| 8.Bh4 | -0.19 | Bh4 -0.19 |  | 4 (67%) | 31693 (46%, scores 48%) |  |
+| **8…O-O** | -0.23 | O-O -0.23 | 0.00 | 1 (25%) | 4800 (15%, scores 58%) |  |
+
+### Scotch Four Knights: 7.e5
+
+`1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.d4 exd4 5.Nxd4 Bb4 6.Nxc6 bxc6 7.e5 Qe7 8.Qe2 Nd5`
+
+**Final position:** -0.65 (Stockfish continues Bd2 Nxc3 Bxc3 Bxc3+ bxc3 O-O)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 7.e5 | -0.63 | Bd3 +0.11 |  | 3 (0%) | 68190 (4%, scores 45%) |  |
+| **7…Qe7** | -0.61 | Qe7 -0.61 | 0.00 | 3 (100%) | 28498 (40%, scores 62%) |  |
+| 8.Qe2 | -0.59 | Qe2 -0.59 |  | 3 (100%) | 12482 (43%, scores 39%) |  |
+| **8…Nd5** | -0.55 | Nd5 -0.55 | 0.00 | 3 (100%) | 11294 (90%, scores 62%) |  |
+
+### Scotch Four Knights: 7.Qd4
+
+`1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.d4 exd4 5.Nxd4 Bb4 6.Nxc6 bxc6 7.Qd4 Qe7`
+
+**Final position:** -0.51 (Stockfish continues Bd3 Bc5 Qa4 Rb8 a3 O-O)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 7.Qd4 | -0.56 | Bd3 +0.11 |  | 20 (0%) | 60550 (3%, scores 53%) |  |
+| **7…Qe7** | -0.58 | Qe7 -0.58 | 0.00 | 24 (100%) | 19931 (31%, scores 52%) |  |
 
 ### Belgrade Gambit
 
@@ -9933,6 +10162,45 @@ None found.
 | 6.dxc3 | -0.53 | dxc3 -0.53 |  | 56 (100%) | 92102 (86%, scores 50%) |  |
 | **6…f6** | -0.54 | f6 -0.54 | 0.00 | 8 (14%) | 8816 (9%, scores 58%) |  |
 
+### Italian: 5.d3
+
+`1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bc4 Nxe4 5.d3 Nxc3 6.bxc3 d5 7.Bb3 Be7`
+
+**Final position:** -2.04 (Stockfish continues O-O O-O Re1 a5 a4 Be6)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 5.d3 | -1.95 | Nxe4 -0.18 |  | 0 (0%) | 70194 (3%, scores 37%) |  |
+| **5…Nxc3** | -1.88 | Nxc3 -1.88 | 0.00 | 0 (0%) | 66797 (90%, scores 63%) |  |
+| 6.bxc3 | -1.91 | bxc3 -1.91 |  | 0 (0%) | 65899 (99%, scores 37%) |  |
+| **6…d5** | -1.99 | d5 -1.99 | 0.00 | 0 (0%) | 41948 (63%, scores 66%) |  |
+| 7.Bb3 | -1.90 | Bb3 -1.90 |  | 0 (0%) | 26803 (64%, scores 36%) |  |
+| **7…Be7** | -1.98 | a5 -1.98 | 0.00 | 0 (0%) | 4879 (18%, scores 67%) |  |
+
+### Italian: 6.Bb5? dxe4 7.Bxc6+
+
+`1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bc4 Nxe4 5.Nxe4 d5 6.Bb5 dxe4 7.Bxc6+ bxc6 8.Nxe5 Qg5`
+
+**Final position:** -6.08 (Stockfish continues d4 Qxg2 Rf1 Bh3 Qe2 Qxf1+)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 7.Bxc6+ | -5.92 | Nxe5 -3.21 |  | 1 (9%) | 51066 (32%, scores 32%) |  |
+| **7…bxc6** | -5.66 | bxc6 -5.66 | 0.00 | 1 (100%) | 52896 (99%, scores 68%) |  |
+| 8.Nxe5 | -5.98 | Nxe5 -5.98 |  | 1 (100%) | 50492 (95%, scores 32%) |  |
+| **8…Qg5** | -5.88 | Qg5 -5.88 | 0.00 | 1 (100%) | 16039 (32%, scores 81%) |  |
+
+### Italian: 6.Bb3?
+
+`1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bc4 Nxe4 5.Nxe4 d5 6.Bb3 dxe4`
+
+**Final position:** -5.88 (Stockfish continues Ng1 Qg5 Kf1 Qg6 Ne2 h5)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 6.Bb3 | -5.81 | Bd3 -0.11 |  | 0 (0%) | 39676 (3%, scores 25%) |  |
+| **6…dxe4** | -5.92 | dxe4 -5.92 | 0.00 | 0 (0%) | 41109 (100%, scores 75%) |  |
+
 ### Quiet 4.d3
 
 `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.d3 d5 5.exd5 Nxd5`
@@ -9945,6 +10213,32 @@ None found.
 | **4…d5** | -0.28 | Bb4 -0.29 | 0.01 | 9 (30%) | 285200 (14%, scores 57%) |  |
 | 5.exd5 | -0.38 | Bg5 -0.35 |  | 7 (64%) | 181329 (62%, scores 44%) |  |
 | **5…Nxd5** | -0.28 | Nxd5 -0.28 | 0.00 | 7 (100%) | 180055 (99%, scores 56%) |  |
+
+### Quiet 4.d3: 5.Bg5
+
+`1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.d3 d5 5.Bg5 Bb4 6.exd5 Qxd5`
+
+**Final position:** -0.56 (Stockfish continues Be2 e4 dxe4 Bxc3+ bxc3 Qxd1+)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 5.Bg5 | -0.35 | Bg5 -0.35 |  | 4 (36%) | 58667 (20%, scores 44%) |  |
+| **5…Bb4** | -0.46 | d4 -0.52 | 0.06 | 2 (33%) | 6252 (10%, scores 68%) |  |
+| 6.exd5 | -0.70 | Nd2 -0.44 |  | 2 (67%) | 5108 (44%, scores 40%) |  |
+| **6…Qxd5** | -0.66 | Qxd5 -0.66 | 0.00 | 2 (100%) | 4275 (84%, scores 61%) |  |
+
+### Quiet 4.d3: 5.Be2
+
+`1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.d3 d5 5.Be2 d4 6.Nb1 Be7`
+
+**Final position:** -0.47 (Stockfish continues O-O a5 Na3 Nd7 c3 O-O)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 5.Be2 | -0.44 | Bg5 -0.35 |  | 0 (0%) | 22879 (8%, scores 45%) |  |
+| **5…d4** | -0.44 | d4 -0.44 | 0.00 | 0 (0%) | 17496 (36%, scores 52%) |  |
+| 6.Nb1 | -0.51 | Nb1 -0.51 |  | 0 (0%) | 12767 (73%, scores 51%) |  |
+| **6…Be7** | -0.48 | a5 -0.52 | 0.04 | 0 (0%) | 2269 (14%, scores 49%) |  |
 
 ### Halloween Gambit
 
@@ -9978,35 +10272,82 @@ None found.
 | 7.bxc3 | +0.05 | bxc3 +0.05 |  | 526 (100%) | 17936 (97%, scores 52%) |  |
 | **7…Bd6** | +0.05 | Bc5 +0.00 | 0.05 | 283 (37%) | 8921 (36%, scores 48%) |  |
 
+### Gunsberg 4.a3
+
+`1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.a3 d5 5.exd5 Nxd5 6.Nxd5 Qxd5`
+
+**Final position:** -0.69 (Stockfish continues d3 f6 Be3 g5 c4 Qg8)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 4.a3 | -0.19 | d4 +0.12 |  | 748 (4%) | 501466 (3%, scores 52%) |  |
+| **4…d5** | -0.24 | d5 -0.24 | 0.00 | 360 (43%) | 155888 (20%, scores 53%) |  |
+| 5.exd5 | -0.13 | exd5 -0.13 |  | 79 (22%) | 103446 (66%, scores 45%) |  |
+| **5…Nxd5** | -0.13 | Nxd5 -0.13 | 0.00 | 78 (99%) | 102540 (99%, scores 55%) |  |
+| 6.Nxd5 | -0.85 | Bb5 -0.15 |  | 5 (6%) | 45775 (44%, scores 43%) |  |
+| **6…Qxd5** | -0.72 | Qxd5 -0.72 | 0.00 | 5 (100%) | 45664 (100%, scores 57%) |  |
+
+### Gunsberg 4.a3 d5 5.Bb5
+
+`1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.a3 d5 5.Bb5 d4 6.Ne2 Bd6`
+
+**Final position:** +0.00 (Stockfish continues d3 O-O Bxc6 bxc6 Ng3 a5)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 5.Bb5 | -0.25 | exd5 -0.13 |  | 279 (78%) | 35405 (23%, scores 54%) |  |
+| **5…d4** | -0.06 | Nxe4 -0.23 | 0.17 | 93 (33%) | 11000 (31%, scores 46%) |  |
+| 6.Ne2 | -0.01 | Ne2 -0.01 |  | 90 (97%) | 8438 (77%, scores 57%) |  |
+| **6…Bd6** | +0.00 | Bd6 +0.00 | 0.00 | 41 (46%) | 6240 (74%, scores 43%) |  |
+
+### 4.Be2 d5 5.exd5 Nxd5 6.Nxd5
+
+`1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Be2 d5 5.exd5 Nxd5 6.Nxd5 Qxd5`
+
+**Final position:** -0.67 (Stockfish continues d3 Bf5 a3 O-O-O O-O e4)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 4.Be2 | -0.21 | d4 +0.12 |  | 335 (2%) | 403036 (2%, scores 52%) |  |
+| **4…d5** | -0.24 | d5 -0.24 | 0.00 | 185 (51%) | 74246 (14%, scores 53%) |  |
+| 5.exd5 | -0.17 | exd5 -0.17 |  | 184 (99%) | 57525 (77%, scores 48%) |  |
+| **5…Nxd5** | -0.16 | Nxd5 -0.16 | 0.00 | 184 (100%) | 57122 (99%, scores 52%) |  |
+| 6.Nxd5 | -0.71 | Bb5 -0.21 |  | 0 (0%) | 26243 (42%, scores 45%) |  |
+| **6…Qxd5** | -0.61 | Qxd5 -0.61 | 0.00 | 0 (0%) | 26188 (100%, scores 55%) |  |
+
+### 4.Be2 d5 5.exd5 Nxd5 6.O-O
+
+`1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Be2 d5 5.exd5 Nxd5 6.O-O Nxc3 7.bxc3 Bd6`
+
+**Final position:** -0.06 (Stockfish continues Re1 O-O d4 h6 Bd3 Re8)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 6.O-O | -0.27 | Bb5 -0.21 |  | 163 (89%) | 21429 (34%, scores 52%) |  |
+| **6…Nxc3** | -0.20 | Nxc3 -0.20 | 0.00 | 156 (96%) | 9902 (43%, scores 51%) |  |
+| 7.bxc3 | -0.27 | bxc3 -0.27 |  | 151 (97%) | 6564 (66%, scores 51%) |  |
+| **7…Bd6** | -0.08 | e4 -0.23 | 0.15 | 70 (46%) | 4311 (53%, scores 49%) |  |
+
+### 4.h3
+
+`1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.h3 d5 5.exd5 Nxd5 6.Nxd5 Qxd5`
+
+**Final position:** -1.26 (Stockfish continues d3 Bf5 Be2 O-O-O O-O f6)
+
+| Move | Eval after book move | Stockfish best | Loss | Masters games | Club games | Flags |
+|---|---|---|---|---|---|---|
+| 4.h3 | -0.04 | d4 +0.12 |  | 409 (2%) | 280215 (2%, scores 51%) |  |
+| **4…d5** | +0.02 | Bb4 -0.09 | 0.11 | 129 (28%) | 63278 (15%, scores 53%) |  |
+| 5.exd5 | +0.04 | exd5 +0.04 |  | 122 (95%) | 50775 (80%, scores 48%) |  |
+| **5…Nxd5** | +0.00 | Nxd5 +0.00 | 0.00 | 122 (100%) | 50267 (99%, scores 52%) |  |
+| 6.Nxd5 | -1.15 | Bb5 +0.00 |  | 0 (0%) | 21218 (41%, scores 43%) |  |
+| **6…Qxd5** | -1.13 | Qxd5 -1.13 | 0.00 | 0 (0%) | 21175 (100%, scores 57%) |  |
+
 ### Gaps: common club replies not covered
 
 "Frequency" is roughly how many of every 100 games that reach `e4 e5 Nf3 Nc6 Nc3 Nf6` (with you playing this repertoire) reach that reply. Every reply at 0.5 in 100 or more should be answered, here or in another repertoire of the same colour.
 
-- **2.7 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6`: **a3** (3% of club games in that position)
-- **2.2 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6`: **Be2** (2% of club games in that position)
-- **1.5 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Nd4 5.Bc4 Bc5`: **O-O** (35% of club games in that position)
-- **1.5 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6`: **h3** (2% of club games in that position)
-- **1.5 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.d4 exd4 5.Nxd4 Bb4 6.Nxc6 bxc6 7.Bd3 d5 8.exd5 cxd5 9.O-O O-O`: **h3** (17% of club games in that position)
-- **1.4 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.d4 exd4 5.Nxd4 Bb4 6.Nxc6 bxc6 7.Bd3 d5`: **e5** (11% of club games in that position)
-- **1.4 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.d3 d5`: **Bg5** (20% of club games in that position)
-- **1.3 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Nd4 5.Nxd4 exd4`: **Nd5** (19% of club games in that position)
-- **1.2 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Nd4 5.Ba4 Bc5`: **O-O** (43% of club games in that position)
-- **1.1 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Nd4 5.Nxd4 exd4 6.Ne2 c6`: **Bc4** (30% of club games in that position)
-- **1.1 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Nd4 5.Bc4 Bc5`: **d3** (26% of club games in that position)
-- **1.0 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.d4 exd4 5.Nxd4 Bb4 6.Nxc6 bxc6 7.Bd3 d5 8.exd5 cxd5`: **Bd2** (9% of club games in that position)
-- **1.0 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.d4 exd4 5.Nxd4 Bb4 6.Nxc6 bxc6 7.Bd3 d5`: **O-O** (7% of club games in that position)
-- **1.0 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.d4 exd4 5.Nxd4 Bb4 6.Nxc6 bxc6`: **Bg5** (5% of club games in that position)
-- **0.9 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bc4 Nxe4`: **d3** (3% of club games in that position)
-- **0.9 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Nd4 5.Nxd4 exd4 6.Ne2 c6`: **Ba4** (23% of club games in that position)
-- **0.8 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Nd4 5.Ba4 Bc5`: **d3** (27% of club games in that position)
-- **0.7 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.d4 exd4 5.Nxd4 Bb4 6.Nxc6 bxc6`: **e5** (4% of club games in that position)
-- **0.7 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bc4 Nxe4 5.Nxe4 d5 6.Bb5 dxe4`: **Bxc6+** (32% of club games in that position)
-- **0.7 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Nd4 5.Nxd4 exd4 6.e5 dxc3 7.exf6 Qxf6 8.dxc3 Qe5+`: **Be2** (52% of club games in that position)
-- **0.6 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Nd4 5.Bc4 Bc5 6.Nxe5 Qe7`: **Nxf7** (46% of club games in that position)
-- **0.6 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.d4 exd4 5.Nxd4 Bb4 6.Nxc6 bxc6`: **Qd4** (3% of club games in that position)
-- **0.6 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Nd4`: **Be2** (3% of club games in that position)
-- **0.5 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.d3 d5`: **Be2** (8% of club games in that position)
-- **0.5 in 100** — after `1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bc4 Nxe4 5.Nxe4 d5`: **Bb3** (3% of club games in that position)
+None found.
 
 ## Black: Italian 3…Bc5
 
@@ -16739,7 +17080,7 @@ Everything at 1 in 100 or more is answered.
 
 Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`), checked at depth 22. Bands in pawns: level 0.00–0.30, slightly better 0.30–0.60, clearly better 0.60–1.50, winning 1.50 and up, with 0.15 slack at each edge. Moves: "sound" within 0.30 of best, "playable" within 0.60 of best, "dubious" more than 0.30 worse, "a mistake" more than 0.70 worse, "a blunder" more than 2.00 worse.
 
-**2952 of 2952 claims hold.**
+**2984 of 2984 claims hold.**
 
 | Opening | Claim | Position | Expected | Stockfish | |
 |---|---|---|---|---|---|
@@ -17732,6 +18073,9 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Four Knights Game (black) | "the …Nxe4 fork trick against Bc4" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bc4` | Nxe4 is sound | Nxe4 -0.18, within 0.00 of best | ✅ |
 | Four Knights Game (black) | "…d5 against slow moves" | `e4 e5 Nf3 Nc6 Nc3 Nf6 g3` | d5 is sound | d5 +0.03, within 0.21 of best | ✅ |
 | Four Knights Game (black) | "…d5 against slow moves" | `e4 e5 Nf3 Nc6 Nc3 Nf6 a3` | d5 is sound | d5 -0.11, within 0.00 of best | ✅ |
+| Four Knights Game (black) | "…d5 against slow moves" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d3` | d5 is sound | d5 -0.19, within 0.00 of best | ✅ |
+| Four Knights Game (black) | "…d5 against slow moves" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Be2` | d5 is sound | d5 -0.04, within 0.00 of best | ✅ |
+| Four Knights Game (black) | "…d5 against slow moves" | `e4 e5 Nf3 Nc6 Nc3 Nf6 h3` | d5 is sound | d5 +0.18, within 0.09 of best | ✅ |
 | Four Knights Game: Spanish Variation (black) | "4…Nd4 (Rubinstein) is the most testing" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5` | Nd4 is sound | Nd4 +0.10, within 0.00 of best | ✅ |
 | Four Knights Game: Spanish Variation (black) | "Don't try 4…Nxe4" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5` | Nxe4 is dubious | Nxe4 loses 5.64 (+5.64; best Nd4 +0.00) | ✅ |
 | Four Knights Game: Spanish Variation (white) | "Doubled c-pawns after …Bxc3 bxc3 are fine" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 Bxc3` | bxc3 is sound | bxc3 +0.27, within 0.00 of best | ✅ |
@@ -17795,10 +18139,25 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Four Knights Game: Spanish Variation, Rubinstein Variation (white) | "5.Ba4, 5.Bc4 and 5.O-O are alternatives" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4` | O-O is playable | O-O +0.00, within 0.06 of best | ✅ |
 | Four Knights Game: Spanish Variation, Rubinstein Variation (black) | "Against 5.Nxe5?! play …Qe7" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxe5` | Qe7 is sound | Qe7 -0.37, within 0.00 of best | ✅ |
 | Four Knights Game: Spanish Variation, Rubinstein Variation (black) | "Against 5.Ba4, …Bc5 and castle" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Ba4` | Bc5 is sound | Bc5 +0.00, within 0.27 of best | ✅ |
+| Four Knights Game: Spanish Variation, Rubinstein Variation (black) | "if White castles too and then takes on e5, …d6 and …Bg4 punish it" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Ba4 Bc5 O-O O-O` | Nxe5 is a mistake | Nxe5 loses 1.48 (-1.70; best d3 -0.22) | ✅ |
+| Four Knights Game: Spanish Variation, Rubinstein Variation (black) | "if White castles too and then takes on e5, …d6 and …Bg4 punish it" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Ba4 Bc5 O-O O-O Nxe5` | d6 is sound | d6 -1.77, within 0.00 of best | ✅ |
+| Four Knights Game: Spanish Variation, Rubinstein Variation (black) | "if White castles too and then takes on e5, …d6 and …Bg4 punish it" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Ba4 Bc5 O-O O-O Nxe5 d6` | Black winning | -1.93 (Nf3 Bg4 Nb5 Nxf3+) | ✅ |
+| Four Knights Game: Spanish Variation, Rubinstein Variation (black) | "if White castles too and then takes on e5, …d6 and …Bg4 punish it" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Ba4 Bc5 O-O O-O Nxe5 d6 Nf3` | Bg4 is sound | Bg4 -1.89, within 0.00 of best | ✅ |
+| Four Knights Game: Spanish Variation, Rubinstein Variation (black) | "if White castles too and then takes on e5, …d6 and …Bg4 punish it" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Ba4 Bc5 O-O O-O Nxe5 d6 Nd3` | Bg4 is sound | Bg4 -7.54, within 0.00 of best | ✅ |
+| Four Knights Game: Spanish Variation, Rubinstein Variation (black) | "if White castles too and then takes on e5, …d6 and …Bg4 punish it" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Ba4 Bc5 O-O O-O Nxe5 d6 Nc4` | Bg4 is sound | Bg4 -8.06, within 0.00 of best | ✅ |
+| Four Knights Game: Spanish Variation, Rubinstein Variation (black) | "Against 5.Bc4, …Bc5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Bc4` | Bc5 is sound | Bc5 +0.00, within 0.05 of best | ✅ |
+| Four Knights Game: Spanish Variation, Rubinstein Variation (black) | "…Qe7 if White grabs e5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Bc4 Bc5 Nxe5` | Qe7 is sound | Qe7 +0.00, within 0.00 of best | ✅ |
 | Four Knights Game: Spanish Variation, Rubinstein Variation (black) | "against 5.O-O, …Nxb5 for the bishop pair" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 O-O` | Nxb5 is sound | Nxb5 +0.02, within 0.06 of best | ✅ |
 | Four Knights Game: Spanish Variation, Rubinstein Variation Accepted (idea) | "a burst of captures leads to a level, queenless position" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6 dxc3 Qe5+ Qe2 Qxe2+ Kxe2` | level | +0.05 (a6 Bd3 h5 Re1) | ✅ |
 | Four Knights Game: Spanish Variation, Rubinstein Variation Accepted (white) | "Trade queens and recapture with the king" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6 dxc3 Qe5+ Qe2 Qxe2+` | Kxe2 is sound | Kxe2 +0.07, within 0.00 of best | ✅ |
-| Four Knights Game: Spanish Variation, Rubinstein Variation Accepted (black) | "Trade queens and play …c6" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6 dxc3 Qe5+ Qe2` | Qxe2+ is sound | Qxe2+ +0.10, within 0.00 of best | ✅ |
+| Four Knights Game: Spanish Variation, Rubinstein Variation Accepted (black) | "trade queens if White offers" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6 dxc3 Qe5+ Qe2` | Qxe2+ is sound | Qxe2+ +0.10, within 0.00 of best | ✅ |
+| Four Knights Game: Spanish Variation, Rubinstein Variation Accepted (black) | "then play …c6 and …d5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6 dxc3 Qe5+ Qe2 Qxe2+ Kxe2` | c6 is sound | c6 -0.04, within 0.00 of best | ✅ |
+| Four Knights Game: Spanish Variation, Rubinstein Variation Accepted (black) | "then play …c6 and …d5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6 dxc3 Qe5+ Qe2 Qxe2+ Kxe2 c6 Bd3` | d5 is sound | d5 -0.10, within 0.00 of best | ✅ |
+| Four Knights Game: Spanish Variation, Rubinstein Variation Accepted (black) | "against 9.Be2, castle behind …Bc5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6 dxc3 Qe5+ Be2` | Bc5 is sound | Bc5 -0.01, within 0.00 of best | ✅ |
+| Four Knights Game: Spanish Variation, Rubinstein Variation Accepted (black) | "against 9.Be2, castle behind …Bc5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6 dxc3 Qe5+ Be2 Bc5 O-O` | O-O is sound | O-O -0.14, within 0.00 of best | ✅ |
+| Four Knights Game: Spanish Variation, Rubinstein Variation Accepted (black) | "Against 6.Ne2, …c6 kicks the bishop" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 Ne2` | c6 is sound | c6 -0.77, within 0.00 of best | ✅ |
+| Four Knights Game: Spanish Variation, Rubinstein Variation Accepted (black) | "if it goes to c4 or a4, take e4" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 Ne2 c6 Bc4` | Nxe4 is sound | Nxe4 -0.97, within 0.00 of best | ✅ |
+| Four Knights Game: Spanish Variation, Rubinstein Variation Accepted (black) | "if it goes to c4 or a4, take e4" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 Ne2 c6 Ba4` | Nxe4 is sound | Nxe4 -0.96, within 0.00 of best | ✅ |
 | Four Knights Game: Spanish Variation, Rubinstein Variation Accepted (black) | "Don't play 7…cxd2+?" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6` | cxd2+ is a mistake | cxd2+ loses 2.42 (+2.40; best Qxf6 -0.02) | ✅ |
 | Four Knights Game: Spanish Variation, Rubinstein Variation, Henneberger Variation (white) | "After …Nxb5 Nxb5 c6, Nc3" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 O-O Nxb5 Nxb5 c6` | Nc3 is sound | Nc3 +0.10, within 0.00 of best | ✅ |
 | Four Knights Game: Spanish Variation, Rubinstein Variation, Henneberger Variation (black) | "Take the bishop with …Nxb5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 O-O` | Nxb5 is sound | Nxb5 +0.02, within 0.06 of best | ✅ |
@@ -17819,6 +18178,10 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Four Knights Game: Scotch Variation Accepted (white) | "If Black swaps on d4, Qxd4 is strong" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Nxd4` | Qxd4 is sound | Qxd4 +1.39, within 0.00 of best | ✅ |
 | Four Knights Game: Scotch Variation Accepted (black) | "5…Bb4 is the main line" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4` | Bb4 is sound | Bb4 +0.15, within 0.00 of best | ✅ |
 | Four Knights Game: Scotch Variation Accepted (black) | "…bxc6 and …d5 give you a solid c6–d5 centre" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6` | bxc6 is sound | bxc6 +0.13, within 0.00 of best | ✅ |
+| Four Knights Game: Scotch Variation Accepted (black) | "after 7.Bd3 d5 8.e5, …Ng4 hits the pawn" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 d5 e5` | Ng4 is sound | Ng4 -0.64, within 0.00 of best | ✅ |
+| Four Knights Game: Scotch Variation Accepted (black) | "Meet 7.e5 and 7.Qd4 with …Qe7" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 e5` | Qe7 is sound | Qe7 -0.65, within 0.00 of best | ✅ |
+| Four Knights Game: Scotch Variation Accepted (black) | "Meet 7.e5 and 7.Qd4 with …Qe7" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Qd4` | Qe7 is sound | Qe7 -0.58, within 0.00 of best | ✅ |
+| Four Knights Game: Scotch Variation Accepted (black) | "and 7.Bg5 with …h6" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bg5` | h6 is sound | h6 -0.36, within 0.00 of best | ✅ |
 | Four Knights Game: Scotch Variation Accepted (black) | "you must play …d6" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Nxd4 Qxd4` | d6 is sound | d6 +1.39, within 0.00 of best | ✅ |
 | Four Knights Game: Scotch Variation Accepted (black) | "5…Nxd4?" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4` | Nxd4 is a mistake | Nxd4 loses 1.09 (+1.16; best Bb4 +0.07) | ✅ |
 | Four Knights Game: Scotch Variation Accepted (black) | "6.Qxd4 leaves White clearly better" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Nxd4 Qxd4` | White clearly better | +1.20 (d6 Bf4 Be7 O-O-O) | ✅ |
@@ -17878,6 +18241,12 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Four Knights Game: Italian Variation (black) | "White's fork trick, Nxe5 and d4, fails to …Nxc4" | `e4 e5 Nf3 Nc6 Bc4 Bc5 Nc3 Nf6 Nxe5 Nxe5 d4` | Nxc4 is sound | Nxc4 -3.75, within 0.00 of best | ✅ |
 | Four Knights Game: Italian Variation (black) | "wins the piece back with full equality" | `e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Nxe4 d5 Bd3 dxe4 Bxe4` | level | -0.05 (Bd6 d4 exd4 O-O) | ✅ |
 | Four Knights Game: Italian Variation (black) | "Against 6.Bxd5? take with the queen" | `e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Nxe4 d5 Bxd5` | Qxd5 is sound | Qxd5 -1.54, within 0.00 of best | ✅ |
+| Four Knights Game: Italian Variation (black) | "if White leaves the e4 knight with 6.Bb3? or 6.Bb5?, take it" | `e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Nxe4 d5` | Bb3 is a mistake | Bb3 loses 5.74 (-5.81; best Bd3 -0.07) | ✅ |
+| Four Knights Game: Italian Variation (black) | "if White leaves the e4 knight with 6.Bb3? or 6.Bb5?, take it" | `e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Nxe4 d5` | Bb5 is a mistake | Bb5 loses 3.02 (-3.09; best Bd3 -0.07) | ✅ |
+| Four Knights Game: Italian Variation (black) | "if White leaves the e4 knight with 6.Bb3? or 6.Bb5?, take it" | `e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Nxe4 d5 Bb3` | dxe4 is sound | dxe4 -5.98, within 0.00 of best | ✅ |
+| Four Knights Game: Italian Variation (black) | "if White leaves the e4 knight with 6.Bb3? or 6.Bb5?, take it" | `e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Nxe4 d5 Bb5` | dxe4 is sound | dxe4 -3.11, within 0.00 of best | ✅ |
+| Four Knights Game: Italian Variation (black) | "Against 5.d3, swap on c3 and play …d5" | `e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 d3` | Nxc3 is sound | Nxc3 -2.11, within 0.00 of best | ✅ |
+| Four Knights Game: Italian Variation (black) | "Against 5.d3, swap on c3 and play …d5" | `e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 d3 Nxc3 bxc3` | d5 is sound | d5 -2.18, within 0.00 of best | ✅ |
 | Four Knights Game: Italian Variation, Noa Gambit (white) | "objectively Black is much better" | `e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Bxf7+ Kxf7 Nxe4` | Black winning | -1.69 (d5 Ng3 e4 Ng1) | ✅ |
 | Four Knights Game: Italian Variation, Noa Gambit (black) | "Take with the king" | `e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Bxf7+` | Kxf7 is sound | Kxf7 -1.71, within 0.00 of best | ✅ |
 | Four Knights Game: Italian Variation, Noa Gambit (black) | "then …d5 builds a big centre" | `e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Bxf7+ Kxf7 Nxe4` | d5 is sound | d5 -1.62, within 0.00 of best | ✅ |
@@ -17886,6 +18255,10 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Four Knights Game: Glek System (black) | "then …Bd6 to guard e5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 g3 d5 exd5 Nxd5 Bg2 Nxc3 bxc3` | Bd6 is sound | Bd6 +0.10, within 0.04 of best | ✅ |
 | Four Knights Game: Gunsberg Variation (white) | "Against …Bc5, the fork trick works: Nxe5, and d4 forks bishop and knight" | `e4 e5 Nf3 Nc6 Nc3 Nf6 a3 Bc5` | Nxe5 is sound | Nxe5 +0.63, within 0.00 of best | ✅ |
 | Four Knights Game: Gunsberg Variation (white) | "Against …Bc5, the fork trick works: Nxe5, and d4 forks bishop and knight" | `e4 e5 Nf3 Nc6 Nc3 Nf6 a3 Bc5 Nxe5 Nxe5` | d4 is sound | d4 +0.51, within 0.00 of best | ✅ |
+| Four Knights Game: Gunsberg Variation (white) | "Against …d5, take with exd5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 a3 d5` | exd5 is sound | exd5 -0.19, within 0.00 of best | ✅ |
+| Four Knights Game: Gunsberg Variation (white) | "play Bb5 after …Nxd5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 a3 d5 exd5 Nxd5` | Bb5 is sound | Bb5 -0.22, within 0.00 of best | ✅ |
+| Four Knights Game: Gunsberg Variation (white) | "Nxd5?! only brings Black's queen to the centre" | `e4 e5 Nf3 Nc6 Nc3 Nf6 a3 d5 exd5 Nxd5` | Nxd5 is dubious | Nxd5 loses 0.75 (-0.85; best Bb5 -0.10) | ✅ |
+| Four Knights Game: Gunsberg Variation (black) | "against 5.Bb5 push on with …d4" | `e4 e5 Nf3 Nc6 Nc3 Nf6 a3 d5 Bb5` | d4 is sound | d4 -0.23, within 0.01 of best | ✅ |
 | Four Knights Game: Gunsberg Variation (black) | "hit the centre with …d5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 a3` | d5 is sound | d5 -0.11, within 0.00 of best | ✅ |
 | Four Knights Game: Gunsberg Variation (black) | "Avoid …Bc5 unless you have prepared …d6" | `e4 e5 Nf3 Nc6 Nc3 Nf6 a3` | Bc5 is dubious | Bc5 loses 0.55 (+0.42; best d5 -0.13) | ✅ |
 | Four Knights Game: Halloween Gambit (idea) | "It is unsound." | `e4 e5 Nf3 Nc6 Nc3 Nf6` | Nxe5 is a mistake | Nxe5 loses 1.96 (-1.90; best d4 +0.06) | ✅ |

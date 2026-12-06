@@ -1195,6 +1195,9 @@ export const CLAIMS_E4E5: Claim[] = [
   // "Slow moves" read as the sidelines the idea names: 4.g3 and 4.a3.
   { opening: 'Four Knights Game', field: 'black', quote: '…d5 against slow moves', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 g3', check: { kind: 'good', san: 'd5' } },
   { opening: 'Four Knights Game', field: 'black', quote: '…d5 against slow moves', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 a3', check: { kind: 'good', san: 'd5' } },
+  { opening: 'Four Knights Game', field: 'black', quote: '…d5 against slow moves', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 d3', check: { kind: 'good', san: 'd5' } },
+  { opening: 'Four Knights Game', field: 'black', quote: '…d5 against slow moves', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 Be2', check: { kind: 'good', san: 'd5' } },
+  { opening: 'Four Knights Game', field: 'black', quote: '…d5 against slow moves', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 h3', check: { kind: 'good', san: 'd5' } },
 
   { opening: 'Four Knights Game: Spanish Variation', field: 'black', quote: '4…Nd4 (Rubinstein) is the most testing', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5', check: { kind: 'good', san: 'Nd4' } },
   { opening: 'Four Knights Game: Spanish Variation', field: 'black', quote: "Don't try 4…Nxe4", moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5', check: { kind: 'dubious', san: 'Nxe4' } },
@@ -1280,12 +1283,29 @@ export const CLAIMS_E4E5: Claim[] = [
   { opening: 'Four Knights Game: Spanish Variation, Rubinstein Variation', field: 'white', quote: '5.Ba4, 5.Bc4 and 5.O-O are alternatives', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4', check: { kind: 'playable', san: 'O-O' } },
   { opening: 'Four Knights Game: Spanish Variation, Rubinstein Variation', field: 'black', quote: 'Against 5.Nxe5?! play …Qe7', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxe5', check: { kind: 'good', san: 'Qe7' } },
   { opening: 'Four Knights Game: Spanish Variation, Rubinstein Variation', field: 'black', quote: 'Against 5.Ba4, …Bc5 and castle', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Ba4', check: { kind: 'good', san: 'Bc5' } },
+  // White's 7.Nxe5 is checked as the mistake the note calls it; …Bg4 is checked against each knight retreat.
+  { opening: 'Four Knights Game: Spanish Variation, Rubinstein Variation', field: 'black', quote: 'if White castles too and then takes on e5, …d6 and …Bg4 punish it', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Ba4 Bc5 O-O O-O', check: { kind: 'mistake', san: 'Nxe5' } },
+  { opening: 'Four Knights Game: Spanish Variation, Rubinstein Variation', field: 'black', quote: 'if White castles too and then takes on e5, …d6 and …Bg4 punish it', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Ba4 Bc5 O-O O-O Nxe5', check: { kind: 'good', san: 'd6' } },
+  { opening: 'Four Knights Game: Spanish Variation, Rubinstein Variation', field: 'black', quote: 'if White castles too and then takes on e5, …d6 and …Bg4 punish it', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Ba4 Bc5 O-O O-O Nxe5 d6', check: { kind: 'eval', band: 'winning', side: 'black' } },
+  { opening: 'Four Knights Game: Spanish Variation, Rubinstein Variation', field: 'black', quote: 'if White castles too and then takes on e5, …d6 and …Bg4 punish it', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Ba4 Bc5 O-O O-O Nxe5 d6 Nf3', check: { kind: 'good', san: 'Bg4' } },
+  { opening: 'Four Knights Game: Spanish Variation, Rubinstein Variation', field: 'black', quote: 'if White castles too and then takes on e5, …d6 and …Bg4 punish it', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Ba4 Bc5 O-O O-O Nxe5 d6 Nd3', check: { kind: 'good', san: 'Bg4' } },
+  { opening: 'Four Knights Game: Spanish Variation, Rubinstein Variation', field: 'black', quote: 'if White castles too and then takes on e5, …d6 and …Bg4 punish it', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Ba4 Bc5 O-O O-O Nxe5 d6 Nc4', check: { kind: 'good', san: 'Bg4' } },
+  { opening: 'Four Knights Game: Spanish Variation, Rubinstein Variation', field: 'black', quote: 'Against 5.Bc4, …Bc5', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Bc4', check: { kind: 'good', san: 'Bc5' } },
+  { opening: 'Four Knights Game: Spanish Variation, Rubinstein Variation', field: 'black', quote: '…Qe7 if White grabs e5', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Bc4 Bc5 Nxe5', check: { kind: 'good', san: 'Qe7' } },
   { opening: 'Four Knights Game: Spanish Variation, Rubinstein Variation', field: 'black', quote: 'against 5.O-O, …Nxb5 for the bishop pair', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 O-O', check: { kind: 'good', san: 'Nxb5' } },
 
   // The line stops at 9.Qe2; "queenless" read as after the queen trade both fields recommend (9…Qxe2+ 10.Kxe2).
   { opening: 'Four Knights Game: Spanish Variation, Rubinstein Variation Accepted', field: 'idea', quote: 'a burst of captures leads to a level, queenless position', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6 dxc3 Qe5+ Qe2 Qxe2+ Kxe2', check: { kind: 'eval', band: 'level' } },
   { opening: 'Four Knights Game: Spanish Variation, Rubinstein Variation Accepted', field: 'white', quote: 'Trade queens and recapture with the king', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6 dxc3 Qe5+ Qe2 Qxe2+', check: { kind: 'good', san: 'Kxe2' } },
-  { opening: 'Four Knights Game: Spanish Variation, Rubinstein Variation Accepted', field: 'black', quote: 'Trade queens and play …c6', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6 dxc3 Qe5+ Qe2', check: { kind: 'good', san: 'Qxe2+' } },
+  { opening: 'Four Knights Game: Spanish Variation, Rubinstein Variation Accepted', field: 'black', quote: 'trade queens if White offers', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6 dxc3 Qe5+ Qe2', check: { kind: 'good', san: 'Qxe2+' } },
+  { opening: 'Four Knights Game: Spanish Variation, Rubinstein Variation Accepted', field: 'black', quote: 'then play …c6 and …d5', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6 dxc3 Qe5+ Qe2 Qxe2+ Kxe2', check: { kind: 'good', san: 'c6' } },
+  // White's 11th move is not given; read as 11.Bd3, nearly every club player's choice.
+  { opening: 'Four Knights Game: Spanish Variation, Rubinstein Variation Accepted', field: 'black', quote: 'then play …c6 and …d5', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6 dxc3 Qe5+ Qe2 Qxe2+ Kxe2 c6 Bd3', check: { kind: 'good', san: 'd5' } },
+  { opening: 'Four Knights Game: Spanish Variation, Rubinstein Variation Accepted', field: 'black', quote: 'against 9.Be2, castle behind …Bc5', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6 dxc3 Qe5+ Be2', check: { kind: 'good', san: 'Bc5' } },
+  { opening: 'Four Knights Game: Spanish Variation, Rubinstein Variation Accepted', field: 'black', quote: 'against 9.Be2, castle behind …Bc5', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6 dxc3 Qe5+ Be2 Bc5 O-O', check: { kind: 'good', san: 'O-O' } },
+  { opening: 'Four Knights Game: Spanish Variation, Rubinstein Variation Accepted', field: 'black', quote: 'Against 6.Ne2, …c6 kicks the bishop', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 Ne2', check: { kind: 'good', san: 'c6' } },
+  { opening: 'Four Knights Game: Spanish Variation, Rubinstein Variation Accepted', field: 'black', quote: 'if it goes to c4 or a4, take e4', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 Ne2 c6 Bc4', check: { kind: 'good', san: 'Nxe4' } },
+  { opening: 'Four Knights Game: Spanish Variation, Rubinstein Variation Accepted', field: 'black', quote: 'if it goes to c4 or a4, take e4', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 Ne2 c6 Ba4', check: { kind: 'good', san: 'Nxe4' } },
   { opening: 'Four Knights Game: Spanish Variation, Rubinstein Variation Accepted', field: 'black', quote: "Don't play 7…cxd2+?", moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6', check: { kind: 'mistake', san: 'cxd2+' } },
 
   { opening: 'Four Knights Game: Spanish Variation, Rubinstein Variation, Henneberger Variation', field: 'white', quote: 'After …Nxb5 Nxb5 c6, Nc3', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 O-O Nxb5 Nxb5 c6', check: { kind: 'good', san: 'Nc3' } },
@@ -1312,6 +1332,10 @@ export const CLAIMS_E4E5: Claim[] = [
   { opening: 'Four Knights Game: Scotch Variation Accepted', field: 'white', quote: 'If Black swaps on d4, Qxd4 is strong', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Nxd4', check: { kind: 'good', san: 'Qxd4' } },
   { opening: 'Four Knights Game: Scotch Variation Accepted', field: 'black', quote: '5…Bb4 is the main line', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4', check: { kind: 'good', san: 'Bb4' } },
   { opening: 'Four Knights Game: Scotch Variation Accepted', field: 'black', quote: '…bxc6 and …d5 give you a solid c6–d5 centre', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6', check: { kind: 'good', san: 'bxc6' } },
+  { opening: 'Four Knights Game: Scotch Variation Accepted', field: 'black', quote: 'after 7.Bd3 d5 8.e5, …Ng4 hits the pawn', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 d5 e5', check: { kind: 'good', san: 'Ng4' } },
+  { opening: 'Four Knights Game: Scotch Variation Accepted', field: 'black', quote: 'Meet 7.e5 and 7.Qd4 with …Qe7', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 e5', check: { kind: 'good', san: 'Qe7' } },
+  { opening: 'Four Knights Game: Scotch Variation Accepted', field: 'black', quote: 'Meet 7.e5 and 7.Qd4 with …Qe7', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Qd4', check: { kind: 'good', san: 'Qe7' } },
+  { opening: 'Four Knights Game: Scotch Variation Accepted', field: 'black', quote: 'and 7.Bg5 with …h6', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bg5', check: { kind: 'good', san: 'h6' } },
   { opening: 'Four Knights Game: Scotch Variation Accepted', field: 'black', quote: 'you must play …d6', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Nxd4 Qxd4', check: { kind: 'good', san: 'd6' } },
   { opening: 'Four Knights Game: Scotch Variation Accepted', field: 'black', quote: '5…Nxd4?', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4', check: { kind: 'mistake', san: 'Nxd4' } },
   { opening: 'Four Knights Game: Scotch Variation Accepted', field: 'black', quote: '6.Qxd4 leaves White clearly better', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Nxd4 Qxd4', check: { kind: 'eval', band: 'clear', side: 'white' } },
@@ -1380,6 +1404,12 @@ export const CLAIMS_E4E5: Claim[] = [
   // Read after the white field's 6.Bd3 dxe4 7.Bxe4, where Black has the piece back.
   { opening: 'Four Knights Game: Italian Variation', field: 'black', quote: 'wins the piece back with full equality', moves: 'e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Nxe4 d5 Bd3 dxe4 Bxe4', check: { kind: 'eval', band: 'level' } },
   { opening: 'Four Knights Game: Italian Variation', field: 'black', quote: 'Against 6.Bxd5? take with the queen', moves: 'e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Nxe4 d5 Bxd5', check: { kind: 'good', san: 'Qxd5' } },
+  { opening: 'Four Knights Game: Italian Variation', field: 'black', quote: 'if White leaves the e4 knight with 6.Bb3? or 6.Bb5?, take it', moves: 'e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Nxe4 d5', check: { kind: 'mistake', san: 'Bb3' } },
+  { opening: 'Four Knights Game: Italian Variation', field: 'black', quote: 'if White leaves the e4 knight with 6.Bb3? or 6.Bb5?, take it', moves: 'e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Nxe4 d5', check: { kind: 'mistake', san: 'Bb5' } },
+  { opening: 'Four Knights Game: Italian Variation', field: 'black', quote: 'if White leaves the e4 knight with 6.Bb3? or 6.Bb5?, take it', moves: 'e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Nxe4 d5 Bb3', check: { kind: 'good', san: 'dxe4' } },
+  { opening: 'Four Knights Game: Italian Variation', field: 'black', quote: 'if White leaves the e4 knight with 6.Bb3? or 6.Bb5?, take it', moves: 'e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Nxe4 d5 Bb5', check: { kind: 'good', san: 'dxe4' } },
+  { opening: 'Four Knights Game: Italian Variation', field: 'black', quote: 'Against 5.d3, swap on c3 and play …d5', moves: 'e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 d3', check: { kind: 'good', san: 'Nxc3' } },
+  { opening: 'Four Knights Game: Italian Variation', field: 'black', quote: 'Against 5.d3, swap on c3 and play …d5', moves: 'e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 d3 Nxc3 bxc3', check: { kind: 'good', san: 'd5' } },
 
   // "White has nothing for the bishop pair" read as Black slightly better.
   { opening: 'Four Knights Game: Italian Variation, Noa Gambit', field: 'white', quote: 'objectively Black is much better', moves: 'e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Bxf7+ Kxf7 Nxe4', check: { kind: 'eval', band: 'winning', side: 'black' } },
@@ -1393,6 +1423,10 @@ export const CLAIMS_E4E5: Claim[] = [
 
   { opening: 'Four Knights Game: Gunsberg Variation', field: 'white', quote: 'Against …Bc5, the fork trick works: Nxe5, and d4 forks bishop and knight', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 a3 Bc5', check: { kind: 'good', san: 'Nxe5' } },
   { opening: 'Four Knights Game: Gunsberg Variation', field: 'white', quote: 'Against …Bc5, the fork trick works: Nxe5, and d4 forks bishop and knight', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 a3 Bc5 Nxe5 Nxe5', check: { kind: 'good', san: 'd4' } },
+  { opening: 'Four Knights Game: Gunsberg Variation', field: 'white', quote: 'Against …d5, take with exd5', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 a3 d5', check: { kind: 'good', san: 'exd5' } },
+  { opening: 'Four Knights Game: Gunsberg Variation', field: 'white', quote: 'play Bb5 after …Nxd5', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 a3 d5 exd5 Nxd5', check: { kind: 'good', san: 'Bb5' } },
+  { opening: 'Four Knights Game: Gunsberg Variation', field: 'white', quote: "Nxd5?! only brings Black's queen to the centre", moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 a3 d5 exd5 Nxd5', check: { kind: 'dubious', san: 'Nxd5' } },
+  { opening: 'Four Knights Game: Gunsberg Variation', field: 'black', quote: 'against 5.Bb5 push on with …d4', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 a3 d5 Bb5', check: { kind: 'good', san: 'd4' } },
   { opening: 'Four Knights Game: Gunsberg Variation', field: 'black', quote: 'hit the centre with …d5', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 a3', check: { kind: 'good', san: 'd5' } },
   { opening: 'Four Knights Game: Gunsberg Variation', field: 'black', quote: 'Avoid …Bc5 unless you have prepared …d6', moves: 'e4 e5 Nf3 Nc6 Nc3 Nf6 a3', check: { kind: 'dubious', san: 'Bc5' } },
 
