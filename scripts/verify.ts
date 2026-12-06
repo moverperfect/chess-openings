@@ -311,10 +311,14 @@ interface ClaimResult {
   found: string;
 }
 
-/** Stockfish's best line: from a cached multi-line search if there is one, else a faster single-line search. */
+/**
+ * Stockfish's best line, always from the same single-line search. The claimed move gets a single-line search too, so
+ * the two compare like with like. Taking a multi-line search when one happened to be cached made a claim's result
+ * depend on which other repertoires had been verified on this machine: adding a repertoire that plays through a
+ * claim's position could flip an untouched claim on another branch.
+ */
 async function bestLine(fen: string): Promise<EngineLine | undefined> {
-  const multi = cache.engine[`${positionKey(fen)}|d${DEPTH}|m${MULTIPV}`];
-  return multi?.[0] ?? (await analyse(fen, undefined, 1))[0];
+  return (await analyse(fen, undefined, 1))[0];
 }
 
 /** White-POV pawns from a side-to-move engine line, with mates as ±100. */

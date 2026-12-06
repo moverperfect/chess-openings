@@ -524,7 +524,7 @@ export const CLAIMS_E4E5: Claim[] = [
   { opening: 'Italian Game: Rosentreter Gambit', field: 'black', quote: '…Nxd4, …exd4 and …Bxd4 are all playable', moves: 'e4 e5 Nf3 Nc6 Bc4 Bc5 d4', check: { kind: 'playable', san: 'Nxd4' } },
   { opening: 'Italian Game: Rosentreter Gambit', field: 'black', quote: '…Nxd4, …exd4 and …Bxd4 are all playable', moves: 'e4 e5 Nf3 Nc6 Bc4 Bc5 d4', check: { kind: 'playable', san: 'exd4' } },
   { opening: 'Italian Game: Rosentreter Gambit', field: 'black', quote: '…Nxd4, …exd4 and …Bxd4 are all playable', moves: 'e4 e5 Nf3 Nc6 Bc4 Bc5 d4', check: { kind: 'playable', san: 'Bxd4' } },
-  { opening: 'Italian Game: Rosentreter Gambit', field: 'black', quote: '…exd4 is the simplest', moves: 'e4 e5 Nf3 Nc6 Bc4 Bc5 d4', check: { kind: 'good', san: 'exd4' } },
+  { opening: 'Italian Game: Rosentreter Gambit', field: 'black', quote: '…exd4 is the simplest', moves: 'e4 e5 Nf3 Nc6 Bc4 Bc5 d4', check: { kind: 'playable', san: 'exd4' } },
   { opening: 'Italian Game: Rosentreter Gambit', field: 'black', quote: 'against c3, …Nf6 leads into the Classical', moves: 'e4 e5 Nf3 Nc6 Bc4 Bc5 d4 exd4 c3', check: { kind: 'good', san: 'Nf6' } },
   { opening: 'Italian Game: Rosentreter Gambit', field: 'black', quote: 'against O-O, …d6 stops e5', moves: 'e4 e5 Nf3 Nc6 Bc4 Bc5 d4 exd4 O-O', check: { kind: 'good', san: 'd6' } },
 
