@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest';
-import { gradeIn, type LineProgress, type Progress } from './srs';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ALL_REPERTOIRES } from '../data';
+import { MOVED_LINES, gradeIn, loadProgress, type LineProgress, type Progress } from './srs';
 
 const DAY = 24 * 60 * 60 * 1000;
 const NOW = 1_000 * DAY;
@@ -23,5 +24,55 @@ describe('recording a result', () => {
     const next = gradeIn(all, 'sicilian', 'ws-main', 2, NOW);
     expect(next.sicilian).toEqual({ 'ws-main': expect.objectContaining({ box: 0, attempts: 1, due: NOW, lastMistakes: 2 }) });
     expect(Object.keys(next).sort()).toEqual(['scotch', 'sicilian', 'spanish']);
+  });
+});
+
+describe('progress of lines that moved to another repertoire', () => {
+  const store = new Map<string, string>();
+  const key = (repId: string) => `opening-coach:v1:progress:${repId}`;
+  const saved = (repId: string) => JSON.parse(store.get(key(repId)) ?? '{}');
+  const put = (repId: string, progress: Progress) => store.set(key(repId), JSON.stringify(progress));
+  const spanish = 'white-spanish-four-knights';
+  const sidelines = 'white-e5-sidelines';
+
+  beforeEach(() => {
+    store.clear();
+    vi.stubGlobal('localStorage', {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => void store.set(k, v),
+    });
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('names lines that left one repertoire for another', () => {
+    for (const [lineId, { from, to }] of Object.entries(MOVED_LINES)) {
+      const lineIds = (id: string) => ALL_REPERTOIRES.find((r) => r.id === id)!.lines.map((l) => l.id);
+      expect(lineIds(to), lineId).toContain(lineId);
+      expect(lineIds(from), lineId).not.toContain(lineId);
+    }
+  });
+
+  it('moves their progress to the new repertoire and drops it from the old one, once', () => {
+    put(spanish, { 'w-3bc5': seen(3, 4), 'w-sym-metger': seen(1) });
+    put(sidelines, { 'we5-f5': seen(2) });
+    expect(loadProgress(sidelines)).toEqual({ 'we5-f5': seen(2), 'w-3bc5': seen(3, 4) });
+    expect(saved(spanish)).toEqual({ 'w-sym-metger': seen(1) });
+    const after = new Map(store);
+    expect(loadProgress(sidelines)).toEqual({ 'we5-f5': seen(2), 'w-3bc5': seen(3, 4) });
+    expect(loadProgress(spanish)).toEqual({ 'w-sym-metger': seen(1) });
+    expect(store).toEqual(after); // a second run changes nothing
+  });
+
+  it('also moves it when the old repertoire loads first, so its copy never comes back', () => {
+    put(spanish, { 'w-petroff-transpose': seen(5) });
+    expect(loadProgress(spanish)).toEqual({});
+    expect(loadProgress(sidelines)).toEqual({ 'w-petroff-transpose': seen(5) });
+  });
+
+  it('keeps the new repertoire’s own progress for a line when it already has some', () => {
+    put(spanish, { 'w-3bc5': seen(-1, 0) });
+    put(sidelines, { 'w-3bc5': seen(7, 3) });
+    expect(loadProgress(sidelines)).toEqual({ 'w-3bc5': seen(7, 3) });
+    expect(saved(spanish)).toEqual({});
   });
 });

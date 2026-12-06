@@ -45,7 +45,6 @@ export const spanishRepertoire: Repertoire = {
         'Black copies you. You castle, play d3 and pin with Bg5. Black gives up the bishop for your c3 knight and unpins with …Qe7 and …Nd8–e6. You open the centre with d4 and keep both bishops.',
       moves: [
         ...spanishMeta.trunk,
-        ...whiteTrunk.slice(3),
         {
           san: 'Bb5',
           why: 'The Spanish Four Knights: attack the c6 knight, which is e5\'s only defender.',
@@ -617,86 +616,6 @@ export const spanishRepertoire: Repertoire = {
       story: 'Black kicks the bishop, but it\'s a mistake: take on c6 with check, then dxe5 hits the f6 knight and d6 at once.',
       moves: [...whiteTrunk, 'Bb5', 'd6', 'd4', ...steinitzA6],
       plan: steinitzA6Plan,
-    },
-
-    // ─────────────────────────────── 3...Bc5
-    {
-      id: 'w-3bc5',
-      name: '3…Bc5: the fork trick',
-      group: 'Black avoids the Four Knights',
-      story:
-        'Black skips …Nf6 and plays …Bc5 straight away. The same fork trick works: Nxe5, then d4 forks. You get the bishop pair and a big centre.',
-      moves: [
-        'e4', 'e5', 'Nf3', 'Nc6', 'Nc3',
-        {
-          san: 'Bc5',
-          why: 'Black develops the bishop before the knight, avoiding the Four Knights.',
-          arrows: ['c5f2:r'],
-        },
-        {
-          san: 'Nxe5',
-          why: 'The fork trick again: take e5, then d4 hits bishop and knight.',
-          arrows: ['f3e5', 'd2d4:b'],
-        },
-        {
-          san: 'Nxe5',
-          why: 'Black takes back.',
-        },
-        {
-          san: 'd4',
-          why: 'Fork! The pawn attacks the bishop on c5 and the knight on e5.',
-          arrows: ['d4c5:r', 'd4e5:r'],
-        },
-        {
-          san: 'Bd6',
-          why: 'Black saves the bishop and protects the knight.',
-        },
-        {
-          san: 'dxe5',
-          why: 'Take the knight. Material is level again.',
-        },
-        {
-          san: 'Bxe5',
-          why: 'Black recaptures the pawn.',
-        },
-        {
-          san: 'Bd3',
-          why: 'Develop and prepare f4 to chase the e5 bishop. You have the bishop pair and a central pawn majority.',
-          arrows: ['f2f4:b', 'f4e5:r'],
-        },
-      ],
-      plan:
-        'Castle, then f4 to drive the bishop away, and push your central pawns. The bishop pair plus the e- and f-pawns give you a lasting edge.',
-    },
-
-    // ─────────────────────────────── 2...Nf6 Petroff → transposes
-    {
-      id: 'w-petroff-transpose',
-      name: '2…Nf6: back to the Four Knights',
-      group: 'Black avoids the Four Knights',
-      story:
-        'Black plays the Petroff with 2…Nf6. You calmly play Nc3, and after …Nc6 you are back in the Four Knights: play Bb5 as normal.',
-      moves: [
-        'e4', 'e5', 'Nf3',
-        {
-          san: 'Nf6',
-          why: 'The Petroff: Black counterattacks e4 instead of defending e5.',
-          arrows: ['f6e4:r'],
-        },
-        {
-          san: 'Nc3',
-          why: 'Guard e4 and invite Black back into a Four Knights.',
-          arrows: ['c3e4'],
-          detail: 'You don\'t have to learn Petroff theory. Nc3 keeps you in familiar territory. 3.Nxe5 is the main Petroff and a little stronger (Stockfish +0.3), so this is a practical choice, not the best move.',
-        },
-        {
-          san: 'Nc6',
-          why: 'Black defends e5. Now it\'s the Four Knights by transposition.',
-        },
-        'Bb5',
-      ],
-      plan:
-        'This is the normal Four Knights position with 4.Bb5 played. Carry on with your Spanish Four Knights lines: castle, d3, and Bg5 against …Bb4, the exchange against …Nd4, and so on.',
     },
   ],
 };

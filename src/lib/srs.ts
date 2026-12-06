@@ -74,12 +74,46 @@ export function describeDue(p: LineProgress | undefined, now = Date.now()): stri
 
 const STORAGE_PREFIX = 'opening-coach:v1:progress:';
 
-export function loadProgress(repId: string): Progress {
+/**
+ * Lines that moved to another repertoire, by line id: where each was and where it is now. Their saved progress moves
+ * with them the first time either repertoire's progress loads.
+ */
+export const MOVED_LINES: Readonly<Record<string, { from: string; to: string }>> = {
+  // December 2026: the Spanish's two early exits from the Four Knights joined the 1…e5 sidelines.
+  'w-3bc5': { from: 'white-spanish-four-knights', to: 'white-e5-sidelines' },
+  'w-petroff-transpose': { from: 'white-spanish-four-knights', to: 'white-e5-sidelines' },
+};
+
+function readProgress(repId: string): Progress {
   try {
     return JSON.parse(localStorage.getItem(STORAGE_PREFIX + repId) ?? '{}') as Progress;
   } catch {
     return {};
   }
+}
+
+/**
+ * Move a moved line's saved progress to its new repertoire, unless that already has some, and drop it from the old
+ * one. Once done there is nothing left to move, so running it again changes nothing.
+ */
+function moveProgress(repId: string): void {
+  for (const [lineId, { from, to }] of Object.entries(MOVED_LINES)) {
+    if (repId !== from && repId !== to) continue;
+    const { [lineId]: old, ...rest } = readProgress(from);
+    if (!old) continue;
+    const moved = readProgress(to);
+    if (!moved[lineId]) saveProgress(to, { ...moved, [lineId]: old });
+    saveProgress(from, rest);
+  }
+}
+
+export function loadProgress(repId: string): Progress {
+  try {
+    moveProgress(repId);
+  } catch {
+    // Storage is full or blocked: the progress stays where it was, and the next load tries again.
+  }
+  return readProgress(repId);
 }
 
 export function saveProgress(repId: string, progress: Progress): void {
