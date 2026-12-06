@@ -419,15 +419,30 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
     white: "Develop fast with Nc3, Be3 and Bc4 or Bd3. Against 4…Nf6, Nxc6 bxc6 e5 (the Mieses) is the main line.",
     black: "Hit the d4 knight with …Bc5 or e4 with …Nf6. Black's freeing move is …d5 once the pieces are out.",
   },
+  "Scotch Game: Schmidt Variation": {
+    idea: "4…Nf6 develops and hits e4, which nothing guards. White usually swaps knights, guards the pawn with Nc3 or pins the knight with Bg5.",
+    white: "5.Nxc6 bxc6 6.e5, the Mieses, gains space and kicks the knight; 6.Bd3 is quieter. 5.Nc3 guards e4 and leads into the Scotch Four Knights.",
+    black: "Against 5.Nxc6, take back with the b-pawn. Against 5.Nc3, pin with …Bb4. Against 5.Bg5, ask the bishop with …h6: after Bh4, …g5 and …Nxe4 win a pawn.",
+  },
+  "Scotch Game: Mieses Variation": {
+    idea: "6.e5 kicks the f6 knight before Black can play …d5. White gains space; Black gets quick piece play against the e5 pawn.",
+    white: "After 6…Qe7, defend e5 with 7.Qe2, then kick the knight from d5 with c4. Later b3 and Bb2 add a defender to e5, and g3 gets the f1 bishop out.",
+    black: "6…Qe7 pins the e5 pawn to White's king. After 7.Qe2 Nd5 8.c4, …Ba6 pins c4 to the queen; then …g6 and …Bg7 hit e5. If White guards e5 with Bf4 instead, …Nd5 and …Qb4+ win the b2 pawn.",
+  },
   "Scotch Game: Göring Gambit": {
     idea: "4.c3 offers a pawn (or two) for rapid development, like a Danish Gambit with Nf3 already out.",
     white: "After …dxc3 Nxc3, develop with Bc4, O-O and Qb3 or Re1, and aim at f7. You have no material back, so keep attacking.",
     black: "4…d5 is the safe way to decline: after exd5 Qxd5 cxd4, develop with …Bg4 or …Bb4+. Accepting is playable if you develop quickly.",
   },
+  "Scotch Game: Scotch Gambit, Göring Gambit Declined": {
+    idea: "4…d5 gives the pawn back to free Black's game: the queen takes back on d5 and the c8 bishop comes out.",
+    white: "5.exd5 Qxd5 6.cxd4 restores the material; then Be2 and Nc3. 5.e5 is a mistake: Black takes a second pawn with …dxc3.",
+    black: "After 5.exd5 Qxd5 6.cxd4, pin with …Bg4 and …Bb4+, take on f3 and play …Qc4, which stops White castling. Not …Qxd4??, which loses the queen to Bxc6+. Against 5.e5, take with …dxc3 and push …d4.",
+  },
   "Scotch Game: Scotch Gambit": {
     idea: "4.Bc4 leaves d4 for later and develops toward f7, often transposing to the Two Knights.",
     white: "Against …Nf6, e5 or O-O leads to sharp Two Knights lines. Against …Bc5, c3 or Ng5 against f7.",
-    black: "…Nf6 is principled: meet e5 with …d5 and …Ne4. …Bc5 is also fine but watch f7. Give the pawn back if it helps you develop.",
+    black: "4…Bc5 guards d4 and leads into the Italian: against c3, develop with …Nf6; against Ng5, guard f7 with …Nh6. 4…Nf6 is also good: meet e5 with …d5 and …Ne4.",
   },
   "Scotch Game: Haxo Gambit": {
     idea: "Black has taken on d4 and kept the bishop on c5. White can gambit with c3, castle, or hit f7 with Ng5.",
@@ -437,7 +452,12 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
   "Scotch Game: Scotch Gambit, Sarratt Variation": {
     idea: "5.Ng5 hits f7 with knight and bishop while Black's bishop is on c5.",
     white: "Nxf7 Nxf7 Bxf7+ Kxf7 Qh5+ and Qxc5 wins back the material, but Black's king is safe enough and the d4 pawn stays.",
-    black: "Guard f7 with …Nh6. After the swaps on f7 and Qh5+, block with …g6, then …d6 kicks the queen: material and chances are level.",
+    black: "Guard f7 with …Nh6. After the swaps on f7 and Qh5+, block with …g6, then …d6 kicks the queen: material and chances are level. If the queen comes to h5 or f3 instead, guard f7 again with …Qe7.",
+  },
+  "Scotch Game: Vitzthum Attack": {
+    idea: "6.Qh5 brings a third attacker to f7, alongside the g5 knight and the c4 bishop.",
+    white: "After …Qe7, castle and keep developing: taking on f7 only swaps pieces off. Either way, White is already worse.",
+    black: "Guard f7 again with …Qe7 or …Qf6; …Qe7 also hits e4. Then …Ne5 chases the bishop. 6…Ne5?? loses to 7.Ne6, which hits the queen and the c5 bishop.",
   },
   "Ponziani Opening": {
     idea: "3.c3 prepares d4 to build a full pawn centre, but it takes the c3 square from the b1 knight.",
