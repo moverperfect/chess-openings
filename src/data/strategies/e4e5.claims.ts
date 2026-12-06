@@ -211,13 +211,137 @@ export const CLAIMS_E4E5: Claim[] = [
   { opening: 'Center Game', field: 'black', quote: 'Take: 2…exd4.', moves: 'e4 e5 d4', check: { kind: 'good', san: 'exd4' } },
   { opening: 'Center Game', field: 'black', quote: "develop with tempo on White's queen (…Nc6)", moves: 'e4 e5 d4 exd4 Qxd4', check: { kind: 'good', san: 'Nc6' } },
 
-  { opening: 'Center Game Accepted', field: 'idea', quote: 'Black gains a tempo with …Nc6', moves: 'e4 e5 d4 exd4 Qxd4', check: { kind: 'good', san: 'Nc6' } },
-  { opening: 'Center Game Accepted', field: 'white', quote: 'Retreat to e3 after …Nc6', moves: 'e4 e5 d4 exd4 Qxd4 Nc6', check: { kind: 'good', san: 'Qe3' } },
+  { opening: 'Center Game Accepted', field: 'white', quote: '…Nc6 gains a tempo on the queen', moves: 'e4 e5 d4 exd4 Qxd4', check: { kind: 'good', san: 'Nc6' } },
+  { opening: 'Center Game Accepted', field: 'black', quote: 'Against 3.Qxd4, …Nc6', moves: 'e4 e5 d4 exd4 Qxd4', check: { kind: 'good', san: 'Nc6' } },
+  { opening: 'Center Game Accepted', field: 'black', quote: 'against 3.c3, take with …dxc3', moves: 'e4 e5 d4 exd4 c3', check: { kind: 'good', san: 'dxc3' } },
+  { opening: 'Center Game Accepted', field: 'black', quote: 'against 3.Nf3, …Bc5 guards d4', moves: 'e4 e5 d4 exd4 Nf3', check: { kind: 'good', san: 'Bc5' } },
+  { opening: 'Center Game Accepted', field: 'black', quote: 'against 3.Bc4, …Nf6 hits e4', moves: 'e4 e5 d4 exd4 Bc4', check: { kind: 'good', san: 'Nf6' } },
+
+  { opening: 'Center Game: Normal Variation', field: 'white', quote: '4.Qe3 keeps the queen active', moves: 'e4 e5 d4 exd4 Qxd4 Nc6', check: { kind: 'good', san: 'Qe3' } },
+  { opening: 'Center Game: Normal Variation', field: 'white', quote: 'Avoid 4.Qc3??', moves: 'e4 e5 d4 exd4 Qxd4 Nc6', check: { kind: 'blunder', san: 'Qc3' } },
+  { opening: 'Center Game: Normal Variation', field: 'white', quote: '…Bb4 pins the queen to the king', moves: 'e4 e5 d4 exd4 Qxd4 Nc6 Qc3', check: { kind: 'good', san: 'Bb4' } },
+  // Read after 4.Qe3, the main retreat; the bishop move after 5.Nc3.
+  { opening: 'Center Game: Normal Variation', field: 'black', quote: 'Develop with …Nf6', moves: 'e4 e5 d4 exd4 Qxd4 Nc6 Qe3', check: { kind: 'good', san: 'Nf6' } },
+  { opening: 'Center Game: Normal Variation', field: 'black', quote: '…Bb4 or …Bc5', moves: 'e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Nc3', check: { kind: 'good', san: 'Bb4' } },
+  // …Bc5 read after 4.Qd3 Nf6 5.Nc3.
+  { opening: 'Center Game: Normal Variation', field: 'black', quote: '…Bb4 or …Bc5', moves: 'e4 e5 d4 exd4 Qxd4 Nc6 Qd3 Nf6 Nc3', check: { kind: 'good', san: 'Bc5' } },
+
+  { opening: 'Center Game: Paulsen Attack Variation', field: 'white', quote: '5.e5?! lets …Ng4 hit the queen and the e5 pawn', moves: 'e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6', check: { kind: 'dubious', san: 'e5' } },
+  { opening: 'Center Game: Paulsen Attack Variation', field: 'white', quote: '5.e5?! lets …Ng4 hit the queen and the e5 pawn', moves: 'e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 e5', check: { kind: 'good', san: 'Ng4' } },
+  // Black's moves are not given; read as the main line, 4…Nf6 5.Nc3 Bb4 6.Bd2 O-O 7.O-O-O Re8.
+  { opening: 'Center Game: Paulsen Attack Variation', field: 'white', quote: 'then bring the f1 bishop to c4', moves: 'e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Nc3 Bb4 Bd2 O-O O-O-O Re8', check: { kind: 'good', san: 'Bc4' } },
+  { opening: 'Center Game: Paulsen Attack Variation', field: 'black', quote: '4…Nf6 is the main move', moves: 'e4 e5 d4 exd4 Qxd4 Nc6 Qe3', check: { kind: 'good', san: 'Nf6' } },
+  { opening: 'Center Game: Paulsen Attack Variation', field: 'black', quote: 'Against Nc3, pin with …Bb4, castle and play …Re8', moves: 'e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Nc3', check: { kind: 'good', san: 'Bb4' } },
+  { opening: 'Center Game: Paulsen Attack Variation', field: 'black', quote: 'Against Nc3, pin with …Bb4, castle and play …Re8', moves: 'e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Nc3 Bb4 Bd2', check: { kind: 'good', san: 'O-O' } },
+  { opening: 'Center Game: Paulsen Attack Variation', field: 'black', quote: 'Against Nc3, pin with …Bb4, castle and play …Re8', moves: 'e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Nc3 Bb4 Bd2 O-O O-O-O', check: { kind: 'good', san: 'Re8' } },
+  { opening: 'Center Game: Paulsen Attack Variation', field: 'black', quote: 'against e5, …Ng4', moves: 'e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 e5', check: { kind: 'good', san: 'Ng4' } },
+
+  { opening: 'Center Game: Berger Variation', field: 'white', quote: 'Nc3 is the main move', moves: 'e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6', check: { kind: 'good', san: 'Nc3' } },
+  { opening: 'Center Game: Berger Variation', field: 'white', quote: 'Bd2 first is also good', moves: 'e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6', check: { kind: 'good', san: 'Bd2' } },
+  { opening: 'Center Game: Berger Variation', field: 'white', quote: '5.e5?! Ng4 gains time on the queen', moves: 'e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6', check: { kind: 'dubious', san: 'e5' } },
+  { opening: 'Center Game: Berger Variation', field: 'black', quote: 'Against Nc3, …Bb4 pins the knight that guards e4', moves: 'e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Nc3', check: { kind: 'good', san: 'Bb4' } },
+  { opening: 'Center Game: Berger Variation', field: 'black', quote: 'Against Bd2, …Be7 and …d5', moves: 'e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Bd2', check: { kind: 'good', san: 'Be7' } },
+  { opening: 'Center Game: Berger Variation', field: 'black', quote: 'Against Bd2, …Be7 and …d5', moves: 'e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Bd2 Be7 Nc3', check: { kind: 'good', san: 'd5' } },
+  { opening: 'Center Game: Berger Variation', field: 'black', quote: '…Nxe4 wins a pawn', moves: 'e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Nc3 Bb4 Bd2 O-O O-O-O Re8 Qg3', check: { kind: 'good', san: 'Nxe4' } },
+
+  // Black's 4th and 5th moves are not given; read as 4…Nf6 and 5…Bb4, the black field's moves.
+  { opening: 'Center Game: Hall Variation', field: 'white', quote: 'Develop with Nc3 and Ne2', moves: 'e4 e5 d4 exd4 Qxd4 Nc6 Qc4 Nf6', check: { kind: 'good', san: 'Nc3' } },
+  { opening: 'Center Game: Hall Variation', field: 'white', quote: 'Develop with Nc3 and Ne2', moves: 'e4 e5 d4 exd4 Qxd4 Nc6 Qc4 Nf6 Nc3 Bb4', check: { kind: 'good', san: 'Ne2' } },
+  { opening: 'Center Game: Hall Variation', field: 'black', quote: 'Play …Nf6', moves: 'e4 e5 d4 exd4 Qxd4 Nc6 Qc4', check: { kind: 'good', san: 'Nf6' } },
+  { opening: 'Center Game: Hall Variation', field: 'black', quote: '…Bb4 against Nc3', moves: 'e4 e5 d4 exd4 Qxd4 Nc6 Qc4 Nf6 Nc3', check: { kind: 'good', san: 'Bb4' } },
+  { opening: 'Center Game: Hall Variation', field: 'black', quote: '…d5 against Nf3', moves: 'e4 e5 d4 exd4 Qxd4 Nc6 Qc4 Nf6 Nf3', check: { kind: 'good', san: 'd5' } },
+  { opening: 'Center Game: Hall Variation', field: 'black', quote: 'Against Bg5, ask the bishop with …h6', moves: 'e4 e5 d4 exd4 Qxd4 Nc6 Qc4 Nf6 Bg5', check: { kind: 'good', san: 'h6' } },
+
+  { opening: 'Center Game: Kieseritzky Variation', field: 'white', quote: 'Against …Bc5, take back with Nxd4', moves: 'e4 e5 d4 exd4 Nf3 Bc5', check: { kind: 'good', san: 'Nxd4' } },
+  { opening: 'Center Game: Kieseritzky Variation', field: 'white', quote: 'offer another pawn with c3', moves: 'e4 e5 d4 exd4 Nf3 Bc5', check: { kind: 'good', san: 'c3' } },
+  { opening: 'Center Game: Kieseritzky Variation', field: 'white', quote: 'develop with Bc4', moves: 'e4 e5 d4 exd4 Nf3 Bc5', check: { kind: 'good', san: 'Bc4' } },
+  { opening: 'Center Game: Kieseritzky Variation', field: 'black', quote: '3…Bc5 guards d4 and keeps the game simple', moves: 'e4 e5 d4 exd4 Nf3', check: { kind: 'good', san: 'Bc5' } },
+  { opening: 'Center Game: Kieseritzky Variation', field: 'black', quote: 'after Nxd4, …Nf6 and castle', moves: 'e4 e5 d4 exd4 Nf3 Bc5 Nxd4', check: { kind: 'good', san: 'Nf6' } },
+  { opening: 'Center Game: Kieseritzky Variation', field: 'black', quote: 'after Nxd4, …Nf6 and castle', moves: 'e4 e5 d4 exd4 Nf3 Bc5 Nxd4 Nf6 Nc3', check: { kind: 'good', san: 'O-O' } },
+  { opening: 'Center Game: Kieseritzky Variation', field: 'black', quote: 'meet e5 with …Qe7, which pins the pawn', moves: 'e4 e5 d4 exd4 Nf3 Bc5 Nxd4 Nf6 e5', check: { kind: 'good', san: 'Qe7' } },
+  { opening: 'Center Game: Kieseritzky Variation', field: 'black', quote: '3…Nf6?! 4.e5 kicks the knight with a better game for White', moves: 'e4 e5 d4 exd4 Nf3', check: { kind: 'dubious', san: 'Nf6' } },
+  { opening: 'Center Game: Kieseritzky Variation', field: 'black', quote: '3…Nf6?! 4.e5 kicks the knight with a better game for White', moves: 'e4 e5 d4 exd4 Nf3 Nf6', check: { kind: 'good', san: 'e5' } },
+
+  { opening: 'Center Game: Lanc-Arnold Gambit', field: 'white', quote: 'take back with Nxc3 or play Bc4 at once', moves: 'e4 e5 d4 exd4 Nf3 Bc5 c3 dxc3', check: { kind: 'good', san: 'Nxc3' } },
+  { opening: 'Center Game: Lanc-Arnold Gambit', field: 'white', quote: 'take back with Nxc3 or play Bc4 at once', moves: 'e4 e5 d4 exd4 Nf3 Bc5 c3 dxc3', check: { kind: 'good', san: 'Bc4' } },
+  { opening: 'Center Game: Lanc-Arnold Gambit', field: 'black', quote: 'Take with …dxc3', moves: 'e4 e5 d4 exd4 Nf3 Bc5 c3', check: { kind: 'good', san: 'dxc3' } },
+  { opening: 'Center Game: Lanc-Arnold Gambit', field: 'black', quote: 'then …d6, …Nf6 and castle', moves: 'e4 e5 d4 exd4 Nf3 Bc5 c3 dxc3 Nxc3', check: { kind: 'good', san: 'd6' } },
+  { opening: 'Center Game: Lanc-Arnold Gambit', field: 'black', quote: 'then …d6, …Nf6 and castle', moves: 'e4 e5 d4 exd4 Nf3 Bc5 c3 dxc3 Nxc3 d6 Bc4', check: { kind: 'good', san: 'Nf6' } },
+  { opening: 'Center Game: Lanc-Arnold Gambit', field: 'black', quote: 'If White pushes e5, …dxe5 and the queens come off', moves: 'e4 e5 d4 exd4 Nf3 Bc5 c3 dxc3 Nxc3 d6 Bc4 Nf6 e5', check: { kind: 'good', san: 'dxe5' } },
+
+  // Black's 5th move is not given; read as 5…d6, the black field's move.
+  { opening: 'Center Game: Lanc-Arnold Gambit, Schippler Gambit', field: 'white', quote: 'Castle or take back with Nxc3', moves: 'e4 e5 d4 exd4 Nf3 Bc5 c3 dxc3 Bc4 d6', check: { kind: 'good', san: 'O-O' } },
+  { opening: 'Center Game: Lanc-Arnold Gambit, Schippler Gambit', field: 'white', quote: 'Castle or take back with Nxc3', moves: 'e4 e5 d4 exd4 Nf3 Bc5 c3 dxc3 Bc4 d6', check: { kind: 'good', san: 'Nxc3' } },
+  { opening: 'Center Game: Lanc-Arnold Gambit, Schippler Gambit', field: 'black', quote: '…d6 and …Nf6, then castle', moves: 'e4 e5 d4 exd4 Nf3 Bc5 c3 dxc3 Bc4', check: { kind: 'good', san: 'd6' } },
+  { opening: 'Center Game: Lanc-Arnold Gambit, Schippler Gambit', field: 'black', quote: 'Against Qb3, …Qd7 guards f7', moves: 'e4 e5 d4 exd4 Nf3 Bc5 c3 dxc3 Bc4 d6 Qb3', check: { kind: 'good', san: 'Qd7' } },
+
+  { opening: 'Center Game: von der Lasa Gambit', field: 'white', quote: 'After …Nf6, Nf3 is best', moves: 'e4 e5 d4 exd4 Bc4 Nf6', check: { kind: 'good', san: 'Nf3' } },
+  { opening: 'Center Game: von der Lasa Gambit', field: 'white', quote: '4.e5 is met by …d5', moves: 'e4 e5 d4 exd4 Bc4 Nf6 e5', check: { kind: 'good', san: 'd5' } },
+  { opening: 'Center Game: von der Lasa Gambit', field: 'black', quote: '…Nf6 hits e4', moves: 'e4 e5 d4 exd4 Bc4', check: { kind: 'good', san: 'Nf6' } },
+  { opening: 'Center Game: von der Lasa Gambit', field: 'black', quote: 'Against Nf3, take it with …Nxe4', moves: 'e4 e5 d4 exd4 Bc4 Nf6 Nf3', check: { kind: 'good', san: 'Nxe4' } },
+  { opening: 'Center Game: von der Lasa Gambit', field: 'black', quote: 'against e5, hit the bishop with …d5', moves: 'e4 e5 d4 exd4 Bc4 Nf6 e5', check: { kind: 'good', san: 'd5' } },
+
+  // Black's 3rd move is not given; read as 3…Nc6, the black field's move.
+  { opening: 'Center Game: Halasz-McDonnell Gambit', field: 'white', quote: 'Nf3 next, to win the d4 pawn back', moves: 'e4 e5 d4 exd4 f4 Nc6', check: { kind: 'good', san: 'Nf3' } },
+  { opening: 'Center Game: Halasz-McDonnell Gambit', field: 'black', quote: 'Guard the pawn with …Nc6', moves: 'e4 e5 d4 exd4 f4', check: { kind: 'good', san: 'Nc6' } },
+  { opening: 'Center Game: Halasz-McDonnell Gambit', field: 'black', quote: 'then hit e4 with …d5', moves: 'e4 e5 d4 exd4 f4 Nc6 Nf3', check: { kind: 'good', san: 'd5' } },
+  { opening: 'Center Game: Halasz-McDonnell Gambit', field: 'black', quote: 'If White pushes e5, …Bc5 guards d4', moves: 'e4 e5 d4 exd4 f4 Nc6 Nf3 d5 e5', check: { kind: 'good', san: 'Bc5' } },
+
+  { opening: 'Danish Gambit', field: 'white', quote: '4.Nxc3 is the safest', moves: 'e4 e5 d4 exd4 c3 dxc3', check: { kind: 'good', san: 'Nxc3' } },
+  // Stated as an option rather than the best move.
+  { opening: 'Danish Gambit', field: 'white', quote: '4.Bc4 offers the b2 pawn as well', moves: 'e4 e5 d4 exd4 c3 dxc3', check: { kind: 'playable', san: 'Bc4' } },
+  { opening: 'Danish Gambit', field: 'black', quote: 'Take with …dxc3', moves: 'e4 e5 d4 exd4 c3', check: { kind: 'good', san: 'dxc3' } },
+  { opening: 'Danish Gambit', field: 'black', quote: 'Against 4.Bc4, take on b2 as well and give one pawn back with …d5', moves: 'e4 e5 d4 exd4 c3 dxc3 Bc4', check: { kind: 'good', san: 'cxb2' } },
+  // The Schlechter: chosen as the simple way to give a pawn back, so it is checked as playable.
+  { opening: 'Danish Gambit', field: 'black', quote: 'Against 4.Bc4, take on b2 as well and give one pawn back with …d5', moves: 'e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2', check: { kind: 'playable', san: 'd5' } },
+
+  { opening: 'Danish Gambit Accepted', field: 'white', quote: '4.Nxc3 keeps it simple', moves: 'e4 e5 d4 exd4 c3 dxc3', check: { kind: 'good', san: 'Nxc3' } },
+  { opening: 'Danish Gambit Accepted', field: 'black', quote: 'After 4.Nxc3, develop with …Nc6, …d6 and …Nf6', moves: 'e4 e5 d4 exd4 c3 dxc3 Nxc3', check: { kind: 'good', san: 'Nc6' } },
+  { opening: 'Danish Gambit Accepted', field: 'black', quote: 'After 4.Nxc3, develop with …Nc6, …d6 and …Nf6', moves: 'e4 e5 d4 exd4 c3 dxc3 Nxc3 Nc6 Bc4', check: { kind: 'good', san: 'd6' } },
+  { opening: 'Danish Gambit Accepted', field: 'black', quote: 'After 4.Nxc3, develop with …Nc6, …d6 and …Nf6', moves: 'e4 e5 d4 exd4 c3 dxc3 Nxc3 Nc6 Bc4 d6 Nf3', check: { kind: 'good', san: 'Nf6' } },
+  { opening: 'Danish Gambit Accepted', field: 'black', quote: 'After 4.Bc4, take on b2 and play …d5 next move', moves: 'e4 e5 d4 exd4 c3 dxc3 Bc4', check: { kind: 'good', san: 'cxb2' } },
+  // The Schlechter: chosen as the simple way to give a pawn back, so it is checked as playable.
+  { opening: 'Danish Gambit Accepted', field: 'black', quote: 'After 4.Bc4, take on b2 and play …d5 next move', moves: 'e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2', check: { kind: 'playable', san: 'd5' } },
+
+  { opening: 'Danish Gambit Declined: Sörensen Defense', field: 'white', quote: '4.exd5 Qxd5 5.cxd4 wins the pawn back, and the game is level', moves: 'e4 e5 d4 exd4 c3 d5', check: { kind: 'good', san: 'exd5' } },
+  { opening: 'Danish Gambit Declined: Sörensen Defense', field: 'white', quote: '4.exd5 Qxd5 5.cxd4 wins the pawn back, and the game is level', moves: 'e4 e5 d4 exd4 c3 d5 exd5 Qxd5', check: { kind: 'good', san: 'cxd4' } },
+  { opening: 'Danish Gambit Declined: Sörensen Defense', field: 'white', quote: '4.exd5 Qxd5 5.cxd4 wins the pawn back, and the game is level', moves: 'e4 e5 d4 exd4 c3 d5 exd5 Qxd5 cxd4', check: { kind: 'eval', band: 'level' } },
+  { opening: 'Danish Gambit Declined: Sörensen Defense', field: 'black', quote: 'After 4.exd5, take back with the queen', moves: 'e4 e5 d4 exd4 c3 d5 exd5', check: { kind: 'good', san: 'Qxd5' } },
+  // White's 6th move is not given; read as 6.Nf3, the main line.
+  { opening: 'Danish Gambit Declined: Sörensen Defense', field: 'black', quote: 'then develop with …Nc6, …Bb4+ and …Nf6', moves: 'e4 e5 d4 exd4 c3 d5 exd5 Qxd5 cxd4', check: { kind: 'good', san: 'Nc6' } },
+  { opening: 'Danish Gambit Declined: Sörensen Defense', field: 'black', quote: 'then develop with …Nc6, …Bb4+ and …Nf6', moves: 'e4 e5 d4 exd4 c3 d5 exd5 Qxd5 cxd4 Nc6 Nf3', check: { kind: 'good', san: 'Bb4+' } },
+
+  { opening: 'Danish Gambit Accepted: Schlechter Defense', field: 'white', quote: '6.Bxd5 Nf6 7.Bxf7+ Kxf7 8.Qxd8 Bb4+ 9.Qd2 Bxd2+ 10.Nxd2 leads to a level endgame', moves: 'e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d5', check: { kind: 'good', san: 'Bxd5' } },
+  { opening: 'Danish Gambit Accepted: Schlechter Defense', field: 'white', quote: '6.Bxd5 Nf6 7.Bxf7+ Kxf7 8.Qxd8 Bb4+ 9.Qd2 Bxd2+ 10.Nxd2 leads to a level endgame', moves: 'e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d5 Bxd5 Nf6 Bxf7+ Kxf7 Qxd8 Bb4+ Qd2 Bxd2+ Nxd2', check: { kind: 'eval', band: 'level' } },
+  { opening: 'Danish Gambit Accepted: Schlechter Defense', field: 'white', quote: '9.Qd2 is forced', moves: 'e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d5 Bxd5 Nf6 Bxf7+ Kxf7 Qxd8 Bb4+', check: { kind: 'good', san: 'Qd2' } },
+  { opening: 'Danish Gambit Accepted: Schlechter Defense', field: 'white', quote: 'anything else loses a piece', moves: 'e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d5 Bxd5 Nf6 Bxf7+ Kxf7 Qxd8 Bb4+', check: { kind: 'blunder', san: 'Bc3' } },
+  { opening: 'Danish Gambit Accepted: Schlechter Defense', field: 'white', quote: 'anything else loses a piece', moves: 'e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d5 Bxd5 Nf6 Bxf7+ Kxf7 Qxd8 Bb4+', check: { kind: 'blunder', san: 'Nc3' } },
+  { opening: 'Danish Gambit Accepted: Schlechter Defense', field: 'white', quote: '6.exd5?!', moves: 'e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d5', check: { kind: 'dubious', san: 'exd5' } },
+  { opening: 'Danish Gambit Accepted: Schlechter Defense', field: 'black', quote: 'After 6.Bxd5, …Nf6 hits the bishop', moves: 'e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d5 Bxd5', check: { kind: 'good', san: 'Nf6' } },
+  { opening: 'Danish Gambit Accepted: Schlechter Defense', field: 'black', quote: 'never …c6??', moves: 'e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d5 Bxd5', check: { kind: 'blunder', san: 'c6' } },
+  { opening: 'Danish Gambit Accepted: Schlechter Defense', field: 'black', quote: 'Against 7.Nc3, take the bishop with …Nxd5', moves: 'e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d5 Bxd5 Nf6 Nc3', check: { kind: 'good', san: 'Nxd5' } },
+  { opening: 'Danish Gambit Accepted: Schlechter Defense', field: 'black', quote: 'against 7.Bxf6, …Qxf6 hits the a1 rook', moves: 'e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d5 Bxd5 Nf6 Bxf6', check: { kind: 'good', san: 'Qxf6' } },
 
   { opening: "Bishop's Opening", field: 'black', quote: '2…Nf6 hits e4 at once', moves: 'e4 e5 Bc4', check: { kind: 'good', san: 'Nf6' } },
   { opening: "Bishop's Opening", field: 'black', quote: '2…Nc6 heads for the Italian after Nf3: both are sound', moves: 'e4 e5 Bc4', check: { kind: 'good', san: 'Nc6' } },
   { opening: "Bishop's Opening", field: 'black', quote: 'Against an early Qh5 or Qf3, guard f7 first', moves: 'e4 e5 Bc4 Nc6 Qh5', check: { kind: 'good', san: 'g6' } },
   { opening: "Bishop's Opening", field: 'black', quote: 'Against an early Qh5 or Qf3, guard f7 first', moves: 'e4 e5 Bc4 Nc6 Qf3', check: { kind: 'good', san: 'Nf6' } },
+
+  { opening: "Bishop's Opening: Urusov Gambit", field: 'white', quote: 'After …Nxe4, Qxd4', moves: 'e4 e5 d4 exd4 Bc4 Nf6 Nf3 Nxe4', check: { kind: 'good', san: 'Qxd4' } },
+  { opening: "Bishop's Opening: Urusov Gambit", field: 'white', quote: 'then Nc3, Bg5 and O-O-O', moves: 'e4 e5 d4 exd4 Bc4 Nf6 Nf3 Nxe4 Qxd4 Nf6', check: { kind: 'good', san: 'Nc3' } },
+  { opening: "Bishop's Opening: Urusov Gambit", field: 'white', quote: 'then Nc3, Bg5 and O-O-O', moves: 'e4 e5 d4 exd4 Bc4 Nf6 Nf3 Nxe4 Qxd4 Nf6 Nc3 Be7', check: { kind: 'good', san: 'Bg5' } },
+  { opening: "Bishop's Opening: Urusov Gambit", field: 'black', quote: 'Take with …Nxe4', moves: 'e4 e5 d4 exd4 Bc4 Nf6 Nf3', check: { kind: 'good', san: 'Nxe4' } },
+  { opening: "Bishop's Opening: Urusov Gambit", field: 'black', quote: 'drop the knight back to f6 after Qxd4', moves: 'e4 e5 d4 exd4 Bc4 Nf6 Nf3 Nxe4 Qxd4', check: { kind: 'good', san: 'Nf6' } },
+  { opening: "Bishop's Opening: Urusov Gambit", field: 'black', quote: '…Nc6 to hit the queen if White plays Bg5', moves: 'e4 e5 d4 exd4 Bc4 Nf6 Nf3 Nxe4 Qxd4 Nf6 Bg5', check: { kind: 'good', san: 'Nc6' } },
+  { opening: "Bishop's Opening: Urusov Gambit", field: 'black', quote: 'Against Nc3, play …Be7', moves: 'e4 e5 d4 exd4 Bc4 Nf6 Nf3 Nxe4 Qxd4 Nf6 Nc3', check: { kind: 'good', san: 'Be7' } },
+  { opening: "Bishop's Opening: Urusov Gambit", field: 'black', quote: 'then …d5', moves: 'e4 e5 d4 exd4 Bc4 Nf6 Nf3 Nxe4 Qxd4 Nf6 Bg5 Nc6 Qd2', check: { kind: 'good', san: 'd5' } },
+  { opening: "Bishop's Opening: Urusov Gambit", field: 'black', quote: 'then …d5', moves: 'e4 e5 d4 exd4 Bc4 Nf6 Nf3 Nxe4 Qxd4 Nf6 Bg5 Nc6 Qh4', check: { kind: 'good', san: 'd5' } },
+
+  { opening: "Bishop's Opening: Urusov Gambit, Keidansky Gambit", field: 'white', quote: 'Develop fast with Nc3', moves: 'e4 e5 d4 exd4 Bc4 Nf6 Nf3 Nxe4 Qxd4 Nf6', check: { kind: 'good', san: 'Nc3' } },
+  { opening: "Bishop's Opening: Urusov Gambit, Keidansky Gambit", field: 'black', quote: '5…Nf6 is the safe retreat', moves: 'e4 e5 d4 exd4 Bc4 Nf6 Nf3 Nxe4 Qxd4', check: { kind: 'good', san: 'Nf6' } },
+  { opening: "Bishop's Opening: Urusov Gambit, Keidansky Gambit", field: 'black', quote: '5…Nd6? 6.O-O leaves you no good way to finish developing', moves: 'e4 e5 d4 exd4 Bc4 Nf6 Nf3 Nxe4 Qxd4', check: { kind: 'mistake', san: 'Nd6' } },
+  { opening: "Bishop's Opening: Urusov Gambit, Keidansky Gambit", field: 'black', quote: '…Be7 drops g7 to Qxg7', moves: 'e4 e5 d4 exd4 Bc4 Nf6 Nf3 Nxe4 Qxd4 Nd6 O-O', check: { kind: 'blunder', san: 'Be7' } },
+  { opening: "Bishop's Opening: Urusov Gambit, Keidansky Gambit", field: 'black', quote: '…Be7 drops g7 to Qxg7', moves: 'e4 e5 d4 exd4 Bc4 Nf6 Nf3 Nxe4 Qxd4 Nd6 O-O Be7', check: { kind: 'good', san: 'Qxg7' } },
   { opening: "Bishop's Opening", field: 'black', quote: 'When White plays slowly with c3 and d3, …d5 takes the centre', moves: 'e4 e5 Bc4 Nc6 c3 Nf6 d3', check: { kind: 'good', san: 'd5' } },
 
   { opening: "Bishop's Opening: Berlin Defense", field: 'white', quote: '3.d3 is solid', moves: 'e4 e5 Bc4 Nf6', check: { kind: 'good', san: 'd3' } },
@@ -339,10 +463,91 @@ export const CLAIMS_E4E5: Claim[] = [
   { opening: "King's Gambit Accepted", field: 'white', quote: 'Nf3 (or Bc4)', moves: 'e4 e5 f4 exf4', check: { kind: 'good', san: 'Bc4' } },
   // White's 3rd move is not given; read as 3.Nf3.
   { opening: "King's Gambit Accepted", field: 'black', quote: 'hold f4 with …g5', moves: 'e4 e5 f4 exf4 Nf3', check: { kind: 'good', san: 'g5' } },
-  // White's 3rd move is not given; read as 3.Nf3.
-  { opening: "King's Gambit Accepted", field: 'black', quote: 'give it back with …d5 or …Nf6', moves: 'e4 e5 f4 exf4 Nf3', check: { kind: 'good', san: 'Nf6' } },
-  // White's 3rd move is not given; read as 3.Nf3.
-  { opening: "King's Gambit Accepted", field: 'black', quote: '3…d5 is a solid, simpler choice', moves: 'e4 e5 f4 exf4 Nf3', check: { kind: 'playable', san: 'd5' } },
+  // The simple choice rather than Stockfish's top move (…g5, …Nc6 or …Qh4+), so it is checked as playable.
+  { opening: "King's Gambit Accepted", field: 'black', quote: 'Develop with …Nf6, which hits e4 against both 3.Nf3 and 3.Bc4', moves: 'e4 e5 f4 exf4 Nf3', check: { kind: 'playable', san: 'Nf6' } },
+  // The simple choice rather than Stockfish's top move (…g5, …Nc6 or …Qh4+), so it is checked as playable.
+  { opening: "King's Gambit Accepted", field: 'black', quote: 'Develop with …Nf6, which hits e4 against both 3.Nf3 and 3.Bc4', moves: 'e4 e5 f4 exf4 Bc4', check: { kind: 'playable', san: 'Nf6' } },
+  { opening: "King's Gambit Accepted", field: 'black', quote: 'Against 3.Nf3, meet e5 with …Nh5 and …d5', moves: 'e4 e5 f4 exf4 Nf3 Nf6 e5', check: { kind: 'good', san: 'Nh5' } },
+  { opening: "King's Gambit Accepted", field: 'black', quote: 'Against 3.Nf3, meet e5 with …Nh5 and …d5', moves: 'e4 e5 f4 exf4 Nf3 Nf6 e5 Nh5 d4', check: { kind: 'good', san: 'd5' } },
+  { opening: "King's Gambit Accepted", field: 'black', quote: 'against 3.Bc4, meet e5 with …d5 first', moves: 'e4 e5 f4 exf4 Bc4 Nf6 e5', check: { kind: 'good', san: 'd5' } },
+  { opening: "King's Gambit Accepted", field: 'black', quote: '…Nh5?? drops the knight to Qxh5', moves: 'e4 e5 f4 exf4 Bc4 Nf6 e5', check: { kind: 'blunder', san: 'Nh5' } },
+  { opening: "King's Gambit Accepted", field: 'black', quote: '…Nh5?? drops the knight to Qxh5', moves: 'e4 e5 f4 exf4 Bc4 Nf6 e5 Nh5', check: { kind: 'good', san: 'Qxh5' } },
+
+  { opening: "King's Gambit Accepted: King's Knight's Gambit", field: 'white', quote: 'Against …Nf6, Nc3 guards e4', moves: 'e4 e5 f4 exf4 Nf3 Nf6', check: { kind: 'good', san: 'Nc3' } },
+  { opening: "King's Gambit Accepted: King's Knight's Gambit", field: 'white', quote: 'or e5 kicks the knight to h5', moves: 'e4 e5 f4 exf4 Nf3 Nf6', check: { kind: 'playable', san: 'e5' } },
+  // The simple choice rather than Stockfish's top move (…g5, …Nc6 or …Qh4+), so it is checked as playable.
+  { opening: "King's Gambit Accepted: King's Knight's Gambit", field: 'black', quote: '3…Nf6, the Schallopp Defence, develops and hits e4', moves: 'e4 e5 f4 exf4 Nf3', check: { kind: 'playable', san: 'Nf6' } },
+  { opening: "King's Gambit Accepted: King's Knight's Gambit", field: 'black', quote: '3…g5 holds the pawn', moves: 'e4 e5 f4 exf4 Nf3', check: { kind: 'good', san: 'g5' } },
+
+  { opening: "King's Gambit Accepted: Schallopp Defense", field: 'white', quote: 'Nc3 guards e4', moves: 'e4 e5 f4 exf4 Nf3 Nf6', check: { kind: 'good', san: 'Nc3' } },
+  { opening: "King's Gambit Accepted: Schallopp Defense", field: 'white', quote: 'e5 kicks the knight to h5', moves: 'e4 e5 f4 exf4 Nf3 Nf6', check: { kind: 'playable', san: 'e5' } },
+  { opening: "King's Gambit Accepted: Schallopp Defense", field: 'white', quote: 'Then d4', moves: 'e4 e5 f4 exf4 Nf3 Nf6 e5 Nh5', check: { kind: 'good', san: 'd4' } },
+  // Read after 5…d5, the repertoire's reply to 5.d4.
+  { opening: "King's Gambit Accepted: Schallopp Defense", field: 'white', quote: "don't take on f4 with the bishop while the h5 knight guards it: …Nxf4 wins a piece", moves: 'e4 e5 f4 exf4 Nf3 Nf6 e5 Nh5 d4 d5', check: { kind: 'blunder', san: 'Bxf4' } },
+  { opening: "King's Gambit Accepted: Schallopp Defense", field: 'black', quote: 'After e5, …Nh5, then …d5 against d4 or Bc4, and …g5 against Be2', moves: 'e4 e5 f4 exf4 Nf3 Nf6 e5', check: { kind: 'good', san: 'Nh5' } },
+  { opening: "King's Gambit Accepted: Schallopp Defense", field: 'black', quote: 'After e5, …Nh5, then …d5 against d4 or Bc4, and …g5 against Be2', moves: 'e4 e5 f4 exf4 Nf3 Nf6 e5 Nh5 d4', check: { kind: 'good', san: 'd5' } },
+  { opening: "King's Gambit Accepted: Schallopp Defense", field: 'black', quote: 'After e5, …Nh5, then …d5 against d4 or Bc4, and …g5 against Be2', moves: 'e4 e5 f4 exf4 Nf3 Nf6 e5 Nh5 Bc4', check: { kind: 'good', san: 'd5' } },
+  { opening: "King's Gambit Accepted: Schallopp Defense", field: 'black', quote: 'After e5, …Nh5, then …d5 against d4 or Bc4, and …g5 against Be2', moves: 'e4 e5 f4 exf4 Nf3 Nf6 e5 Nh5 Be2', check: { kind: 'good', san: 'g5' } },
+  { opening: "King's Gambit Accepted: Schallopp Defense", field: 'black', quote: 'After Nc3, …d5 at once', moves: 'e4 e5 f4 exf4 Nf3 Nf6 Nc3', check: { kind: 'good', san: 'd5' } },
+  { opening: "King's Gambit Accepted: Schallopp Defense", field: 'black', quote: 'Against 4.Bc4, take on e4', moves: 'e4 e5 f4 exf4 Nf3 Nf6 Bc4', check: { kind: 'good', san: 'Nxe4' } },
+  { opening: "King's Gambit Accepted: Schallopp Defense", field: 'black', quote: 'after O-O, …d5 hits the bishop', moves: 'e4 e5 f4 exf4 Nf3 Nf6 Bc4 Nxe4 O-O', check: { kind: 'good', san: 'd5' } },
+  { opening: "King's Gambit Accepted: Schallopp Defense", field: 'black', quote: "Don't retreat to d5 or g4 after e5", moves: 'e4 e5 f4 exf4 Nf3 Nf6 e5', check: { kind: 'dubious', san: 'Nd5' } },
+  { opening: "King's Gambit Accepted: Schallopp Defense", field: 'black', quote: "Don't retreat to d5 or g4 after e5", moves: 'e4 e5 f4 exf4 Nf3 Nf6 e5', check: { kind: 'dubious', san: 'Ng4' } },
+
+  { opening: "King's Gambit Accepted: Bishop's Gambit", field: 'white', quote: 'After …Nf6, Nc3 guards e4', moves: 'e4 e5 f4 exf4 Bc4 Nf6', check: { kind: 'good', san: 'Nc3' } },
+  { opening: "King's Gambit Accepted: Bishop's Gambit", field: 'white', quote: 'After …Qh4+, Kf1 is the right reply', moves: 'e4 e5 f4 exf4 Bc4 Qh4+', check: { kind: 'good', san: 'Kf1' } },
+  // The simple choice rather than Stockfish's top move (…g5, …Nc6 or …Qh4+), so it is checked as playable.
+  { opening: "King's Gambit Accepted: Bishop's Gambit", field: 'black', quote: '3…Nf6 hits e4 and keeps the game simple', moves: 'e4 e5 f4 exf4 Bc4', check: { kind: 'playable', san: 'Nf6' } },
+  { opening: "King's Gambit Accepted: Bishop's Gambit", field: 'black', quote: '3…Nc6 and 3…Qh4+ are sharper alternatives', moves: 'e4 e5 f4 exf4 Bc4', check: { kind: 'good', san: 'Nc6' } },
+  { opening: "King's Gambit Accepted: Bishop's Gambit", field: 'black', quote: '3…Nc6 and 3…Qh4+ are sharper alternatives', moves: 'e4 e5 f4 exf4 Bc4', check: { kind: 'good', san: 'Qh4+' } },
+
+  { opening: "King's Gambit Accepted: Bishop's Gambit, Cozio Defense", field: 'white', quote: '4.Nc3 is the main move', moves: 'e4 e5 f4 exf4 Bc4 Nf6', check: { kind: 'good', san: 'Nc3' } },
+  { opening: "King's Gambit Accepted: Bishop's Gambit, Cozio Defense", field: 'white', quote: '4.e5? lets …d5 hit the bishop', moves: 'e4 e5 f4 exf4 Bc4 Nf6', check: { kind: 'mistake', san: 'e5' } },
+  { opening: "King's Gambit Accepted: Bishop's Gambit, Cozio Defense", field: 'white', quote: '4.e5? lets …d5 hit the bishop', moves: 'e4 e5 f4 exf4 Bc4 Nf6 e5', check: { kind: 'good', san: 'd5' } },
+  { opening: "King's Gambit Accepted: Bishop's Gambit, Cozio Defense", field: 'black', quote: 'Against Nc3, …c6 and …d5', moves: 'e4 e5 f4 exf4 Bc4 Nf6 Nc3', check: { kind: 'good', san: 'c6' } },
+  // White's 5th move is not given; read as 5.d4, the most common.
+  { opening: "King's Gambit Accepted: Bishop's Gambit, Cozio Defense", field: 'black', quote: 'Against Nc3, …c6 and …d5', moves: 'e4 e5 f4 exf4 Bc4 Nf6 Nc3 c6 d4', check: { kind: 'good', san: 'd5' } },
+  { opening: "King's Gambit Accepted: Bishop's Gambit, Cozio Defense", field: 'black', quote: 'Against e5, hit back with …d5 at once', moves: 'e4 e5 f4 exf4 Bc4 Nf6 e5', check: { kind: 'good', san: 'd5' } },
+  { opening: "King's Gambit Accepted: Bishop's Gambit, Cozio Defense", field: 'black', quote: 'against d3, …d5 or …Bb4+', moves: 'e4 e5 f4 exf4 Bc4 Nf6 d3', check: { kind: 'playable', san: 'd5' } },
+  { opening: "King's Gambit Accepted: Bishop's Gambit, Cozio Defense", field: 'black', quote: 'against d3, …d5 or …Bb4+', moves: 'e4 e5 f4 exf4 Bc4 Nf6 d3', check: { kind: 'playable', san: 'Bb4+' } },
+
+  { opening: "King's Gambit Accepted: Bishop's Gambit, Bogoljubow Variation", field: 'white', quote: 'After …c6, d4 builds a centre', moves: 'e4 e5 f4 exf4 Bc4 Nf6 Nc3 c6', check: { kind: 'good', san: 'd4' } },
+  { opening: "King's Gambit Accepted: Bishop's Gambit, Bogoljubow Variation", field: 'white', quote: 'Bb3 is also good', moves: 'e4 e5 f4 exf4 Bc4 Nf6 Nc3 c6', check: { kind: 'good', san: 'Bb3' } },
+  { opening: "King's Gambit Accepted: Bishop's Gambit, Bogoljubow Variation", field: 'black', quote: '4…c6, the Bogoljubow Defence, prepares …d5', moves: 'e4 e5 f4 exf4 Bc4 Nf6 Nc3', check: { kind: 'good', san: 'c6' } },
+  { opening: "King's Gambit Accepted: Bishop's Gambit, Bogoljubow Variation", field: 'black', quote: '4…Nc6 and 4…d5 are also fine', moves: 'e4 e5 f4 exf4 Bc4 Nf6 Nc3', check: { kind: 'good', san: 'Nc6' } },
+  { opening: "King's Gambit Accepted: Bishop's Gambit, Bogoljubow Variation", field: 'black', quote: '4…Nc6 and 4…d5 are also fine', moves: 'e4 e5 f4 exf4 Bc4 Nf6 Nc3', check: { kind: 'good', san: 'd5' } },
+
+  { opening: "King's Gambit Accepted: Bishop's Gambit, Bogoljubow Defense", field: 'white', quote: '5.d4 d5 6.exd5 cxd5 7.Bb5+ Nc6 8.Bxf4 wins the pawn back', moves: 'e4 e5 f4 exf4 Bc4 Nf6 Nc3 c6', check: { kind: 'good', san: 'd4' } },
+  { opening: "King's Gambit Accepted: Bishop's Gambit, Bogoljubow Defense", field: 'white', quote: '5.d4 d5 6.exd5 cxd5 7.Bb5+ Nc6 8.Bxf4 wins the pawn back', moves: 'e4 e5 f4 exf4 Bc4 Nf6 Nc3 c6 d4 d5', check: { kind: 'good', san: 'exd5' } },
+  { opening: "King's Gambit Accepted: Bishop's Gambit, Bogoljubow Defense", field: 'white', quote: '5.d4 d5 6.exd5 cxd5 7.Bb5+ Nc6 8.Bxf4 wins the pawn back', moves: 'e4 e5 f4 exf4 Bc4 Nf6 Nc3 c6 d4 d5 exd5 cxd5', check: { kind: 'good', san: 'Bb5+' } },
+  { opening: "King's Gambit Accepted: Bishop's Gambit, Bogoljubow Defense", field: 'white', quote: '5.d4 d5 6.exd5 cxd5 7.Bb5+ Nc6 8.Bxf4 wins the pawn back', moves: 'e4 e5 f4 exf4 Bc4 Nf6 Nc3 c6 d4 d5 exd5 cxd5 Bb5+ Nc6', check: { kind: 'good', san: 'Bxf4' } },
+  { opening: "King's Gambit Accepted: Bishop's Gambit, Bogoljubow Defense", field: 'black', quote: 'Meet the main 5th moves, d4, e5, Nf3 and Bb3, with …d5', moves: 'e4 e5 f4 exf4 Bc4 Nf6 Nc3 c6 d4', check: { kind: 'good', san: 'd5' } },
+  { opening: "King's Gambit Accepted: Bishop's Gambit, Bogoljubow Defense", field: 'black', quote: 'Meet the main 5th moves, d4, e5, Nf3 and Bb3, with …d5', moves: 'e4 e5 f4 exf4 Bc4 Nf6 Nc3 c6 e5', check: { kind: 'good', san: 'd5' } },
+  { opening: "King's Gambit Accepted: Bishop's Gambit, Bogoljubow Defense", field: 'black', quote: 'Meet the main 5th moves, d4, e5, Nf3 and Bb3, with …d5', moves: 'e4 e5 f4 exf4 Bc4 Nf6 Nc3 c6 Nf3', check: { kind: 'good', san: 'd5' } },
+  { opening: "King's Gambit Accepted: Bishop's Gambit, Bogoljubow Defense", field: 'black', quote: 'Meet the main 5th moves, d4, e5, Nf3 and Bb3, with …d5', moves: 'e4 e5 f4 exf4 Bc4 Nf6 Nc3 c6 Bb3', check: { kind: 'good', san: 'd5' } },
+  { opening: "King's Gambit Accepted: Bishop's Gambit, Bogoljubow Defense", field: 'black', quote: 'After exd5, take back with the c-pawn', moves: 'e4 e5 f4 exf4 Bc4 Nf6 Nc3 c6 d4 d5 exd5', check: { kind: 'good', san: 'cxd5' } },
+
+  { opening: "King's Gambit Accepted: Breyer Gambit", field: 'white', quote: 'After …Nc6, Qxf4 wins the pawn back', moves: 'e4 e5 f4 exf4 Qf3 Nc6', check: { kind: 'good', san: 'Qxf4' } },
+  { opening: "King's Gambit Accepted: Breyer Gambit", field: 'white', quote: 'c3, the most common move, lets …Qh4+ in', moves: 'e4 e5 f4 exf4 Qf3 Nc6', check: { kind: 'dubious', san: 'c3' } },
+  { opening: "King's Gambit Accepted: Breyer Gambit", field: 'black', quote: '3…Nc6 develops and eyes d4', moves: 'e4 e5 f4 exf4 Qf3', check: { kind: 'good', san: 'Nc6' } },
+  { opening: "King's Gambit Accepted: Breyer Gambit", field: 'black', quote: 'If c3 takes d4 away, check on h4', moves: 'e4 e5 f4 exf4 Qf3 Nc6 c3', check: { kind: 'good', san: 'Qh4+' } },
+
+  { opening: "King's Gambit Accepted: Mason-Keres Gambit", field: 'white', quote: 'After …Qh4+, Ke2 is the only good move', moves: 'e4 e5 f4 exf4 Nc3 Qh4+', check: { kind: 'good', san: 'Ke2' } },
+  { opening: "King's Gambit Accepted: Mason-Keres Gambit", field: 'white', quote: 'g3? fxg3 costs material', moves: 'e4 e5 f4 exf4 Nc3 Qh4+', check: { kind: 'blunder', san: 'g3' } },
+  { opening: "King's Gambit Accepted: Mason-Keres Gambit", field: 'white', quote: 'against …d5, Nxd5 is the main reply', moves: 'e4 e5 f4 exf4 Nc3 Qh4+ Ke2 d5', check: { kind: 'good', san: 'Nxd5' } },
+  { opening: "King's Gambit Accepted: Mason-Keres Gambit", field: 'black', quote: 'Check at once with 3…Qh4+', moves: 'e4 e5 f4 exf4 Nc3', check: { kind: 'good', san: 'Qh4+' } },
+  { opening: "King's Gambit Accepted: Mason-Keres Gambit", field: 'black', quote: 'After Ke2, …d5 hits e4', moves: 'e4 e5 f4 exf4 Nc3 Qh4+ Ke2', check: { kind: 'good', san: 'd5' } },
+  { opening: "King's Gambit Accepted: Mason-Keres Gambit", field: 'black', quote: 'against Nxd5, …Bg4+ and …Nc6', moves: 'e4 e5 f4 exf4 Nc3 Qh4+ Ke2 d5 Nxd5', check: { kind: 'good', san: 'Bg4+' } },
+  { opening: "King's Gambit Accepted: Mason-Keres Gambit", field: 'black', quote: 'against Nxd5, …Bg4+ and …Nc6', moves: 'e4 e5 f4 exf4 Nc3 Qh4+ Ke2 d5 Nxd5 Bg4+ Nf3', check: { kind: 'good', san: 'Nc6' } },
+  { opening: "King's Gambit Accepted: Mason-Keres Gambit", field: 'black', quote: 'against Nf3, step back with …Qe7', moves: 'e4 e5 f4 exf4 Nc3 Qh4+ Ke2 d5 Nf3', check: { kind: 'good', san: 'Qe7' } },
+
+  { opening: "King's Gambit Accepted: Villemson Gambit", field: 'white', quote: 'After …Qh4+, Ke2 is the only good move', moves: 'e4 e5 f4 exf4 d4 Qh4+', check: { kind: 'good', san: 'Ke2' } },
+  { opening: "King's Gambit Accepted: Villemson Gambit", field: 'white', quote: 'g3? fxg3 costs material', moves: 'e4 e5 f4 exf4 d4 Qh4+', check: { kind: 'blunder', san: 'g3' } },
+  { opening: "King's Gambit Accepted: Villemson Gambit", field: 'white', quote: 'Kd2 lets the queen in on f2', moves: 'e4 e5 f4 exf4 d4 Qh4+', check: { kind: 'dubious', san: 'Kd2' } },
+  { opening: "King's Gambit Accepted: Villemson Gambit", field: 'black', quote: 'Check at once with 3…Qh4+', moves: 'e4 e5 f4 exf4 d4', check: { kind: 'good', san: 'Qh4+' } },
+  { opening: "King's Gambit Accepted: Villemson Gambit", field: 'black', quote: 'After Ke2, …d5 hits e4', moves: 'e4 e5 f4 exf4 d4 Qh4+ Ke2', check: { kind: 'good', san: 'd5' } },
+  // A natural, popular move rather than Stockfish's top choice (…Qe7), so it is checked as playable.
+  { opening: "King's Gambit Accepted: Villemson Gambit", field: 'black', quote: '…Bg4 pins a knight on f3 to the king', moves: 'e4 e5 f4 exf4 d4 Qh4+ Ke2 d5 Nf3', check: { kind: 'playable', san: 'Bg4' } },
 
   // This note has no position of its own; read as Black declining on move 2.
   { opening: "King's Gambit Declined", field: 'black', quote: 'Develop with …Bc5 (stopping White castling), …d5, …Nf6 or …Nc6', moves: 'e4 e5 f4 Bc5', check: { kind: 'eval', band: 'level' } },
