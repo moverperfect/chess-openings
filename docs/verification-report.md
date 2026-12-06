@@ -6507,24 +6507,24 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Opening | Claim | Position | Expected | Stockfish | |
 |---|---|---|---|---|---|
 | King's Pawn Game (black) | "1…e5 claims an equal share of the centre" | `e4` | e5 is sound | e5 +0.25, within 0.00 of best | ✅ |
-| King's Pawn Game (black) | "1…c5, 1…e6 and 1…c6 are the main ways to avoid symmetry" | `e4` | c5 is sound | c5 +0.29, within 0.06 of best | ✅ |
-| King's Pawn Game (black) | "1…c5, 1…e6 and 1…c6 are the main ways to avoid symmetry" | `e4` | e6 is sound | e6 +0.44, within 0.21 of best | ✅ |
-| King's Pawn Game (black) | "1…c5, 1…e6 and 1…c6 are the main ways to avoid symmetry" | `e4` | c6 is sound | c6 +0.34, within 0.11 of best | ✅ |
+| King's Pawn Game (black) | "1…c5, 1…e6 and 1…c6 are the main ways to avoid symmetry" | `e4` | c5 is sound | c5 +0.29, within 0.07 of best | ✅ |
+| King's Pawn Game (black) | "1…c5, 1…e6 and 1…c6 are the main ways to avoid symmetry" | `e4` | e6 is sound | e6 +0.44, within 0.22 of best | ✅ |
+| King's Pawn Game (black) | "1…c5, 1…e6 and 1…c6 are the main ways to avoid symmetry" | `e4` | c6 is sound | c6 +0.34, within 0.12 of best | ✅ |
 | King's Knight Opening (black) | "2…Nc6 is the natural defence of e5" | `e4 e5 Nf3` | Nc6 is sound | Nc6 +0.25, within 0.00 of best | ✅ |
 | King's Knight Opening: Normal Variation (black) | "…Nf6 against Nc3 and Bc4" | `e4 e5 Nf3 Nc6 Nc3` | Nf6 is sound | Nf6 +0.04, within 0.00 of best | ✅ |
 | King's Knight Opening: Normal Variation (black) | "…Nf6 against Nc3 and Bc4" | `e4 e5 Nf3 Nc6 Bc4` | Nf6 is sound | Nf6 +0.19, within 0.00 of best | ✅ |
 | King's Knight Opening: Normal Variation (black) | "…Nf6 or …a6 against Bb5" | `e4 e5 Nf3 Nc6 Bb5` | Nf6 is sound | Nf6 +0.14, within 0.00 of best | ✅ |
-| King's Knight Opening: Normal Variation (black) | "…Nf6 or …a6 against Bb5" | `e4 e5 Nf3 Nc6 Bb5` | a6 is sound | a6 +0.21, within 0.05 of best | ✅ |
+| King's Knight Opening: Normal Variation (black) | "…Nf6 or …a6 against Bb5" | `e4 e5 Nf3 Nc6 Bb5` | a6 is sound | a6 +0.21, within 0.00 of best | ✅ |
 | King's Knight Opening: Normal Variation (black) | "…exd4 against d4" | `e4 e5 Nf3 Nc6 d4` | exd4 is sound | exd4 +0.08, within 0.00 of best | ✅ |
 | Petrov's Defense (white) | "3.Nxe5 is the main line" | `e4 e5 Nf3 Nf6` | Nxe5 is sound | Nxe5 +0.21, within 0.00 of best | ✅ |
-| Petrov's Defense (white) | "after 3…d6 the knight retreats and play is level" | `e4 e5 Nf3 Nf6 Nxe5 d6 Nf3` | level | +0.26 (Nxe4 d4 Be7 Bd3) | ✅ |
+| Petrov's Defense (white) | "after 3…d6 the knight retreats and play is level" | `e4 e5 Nf3 Nf6 Nxe5 d6 Nf3` | level | +0.36 (Nxe4 d4 d5 Bd3) | ✅ |
 | Petrov's Defense (black) | "Against 3.Nxe5 play 3…d6 first" | `e4 e5 Nf3 Nf6 Nxe5` | d6 is sound | d6 +0.29, within 0.00 of best | ✅ |
 | Petrov's Defense (black) | "4.Qe2 forces …Qe7" | `e4 e5 Nf3 Nf6 Nxe5 Nxe4` | Qe2 is sound | Qe2 +0.54, within 0.00 of best | ✅ |
 | Petrov's Defense (black) | "4.Qe2 forces …Qe7" | `e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2` | Qe7 is sound | Qe7 +0.60, within 0.00 of best | ✅ |
 | Petrov's Defense (black) | "White keeps a small edge" | `e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 Qe7 Qxe4 d6` | White slightly better | +0.65 (d4 dxe5 dxe5 Nc6) | ✅ |
-| Petrov's Defense (black) | "…Nf6?? loses the queen to Nc6+" | `e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2` | Nf6 is a blunder | Nf6 loses 7.76 (+8.32; best Qe7 +0.56) | ✅ |
-| Petrov's Defense (black) | "…Nf6?? loses the queen to Nc6+" | `e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 Nf6 Nc6+` | White winning | +8.26 (Qe7 Nxe7 Bxe7 Qd1) | ✅ |
-| Petrov's Defense: Italian Variation (white) | "If Black takes on e4, Nc3 gives you fast development" | `e4 e5 Nf3 Nf6 Bc4 Nxe4` | Nc3 is sound | Nc3 -0.71, within 0.23 of best | ✅ |
+| Petrov's Defense (black) | "…Nf6?? loses the queen to Nc6+" | `e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2` | Nf6 is a blunder | Nf6 loses 7.83 (+8.32; best Qe7 +0.49) | ✅ |
+| Petrov's Defense (black) | "…Nf6?? loses the queen to Nc6+" | `e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 Nf6 Nc6+` | White winning | +8.03 (Qe7 Nxe7 Bxe7 Qd1) | ✅ |
+| Petrov's Defense: Italian Variation (white) | "If Black takes on e4, Nc3 gives you fast development" | `e4 e5 Nf3 Nf6 Bc4 Nxe4` | Nc3 is sound | Nc3 -0.71, within 0.14 of best | ✅ |
 | Petrov's Defense: Italian Variation (black) | "…Nxe4 is best" | `e4 e5 Nf3 Nf6 Bc4` | Nxe4 is sound | Nxe4 -0.47, within 0.00 of best | ✅ |
 | Petrov's Defense: Italian Variation (black) | "after Nc3 Nxc3 dxc3, hold e5 with …f6" | `e4 e5 Nf3 Nf6 Bc4 Nxe4 Nc3 Nxc3 dxc3` | f6 is sound | f6 -0.67, within 0.00 of best | ✅ |
 | Petrov's Defense: Italian Variation (black) | "3…Nc6, a Two Knights, is a quieter, level alternative" | `e4 e5 Nf3 Nf6 Bc4 Nc6` | level | +0.24 (d3 Bc5 O-O O-O) | ✅ |
@@ -6536,24 +6536,24 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Petrov's Defense: Modern Attack (black) | "3…Nxe4 4.Bd3 d5 5.Nxe5 is the main line" | `e4 e5 Nf3 Nf6 d4 Nxe4 Bd3 d5` | Nxe5 is sound | Nxe5 +0.22, within 0.00 of best | ✅ |
 | Petrov's Defense: Three Knights Game (white) | "After …Nc6 play Bb5" | `e4 e5 Nf3 Nf6 Nc3 Nc6` | Bb5 is sound | Bb5 +0.12, within 0.00 of best | ✅ |
 | Petrov's Defense: Three Knights Game (white) | "3.Nxe5 is a little stronger, but Nc3 keeps you on familiar ground" | `e4 e5 Nf3 Nf6` | Nxe5 is sound | Nxe5 +0.21, within 0.00 of best | ✅ |
-| Petrov's Defense: Three Knights Game (white) | "3.Nxe5 is a little stronger, but Nc3 keeps you on familiar ground" | `e4 e5 Nf3 Nf6` | Nc3 is playable | Nc3 loses 0.32 (+0.05; best Nxe5 +0.37) | ✅ |
+| Petrov's Defense: Three Knights Game (white) | "3.Nxe5 is a little stronger, but Nc3 keeps you on familiar ground" | `e4 e5 Nf3 Nf6` | Nc3 is playable | Nc3 loses 0.31 (+0.05; best Nxe5 +0.36) | ✅ |
 | Petrov's Defense: Three Knights Game (black) | "…Nc6 gives a Four Knights" | `e4 e5 Nf3 Nf6 Nc3` | Nc6 is sound | Nc6 +0.07, within 0.00 of best | ✅ |
-| Petrov's Defense: Three Knights Game (black) | "…Bb4 keeps a Petrov flavour" | `e4 e5 Nf3 Nf6 Nc3` | Bb4 is playable | Bb4 +0.34, within 0.30 of best | ✅ |
+| Petrov's Defense: Three Knights Game (black) | "…Bb4 keeps a Petrov flavour" | `e4 e5 Nf3 Nf6 Nc3` | Bb4 is playable | Bb4 +0.34, within 0.24 of best | ✅ |
 | Philidor Defense (white) | "Hit the centre with d4" | `e4 e5 Nf3 d6` | d4 is sound | d4 +0.53, within 0.00 of best | ✅ |
 | Philidor Defense (black) | "give up the centre with …exd4" | `e4 e5 Nf3 d6 d4` | exd4 is sound | exd4 +0.52, within 0.00 of best | ✅ |
-| Philidor Defense (black) | "hold e5 with …Nf6" | `e4 e5 Nf3 d6 d4` | Nf6 is playable | Nf6 loses 0.33 (+0.86; best exd4 +0.53) | ✅ |
+| Philidor Defense (black) | "hold e5 with …Nf6" | `e4 e5 Nf3 d6 d4` | Nf6 is playable | Nf6 +0.86, within 0.26 of best | ✅ |
 | Philidor Defense (white) | "After …exd4, take back with the knight" | `e4 e5 Nf3 d6 d4 exd4` | Nxd4 is sound | Nxd4 +0.56, within 0.00 of best | ✅ |
 | Philidor Defense (white) | "the simple plan is Nc3, Be2 and castling short" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6` | Nc3 is playable | Nc3 +0.52, within 0.00 of best | ✅ |
-| Philidor Defense (white) | "the simple plan is Nc3, Be2 and castling short" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7` | Be2 is playable | Be2 +0.45, within 0.09 of best | ✅ |
-| Philidor Defense (white) | "the simple plan is Nc3, Be2 and castling short" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Be2 O-O` | O-O is playable | O-O +0.29, within 0.17 of best | ✅ |
-| Philidor Defense (white) | "Against …Nf6, the simple setup is Nc3, Bc4 and O-O" | `e4 e5 Nf3 d6 d4 Nf6` | Nc3 is playable | Nc3 loses 0.58 (+0.43; best dxe5 +1.01) | ✅ |
-| Philidor Defense (white) | "Against …Nf6, the simple setup is Nc3, Bc4 and O-O" | `e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7` | Bc4 is playable | Bc4 loses 0.36 (+0.44; best h3 +0.80) | ✅ |
+| Philidor Defense (white) | "the simple plan is Nc3, Be2 and castling short" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7` | Be2 is playable | Be2 +0.45, within 0.08 of best | ✅ |
+| Philidor Defense (white) | "the simple plan is Nc3, Be2 and castling short" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Be2 O-O` | O-O is playable | O-O +0.29, within 0.16 of best | ✅ |
+| Philidor Defense (white) | "Against …Nf6, the simple setup is Nc3, Bc4 and O-O" | `e4 e5 Nf3 d6 d4 Nf6` | Nc3 is playable | Nc3 loses 0.38 (+0.43; best dxe5 +0.81) | ✅ |
+| Philidor Defense (white) | "Against …Nf6, the simple setup is Nc3, Bc4 and O-O" | `e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7` | Bc4 is playable | Bc4 +0.44, within 0.09 of best | ✅ |
 | Philidor Defense (white) | "Against …Nf6, the simple setup is Nc3, Bc4 and O-O" | `e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 Be7` | O-O is playable | O-O +0.48, within 0.00 of best | ✅ |
 | Philidor Defense: Exchange Variation (white) | "Take back with the knight" | `e4 e5 Nf3 d6 d4 exd4` | Nxd4 is sound | Nxd4 +0.56, within 0.00 of best | ✅ |
 | Philidor Defense: Exchange Variation (white) | "then Nc3, Be2 and castle short: the simple setup" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6` | Nc3 is playable | Nc3 +0.52, within 0.00 of best | ✅ |
-| Philidor Defense: Exchange Variation (white) | "then Nc3, Be2 and castle short: the simple setup" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7` | Be2 is playable | Be2 +0.45, within 0.09 of best | ✅ |
-| Philidor Defense: Exchange Variation (white) | "then Nc3, Be2 and castle short: the simple setup" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Be2 O-O` | O-O is playable | O-O +0.29, within 0.17 of best | ✅ |
-| Philidor Defense: Exchange Variation (white) | "Then f4 and Bf3 take space on the kingside" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Be2 O-O O-O Re8` | f4 is sound | f4 +0.28, within 0.02 of best | ✅ |
+| Philidor Defense: Exchange Variation (white) | "then Nc3, Be2 and castle short: the simple setup" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7` | Be2 is playable | Be2 +0.45, within 0.08 of best | ✅ |
+| Philidor Defense: Exchange Variation (white) | "then Nc3, Be2 and castle short: the simple setup" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Be2 O-O` | O-O is playable | O-O +0.29, within 0.16 of best | ✅ |
+| Philidor Defense: Exchange Variation (white) | "Then f4 and Bf3 take space on the kingside" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Be2 O-O O-O Re8` | f4 is sound | f4 +0.28, within 0.00 of best | ✅ |
 | Philidor Defense: Exchange Variation (white) | "Then f4 and Bf3 take space on the kingside" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Be2 O-O O-O Re8 f4 Bf8` | Bf3 is sound | Bf3 +0.32, within 0.00 of best | ✅ |
 | Philidor Defense: Exchange Variation (white) | "If Black plays …c5 before castling, Bb5+ hits back at once" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 c5` | Bb5+ is sound | Bb5+ +2.08, within 0.00 of best | ✅ |
 | Philidor Defense: Exchange Variation (white) | "If Black plays …c5 before castling, Bb5+ hits back at once" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Be2 c5` | Bb5+ is sound | Bb5+ +1.09, within 0.00 of best | ✅ |
@@ -6561,54 +6561,54 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Philidor Defense: Exchange Variation (black) | "Develop with …Nf6, …Be7 and …O-O" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3` | Be7 is sound | Be7 +0.56, within 0.00 of best | ✅ |
 | Philidor Defense: Exchange Variation (black) | "Develop with …Nf6, …Be7 and …O-O" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Be2` | O-O is sound | O-O +0.46, within 0.00 of best | ✅ |
 | Philidor Defense: Exchange Variation (black) | "then …Re8 or …Nc6" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Be2 O-O O-O` | Re8 is sound | Re8 +0.28, within 0.00 of best | ✅ |
-| Philidor Defense: Exchange Variation (black) | "then …Re8 or …Nc6" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Be2 O-O O-O` | Nc6 is sound | Nc6 +0.55, within 0.25 of best | ✅ |
-| Philidor Defense: Exchange Variation (black) | "Don't play …c5 before castling" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3` | c5 is dubious | c5 loses 1.29 (+1.81; best Be7 +0.52) | ✅ |
-| Philidor Defense: Exchange Variation (black) | "Don't play …c5 before castling" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Be2` | c5 is dubious | c5 loses 0.60 (+1.00; best O-O +0.40) | ✅ |
-| Philidor Defense: Larsen Variation (white) | "Develop with Nc3, Be3 and Qd2" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 g6` | Nc3 is sound | Nc3 +0.76, within 0.00 of best | ✅ |
+| Philidor Defense: Exchange Variation (black) | "then …Re8 or …Nc6" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Be2 O-O O-O` | Nc6 is sound | Nc6 +0.55, within 0.27 of best | ✅ |
+| Philidor Defense: Exchange Variation (black) | "Don't play …c5 before castling" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3` | c5 is dubious | c5 loses 1.19 (+1.81; best Be7 +0.62) | ✅ |
+| Philidor Defense: Exchange Variation (black) | "Don't play …c5 before castling" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Be2` | c5 is dubious | c5 loses 0.53 (+1.00; best O-O +0.47) | ✅ |
+| Philidor Defense: Larsen Variation (white) | "Develop with Nc3, Be3 and Qd2" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 g6` | Nc3 is sound | Nc3 +0.76, within 0.05 of best | ✅ |
 | Philidor Defense: Larsen Variation (white) | "Develop with Nc3, Be3 and Qd2" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 g6 Nc3 Bg7` | Be3 is sound | Be3 +1.03, within 0.00 of best | ✅ |
 | Philidor Defense: Larsen Variation (white) | "Develop with Nc3, Be3 and Qd2" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6` | Qd2 is sound | Qd2 +1.05, within 0.00 of best | ✅ |
 | Philidor Defense: Larsen Variation (white) | "Once Be3 and …Nf6 are in, Be2 is too slow." | `e4 e5 Nf3 d6 d4 exd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6` | Be2 is dubious | Be2 loses 0.77 (+0.32; best Qd2 +1.09) | ✅ |
-| Philidor Defense: Larsen Variation (black) | "Develop with …Bg7, …Nf6 and …O-O" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 g6 Nc3` | Bg7 is sound | Bg7 +1.00, within 0.18 of best | ✅ |
+| Philidor Defense: Larsen Variation (black) | "Develop with …Bg7, …Nf6 and …O-O" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 g6 Nc3` | Bg7 is sound | Bg7 +1.00, within 0.20 of best | ✅ |
 | Philidor Defense: Larsen Variation (black) | "Develop with …Bg7, …Nf6 and …O-O" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 g6 Nc3 Bg7 Be3` | Nf6 is sound | Nf6 +1.07, within 0.00 of best | ✅ |
 | Philidor Defense: Larsen Variation (black) | "Develop with …Bg7, …Nf6 and …O-O" | `e4 e5 Nf3 d6 d4 exd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6 Qd2` | O-O is sound | O-O +0.98, within 0.00 of best | ✅ |
 | Philidor Defense: Albin-Blackburne Gambit (white) | "Take with exd6" | `e4 e5 Nf3 d6 d4 Bg4 dxe5 Nd7` | exd6 is sound | exd6 +1.20, within 0.00 of best | ✅ |
 | Philidor Defense: Albin-Blackburne Gambit (white) | "after …Bxd6 play Be2, so the f3 knight is no longer pinned to your queen" | `e4 e5 Nf3 d6 d4 Bg4 dxe5 Nd7 exd6 Bxd6` | Be2 is sound | Be2 +1.23, within 0.00 of best | ✅ |
-| Philidor Defense: Albin-Blackburne Gambit (white) | "White is clearly better" | `e4 e5 Nf3 d6 d4 Bg4 dxe5 Nd7 exd6 Bxd6 Be2` | White clearly better | +1.40 (Ngf6 Nd4 Be5 c3) | ✅ |
+| Philidor Defense: Albin-Blackburne Gambit (white) | "White is clearly better" | `e4 e5 Nf3 d6 d4 Bg4 dxe5 Nd7 exd6 Bxd6 Be2` | White clearly better | +1.32 (Qf6 Nc3 Bxf3 Bxf3) | ✅ |
 | Philidor Defense: Albin-Blackburne Gambit (black) | "develop fast with …Qf6 or …Ngf6" | `e4 e5 Nf3 d6 d4 Bg4 dxe5 Nd7 exd6 Bxd6 Be2` | Qf6 is sound | Qf6 +1.27, within 0.00 of best | ✅ |
-| Philidor Defense: Albin-Blackburne Gambit (black) | "develop fast with …Qf6 or …Ngf6" | `e4 e5 Nf3 d6 d4 Bg4 dxe5 Nd7 exd6 Bxd6 Be2` | Ngf6 is sound | Ngf6 +1.48, within 0.00 of best | ✅ |
-| Philidor Defense: Nimzowitsch Variation (white) | "Nc3 guards e4 and keeps things simple" | `e4 e5 Nf3 d6 d4 Nf6` | Nc3 is playable | Nc3 loses 0.58 (+0.43; best dxe5 +1.01) | ✅ |
+| Philidor Defense: Albin-Blackburne Gambit (black) | "develop fast with …Qf6 or …Ngf6" | `e4 e5 Nf3 d6 d4 Bg4 dxe5 Nd7 exd6 Bxd6 Be2` | Ngf6 is sound | Ngf6 +1.48, within 0.16 of best | ✅ |
+| Philidor Defense: Nimzowitsch Variation (white) | "Nc3 guards e4 and keeps things simple" | `e4 e5 Nf3 d6 d4 Nf6` | Nc3 is playable | Nc3 loses 0.38 (+0.43; best dxe5 +0.81) | ✅ |
 | Philidor Defense: Nimzowitsch Variation (white) | "…exd4 Nxd4 to the Exchange Variation" | `e4 e5 Nf3 d6 d4 Nf6 Nc3 exd4` | Nxd4 is sound | Nxd4 +0.60, within 0.00 of best | ✅ |
 | Philidor Defense: Nimzowitsch Variation (white) | "4.dxe5 Nxe4 is the sharper try" | `e4 e5 Nf3 d6 d4 Nf6` | dxe5 is sound | dxe5 +0.59, within 0.00 of best | ✅ |
 | Philidor Defense: Nimzowitsch Variation (black) | "Against Nc3, …Nbd7 is the main move" | `e4 e5 Nf3 d6 d4 Nf6 Nc3` | Nbd7 is sound | Nbd7 +0.46, within 0.00 of best | ✅ |
 | Philidor Defense: Nimzowitsch Variation (black) | "…exd4 is fine too" | `e4 e5 Nf3 d6 d4 Nf6 Nc3` | exd4 is sound | exd4 +0.57, within 0.00 of best | ✅ |
 | Philidor Defense: Nimzowitsch Variation (black) | "Against 4.dxe5, take with …Nxe4" | `e4 e5 Nf3 d6 d4 Nf6 dxe5` | Nxe4 is sound | Nxe4 +0.85, within 0.00 of best | ✅ |
 | Philidor Defense: Nimzowitsch Variation (black) | "meet Qd5 with …Nc5" | `e4 e5 Nf3 d6 d4 Nf6 dxe5 Nxe4 Qd5` | Nc5 is sound | Nc5 +0.83, within 0.00 of best | ✅ |
-| Philidor Defense: Lion Variation (white) | "The simple setup is Bc4, O-O and Re1" | `e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7` | Bc4 is playable | Bc4 loses 0.36 (+0.44; best h3 +0.80) | ✅ |
+| Philidor Defense: Lion Variation (white) | "The simple setup is Bc4, O-O and Re1" | `e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7` | Bc4 is playable | Bc4 +0.44, within 0.09 of best | ✅ |
 | Philidor Defense: Lion Variation (white) | "The simple setup is Bc4, O-O and Re1" | `e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 Be7` | O-O is sound | O-O +0.48, within 0.00 of best | ✅ |
-| Philidor Defense: Lion Variation (white) | "The simple setup is Bc4, O-O and Re1" | `e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 Be7 O-O O-O` | Re1 is sound | Re1 +0.42, within 0.26 of best | ✅ |
-| Philidor Defense: Lion Variation (white) | "then a4 to stop …b5" | `e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 Be7 O-O c6` | a4 is sound | a4 +0.48, within 0.16 of best | ✅ |
+| Philidor Defense: Lion Variation (white) | "The simple setup is Bc4, O-O and Re1" | `e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 Be7 O-O O-O` | Re1 is sound | Re1 +0.42, within 0.05 of best | ✅ |
+| Philidor Defense: Lion Variation (white) | "then a4 to stop …b5" | `e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 Be7 O-O c6` | a4 is sound | a4 +0.48, within 0.00 of best | ✅ |
 | Philidor Defense: Lion Variation (white) | "Against a slow move such as …c6, dxe5 wins a pawn" | `e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 c6` | dxe5 is sound | dxe5 +2.23, within 0.00 of best | ✅ |
 | Philidor Defense: Lion Variation (white) | "after …Nxe5 Nxe5 dxe5, Bxf7+ works" | `e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 c6 dxe5 Nxe5 Nxe5 dxe5` | Bxf7+ is sound | Bxf7+ +2.18, within 0.00 of best | ✅ |
 | Philidor Defense: Lion Variation (white) | "after …dxe5, Ng5 hits f7 twice" | `e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 c6 dxe5 dxe5` | Ng5 is sound | Ng5 +4.91, within 0.00 of best | ✅ |
 | Philidor Defense: Lion Variation (white) | "…Kxf7 would drop the queen" | `e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 c6 dxe5 Nxe5 Nxe5 dxe5 Bxf7+` | Kxf7 is a blunder | Kxf7 loses 7.05 (+9.20; best Ke7 +2.15) | ✅ |
 | Philidor Defense: Lion Variation (black) | "Play …Be7 at once" | `e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4` | Be7 is sound | Be7 +0.54, within 0.00 of best | ✅ |
 | Philidor Defense: Lion Variation (black) | "then castle and …c6" | `e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 Be7 O-O` | O-O is sound | O-O +0.52, within 0.00 of best | ✅ |
-| Philidor Defense: Lion Variation (black) | "then castle and …c6" | `e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 Be7 O-O O-O Re1` | c6 is sound | c6 +0.50, within 0.00 of best | ✅ |
+| Philidor Defense: Lion Variation (black) | "then castle and …c6" | `e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 Be7 O-O O-O Re1` | c6 is sound | c6 +0.50, within 0.08 of best | ✅ |
 | Philidor Defense: Lion Variation (black) | "Taking on d4 gives up the centre but frees the knights" | `e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 Be7 O-O O-O Re1` | exd4 is playable | exd4 +0.45, within 0.00 of best | ✅ |
-| Philidor Defense: Hanham Variation (white) | "The simple Nc3 and Bc4 lead to the Lion setup" | `e4 e5 Nf3 d6 d4 Nd7` | Nc3 is playable | Nc3 loses 0.34 (+0.55; best Bc4 +0.89) | ✅ |
-| Philidor Defense: Hanham Variation (white) | "The simple Nc3 and Bc4 lead to the Lion setup" | `e4 e5 Nf3 d6 d4 Nd7 Nc3 Ngf6` | Bc4 is playable | Bc4 loses 0.36 (+0.44; best h3 +0.80) | ✅ |
-| Philidor Defense: Hanham Variation (white) | "4.Bc4 sets more traps on f7" | `e4 e5 Nf3 d6 d4 Nd7` | Bc4 is sound | Bc4 +0.64, within 0.00 of best | ✅ |
+| Philidor Defense: Hanham Variation (white) | "The simple Nc3 and Bc4 lead to the Lion setup" | `e4 e5 Nf3 d6 d4 Nd7` | Nc3 is playable | Nc3 +0.55, within 0.21 of best | ✅ |
+| Philidor Defense: Hanham Variation (white) | "The simple Nc3 and Bc4 lead to the Lion setup" | `e4 e5 Nf3 d6 d4 Nd7 Nc3 Ngf6` | Bc4 is playable | Bc4 +0.44, within 0.09 of best | ✅ |
+| Philidor Defense: Hanham Variation (white) | "4.Bc4 sets more traps on f7" | `e4 e5 Nf3 d6 d4 Nd7` | Bc4 is sound | Bc4 +0.64, within 0.12 of best | ✅ |
 | Philidor Defense: Hanham Variation (white) | "after …Be7?, dxe5" | `e4 e5 Nf3 d6 d4 Nd7 Bc4 Be7` | dxe5 is sound | dxe5 +2.99, within 0.00 of best | ✅ |
 | Philidor Defense: Hanham Variation (white) | "then Qd5 or Qh5 hits f7" | `e4 e5 Nf3 d6 d4 Nd7 Bc4 Be7 dxe5 dxe5` | Qd5 is sound | Qd5 +6.56, within 0.00 of best | ✅ |
 | Philidor Defense: Hanham Variation (white) | "then Qd5 or Qh5 hits f7" | `e4 e5 Nf3 d6 d4 Nd7 Bc4 Be7 dxe5 Nxe5 Nxe5 dxe5` | Qh5 is sound | Qh5 +3.85, within 0.00 of best | ✅ |
 | Philidor Defense: Hanham Variation (black) | "Against 4.Nc3, …Ngf6 or …c6" | `e4 e5 Nf3 d6 d4 Nd7 Nc3` | Ngf6 is sound | Ngf6 +0.58, within 0.00 of best | ✅ |
-| Philidor Defense: Hanham Variation (black) | "Against 4.Nc3, …Ngf6 or …c6" | `e4 e5 Nf3 d6 d4 Nd7 Nc3` | c6 is sound | c6 +0.63, within 0.00 of best | ✅ |
+| Philidor Defense: Hanham Variation (black) | "Against 4.Nc3, …Ngf6 or …c6" | `e4 e5 Nf3 d6 d4 Nd7 Nc3` | c6 is sound | c6 +0.63, within 0.12 of best | ✅ |
 | Philidor Defense: Hanham Variation (black) | "Against 4.Bc4, play …c6 or …exd4" | `e4 e5 Nf3 d6 d4 Nd7 Bc4` | c6 is sound | c6 +0.84, within 0.15 of best | ✅ |
 | Philidor Defense: Hanham Variation (black) | "Against 4.Bc4, play …c6 or …exd4" | `e4 e5 Nf3 d6 d4 Nd7 Bc4` | exd4 is sound | exd4 +0.69, within 0.00 of best | ✅ |
 | Philidor Defense: Hanham Variation (black) | "…Be7? and …Ngf6? lose material" | `e4 e5 Nf3 d6 d4 Nd7 Bc4` | Be7 is a mistake | Be7 loses 2.23 (+2.92; best exd4 +0.69) | ✅ |
 | Philidor Defense: Hanham Variation (black) | "…Be7? and …Ngf6? lose material" | `e4 e5 Nf3 d6 d4 Nd7 Bc4` | Ngf6 is a mistake | Ngf6 loses 1.71 (+2.40; best exd4 +0.69) | ✅ |
 | Philidor Defense: Hanham Variation, Schlechter Variation (white) | "Castle, then a4 and h3" | `e4 e5 Nf3 d6 d4 Nd7 Nc3 c6 Bc4 Be7` | O-O is sound | O-O +0.44, within 0.03 of best | ✅ |
-| Philidor Defense: Hanham Variation, Schlechter Variation (white) | "Castle, then a4 and h3" | `e4 e5 Nf3 d6 d4 Nd7 Nc3 c6 Bc4 Be7 O-O Ngf6` | a4 is sound | a4 +0.48, within 0.16 of best | ✅ |
+| Philidor Defense: Hanham Variation, Schlechter Variation (white) | "Castle, then a4 and h3" | `e4 e5 Nf3 d6 d4 Nd7 Nc3 c6 Bc4 Be7 O-O Ngf6` | a4 is sound | a4 +0.48, within 0.00 of best | ✅ |
 | Philidor Defense: Hanham Variation, Schlechter Variation (white) | "Castle, then a4 and h3" | `e4 e5 Nf3 d6 d4 Nd7 Nc3 c6 Bc4 Be7 O-O Ngf6 a4 O-O` | h3 is sound | h3 +0.48, within 0.06 of best | ✅ |
 | Philidor Defense: Hanham Variation, Schlechter Variation (white) | "If Black plays …Ngf6 before …Be7, dxe5 wins a pawn" | `e4 e5 Nf3 d6 d4 Nd7 Nc3 c6 Bc4 Ngf6` | dxe5 is sound | dxe5 +2.23, within 0.00 of best | ✅ |
 | Philidor Defense: Hanham Variation, Schlechter Variation (white) | "after …Nxe5 Nxe5 dxe5, Bxf7+ works" | `e4 e5 Nf3 d6 d4 Nd7 Nc3 c6 Bc4 Ngf6 dxe5 Nxe5 Nxe5 dxe5` | Bxf7+ is sound | Bxf7+ +2.18, within 0.00 of best | ✅ |
@@ -6616,34 +6616,34 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Philidor Defense: Hanham Variation, Schlechter Variation (black) | "Play …Be7 first" | `e4 e5 Nf3 d6 d4 Nd7 Nc3 c6 Bc4` | Be7 is sound | Be7 +0.53, within 0.00 of best | ✅ |
 | Philidor Defense: Hanham Variation, Schlechter Variation (black) | "then …Ngf6 and …O-O" | `e4 e5 Nf3 d6 d4 Nd7 Nc3 c6 Bc4 Be7 O-O` | Ngf6 is sound | Ngf6 +0.49, within 0.05 of best | ✅ |
 | Philidor Defense: Hanham Variation, Schlechter Variation (black) | "then …Ngf6 and …O-O" | `e4 e5 Nf3 d6 d4 Nd7 Nc3 c6 Bc4 Be7 O-O Ngf6 a4` | O-O is sound | O-O +0.50, within 0.00 of best | ✅ |
-| Philidor Defense: Philidor Countergambit (idea) | "against accurate play it is unsound" | `e4 e5 Nf3 d6 d4` | f5 is a mistake | f5 loses 1.51 (+2.04; best exd4 +0.53) | ✅ |
+| Philidor Defense: Philidor Countergambit (idea) | "against accurate play it is unsound" | `e4 e5 Nf3 d6 d4` | f5 is a mistake | f5 loses 1.44 (+2.04; best exd4 +0.60) | ✅ |
 | Philidor Defense: Philidor Countergambit (white) | "4.Bc4 is the strongest reply" | `e4 e5 Nf3 d6 d4 f5` | Bc4 is sound | Bc4 +2.68, within 0.00 of best | ✅ |
 | Philidor Defense: Philidor Countergambit (white) | "After …fxe4, take with Nxe5" | `e4 e5 Nf3 d6 d4 f5 Bc4 fxe4` | Nxe5 is sound | Nxe5 +4.01, within 0.00 of best | ✅ |
 | Philidor Defense: Philidor Countergambit (white) | "and Qh5+ is coming" | `e4 e5 Nf3 d6 d4 f5 Bc4 fxe4 Nxe5 d5` | Qh5+ is sound | Qh5+ +4.51, within 0.00 of best | ✅ |
-| Philidor Defense: Philidor Countergambit (white) | "5.Ng5? is a common mistake" | `e4 e5 Nf3 d6 d4 f5 Bc4 fxe4` | Ng5 is a mistake | Ng5 loses 4.57 (-0.33; best Nxe5 +4.24) | ✅ |
+| Philidor Defense: Philidor Countergambit (white) | "5.Ng5? is a common mistake" | `e4 e5 Nf3 d6 d4 f5 Bc4 fxe4` | Ng5 is a mistake | Ng5 loses 4.37 (-0.33; best Nxe5 +4.04) | ✅ |
 | Philidor Defense: Philidor Countergambit (white) | "that lets …d5 hit the bishop" | `e4 e5 Nf3 d6 d4 f5 Bc4 fxe4 Ng5` | d5 is sound | d5 -0.56, within 0.00 of best | ✅ |
 | Philidor Defense: Philidor Countergambit (black) | "meet 4.Bc4 with …Nc6, not …fxe4" | `e4 e5 Nf3 d6 d4 f5 Bc4` | Nc6 is sound | Nc6 +2.60, within 0.00 of best | ✅ |
-| Philidor Defense: Philidor Countergambit (black) | "meet 4.Bc4 with …Nc6, not …fxe4" | `e4 e5 Nf3 d6 d4 f5 Bc4` | fxe4 is dubious | fxe4 loses 1.18 (+3.98; best Nc6 +2.80) | ✅ |
-| Philidor Defense: Philidor Countergambit (black) | "never take the knight: …dxe5? Qh5+ wins" | `e4 e5 Nf3 d6 d4 f5 Bc4 fxe4 Nxe5` | dxe5 is a mistake | dxe5 loses 2.68 (+7.11; best d5 +4.43) | ✅ |
-| Philidor Defense: Philidor Countergambit (black) | "never take the knight: …dxe5? Qh5+ wins" | `e4 e5 Nf3 d6 d4 f5 Bc4 fxe4 Nxe5 dxe5 Qh5+` | White winning | +6.98 (g6 Qxe5+ Qe7 Qxh8) | ✅ |
-| Elephant Gambit (idea) | "It is a dubious gambit" | `e4 e5 Nf3` | d5 is dubious | d5 loses 0.69 (+0.94; best Nc6 +0.25) | ✅ |
+| Philidor Defense: Philidor Countergambit (black) | "meet 4.Bc4 with …Nc6, not …fxe4" | `e4 e5 Nf3 d6 d4 f5 Bc4` | fxe4 is dubious | fxe4 loses 1.12 (+3.98; best Nc6 +2.86) | ✅ |
+| Philidor Defense: Philidor Countergambit (black) | "never take the knight: …dxe5? Qh5+ wins" | `e4 e5 Nf3 d6 d4 f5 Bc4 fxe4 Nxe5` | dxe5 is a mistake | dxe5 loses 2.93 (+7.11; best d5 +4.18) | ✅ |
+| Philidor Defense: Philidor Countergambit (black) | "never take the knight: …dxe5? Qh5+ wins" | `e4 e5 Nf3 d6 d4 f5 Bc4 fxe4 Nxe5 dxe5 Qh5+` | White winning | +6.67 (g6 Qxe5+ Qe7 Qxh8) | ✅ |
+| Elephant Gambit (idea) | "It is a dubious gambit" | `e4 e5 Nf3` | d5 is dubious | d5 loses 0.76 (+0.94; best Nc6 +0.18) | ✅ |
 | Elephant Gambit (white) | "3.exd5 is cleanest" | `e4 e5 Nf3 d5` | exd5 is sound | exd5 +1.20, within 0.00 of best | ✅ |
 | Elephant Gambit (white) | "against …e4, Qe2 pins the pawn" | `e4 e5 Nf3 d5 exd5 e4` | Qe2 is sound | Qe2 +1.20, within 0.00 of best | ✅ |
 | Elephant Gambit (white) | "against …Bd6, d4 hits e5" | `e4 e5 Nf3 d5 exd5 Bd6` | d4 is sound | d4 +1.34, within 0.00 of best | ✅ |
-| Elephant Gambit (white) | "3.Nxe5 is also playable" | `e4 e5 Nf3 d5` | Nxe5 is playable | Nxe5 loses 0.42 (+0.70; best exd5 +1.12) | ✅ |
+| Elephant Gambit (white) | "3.Nxe5 is also playable" | `e4 e5 Nf3 d5` | Nxe5 is playable | Nxe5 loses 0.39 (+0.70; best exd5 +1.09) | ✅ |
 | Elephant Gambit (black) | "Objectively 2…Nc6 is better" | `e4 e5 Nf3` | Nc6 is sound | Nc6 +0.25, within 0.00 of best | ✅ |
-| King's Pawn Game: Busch-Gass Gambit (idea) | "It is unsound." | `e4 e5 Nf3` | Bc5 is a mistake | Bc5 loses 1.71 (+1.96; best Nc6 +0.25) | ✅ |
+| King's Pawn Game: Busch-Gass Gambit (idea) | "It is unsound." | `e4 e5 Nf3` | Bc5 is a mistake | Bc5 loses 1.78 (+1.96; best Nc6 +0.18) | ✅ |
 | King's Pawn Game: Busch-Gass Gambit (white) | "Take it: 3.Nxe5" | `e4 e5 Nf3 Bc5` | Nxe5 is sound | Nxe5 +2.05, within 0.00 of best | ✅ |
-| King's Pawn Game: Busch-Gass Gambit (black) | "After 3.Nxe5 you are a pawn down and White is much better" | `e4 e5 Nf3 Bc5 Nxe5` | White winning | +2.18 (d6 Nf3 Bb6 d4) | ✅ |
-| King's Pawn Game: Busch-Gass Gambit (black) | "Don't lash out with …Qh4?" | `e4 e5 Nf3 Bc5 Nxe5` | Qh4 is a mistake | Qh4 loses 2.18 (+4.36; best d6 +2.18) | ✅ |
+| King's Pawn Game: Busch-Gass Gambit (black) | "After 3.Nxe5 you are a pawn down and White is much better" | `e4 e5 Nf3 Bc5 Nxe5` | White winning | +2.00 (d6 Nf3 Bb6 a4) | ✅ |
+| King's Pawn Game: Busch-Gass Gambit (black) | "Don't lash out with …Qh4?" | `e4 e5 Nf3 Bc5 Nxe5` | Qh4 is a mistake | Qh4 loses 2.36 (+4.36; best d6 +2.00) | ✅ |
 | King's Pawn Game: Busch-Gass Gambit (black) | "d4 hits the bishop" | `e4 e5 Nf3 Bc5 Nxe5 Qh4` | d4 is sound | d4 +4.13, within 0.00 of best | ✅ |
-| King's Pawn Game: Busch-Gass Gambit (black) | "Develop with …Nc6 or …d6" | `e4 e5 Nf3 Bc5 Nxe5` | Nc6 is playable | Nc6 +2.11, within 0.00 of best | ✅ |
+| King's Pawn Game: Busch-Gass Gambit (black) | "Develop with …Nc6 or …d6" | `e4 e5 Nf3 Bc5 Nxe5` | Nc6 is playable | Nc6 +2.11, within 0.11 of best | ✅ |
 | King's Pawn Game: Busch-Gass Gambit (black) | "Develop with …Nc6 or …d6" | `e4 e5 Nf3 Bc5 Nxe5` | d6 is playable | d6 +2.37, within 0.00 of best | ✅ |
 | King's Pawn Game: Busch-Gass Gambit (black) | "2…Nc6 is the sound move" | `e4 e5 Nf3` | Nc6 is sound | Nc6 +0.25, within 0.00 of best | ✅ |
-| King's Pawn Game: Maróczy Defense (white) | "dxe5 dxe5 Qxd8+ Kxd8 trades queens" | `e4 e5 d4 d6` | dxe5 is playable | dxe5 loses 0.35 (+0.34; best Nf3 +0.69) | ✅ |
+| King's Pawn Game: Maróczy Defense (white) | "dxe5 dxe5 Qxd8+ Kxd8 trades queens" | `e4 e5 d4 d6` | dxe5 is playable | dxe5 loses 0.42 (+0.34; best Nf3 +0.76) | ✅ |
 | King's Pawn Game: Maróczy Defense (white) | "Or play Nf3 and Nc3" | `e4 e5 d4 d6` | Nf3 is sound | Nf3 +0.64, within 0.00 of best | ✅ |
 | King's Pawn Game: Maróczy Defense (black) | "After the queen trade the king is safe enough" | `e4 e5 d4 d6 dxe5 dxe5 Qxd8+ Kxd8` | level | +0.31 (Nc3 Nf6 Bc4 Ke8) | ✅ |
-| King's Pawn Game: Maróczy Defense (black) | "Or answer Nf3 with …Nf6" | `e4 e5 d4 d6 Nf3` | Nf6 is playable | Nf6 loses 0.33 (+0.86; best exd4 +0.53) | ✅ |
+| King's Pawn Game: Maróczy Defense (black) | "Or answer Nf3 with …Nf6" | `e4 e5 d4 d6 Nf3` | Nf6 is playable | Nf6 +0.86, within 0.26 of best | ✅ |
 | Center Game (black) | "Take: 2…exd4." | `e4 e5 d4` | exd4 is sound | exd4 +0.01, within 0.00 of best | ✅ |
 | Center Game (black) | "develop with tempo on White's queen (…Nc6)" | `e4 e5 d4 exd4 Qxd4` | Nc6 is sound | Nc6 -0.03, within 0.00 of best | ✅ |
 | Center Game Accepted (idea) | "Black gains a tempo with …Nc6" | `e4 e5 d4 exd4 Qxd4` | Nc6 is sound | Nc6 -0.03, within 0.00 of best | ✅ |
@@ -6706,25 +6706,25 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Scotch Game: Göring Gambit (black) | "Accepting is playable" | `e4 e5 Nf3 Nc6 d4 exd4 c3` | dxc3 is sound | dxc3 -0.46, within 0.00 of best | ✅ |
 | Scotch Game: Scotch Gambit (white) | "Against …Nf6, e5 or O-O" | `e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6` | e5 is sound | e5 -0.26, within 0.00 of best | ✅ |
 | Scotch Game: Scotch Gambit (white) | "Against …Nf6, e5 or O-O" | `e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6` | O-O is sound | O-O -0.39, within 0.03 of best | ✅ |
-| Scotch Game: Scotch Gambit (white) | "Against …Bc5, c3 or Ng5 against f7" | `e4 e5 Nf3 Nc6 d4 exd4 Bc4 Bc5` | c3 is sound | c3 -0.20, within 0.26 of best | ✅ |
+| Scotch Game: Scotch Gambit (white) | "Against …Bc5, c3 or Ng5 against f7" | `e4 e5 Nf3 Nc6 d4 exd4 Bc4 Bc5` | c3 is sound | c3 -0.20, within 0.00 of best | ✅ |
 | Scotch Game: Scotch Gambit (white) | "Against …Bc5, c3 or Ng5 against f7" | `e4 e5 Nf3 Nc6 d4 exd4 Bc4 Bc5` | Ng5 is sound | Ng5 +0.09, within 0.00 of best | ✅ |
 | Scotch Game: Scotch Gambit (black) | "…Nf6 is principled" | `e4 e5 Nf3 Nc6 d4 exd4 Bc4` | Nf6 is sound | Nf6 -0.18, within 0.00 of best | ✅ |
 | Scotch Game: Scotch Gambit (black) | "meet e5 with …d5" | `e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5` | d5 is sound | d5 -0.22, within 0.00 of best | ✅ |
 | Scotch Game: Scotch Gambit (black) | "…Bc5 is also fine" | `e4 e5 Nf3 Nc6 d4 exd4 Bc4` | Bc5 is sound | Bc5 -0.11, within 0.22 of best | ✅ |
-| Scotch Game: Haxo Gambit (white) | "c3 is the main move" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d4 exd4` | c3 is sound | c3 -0.20, within 0.26 of best | ✅ |
-| Scotch Game: Haxo Gambit (white) | "Ng5 wins nothing" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d4 exd4 Ng5 Nh6 Nxf7 Nxf7 Bxf7+ Kxf7 Qh5+ g6 Qxc5` | level | -0.01 (d5 O-O dxe4 c3) | ✅ |
+| Scotch Game: Haxo Gambit (white) | "c3 is the main move" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d4 exd4` | c3 is sound | c3 -0.20, within 0.00 of best | ✅ |
+| Scotch Game: Haxo Gambit (white) | "Ng5 wins nothing" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d4 exd4 Ng5 Nh6 Nxf7 Nxf7 Bxf7+ Kxf7 Qh5+ g6 Qxc5` | level | +0.10 (d5 c3 dxe4 O-O) | ✅ |
 | Scotch Game: Haxo Gambit (black) | "Against c3, …Nf6 reaches the Italian's Classical Variation" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d4 exd4 c3` | Nf6 is sound | Nf6 +0.00, within 0.00 of best | ✅ |
-| Scotch Game: Haxo Gambit (black) | "don't grab a second pawn" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d4 exd4 c3` | dxc3 is dubious | dxc3 loses 0.92 (+0.92; best Nf6 +0.00) | ✅ |
+| Scotch Game: Haxo Gambit (black) | "don't grab a second pawn" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d4 exd4 c3` | dxc3 is dubious | dxc3 loses 0.84 (+0.92; best Nf6 +0.08) | ✅ |
 | Scotch Game: Haxo Gambit (black) | "Against O-O, …d6 stops e5" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d4 exd4 O-O` | d6 is sound | d6 -0.24, within 0.00 of best | ✅ |
 | Scotch Game: Haxo Gambit (black) | "Against Ng5, …Nh6 guards f7" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d4 exd4 Ng5` | Nh6 is sound | Nh6 +0.12, within 0.00 of best | ✅ |
 | Scotch Game: Scotch Gambit, Sarratt Variation (white) | "Nxf7 Nxf7 Bxf7+ Kxf7 Qh5+ and Qxc5 wins back the material" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d4 exd4 Ng5 Nh6` | Nxf7 is sound | Nxf7 +0.00, within 0.00 of best | ✅ |
 | Scotch Game: Scotch Gambit, Sarratt Variation (black) | "Guard f7 with …Nh6" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d4 exd4 Ng5` | Nh6 is sound | Nh6 +0.12, within 0.00 of best | ✅ |
 | Scotch Game: Scotch Gambit, Sarratt Variation (black) | "block with …g6" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d4 exd4 Ng5 Nh6 Nxf7 Nxf7 Bxf7+ Kxf7 Qh5+` | g6 is sound | g6 +0.00, within 0.00 of best | ✅ |
-| Scotch Game: Scotch Gambit, Sarratt Variation (black) | "then …d6 kicks the queen" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d4 exd4 Ng5 Nh6 Nxf7 Nxf7 Bxf7+ Kxf7 Qh5+ g6 Qxc5` | d6 is sound | d6 +0.22, within 0.23 of best | ✅ |
-| Scotch Game: Scotch Gambit, Sarratt Variation (black) | "material and chances are level" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d4 exd4 Ng5 Nh6 Nxf7 Nxf7 Bxf7+ Kxf7 Qh5+ g6 Qxc5 d6` | level | +0.17 (Qc4+ Be6 Qe2 Re8) | ✅ |
+| Scotch Game: Scotch Gambit, Sarratt Variation (black) | "then …d6 kicks the queen" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d4 exd4 Ng5 Nh6 Nxf7 Nxf7 Bxf7+ Kxf7 Qh5+ g6 Qxc5` | d6 is sound | d6 +0.22, within 0.12 of best | ✅ |
+| Scotch Game: Scotch Gambit, Sarratt Variation (black) | "material and chances are level" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d4 exd4 Ng5 Nh6 Nxf7 Nxf7 Bxf7+ Kxf7 Qh5+ g6 Qxc5 d6` | level | +0.29 (Qc4+ Be6 Qe2 Re8) | ✅ |
 | Ponziani Opening (white) | "Against …Nf6, d4 keeps the initiative" | `e4 e5 Nf3 Nc6 c3 Nf6` | d4 is sound | d4 -0.20, within 0.00 of best | ✅ |
 | Ponziani Opening (white) | "against …d5, Qa4 pins the c6 knight" | `e4 e5 Nf3 Nc6 c3 d5` | Qa4 is sound | Qa4 -0.44, within 0.00 of best | ✅ |
-| Ponziani Opening (black) | "Strike at once: …Nf6 hits e4" | `e4 e5 Nf3 Nc6 c3` | Nf6 is sound | Nf6 -0.24, within 0.10 of best | ✅ |
+| Ponziani Opening (black) | "Strike at once: …Nf6 hits e4" | `e4 e5 Nf3 Nc6 c3` | Nf6 is sound | Nf6 -0.24, within 0.16 of best | ✅ |
 | Ponziani Opening (black) | "…d5 opens the centre before White is ready" | `e4 e5 Nf3 Nc6 c3` | d5 is sound | d5 -0.31, within 0.00 of best | ✅ |
 | Ponziani Opening: Neumann Gambit (black) | "Take the pawn with …Nxe4" | `e4 e5 Nf3 Nc6 Bc4 Nf6 c3` | Nxe4 is sound | Nxe4 -1.15, within 0.00 of best | ✅ |
 | Ponziani Opening: Neumann Gambit (black) | "then …d5 keeps the knight in the centre and hits the c4 bishop" | `e4 e5 Nf3 Nc6 Bc4 Nf6 c3 Nxe4 d4` | d5 is sound | d5 -1.99, within 0.00 of best | ✅ |
@@ -6742,62 +6742,62 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Italian Game: Blackburne-Kostić Gambit (white) | "4.c3 is weaker" | `e4 e5 Nf3 Nc6 Bc4 Nd4` | c3 is dubious | c3 loses 0.85 (+0.13; best Nxd4 +0.98) | ✅ |
 | Italian Game: Blackburne-Kostić Gambit (white) | "4.Nxd4 exd4 and O-O leaves you clearly better" | `e4 e5 Nf3 Nc6 Bc4 Nd4 Nxd4 exd4 O-O` | White clearly better | +0.94 (c6 Re1 d6 c3) | ✅ |
 | Italian Game: Classical Variation (white) | "The quiet one is d3" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6` | d3 is sound | d3 +0.27, within 0.00 of best | ✅ |
-| Italian Game: Classical Variation (white) | "The sharp one is d4 at once" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6` | d4 is playable | d4 loses 0.37 (-0.19; best d3 +0.18) | ✅ |
-| Italian Game: Classical Variation (white) | "after …exd4, cxd4 gives a full centre and e5 kicks the f6 knight" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4` | cxd4 is playable | cxd4 loses 0.41 (-0.41; best e5 +0.00) | ✅ |
+| Italian Game: Classical Variation (white) | "The sharp one is d4 at once" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6` | d4 is playable | d4 -0.19, within 0.07 of best | ✅ |
+| Italian Game: Classical Variation (white) | "after …exd4, cxd4 gives a full centre and e5 kicks the f6 knight" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4` | cxd4 is playable | cxd4 -0.41, within 0.29 of best | ✅ |
 | Italian Game: Classical Variation (white) | "after …exd4, cxd4 gives a full centre and e5 kicks the f6 knight" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4` | e5 is sound | e5 +0.12, within 0.00 of best | ✅ |
 | Italian Game: Classical Variation (black) | "Hit back with …Nf6 against e4" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3` | Nf6 is sound | Nf6 -0.08, within 0.00 of best | ✅ |
 | Italian Game: Classical Variation (black) | "If d4 exd4 cxd4, …Bb4+ moves the bishop with check" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4` | Bb4+ is sound | Bb4+ -0.25, within 0.00 of best | ✅ |
 | Italian Game: Evans Gambit (white) | "After …Bxb4, play c3 and d4" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4` | c3 is sound | c3 -0.43, within 0.00 of best | ✅ |
 | Italian Game: Evans Gambit (white) | "After …Bxb4, play c3 and d4" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5` | d4 is sound | d4 -0.47, within 0.00 of best | ✅ |
 | Italian Game: Evans Gambit (black) | "Accept and give a pawn back" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4` | Bxb4 is sound | Bxb4 -0.27, within 0.00 of best | ✅ |
-| Italian Game: Evans Gambit (black) | "decline with …Bb6" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4` | Bb6 is playable | Bb6 +0.03, within 0.26 of best | ✅ |
+| Italian Game: Evans Gambit (black) | "decline with …Bb6" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4` | Bb6 is playable | Bb6 loses 0.41 (+0.03; best Bxb4 -0.38) | ✅ |
 | Italian Game: Giuoco Pianissimo, Canal Variation (black) | "…h6 asks the bishop" | `e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Bc5 d3 d6 Bg5` | h6 is sound | h6 -0.13, within 0.00 of best | ✅ |
 | Italian Game: Giuoco Pianissimo, Canal Variation (black) | "Don't play …g5 unless you can castle queenside" | `e4 e5 Nf3 Nc6 Bc4 Bc5 Nc3 Nf6 d3 d6 Bg5 h6 Bh4` | g5 is sound | g5 -0.30, within 0.00 of best | ✅ |
 | Italian Game: Giuoco Pianissimo, Canal Variation (black) | "Don't play …g5 unless you can castle queenside" | `e4 e5 Nf3 Nc6 Bc4 Bc5 Nc3 Nf6 d3 d6 Bg5 h6 Bh4 O-O Qd2` | g5 is a mistake | g5 loses 5.95 (+5.95; best Bb4 +0.00) | ✅ |
-| Italian Game: Classical Variation, Center Attack (white) | "After …exd4 you choose: cxd4 for the full centre, e5 to kick the f6 knight, or O-O" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4` | cxd4 is playable | cxd4 loses 0.41 (-0.41; best e5 +0.00) | ✅ |
+| Italian Game: Classical Variation, Center Attack (white) | "After …exd4 you choose: cxd4 for the full centre, e5 to kick the f6 knight, or O-O" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4` | cxd4 is playable | cxd4 -0.41, within 0.29 of best | ✅ |
 | Italian Game: Classical Variation, Center Attack (white) | "After …exd4 you choose: cxd4 for the full centre, e5 to kick the f6 knight, or O-O" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4` | e5 is playable | e5 +0.12, within 0.00 of best | ✅ |
-| Italian Game: Classical Variation, Center Attack (white) | "After …exd4 you choose: cxd4 for the full centre, e5 to kick the f6 knight, or O-O" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4` | O-O is playable | O-O -0.24, within 0.24 of best | ✅ |
+| Italian Game: Classical Variation, Center Attack (white) | "After …exd4 you choose: cxd4 for the full centre, e5 to kick the f6 knight, or O-O" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4` | O-O is playable | O-O -0.24, within 0.12 of best | ✅ |
 | Italian Game: Classical Variation, Center Attack (black) | "Take with 5…exd4" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4` | exd4 is sound | exd4 +0.02, within 0.00 of best | ✅ |
-| Italian Game: Classical Variation, Center Attack (black) | "5…Bb6? 6.dxe5 Ng4 7.Bxf7+ costs you material" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4` | Bb6 is a mistake | Bb6 loses 1.43 (+1.45; best exd4 +0.02) | ✅ |
+| Italian Game: Classical Variation, Center Attack (black) | "5…Bb6? 6.dxe5 Ng4 7.Bxf7+ costs you material" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4` | Bb6 is a mistake | Bb6 loses 1.38 (+1.45; best exd4 +0.07) | ✅ |
 | Italian Game: Classical Variation, Center Attack (black) | "5…Bb6? 6.dxe5 Ng4 7.Bxf7+ costs you material" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 Bb6 dxe5 Ng4` | Bxf7+ is sound | Bxf7+ +1.63, within 0.00 of best | ✅ |
 | Italian Game: Classical Variation, Center Attack (black) | "meet cxd4 with …Bb4+" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4` | Bb4+ is sound | Bb4+ -0.25, within 0.00 of best | ✅ |
 | Italian Game: Classical Variation, Center Attack (black) | "e5 with …d5" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 e5` | d5 is sound | d5 +0.04, within 0.00 of best | ✅ |
 | Italian Game: Classical Variation, Center Attack (black) | "O-O with …Nxe4" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 O-O` | Nxe4 is sound | Nxe4 -0.21, within 0.00 of best | ✅ |
 | Italian Game: Classical Variation, Greco Gambit, Traditional Line (white) | "Block the check with a piece on d2 for a calm game, or with Nc3" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+` | Bd2 is playable | Bd2 +0.10, within 0.00 of best | ✅ |
-| Italian Game: Classical Variation, Greco Gambit, Traditional Line (white) | "Block the check with a piece on d2 for a calm game, or with Nc3" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+` | Nbd2 is playable | Nbd2 +0.00, within 0.00 of best | ✅ |
-| Italian Game: Classical Variation, Greco Gambit, Traditional Line (white) | "Block the check with a piece on d2 for a calm game, or with Nc3" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+` | Nc3 is playable | Nc3 -0.29, within 0.29 of best | ✅ |
+| Italian Game: Classical Variation, Greco Gambit, Traditional Line (white) | "Block the check with a piece on d2 for a calm game, or with Nc3" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+` | Nbd2 is playable | Nbd2 +0.00, within 0.12 of best | ✅ |
+| Italian Game: Classical Variation, Greco Gambit, Traditional Line (white) | "Block the check with a piece on d2 for a calm game, or with Nc3" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+` | Nc3 is playable | Nc3 loses 0.41 (-0.29; best Bd2 +0.12) | ✅ |
 | Italian Game: Classical Variation, Greco Gambit, Traditional Line (black) | "Check at once with 6…Bb4+" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4` | Bb4+ is sound | Bb4+ -0.25, within 0.00 of best | ✅ |
-| Italian Game: Classical Variation, Greco Gambit, Traditional Line (black) | "6…Bb6? 7.d5 and e5 drive your knights back" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4` | Bb6 is a mistake | Bb6 loses 2.67 (+2.67; best Bb4+ +0.00) | ✅ |
+| Italian Game: Classical Variation, Greco Gambit, Traditional Line (black) | "6…Bb6? 7.d5 and e5 drive your knights back" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4` | Bb6 is a mistake | Bb6 loses 2.96 (+2.67; best Bb4+ -0.29) | ✅ |
 | Italian Game: Classical Variation, Greco Gambit, Traditional Line (black) | "6…Bb6? 7.d5 and e5 drive your knights back" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb6` | d5 is sound | d5 +2.81, within 0.00 of best | ✅ |
 | Italian Game: Classical Variation, Greco Gambit, Traditional Line (black) | "6…Bb6? 7.d5 and e5 drive your knights back" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb6 d5 Ne7` | e5 is sound | e5 +2.43, within 0.00 of best | ✅ |
-| Italian Game: Classical Variation, Greco Gambit, Traditional Line (black) | "After 7.Bd2, trade bishops and play …d5" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Bd2` | Bxd2+ is sound | Bxd2+ +0.11, within 0.23 of best | ✅ |
+| Italian Game: Classical Variation, Greco Gambit, Traditional Line (black) | "After 7.Bd2, trade bishops and play …d5" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Bd2` | Bxd2+ is sound | Bxd2+ +0.11, within 0.01 of best | ✅ |
 | Italian Game: Classical Variation, Greco Gambit, Traditional Line (black) | "After 7.Bd2, trade bishops and play …d5" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Bd2 Bxd2+ Nbxd2` | d5 is sound | d5 +0.13, within 0.00 of best | ✅ |
 | Italian Game: Classical Variation, Greco Gambit, Traditional Line (black) | "After 7.Nc3, take with …Nxe4" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3` | Nxe4 is sound | Nxe4 -0.37, within 0.00 of best | ✅ |
 | Italian Game: Classical Variation, Greco Gambit, Main Line (white) | "9.d5 hits the c6 knight and is the most testing" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Bxc3` | d5 is sound | d5 -0.30, within 0.00 of best | ✅ |
-| Italian Game: Classical Variation, Greco Gambit, Main Line (white) | "9.bxc3 d5 is calmer" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Bxc3` | bxc3 is playable | bxc3 -0.39, within 0.25 of best | ✅ |
+| Italian Game: Classical Variation, Greco Gambit, Main Line (white) | "9.bxc3 d5 is calmer" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Bxc3` | bxc3 is playable | bxc3 loses 0.40 (-0.39; best d5 +0.01) | ✅ |
 | Italian Game: Classical Variation, Greco Gambit, Main Line (black) | "Against 9.d5, …Ne5 hits the c4 bishop" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Bxc3 d5` | Ne5 is sound | Ne5 -0.12, within 0.00 of best | ✅ |
 | Italian Game: Classical Variation, Greco Gambit, Main Line (black) | "Against 9.bxc3, …d5 hits the bishop too" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Bxc3 bxc3` | d5 is sound | d5 -0.31, within 0.00 of best | ✅ |
 | Italian Game: Classical Variation, Greco Gambit, Main Line (black) | "After 10.Bd3, 10.Bb5 or 10.Re1, castle" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Bxc3 bxc3 d5 Bd3` | O-O is sound | O-O -0.36, within 0.00 of best | ✅ |
 | Italian Game: Classical Variation, Greco Gambit, Main Line (black) | "After 10.Bd3, 10.Bb5 or 10.Re1, castle" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Bxc3 bxc3 d5 Bb5` | O-O is sound | O-O -0.56, within 0.00 of best | ✅ |
 | Italian Game: Classical Variation, Greco Gambit, Main Line (black) | "After 10.Bd3, 10.Bb5 or 10.Re1, castle" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Bxc3 bxc3 d5 Re1` | O-O is sound | O-O -0.42, within 0.00 of best | ✅ |
 | Italian Game: Classical Variation, Greco Gambit, Main Line (black) | "after 10.Ba3, which stops you castling, take the bishop with …dxc4" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Bxc3 bxc3 d5 Ba3` | dxc4 is sound | dxc4 -2.61, within 0.00 of best | ✅ |
-| Italian Game: Classical Variation, Greco Gambit, Main Line (white) | "9.bxc3 d5 is calmer, but Black keeps the extra pawn and is slightly better" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Bxc3 bxc3 d5` | Black slightly better | -0.43 (Qc2 O-O Bd3 Re8) | ✅ |
-| Italian Game: Classical Variation, Giuoco Pianissimo (white) | "Castle" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6` | O-O is sound | O-O +0.22, within 0.01 of best | ✅ |
-| Italian Game: Classical Variation, Giuoco Pianissimo (white) | "Castle, then h3, Re1 or Nbd2: all keep the balance" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O` | h3 is sound | h3 +0.17, within 0.09 of best | ✅ |
-| Italian Game: Classical Variation, Giuoco Pianissimo (white) | "Castle, then h3, Re1 or Nbd2: all keep the balance" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O` | Re1 is sound | Re1 +0.14, within 0.12 of best | ✅ |
-| Italian Game: Classical Variation, Giuoco Pianissimo (white) | "Castle, then h3, Re1 or Nbd2: all keep the balance" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O` | Nbd2 is sound | Nbd2 +0.13, within 0.00 of best | ✅ |
-| Italian Game: Classical Variation, Giuoco Pianissimo (white) | "Castle, then h3, Re1 or Nbd2: all keep the balance" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O` | level | +0.26 (Nbd2 Bb6 h3 h6) | ✅ |
+| Italian Game: Classical Variation, Greco Gambit, Main Line (white) | "9.bxc3 d5 is calmer, but Black keeps the extra pawn and is slightly better" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Bxc3 bxc3 d5` | Black slightly better | -0.30 (Bd3 O-O Qc2 Re8) | ✅ |
+| Italian Game: Classical Variation, Giuoco Pianissimo (white) | "Castle" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6` | O-O is sound | O-O +0.22, within 0.00 of best | ✅ |
+| Italian Game: Classical Variation, Giuoco Pianissimo (white) | "Castle, then h3, Re1 or Nbd2: all keep the balance" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O` | h3 is sound | h3 +0.17, within 0.08 of best | ✅ |
+| Italian Game: Classical Variation, Giuoco Pianissimo (white) | "Castle, then h3, Re1 or Nbd2: all keep the balance" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O` | Re1 is sound | Re1 +0.14, within 0.00 of best | ✅ |
+| Italian Game: Classical Variation, Giuoco Pianissimo (white) | "Castle, then h3, Re1 or Nbd2: all keep the balance" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O` | Nbd2 is sound | Nbd2 +0.13, within 0.12 of best | ✅ |
+| Italian Game: Classical Variation, Giuoco Pianissimo (white) | "Castle, then h3, Re1 or Nbd2: all keep the balance" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O` | level | +0.25 (Re1 a6 Bb3 h6) | ✅ |
 | Italian Game: Classical Variation, Giuoco Pianissimo (black) | "Play …d6 and castle" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3` | d6 is sound | d6 +0.21, within 0.00 of best | ✅ |
-| Italian Game: Classical Variation, Giuoco Pianissimo (black) | "Play …d6 and castle" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O` | O-O is sound | O-O +0.25, within 0.12 of best | ✅ |
-| Italian Game: Classical Variation, Giuoco Pianissimo (black) | "then …a6 and …Ba7" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O h3` | a6 is sound | a6 +0.27, within 0.06 of best | ✅ |
-| Italian Game: Classical Variation, Giuoco Pianissimo (black) | "then …a6 and …Ba7" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 h3 a6 Bb3` | Ba7 is sound | Ba7 +0.10, within 0.11 of best | ✅ |
-| Italian Game: Classical Variation, Giuoco Pianissimo (black) | "5…Nxe4?? 6.dxe4 just loses a piece" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3` | Nxe4 is a blunder | Nxe4 loses 6.21 (+6.41; best d6 +0.20) | ✅ |
-| Italian Game: Classical Variation, Giuoco Pianissimo (black) | "5…d5?! 6.exd5 Nxd5 7.Qb3 hits d5 and f7" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3` | d5 is dubious | d5 loses 0.73 (+0.93; best d6 +0.20) | ✅ |
+| Italian Game: Classical Variation, Giuoco Pianissimo (black) | "Play …d6 and castle" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O` | O-O is sound | O-O +0.25, within 0.01 of best | ✅ |
+| Italian Game: Classical Variation, Giuoco Pianissimo (black) | "then …a6 and …Ba7" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O h3` | a6 is sound | a6 +0.27, within 0.01 of best | ✅ |
+| Italian Game: Classical Variation, Giuoco Pianissimo (black) | "then …a6 and …Ba7" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 h3 a6 Bb3` | Ba7 is sound | Ba7 +0.10, within 0.08 of best | ✅ |
+| Italian Game: Classical Variation, Giuoco Pianissimo (black) | "5…Nxe4?? 6.dxe4 just loses a piece" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3` | Nxe4 is a blunder | Nxe4 loses 6.12 (+6.41; best O-O +0.29) | ✅ |
+| Italian Game: Classical Variation, Giuoco Pianissimo (black) | "5…d5?! 6.exd5 Nxd5 7.Qb3 hits d5 and f7" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3` | d5 is dubious | d5 loses 0.64 (+0.93; best O-O +0.29) | ✅ |
 | Italian Game: Classical Variation, Giuoco Pianissimo (black) | "5…d5?! 6.exd5 Nxd5 7.Qb3 hits d5 and f7" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d5 exd5 Nxd5` | Qb3 is sound | Qb3 +1.08, within 0.00 of best | ✅ |
-| Italian Game: Classical Variation, Giuoco Pianissimo, with a4 a5 (white) | "Nbd2, h3 or Bb3 all keep the balance" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O a4 a5` | Nbd2 is sound | Nbd2 +0.13, within 0.00 of best | ✅ |
+| Italian Game: Classical Variation, Giuoco Pianissimo, with a4 a5 (white) | "Nbd2, h3 or Bb3 all keep the balance" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O a4 a5` | Nbd2 is sound | Nbd2 +0.13, within 0.04 of best | ✅ |
 | Italian Game: Classical Variation, Giuoco Pianissimo, with a4 a5 (white) | "Nbd2, h3 or Bb3 all keep the balance" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O a4 a5` | h3 is sound | h3 +0.11, within 0.00 of best | ✅ |
-| Italian Game: Classical Variation, Giuoco Pianissimo, with a4 a5 (white) | "Nbd2, h3 or Bb3 all keep the balance" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O a4 a5` | Bb3 is sound | Bb3 +0.06, within 0.02 of best | ✅ |
-| Italian Game: Classical Variation, Giuoco Pianissimo, with a4 a5 (white) | "Nbd2, h3 or Bb3 all keep the balance" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O a4 a5` | level | +0.08 (Nbd2 h6 h3 Be6) | ✅ |
+| Italian Game: Classical Variation, Giuoco Pianissimo, with a4 a5 (white) | "Nbd2, h3 or Bb3 all keep the balance" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O a4 a5` | Bb3 is sound | Bb3 +0.06, within 0.11 of best | ✅ |
+| Italian Game: Classical Variation, Giuoco Pianissimo, with a4 a5 (white) | "Nbd2, h3 or Bb3 all keep the balance" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O a4 a5` | level | +0.17 (h3 h6 Re1 Be6) | ✅ |
 | Italian Game: Classical Variation, Giuoco Pianissimo, with a4 a5 (black) | "Play …h6" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O a4 a5 Nbd2` | h6 is sound | h6 +0.10, within 0.04 of best | ✅ |
 | Italian Game: Classical Variation, Giuoco Pianissimo, with a4 a5 (black) | "then …Be6 and …Ba7" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O a4 a5 Nbd2 h6 h3` | Be6 is sound | Be6 +0.00, within 0.00 of best | ✅ |
 | Italian Game: Classical Variation, Giuoco Pianissimo, with a4 a5 (black) | "then …Be6 and …Ba7" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O a4 a5 Nbd2 h6 h3 Be6 Re1` | Ba7 is sound | Ba7 +0.01, within 0.01 of best | ✅ |
@@ -6809,36 +6809,36 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Italian Game: Classical Variation, Giuoco Pianissimo, Albin Variation (black) | "meet a4 with …a5" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 b4 Bb6 a4` | a5 is sound | a5 +0.12, within 0.00 of best | ✅ |
 | Italian Game: Classical Variation, Giuoco Pianissimo, Albin Variation (black) | "After b5, reroute the knight with …Ne7" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 b4 Bb6 a4 a5 b5` | Ne7 is sound | Ne7 +0.07, within 0.00 of best | ✅ |
 | Italian Game: Classical Variation, Giuoco Pianissimo, Albin Variation (black) | "reroute the knight with …Ne7 and …Ng6" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 b4 Bb6 a4 a5 b5 Ne7 O-O` | Ng6 is sound | Ng6 +0.04, within 0.03 of best | ✅ |
-| Italian Game: Classical Variation, Giuoco Pianissimo, Albin Variation (black) | "6…Bxb4? 7.cxb4 Nxb4 gives a piece for two pawns" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 b4` | Bxb4 is a mistake | Bxb4 loses 5.71 (+5.84; best Bb6 +0.13) | ✅ |
+| Italian Game: Classical Variation, Giuoco Pianissimo, Albin Variation (black) | "6…Bxb4? 7.cxb4 Nxb4 gives a piece for two pawns" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 b4` | Bxb4 is a mistake | Bxb4 loses 5.72 (+5.84; best Bb6 +0.12) | ✅ |
 | Italian Game: Giuoco Pianissimo, Normal (white) | "Castle or play c3" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6` | O-O is sound | O-O +0.23, within 0.00 of best | ✅ |
-| Italian Game: Giuoco Pianissimo, Normal (white) | "Castle or play c3" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6` | c3 is sound | c3 +0.28, within 0.00 of best | ✅ |
-| Italian Game: Giuoco Pianissimo, Normal (white) | "Bg5 is playable" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6` | Bg5 is playable | Bg5 -0.17, within 0.27 of best | ✅ |
-| Italian Game: Giuoco Pianissimo, Normal (white) | "Ng5 is premature" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6` | Ng5 is dubious | Ng5 loses 0.68 (-0.58; best O-O +0.10) | ✅ |
-| Italian Game: Giuoco Pianissimo, Normal (black) | "Play …d6" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 O-O` | d6 is sound | d6 +0.24, within 0.08 of best | ✅ |
-| Italian Game: Giuoco Pianissimo, Normal (black) | "Play …d6, castle, and …a6 with …Ba7" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 O-O d6 c3` | O-O is sound | O-O +0.25, within 0.12 of best | ✅ |
-| Italian Game: Giuoco Pianissimo, Normal (black) | "Play …d6, castle, and …a6 with …Ba7" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 O-O d6 h3 O-O c3` | a6 is sound | a6 +0.27, within 0.06 of best | ✅ |
-| Italian Game: Giuoco Pianissimo, Normal (black) | "Play …d6, castle, and …a6 with …Ba7" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 c3 d6 h3 a6 Bb3` | Ba7 is sound | Ba7 +0.10, within 0.11 of best | ✅ |
+| Italian Game: Giuoco Pianissimo, Normal (white) | "Castle or play c3" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6` | c3 is sound | c3 +0.28, within 0.01 of best | ✅ |
+| Italian Game: Giuoco Pianissimo, Normal (white) | "Bg5 is playable" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6` | Bg5 is playable | Bg5 loses 0.46 (-0.17; best O-O +0.29) | ✅ |
+| Italian Game: Giuoco Pianissimo, Normal (white) | "Ng5 is premature" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6` | Ng5 is dubious | Ng5 loses 0.87 (-0.58; best O-O +0.29) | ✅ |
+| Italian Game: Giuoco Pianissimo, Normal (black) | "Play …d6" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 O-O` | d6 is sound | d6 +0.24, within 0.00 of best | ✅ |
+| Italian Game: Giuoco Pianissimo, Normal (black) | "Play …d6, castle, and …a6 with …Ba7" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 O-O d6 c3` | O-O is sound | O-O +0.25, within 0.01 of best | ✅ |
+| Italian Game: Giuoco Pianissimo, Normal (black) | "Play …d6, castle, and …a6 with …Ba7" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 O-O d6 h3 O-O c3` | a6 is sound | a6 +0.27, within 0.01 of best | ✅ |
+| Italian Game: Giuoco Pianissimo, Normal (black) | "Play …d6, castle, and …a6 with …Ba7" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 c3 d6 h3 a6 Bb3` | Ba7 is sound | Ba7 +0.10, within 0.08 of best | ✅ |
 | Italian Game: Giuoco Pianissimo, Normal (black) | "Against Ng5, castle" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Ng5` | O-O is sound | O-O -0.43, within 0.00 of best | ✅ |
 | Italian Game: Giuoco Pianissimo, Normal (black) | "Against Bg5, ask with …h6" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Bg5` | h6 is sound | h6 +0.10, within 0.00 of best | ✅ |
 | Italian Game: Evans Gambit, Anderssen Variation, Cordel Line (white) | "Keep the bishop with Bd3 or Be2" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4 Na5` | Bd3 is playable | Bd3 +0.10, within 0.00 of best | ✅ |
-| Italian Game: Evans Gambit, Anderssen Variation, Cordel Line (white) | "Keep the bishop with Bd3 or Be2" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4 Na5` | Be2 is playable | Be2 -0.14, within 0.06 of best | ✅ |
+| Italian Game: Evans Gambit, Anderssen Variation, Cordel Line (white) | "Keep the bishop with Bd3 or Be2" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4 Na5` | Be2 is playable | Be2 loses 0.32 (-0.14; best Bd3 +0.18) | ✅ |
 | Italian Game: Evans Gambit, Anderssen Variation, Cordel Line (white) | "after Bd3 d6, dxe5 and Nxe5 win back the pawn" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4 Na5 Bd3 d6` | dxe5 is sound | dxe5 +0.04, within 0.00 of best | ✅ |
 | Italian Game: Evans Gambit, Anderssen Variation, Cordel Line (white) | "after Bd3 d6, dxe5 and Nxe5 win back the pawn" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4 Na5 Bd3 d6 dxe5 dxe5` | Nxe5 is sound | Nxe5 +0.00, within 0.00 of best | ✅ |
-| Italian Game: Evans Gambit, Anderssen Variation, Cordel Line (white) | "Nxe5 at once trades the bishop for the a5 knight, for quick development" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4 Na5` | Nxe5 is playable | Nxe5 +0.00, within 0.00 of best | ✅ |
-| Italian Game: Evans Gambit, Anderssen Variation, Cordel Line (white) | "Bxf7+ is a mistake" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4 Na5` | Bxf7+ is a mistake | Bxf7+ loses 1.46 (-1.54; best Bd3 -0.08) | ✅ |
+| Italian Game: Evans Gambit, Anderssen Variation, Cordel Line (white) | "Nxe5 at once trades the bishop for the a5 knight, for quick development" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4 Na5` | Nxe5 is playable | Nxe5 +0.00, within 0.18 of best | ✅ |
+| Italian Game: Evans Gambit, Anderssen Variation, Cordel Line (white) | "Bxf7+ is a mistake" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4 Na5` | Bxf7+ is a mistake | Bxf7+ loses 1.72 (-1.54; best Bd3 +0.18) | ✅ |
 | Italian Game: Evans Gambit, Anderssen Variation, Cordel Line (black) | "After Bd3 or Be2, hold e5 with …d6" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4 Na5 Bd3` | d6 is sound | d6 +0.09, within 0.00 of best | ✅ |
-| Italian Game: Evans Gambit, Anderssen Variation, Cordel Line (black) | "After Bd3 or Be2, hold e5 with …d6" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4 Na5 Be2` | d6 is sound | d6 +0.20, within 0.30 of best | ✅ |
+| Italian Game: Evans Gambit, Anderssen Variation, Cordel Line (black) | "After Bd3 or Be2, hold e5 with …d6" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4 Na5 Be2` | d6 is sound | d6 +0.20, within 0.22 of best | ✅ |
 | Italian Game: Evans Gambit, Anderssen Variation, Cordel Line (black) | "After Nxe5, take on c4 and strike with …d5" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4 Na5 Nxe5` | Nxc4 is sound | Nxc4 +0.09, within 0.00 of best | ✅ |
 | Italian Game: Evans Gambit, Anderssen Variation, Cordel Line (black) | "After Nxe5, take on c4 and strike with …d5" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4 Na5 Nxe5 Nxc4 Nxc4` | d5 is sound | d5 +0.00, within 0.00 of best | ✅ |
 | Italian Game: Evans Gambit, Anderssen Variation, Cordel Line (black) | "After Bxf7+, take, and after Nxe5+ go back to e8" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4 Na5 Bxf7+` | Kxf7 is sound | Kxf7 -1.36, within 0.00 of best | ✅ |
 | Italian Game: Evans Gambit, Anderssen Variation, Cordel Line (black) | "After Bxf7+, take, and after Nxe5+ go back to e8" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4 Na5 Bxf7+ Kxf7 Nxe5+` | Ke8 is sound | Ke8 -1.50, within 0.00 of best | ✅ |
 | Italian Game: Classical Variation, Albin Gambit (idea) | "Black can take it at once" | `e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 c3` | Nxe4 is sound | Nxe4 -0.36, within 0.00 of best | ✅ |
 | Italian Game: Classical Variation, Albin Gambit (white) | "play 6.d4" | `e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 c3 Nxe4` | d4 is sound | d4 -0.40, within 0.00 of best | ✅ |
-| Italian Game: Classical Variation, Albin Gambit (white) | "…exd4 cxd4 d5 swaps the bishops off and the game is level" | `e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 c3 Nxe4 d4 exd4 cxd4 d5 dxc5 dxc4` | level | -0.13 (Qe2 Qd3 Re1 f5) | ✅ |
-| Italian Game: Classical Variation, Albin Gambit (white) | "Don't play 6.Re1?" | `e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 c3 Nxe4` | Re1 is a mistake | Re1 loses 7.01 (-7.23; best d4 -0.22) | ✅ |
+| Italian Game: Classical Variation, Albin Gambit (white) | "…exd4 cxd4 d5 swaps the bishops off and the game is level" | `e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 c3 Nxe4 d4 exd4 cxd4 d5 dxc5 dxc4` | level | -0.09 (Qe2 Qe7 Qxc4 Bf5) | ✅ |
+| Italian Game: Classical Variation, Albin Gambit (white) | "Don't play 6.Re1?" | `e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 c3 Nxe4` | Re1 is a mistake | Re1 loses 7.00 (-7.23; best d4 -0.23) | ✅ |
 | Italian Game: Classical Variation, Albin Gambit (white) | "…Bxf2+ wins the exchange" | `e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 c3 Nxe4 Re1` | Bxf2+ is sound | Bxf2+ -7.23, within 0.00 of best | ✅ |
 | Italian Game: Classical Variation, Albin Gambit (black) | "Take with 5…Nxe4" | `e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 c3` | Nxe4 is sound | Nxe4 -0.36, within 0.00 of best | ✅ |
-| Italian Game: Classical Variation, Albin Gambit (black) | "Against 6.d4, take with …exd4" | `e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 c3 Nxe4 d4` | exd4 is sound | exd4 -0.15, within 0.06 of best | ✅ |
+| Italian Game: Classical Variation, Albin Gambit (black) | "Against 6.d4, take with …exd4" | `e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 c3 Nxe4 d4` | exd4 is sound | exd4 -0.15, within 0.10 of best | ✅ |
 | Italian Game: Classical Variation, Albin Gambit (black) | "after cxd4, …d5 hits the c4 bishop" | `e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 c3 Nxe4 d4 exd4 cxd4` | d5 is sound | d5 -0.20, within 0.00 of best | ✅ |
 | Italian Game: Classical Variation, Albin Gambit (black) | "Against 6.Re1, …Bxf2+ and …Bxe1 win the rook" | `e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 c3 Nxe4 Re1` | Bxf2+ is sound | Bxf2+ -7.23, within 0.00 of best | ✅ |
 | Italian Game: Classical Variation, Albin Gambit (black) | "Against 6.Re1, …Bxf2+ and …Bxe1 win the rook" | `e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 c3 Nxe4 Re1 Bxf2+ Kh1` | Bxe1 is sound | Bxe1 -7.32, within 0.00 of best | ✅ |
@@ -6848,7 +6848,7 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Italian Game: Scotch Gambit, Walbrodt-Baird Gambit (black) | "after Re1, …d5 guards the knight" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 O-O Nxe4 Re1` | d5 is sound | d5 -0.96, within 0.00 of best | ✅ |
 | Italian Game: Giuoco Piano, Greco's Attack (white) | "After …Nxe4, castle" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4` | O-O is sound | O-O -0.27, within 0.00 of best | ✅ |
 | Italian Game: Giuoco Piano, Greco's Attack (black) | "Take with 7…Nxe4" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3` | Nxe4 is sound | Nxe4 -0.37, within 0.00 of best | ✅ |
-| Italian Game: Giuoco Piano, Greco's Attack (black) | "7…d5?" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3` | d5 is a mistake | d5 loses 1.19 (+1.08; best Nxe4 -0.11) | ✅ |
+| Italian Game: Giuoco Piano, Greco's Attack (black) | "7…d5?" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3` | d5 is a mistake | d5 loses 1.27 (+1.08; best Nxe4 -0.19) | ✅ |
 | Italian Game: Giuoco Piano, Greco's Attack (black) | "8.exd5 Nxd5 9.O-O leaves White clearly better" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 d5 exd5 Nxd5 O-O` | White clearly better | +1.09 (Bxc3 bxc3 O-O Re1) | ✅ |
 | Italian Game: Giuoco Piano, Greco's Attack (black) | "After 8.O-O, …Bxc3 is simplest" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O` | Bxc3 is sound | Bxc3 -0.23, within 0.00 of best | ✅ |
 | Italian Game: Classical Variation, Greco Gambit, Moeller-Therkatz Attack (white) | "After 9…Bf6, Re1" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Bxc3 d5 Bf6` | Re1 is sound | Re1 -0.27, within 0.00 of best | ✅ |
@@ -6861,73 +6861,73 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Italian Game: Classical Variation, Greco Gambit, Moeller-Therkatz Attack (black) | "9…Bf6 10.Re1 Ne7 is the long main line" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Bxc3 d5 Bf6 Re1` | Ne7 is sound | Ne7 -0.36, within 0.00 of best | ✅ |
 | Italian Game: Classical Variation, Greco Gambit, Modern Line (white) | "7.Bb5 Ne4 8.cxd4 wins the pawn back" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 e5 d5` | Bb5 is sound | Bb5 +0.08, within 0.00 of best | ✅ |
 | Italian Game: Classical Variation, Greco Gambit, Modern Line (white) | "7.Bb5 Ne4 8.cxd4 wins the pawn back" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 e5 d5 Bb5 Ne4` | cxd4 is sound | cxd4 +0.03, within 0.00 of best | ✅ |
-| Italian Game: Classical Variation, Greco Gambit, Modern Line (white) | "7.exf6 dxc4 is messier and clearly better for Black" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 e5 d5 exf6 dxc4` | Black clearly better | -0.97 (cxd4 Bxd4 Nxd4 Nxd4) | ✅ |
+| Italian Game: Classical Variation, Greco Gambit, Modern Line (white) | "7.exf6 dxc4 is messier and clearly better for Black" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 e5 d5 exf6 dxc4` | Black clearly better | -0.72 (cxd4 Nxd4 fxg7 Rg8) | ✅ |
 | Italian Game: Classical Variation, Greco Gambit, Modern Line (black) | "6…d5 hits the bishop" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 e5` | d5 is sound | d5 +0.04, within 0.00 of best | ✅ |
 | Italian Game: Classical Variation, Greco Gambit, Modern Line (black) | "After 7.Bb5, …Ne4" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 e5 d5 Bb5` | Ne4 is sound | Ne4 +0.06, within 0.00 of best | ✅ |
 | Italian Game: Classical Variation, Greco Gambit, Modern Line (black) | "and …Bb6" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 e5 d5 Bb5 Ne4 cxd4` | Bb6 is sound | Bb6 +0.03, within 0.00 of best | ✅ |
 | Italian Game: Classical Variation, Greco Gambit, Modern Line (black) | "after 7.exf6, …dxc4" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 e5 d5 exf6` | dxc4 is sound | dxc4 -0.78, within 0.00 of best | ✅ |
 | Italian Game: Classical Variation, Greco Gambit, Modern Line (black) | "…Rg8 once fxg7 comes" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 e5 d5 exf6 dxc4 fxg7` | Rg8 is sound | Rg8 -0.97, within 0.00 of best | ✅ |
-| Italian Game: Classical Variation, Greco Gambit, Modern Line (black) | "6…Ne4? fails to 7.Bd5" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 e5` | Ne4 is a mistake | Ne4 loses 1.56 (+1.60; best d5 +0.04) | ✅ |
+| Italian Game: Classical Variation, Greco Gambit, Modern Line (black) | "6…Ne4? fails to 7.Bd5" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 e5` | Ne4 is a mistake | Ne4 loses 1.49 (+1.60; best d5 +0.11) | ✅ |
 | Italian Game: Classical Variation, Greco Gambit, Modern Line (black) | "6…Ne4? fails to 7.Bd5" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 e5 Ne4` | Bd5 is sound | Bd5 +1.67, within 0.00 of best | ✅ |
-| Italian Game: Deutz Gambit (white) | "f4 or Bg5" | `e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d4 Bxd4 Nxd4 Nxd4` | f4 is playable | f4 -0.29, within 0.05 of best | ✅ |
-| Italian Game: Deutz Gambit (white) | "f4 or Bg5" | `e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d4 Bxd4 Nxd4 Nxd4` | Bg5 is playable | Bg5 -0.27, within 0.00 of best | ✅ |
+| Italian Game: Deutz Gambit (white) | "f4 or Bg5" | `e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d4 Bxd4 Nxd4 Nxd4` | f4 is playable | f4 -0.29, within 0.16 of best | ✅ |
+| Italian Game: Deutz Gambit (white) | "f4 or Bg5" | `e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d4 Bxd4 Nxd4 Nxd4` | Bg5 is playable | Bg5 -0.27, within 0.14 of best | ✅ |
 | Italian Game: Deutz Gambit (white) | "After 5…exd4, 6.e5" | `e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d4 exd4` | e5 is sound | e5 +0.35, within 0.00 of best | ✅ |
 | Italian Game: Deutz Gambit (black) | "5…Bxd4 6.Nxd4 Nxd4 is the simplest" | `e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d4` | Bxd4 is sound | Bxd4 -0.26, within 0.00 of best | ✅ |
 | Italian Game: Deutz Gambit (black) | "5…Bxd4 6.Nxd4 Nxd4 is the simplest" | `e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d4 Bxd4 Nxd4` | Nxd4 is sound | Nxd4 -0.19, within 0.00 of best | ✅ |
 | Italian Game: Deutz Gambit (black) | "Meet 7.f4 with …d6" | `e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d4 Bxd4 Nxd4 Nxd4 f4` | d6 is sound | d6 -0.34, within 0.00 of best | ✅ |
-| Italian Game: Deutz Gambit (black) | "7.Bg5 with …Qe7 or …h6" | `e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d4 Bxd4 Nxd4 Nxd4 Bg5` | Qe7 is playable | Qe7 loses 0.40 (+0.12; best h6 -0.28) | ✅ |
+| Italian Game: Deutz Gambit (black) | "7.Bg5 with …Qe7 or …h6" | `e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d4 Bxd4 Nxd4 Nxd4 Bg5` | Qe7 is playable | Qe7 loses 0.45 (+0.12; best h6 -0.33) | ✅ |
 | Italian Game: Deutz Gambit (black) | "7.Bg5 with …Qe7 or …h6" | `e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d4 Bxd4 Nxd4 Nxd4 Bg5` | h6 is playable | h6 -0.20, within 0.00 of best | ✅ |
-| Italian Game: Deutz Gambit (black) | "5…exd4 allows the sharp Max Lange" | `e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d4` | exd4 is dubious | exd4 loses 0.66 (+0.35; best Bxd4 -0.31) | ✅ |
+| Italian Game: Deutz Gambit (black) | "5…exd4 allows the sharp Max Lange" | `e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d4` | exd4 is dubious | exd4 loses 0.45 (+0.35; best Bxd4 -0.10) | ✅ |
 | Italian Game: Bird's Attack (white) | "Follow up with d3 and a4" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 b4 Bb6` | d3 is sound | d3 +0.19, within 0.00 of best | ✅ |
 | Italian Game: Bird's Attack (white) | "Follow up with d3 and a4" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 b4 Bb6 d3 d6` | a4 is sound | a4 +0.01, within 0.00 of best | ✅ |
-| Italian Game: Bird's Attack (black) | "5…Bb6 keeps the bishop on its diagonal" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 b4` | Bb6 is sound | Bb6 +0.04, within 0.11 of best | ✅ |
+| Italian Game: Bird's Attack (black) | "5…Bb6 keeps the bishop on its diagonal" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 b4` | Bb6 is sound | Bb6 +0.04, within 0.08 of best | ✅ |
 | Italian Game: Bird's Attack (black) | "then …d6" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 b4 Bb6 d3` | d6 is sound | d6 +0.03, within 0.00 of best | ✅ |
 | Italian Game: Bird's Attack (black) | "5…Be7 is also good" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 b4` | Be7 is sound | Be7 -0.10, within 0.00 of best | ✅ |
 | Italian Game: Evans Gambit Accepted (white) | "Play 5.c3" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4` | c3 is sound | c3 -0.43, within 0.00 of best | ✅ |
 | Italian Game: Evans Gambit Accepted (white) | "then 6.d4" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7` | d4 is sound | d4 +0.11, within 0.00 of best | ✅ |
-| Italian Game: Evans Gambit Accepted (white) | "6.Qb3, hitting f7, is the other try" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7` | Qb3 is playable | Qb3 loses 0.31 (-0.40; best d4 -0.09) | ✅ |
+| Italian Game: Evans Gambit Accepted (white) | "6.Qb3, hitting f7, is the other try" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7` | Qb3 is playable | Qb3 loses 0.43 (-0.40; best d4 +0.03) | ✅ |
 | Italian Game: Evans Gambit Accepted (black) | "Retreat with 5…Be7 (or 5…Ba5)" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3` | Be7 is sound | Be7 +0.12, within 0.00 of best | ✅ |
-| Italian Game: Evans Gambit Accepted (black) | "Retreat with 5…Be7 (or 5…Ba5)" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3` | Ba5 is sound | Ba5 +0.00, within 0.25 of best | ✅ |
+| Italian Game: Evans Gambit Accepted (black) | "Retreat with 5…Be7 (or 5…Ba5)" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3` | Ba5 is sound | Ba5 +0.00, within 0.00 of best | ✅ |
 | Italian Game: Evans Gambit, Anderssen Variation (white) | "Play 6.d4" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7` | d4 is sound | d4 +0.11, within 0.00 of best | ✅ |
 | Italian Game: Evans Gambit, Anderssen Variation (white) | "keep your bishop with Bd3 or Be2, or grab e5 with Nxe5" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4 Na5` | Bd3 is playable | Bd3 +0.10, within 0.00 of best | ✅ |
-| Italian Game: Evans Gambit, Anderssen Variation (white) | "keep your bishop with Bd3 or Be2, or grab e5 with Nxe5" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4 Na5` | Be2 is playable | Be2 -0.14, within 0.06 of best | ✅ |
-| Italian Game: Evans Gambit, Anderssen Variation (white) | "keep your bishop with Bd3 or Be2, or grab e5 with Nxe5" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4 Na5` | Nxe5 is playable | Nxe5 +0.00, within 0.00 of best | ✅ |
+| Italian Game: Evans Gambit, Anderssen Variation (white) | "keep your bishop with Bd3 or Be2, or grab e5 with Nxe5" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4 Na5` | Be2 is playable | Be2 loses 0.32 (-0.14; best Bd3 +0.18) | ✅ |
+| Italian Game: Evans Gambit, Anderssen Variation (white) | "keep your bishop with Bd3 or Be2, or grab e5 with Nxe5" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4 Na5` | Nxe5 is playable | Nxe5 +0.00, within 0.18 of best | ✅ |
 | Italian Game: Evans Gambit, Anderssen Variation (black) | "Against 6.d4, …Na5 hits the c4 bishop" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4` | Na5 is sound | Na5 +0.09, within 0.00 of best | ✅ |
 | Italian Game: Evans Gambit, Anderssen Variation (black) | "then …d6 holds e5" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4 Na5 Bd3` | d6 is sound | d6 +0.09, within 0.00 of best | ✅ |
 | Italian Game: Evans Gambit, Anderssen Variation (black) | "Against 6.Qb3, …Nh6 guards f7" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 Qb3` | Nh6 is sound | Nh6 -0.28, within 0.00 of best | ✅ |
 | Italian Game: Evans Gambit, Anderssen Variation (black) | "Against 6.O-O, …Nf6 and …d6" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 O-O` | Nf6 is sound | Nf6 -0.68, within 0.00 of best | ✅ |
-| Italian Game: Evans Gambit, Anderssen Variation (black) | "Against 6.O-O, …Nf6 and …d6" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 O-O Nf6 d4` | d6 is sound | d6 -0.75, within 0.02 of best | ✅ |
-| Italian Game: Jerome Gambit (idea) | "It is unsound." | `e4 e5 Nf3 Nc6 Bc4 Bc5` | Bxf7+ is a mistake | Bxf7+ loses 4.81 (-4.55; best O-O +0.26) | ✅ |
-| Italian Game: Jerome Gambit (white) | "Black is winning" | `e4 e5 Nf3 Nc6 Bc4 Bc5 Bxf7+ Kxf7 Nxe5+ Nxe5 Qh5+ Kf8 Qxe5` | Black winning | -4.51 (d5 d4 Bb6 Bg5) | ✅ |
+| Italian Game: Evans Gambit, Anderssen Variation (black) | "Against 6.O-O, …Nf6 and …d6" | `e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 O-O Nf6 d4` | d6 is sound | d6 -0.75, within 0.00 of best | ✅ |
+| Italian Game: Jerome Gambit (idea) | "It is unsound." | `e4 e5 Nf3 Nc6 Bc4 Bc5` | Bxf7+ is a mistake | Bxf7+ loses 4.78 (-4.55; best c3 +0.23) | ✅ |
+| Italian Game: Jerome Gambit (white) | "Black is winning" | `e4 e5 Nf3 Nc6 Bc4 Bc5 Bxf7+ Kxf7 Nxe5+ Nxe5 Qh5+ Kf8 Qxe5` | Black winning | -4.26 (d5 Qf4+ Qf6 d3) | ✅ |
 | Italian Game: Jerome Gambit (black) | "Take everything: …Kxf7 and …Nxe5" | `e4 e5 Nf3 Nc6 Bc4 Bc5 Bxf7+` | Kxf7 is sound | Kxf7 -4.43, within 0.00 of best | ✅ |
 | Italian Game: Jerome Gambit (black) | "Take everything: …Kxf7 and …Nxe5" | `e4 e5 Nf3 Nc6 Bc4 Bc5 Bxf7+ Kxf7 Nxe5+` | Nxe5 is sound | Nxe5 -4.46, within 0.00 of best | ✅ |
 | Italian Game: Jerome Gambit (black) | "step aside with …Kf8 or …Ke6" | `e4 e5 Nf3 Nc6 Bc4 Bc5 Bxf7+ Kxf7 Nxe5+ Nxe5 Qh5+` | Kf8 is playable | Kf8 -4.52, within 0.00 of best | ✅ |
 | Italian Game: Jerome Gambit (black) | "step aside with …Kf8 or …Ke6" | `e4 e5 Nf3 Nc6 Bc4 Bc5 Bxf7+ Kxf7 Nxe5+ Nxe5 Qh5+` | Ke6 is playable | Ke6 -4.65, within 0.00 of best | ✅ |
-| Italian Game: Jerome Gambit (black) | "Not 6…Ng6?, which loses the c5 bishop to Qd5+" | `e4 e5 Nf3 Nc6 Bc4 Bc5 Bxf7+ Kxf7 Nxe5+ Nxe5 Qh5+` | Ng6 is a mistake | Ng6 loses 1.79 (-2.68; best Kf8 -4.47) | ✅ |
+| Italian Game: Jerome Gambit (black) | "Not 6…Ng6?, which loses the c5 bishop to Qd5+" | `e4 e5 Nf3 Nc6 Bc4 Bc5 Bxf7+ Kxf7 Nxe5+ Nxe5 Qh5+` | Ng6 is a mistake | Ng6 loses 1.78 (-2.68; best Kf8 -4.46) | ✅ |
 | Italian Game: Jerome Gambit (black) | "Not 6…Ng6?, which loses the c5 bishop to Qd5+" | `e4 e5 Nf3 Nc6 Bc4 Bc5 Bxf7+ Kxf7 Nxe5+ Nxe5 Qh5+ Ng6` | Qd5+ is sound | Qd5+ -2.72, within 0.00 of best | ✅ |
 | Italian Game: Giuoco Piano, Greco's Attack (white) | "Then 9.d5 (the Moeller-Therkatz Attack) gives you activity for the pawn" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Bxc3` | d5 is playable | d5 -0.30, within 0.00 of best | ✅ |
-| Italian Game: Giuoco Piano, Greco's Attack (white) | "after 9.bxc3 d5, Black is slightly better" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Bxc3 bxc3 d5` | Black slightly better | -0.43 (Qc2 O-O Bd3 Re8) | ✅ |
-| Italian Game: Giuoco Piano, Greco's Attack (white) | "keeps the game roughly level" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Bxc3 d5` | level | -0.26 (Ne5 Qe2 O-O bxc3) | ✅ |
+| Italian Game: Giuoco Piano, Greco's Attack (white) | "after 9.bxc3 d5, Black is slightly better" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Bxc3 bxc3 d5` | Black slightly better | -0.30 (Bd3 O-O Qc2 Re8) | ✅ |
+| Italian Game: Giuoco Piano, Greco's Attack (white) | "keeps the game roughly level" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Bxc3 d5` | level | +0.00 (Bf6 Re1 O-O Rxe4) | ✅ |
 | Italian Game: Scotch Gambit, Walbrodt-Baird Gambit (white) | "cxd4 d5 dxc5 dxc4 gives open play" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 O-O Nxe4` | cxd4 is sound | cxd4 -0.17, within 0.00 of best | ✅ |
 | Italian Game: Scotch Gambit, Walbrodt-Baird Gambit (white) | "cxd4 d5 dxc5 dxc4 gives open play" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 O-O Nxe4 cxd4 d5` | dxc5 is sound | dxc5 -0.13, within 0.00 of best | ✅ |
 | Italian Game: Bird's Attack (white) | "threatening a5 to trap a bishop on b6" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 b4 Bb6 d3 d6 a4 O-O` | a5 is sound | a5 +6.07, within 0.00 of best | ✅ |
 | Italian Game: Bird's Attack (white) | "threatening a5 to trap a bishop on b6" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 b4 Bb6 d3 d6 a4 O-O a5` | White winning | +6.10 (d5 exd5 e4 dxe4) | ✅ |
 | Italian Game: Bird's Attack (white) | "b5 can push the c6 knight away from e5" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 b4 Bb6 d3 d6 a4 a5` | b5 is sound | b5 +0.20, within 0.00 of best | ✅ |
 | Italian Game: Bird's Attack (black) | "…a5 or …a6 so the bishop always has a way out" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 b4 Bb6 d3 d6 a4` | a5 is playable | a5 +0.12, within 0.00 of best | ✅ |
-| Italian Game: Bird's Attack (black) | "…a5 or …a6 so the bishop always has a way out" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 b4 Bb6 d3 d6 a4` | a6 is playable | a6 loses 0.40 (+0.40; best a5 +0.00) | ✅ |
-| Italian Game: Classical Variation, Greco Gambit, Moeller-Therkatz Attack (white) | "After 9…Ne5, bxc3" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Bxc3 d5 Ne5` | bxc3 is sound | bxc3 -0.19, within 0.04 of best | ✅ |
+| Italian Game: Bird's Attack (black) | "…a5 or …a6 so the bishop always has a way out" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 b4 Bb6 d3 d6 a4` | a6 is playable | a6 +0.40, within 0.28 of best | ✅ |
+| Italian Game: Classical Variation, Greco Gambit, Moeller-Therkatz Attack (white) | "After 9…Ne5, bxc3" | `e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Bxc3 d5 Ne5` | bxc3 is sound | bxc3 -0.19, within 0.00 of best | ✅ |
 | Italian Game: Hungarian Defense (white) | "Take the centre with d4" | `e4 e5 Nf3 Nc6 Bc4 Be7` | d4 is sound | d4 +0.14, within 0.00 of best | ✅ |
 | Italian Game: Hungarian Defense (white) | "against …exd4 recapture and develop" | `e4 e5 Nf3 Nc6 Bc4 Be7 d4 exd4` | Nxd4 is sound | Nxd4 +0.16, within 0.00 of best | ✅ |
 | Italian Game: Hungarian Defense (white) | "against …d6, d5 gains space" | `e4 e5 Nf3 Nc6 Bc4 Be7 d4 d6` | d5 is sound | d5 +0.40, within 0.00 of best | ✅ |
 | Italian Game: Paris Defense (white) | "Take the centre with c3 and d4 (or d4 at once)" | `e4 e5 Nf3 Nc6 Bc4 d6` | c3 is sound | c3 +0.12, within 0.05 of best | ✅ |
 | Italian Game: Paris Defense (white) | "Take the centre with c3 and d4 (or d4 at once)" | `e4 e5 Nf3 Nc6 Bc4 d6` | d4 is sound | d4 +0.15, within 0.00 of best | ✅ |
 | Italian Game: Paris Defense (white) | "Once Black plays …Nf6, Ng5 against f7 becomes a real threat" | `e4 e5 Nf3 Nc6 Bc4 d6 c3 Nf6` | Ng5 is sound | Ng5 +0.68, within 0.00 of best | ✅ |
-| Italian Game: Rosentreter Gambit (white) | "After …exd4, play c3 or Ng5" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d4 exd4` | c3 is sound | c3 -0.20, within 0.26 of best | ✅ |
+| Italian Game: Rosentreter Gambit (white) | "After …exd4, play c3 or Ng5" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d4 exd4` | c3 is sound | c3 -0.20, within 0.00 of best | ✅ |
 | Italian Game: Rosentreter Gambit (white) | "After …exd4, play c3 or Ng5" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d4 exd4` | Ng5 is sound | Ng5 +0.09, within 0.00 of best | ✅ |
 | Italian Game: Rosentreter Gambit (black) | "…Nxd4, …exd4 and …Bxd4 are all playable" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d4` | Nxd4 is playable | Nxd4 -0.18, within 0.00 of best | ✅ |
-| Italian Game: Rosentreter Gambit (black) | "…Nxd4, …exd4 and …Bxd4 are all playable" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d4` | exd4 is playable | exd4 +0.00, within 0.25 of best | ✅ |
-| Italian Game: Rosentreter Gambit (black) | "…Nxd4, …exd4 and …Bxd4 are all playable" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d4` | Bxd4 is playable | Bxd4 +0.01, within 0.26 of best | ✅ |
-| Italian Game: Rosentreter Gambit (black) | "…exd4 is the simplest" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d4` | exd4 is sound | exd4 +0.00, within 0.25 of best | ✅ |
+| Italian Game: Rosentreter Gambit (black) | "…Nxd4, …exd4 and …Bxd4 are all playable" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d4` | exd4 is playable | exd4 loses 0.34 (+0.00; best Nxd4 -0.34) | ✅ |
+| Italian Game: Rosentreter Gambit (black) | "…Nxd4, …exd4 and …Bxd4 are all playable" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d4` | Bxd4 is playable | Bxd4 loses 0.35 (+0.01; best Nxd4 -0.34) | ✅ |
+| Italian Game: Rosentreter Gambit (black) | "…exd4 is the simplest" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d4` | exd4 is playable | exd4 loses 0.34 (+0.00; best Nxd4 -0.34) | ✅ |
 | Italian Game: Rosentreter Gambit (black) | "against c3, …Nf6 leads into the Classical" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d4 exd4 c3` | Nf6 is sound | Nf6 +0.00, within 0.00 of best | ✅ |
 | Italian Game: Rosentreter Gambit (black) | "against O-O, …d6 stops e5" | `e4 e5 Nf3 Nc6 Bc4 Bc5 d4 exd4 O-O` | d6 is sound | d6 -0.24, within 0.00 of best | ✅ |
 | Italian Game: Rousseau Gambit (idea) | "3…f5 is a dubious counter-gambit" | `e4 e5 Nf3 Nc6 Bc4` | f5 is dubious | f5 loses 1.21 (+1.38; best Nf6 +0.17) | ✅ |
@@ -6955,59 +6955,59 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Italian Game: Two Knights Defense, Open Variation (black) | "Meet 5.e5 with 5…d5" | `e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 e5` | d5 is sound | d5 -0.22, within 0.00 of best | ✅ |
 | Italian Game: Two Knights Defense, Open Variation (black) | "5.O-O with 5…Nxe4 6.Re1 d5" | `e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 O-O` | Nxe4 is sound | Nxe4 -0.09, within 0.00 of best | ✅ |
 | Italian Game: Two Knights Defense, Open Variation (black) | "5.O-O with 5…Nxe4 6.Re1 d5" | `e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 O-O Nxe4 Re1` | d5 is sound | d5 -0.06, within 0.00 of best | ✅ |
-| Ruy Lopez (black) | "3…a6 asks the bishop, 3…Nf6 counterattacks e4" | `e4 e5 Nf3 Nc6 Bb5` | a6 is sound | a6 +0.21, within 0.05 of best | ✅ |
+| Ruy Lopez (black) | "3…a6 asks the bishop, 3…Nf6 counterattacks e4" | `e4 e5 Nf3 Nc6 Bb5` | a6 is sound | a6 +0.21, within 0.00 of best | ✅ |
 | Ruy Lopez (black) | "3…a6 asks the bishop, 3…Nf6 counterattacks e4" | `e4 e5 Nf3 Nc6 Bb5` | Nf6 is sound | Nf6 +0.14, within 0.00 of best | ✅ |
 | Ruy Lopez: Berlin Defense (white) | "4.O-O Nxe4 5.d4" | `e4 e5 Nf3 Nc6 Bb5 Nf6` | O-O is sound | O-O +0.13, within 0.00 of best | ✅ |
 | Ruy Lopez: Berlin Defense (white) | "4.O-O Nxe4 5.d4" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4` | d4 is sound | d4 +0.20, within 0.00 of best | ✅ |
-| Ruy Lopez: Berlin Defense (white) | "4.d3 keeps queens on" | `e4 e5 Nf3 Nc6 Bb5 Nf6` | d3 is sound | d3 +0.11, within 0.04 of best | ✅ |
+| Ruy Lopez: Berlin Defense (white) | "4.d3 keeps queens on" | `e4 e5 Nf3 Nc6 Bb5 Nf6` | d3 is sound | d3 +0.11, within 0.09 of best | ✅ |
 | Ruy Lopez: Berlin Defense (black) | "4…Nxe4 is the main line" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O` | Nxe4 is sound | Nxe4 +0.11, within 0.00 of best | ✅ |
 | Ruy Lopez: Berlin Defense (black) | "Against 4.d3, …Bc5 and …d6 are solid" | `e4 e5 Nf3 Nc6 Bb5 Nf6 d3` | Bc5 is sound | Bc5 +0.07, within 0.00 of best | ✅ |
-| Ruy Lopez: Berlin Defense (white) | "5.Nxe5?! Qd4 wins it back, and Black is clearly better" | `e4 e5 Nf3 Nc6 Bb5 Nf6 Bxc6 dxc6` | Nxe5 is dubious | Nxe5 loses 0.62 (-0.71; best Nc3 -0.09) | ✅ |
-| Ruy Lopez: Berlin Defense (white) | "5.Nxe5?! Qd4 wins it back, and Black is clearly better" | `e4 e5 Nf3 Nc6 Bb5 Nf6 Bxc6 dxc6 Nxe5 Qd4` | Black clearly better | -0.75 (Nf3 Qxe4+ Qe2 Qxe2+) | ✅ |
+| Ruy Lopez: Berlin Defense (white) | "5.Nxe5?! Qd4 wins it back, and Black is clearly better" | `e4 e5 Nf3 Nc6 Bb5 Nf6 Bxc6 dxc6` | Nxe5 is dubious | Nxe5 loses 0.56 (-0.71; best Nc3 -0.15) | ✅ |
+| Ruy Lopez: Berlin Defense (white) | "5.Nxe5?! Qd4 wins it back, and Black is clearly better" | `e4 e5 Nf3 Nc6 Bb5 Nf6 Bxc6 dxc6 Nxe5 Qd4` | Black clearly better | -0.65 (Nf3 Qxe4+ Qe2 Qxe2+) | ✅ |
 | Ruy Lopez: Berlin Defense (black) | "Against 4.Bxc6, recapture with the d-pawn" | `e4 e5 Nf3 Nc6 Bb5 Nf6 Bxc6` | dxc6 is sound | dxc6 -0.08, within 0.00 of best | ✅ |
 | Ruy Lopez: Berlin Defense (black) | "meet Nxe5 with …Qd4" | `e4 e5 Nf3 Nc6 Bb5 Nf6 Bxc6 dxc6 Nxe5` | Qd4 is sound | Qd4 -0.67, within 0.00 of best | ✅ |
 | Ruy Lopez: Berlin Defense, Rio Gambit Accepted (idea) | "White wins it back with d4 or Re1" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4` | d4 is sound | d4 +0.20, within 0.00 of best | ✅ |
 | Ruy Lopez: Berlin Defense, Rio Gambit Accepted (idea) | "White wins it back with d4 or Re1" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4` | Re1 is sound | Re1 +0.26, within 0.00 of best | ✅ |
 | Ruy Lopez: Berlin Defense, Rio Gambit Accepted (white) | "5.d4 is the main move" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4` | d4 is sound | d4 +0.20, within 0.00 of best | ✅ |
 | Ruy Lopez: Berlin Defense, Rio Gambit Accepted (white) | "5.Re1 Nd6 6.Nxe5 is calmer and leads to level, symmetrical play" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4` | Re1 is sound | Re1 +0.26, within 0.00 of best | ✅ |
-| Ruy Lopez: Berlin Defense, Rio Gambit Accepted (white) | "5.Re1 Nd6 6.Nxe5 is calmer and leads to level, symmetrical play" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 Re1 Nd6 Nxe5` | level | +0.25 (Be7 Bf1 Nxe5 Rxe5) | ✅ |
+| Ruy Lopez: Berlin Defense, Rio Gambit Accepted (white) | "5.Re1 Nd6 6.Nxe5 is calmer and leads to level, symmetrical play" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 Re1 Nd6 Nxe5` | level | +0.18 (Be7 Bf1 Nxe5 Rxe5) | ✅ |
 | Ruy Lopez: Berlin Defense, Rio Gambit Accepted (black) | "When the knight is attacked, drop it to d6" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 Re1` | Nd6 is sound | Nd6 +0.21, within 0.00 of best | ✅ |
 | Ruy Lopez: Berlin Defense, Rio Gambit Accepted (white) | "heading for the Berlin endgame after 5…Nd6" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4` | Nd6 is sound | Nd6 +0.21, within 0.00 of best | ✅ |
 | Ruy Lopez: Berlin Defense, Rio Gambit Accepted (black) | "When the knight is attacked, drop it to d6" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 Qe2` | Nd6 is sound | Nd6 -0.06, within 0.00 of best | ✅ |
-| Ruy Lopez: Berlin Defense, Rio Gambit Accepted (black) | "avoid 5…exd4?!" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4` | exd4 is dubious | exd4 loses 0.41 (+0.55; best Nd6 +0.14) | ✅ |
+| Ruy Lopez: Berlin Defense, Rio Gambit Accepted (black) | "avoid 5…exd4?!" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4` | exd4 is dubious | exd4 loses 0.45 (+0.55; best Nd6 +0.10) | ✅ |
 | Ruy Lopez: Berlin Defense, l'Hermet Variation (white) | "6.Bxc6 dxc6 7.dxe5 Nf5 8.Qxd8+ Kxd8 is the main line" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6` | Bxc6 is sound | Bxc6 +0.23, within 0.00 of best | ✅ |
 | Ruy Lopez: Berlin Defense, l'Hermet Variation (white) | "6.Bxc6 dxc6 7.dxe5 Nf5 8.Qxd8+ Kxd8 is the main line" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6` | dxe5 is sound | dxe5 +0.23, within 0.00 of best | ✅ |
 | Ruy Lopez: Berlin Defense, l'Hermet Variation (white) | "6.Bxc6 dxc6 7.dxe5 Nf5 8.Qxd8+ Kxd8 is the main line" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5` | Qxd8+ is sound | Qxd8+ +0.11, within 0.00 of best | ✅ |
-| Ruy Lopez: Berlin Defense, l'Hermet Variation (white) | "8.Qe2 keeps the queens on" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5` | Qe2 is playable | Qe2 -0.12, within 0.12 of best | ✅ |
-| Ruy Lopez: Berlin Defense, l'Hermet Variation (white) | "6.dxe5 Nxb5 7.a4" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6` | dxe5 is playable | dxe5 +0.03, within 0.00 of best | ✅ |
+| Ruy Lopez: Berlin Defense, l'Hermet Variation (white) | "8.Qe2 keeps the queens on" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5` | Qe2 is playable | Qe2 -0.12, within 0.26 of best | ✅ |
+| Ruy Lopez: Berlin Defense, l'Hermet Variation (white) | "6.dxe5 Nxb5 7.a4" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6` | dxe5 is playable | dxe5 +0.03, within 0.11 of best | ✅ |
 | Ruy Lopez: Berlin Defense, l'Hermet Variation (white) | "6.dxe5 Nxb5 7.a4" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 dxe5 Nxb5` | a4 is sound | a4 +0.06, within 0.00 of best | ✅ |
 | Ruy Lopez: Berlin Defense, l'Hermet Variation (black) | "Recapture 6…dxc6, not 6…bxc6?" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6` | dxc6 is sound | dxc6 +0.21, within 0.00 of best | ✅ |
-| Ruy Lopez: Berlin Defense, l'Hermet Variation (black) | "Recapture 6…dxc6, not 6…bxc6?" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6` | bxc6 is a mistake | bxc6 loses 0.81 (+0.95; best dxc6 +0.14) | ✅ |
+| Ruy Lopez: Berlin Defense, l'Hermet Variation (black) | "Recapture 6…dxc6, not 6…bxc6?" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6` | bxc6 is a mistake | bxc6 loses 0.82 (+0.95; best dxc6 +0.13) | ✅ |
 | Ruy Lopez: Berlin Defense, l'Hermet Variation (black) | "put the knight on f5 after 7.dxe5" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5` | Nf5 is sound | Nf5 +0.18, within 0.00 of best | ✅ |
 | Ruy Lopez: Berlin Defense, l'Hermet Variation (black) | "Against 8.Qe2, 8…Nd4 hits the queen" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qe2` | Nd4 is sound | Nd4 -0.05, within 0.00 of best | ✅ |
-| Ruy Lopez: Berlin Defense, l'Hermet Variation, Berlin Wall Defense (idea) | "With best play it is level" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8` | level | +0.00 (Nc3 Be7 Rd1+ Ke8) | ✅ |
+| Ruy Lopez: Berlin Defense, l'Hermet Variation, Berlin Wall Defense (idea) | "With best play it is level" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8` | level | +0.23 (Nc3 Bd7 h3 h6) | ✅ |
 | Ruy Lopez: Berlin Defense, l'Hermet Variation, Berlin Wall Defense (white) | "Develop with Nc3" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8` | Nc3 is sound | Nc3 +0.17, within 0.00 of best | ✅ |
 | Ruy Lopez: Berlin Defense, l'Hermet Variation, Berlin Wall Defense (white) | "Nc3, h3, Rd1 and Bf4" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Ke8` | h3 is sound | h3 +0.24, within 0.00 of best | ✅ |
-| Ruy Lopez: Berlin Defense, l'Hermet Variation, Berlin Wall Defense (white) | "Nc3, h3, Rd1 and Bf4" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Ke8` | Rd1 is sound | Rd1 +0.14, within 0.00 of best | ✅ |
-| Ruy Lopez: Berlin Defense, l'Hermet Variation, Berlin Wall Defense (white) | "Nc3, h3, Rd1 and Bf4" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Ke8` | Bf4 is sound | Bf4 -0.04, within 0.10 of best | ✅ |
+| Ruy Lopez: Berlin Defense, l'Hermet Variation, Berlin Wall Defense (white) | "Nc3, h3, Rd1 and Bf4" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Ke8` | Rd1 is sound | Rd1 +0.14, within 0.07 of best | ✅ |
+| Ruy Lopez: Berlin Defense, l'Hermet Variation, Berlin Wall Defense (white) | "Nc3, h3, Rd1 and Bf4" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Ke8` | Bf4 is sound | Bf4 -0.04, within 0.25 of best | ✅ |
 | Ruy Lopez: Berlin Defense, l'Hermet Variation, Berlin Wall Defense (white) | "starting with g4 to chase the f5 knight" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Ke8 h3 Be7` | g4 is sound | g4 +0.34, within 0.00 of best | ✅ |
 | Ruy Lopez: Berlin Defense, l'Hermet Variation, Berlin Wall Defense (black) | "Bring the king to e8, or to c8 behind …Bd7" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3` | Ke8 is sound | Ke8 +0.23, within 0.07 of best | ✅ |
-| Ruy Lopez: Berlin Defense, l'Hermet Variation, Berlin Wall Defense (black) | "Bring the king to e8, or to c8 behind …Bd7" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3` | Bd7 is sound | Bd7 +0.18, within 0.00 of best | ✅ |
+| Ruy Lopez: Berlin Defense, l'Hermet Variation, Berlin Wall Defense (black) | "Bring the king to e8, or to c8 behind …Bd7" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3` | Bd7 is sound | Bd7 +0.18, within 0.02 of best | ✅ |
 | Ruy Lopez: Berlin Defense, l'Hermet Variation, Berlin Wall Defense (black) | "Bring the king to e8, or to c8 behind …Bd7" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Bd7 Rd1` | Kc8 is sound | Kc8 +0.11, within 0.00 of best | ✅ |
-| Ruy Lopez: Berlin Defense, l'Hermet Variation, Berlin Wall Defense (black) | "play …h6, which keeps White's pieces off g5, or …h5 against g4" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Ke8 h3` | h6 is sound | h6 +0.23, within 0.06 of best | ✅ |
+| Ruy Lopez: Berlin Defense, l'Hermet Variation, Berlin Wall Defense (black) | "play …h6, which keeps White's pieces off g5, or …h5 against g4" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Ke8 h3` | h6 is sound | h6 +0.23, within 0.09 of best | ✅ |
 | Ruy Lopez: Berlin Defense, l'Hermet Variation, Berlin Wall Defense (black) | "play …h6, which keeps White's pieces off g5, or …h5 against g4" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Ke8 h3` | h5 is sound | h5 +0.18, within 0.00 of best | ✅ |
 | Ruy Lopez: Berlin Defense, l'Hermet Variation, Berlin Wall Defense (black) | "9.Nc3 Ke8 is sound" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3` | Ke8 is sound | Ke8 +0.23, within 0.07 of best | ✅ |
 | Ruy Lopez: Berlin Defense, l'Hermet Variation, Berlin Wall Defense (black) | "after 9.Rd1+ the king goes to e8 too" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Rd1+` | Ke8 is sound | Ke8 +0.10, within 0.00 of best | ✅ |
-| Ruy Lopez: Berlin Defense, l'Hermet Variation, Berlin Wall Defense (black) | "9…Bd7? 10.g4 drives the f5 knight to h6" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Rd1+` | Bd7 is a mistake | Bd7 loses 1.30 (+1.45; best Ke8 +0.15) | ✅ |
+| Ruy Lopez: Berlin Defense, l'Hermet Variation, Berlin Wall Defense (black) | "9…Bd7? 10.g4 drives the f5 knight to h6" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Rd1+` | Bd7 is a mistake | Bd7 loses 1.39 (+1.45; best Ke8 +0.06) | ✅ |
 | Ruy Lopez: Open Berlin Defense, l'Hermet Variation (white) | "After 6…Nxb5, 7.a4 drives the knight back" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 dxe5 Nxb5` | a4 is sound | a4 +0.06, within 0.00 of best | ✅ |
 | Ruy Lopez: Open Berlin Defense, l'Hermet Variation (black) | "Take with 6…Nxb5" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 dxe5` | Nxb5 is sound | Nxb5 +0.00, within 0.00 of best | ✅ |
 | Ruy Lopez: Open Berlin Defense, l'Hermet Variation (black) | "then 7…Nbd4" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 dxe5 Nxb5 a4` | Nbd4 is sound | Nbd4 +0.04, within 0.00 of best | ✅ |
 | Ruy Lopez: Open Berlin Defense, l'Hermet Variation (black) | "free the game with …d5" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 dxe5 Nxb5 a4 Nbd4 Nxd4 Nxd4 Qxd4` | d5 is sound | d5 +0.08, within 0.00 of best | ✅ |
-| Ruy Lopez: Open Berlin Defense, Showalter Variation (white) | "After 6…exd4 7.Re1+ Be7 8.Nxd4" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Ba4 exd4 Re1+ Be7` | Nxd4 is playable | Nxd4 -0.35, within 0.20 of best | ✅ |
-| Ruy Lopez: Open Berlin Defense, Showalter Variation (white) | "you are still a pawn down, and Black is slightly better" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Ba4 exd4 Re1+ Be7 Nxd4` | Black slightly better | -0.41 (O-O Nf3 Bf6 Nc3) | ✅ |
+| Ruy Lopez: Open Berlin Defense, Showalter Variation (white) | "After 6…exd4 7.Re1+ Be7 8.Nxd4" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Ba4 exd4 Re1+ Be7` | Nxd4 is playable | Nxd4 -0.35, within 0.04 of best | ✅ |
+| Ruy Lopez: Open Berlin Defense, Showalter Variation (white) | "you are still a pawn down, and Black is slightly better" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Ba4 exd4 Re1+ Be7 Nxd4` | Black slightly better | -0.35 (Nxd4 Qxd4 O-O Qd3) | ✅ |
 | Ruy Lopez: Open Berlin Defense, Showalter Variation (white) | "drop the knight back with 9.Nf3 before Nc3" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Ba4 exd4 Re1+ Be7 Nxd4 O-O` | Nf3 is sound | Nf3 -0.27, within 0.00 of best | ✅ |
 | Ruy Lopez: Open Berlin Defense, Showalter Variation (white) | "drop the knight back with 9.Nf3 before Nc3" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Ba4 exd4 Re1+ Be7 Nxd4 O-O Nf3 Bf6` | Nc3 is sound | Nc3 -0.25, within 0.00 of best | ✅ |
-| Ruy Lopez: Open Berlin Defense, Showalter Variation (white) | "9.Nc3? at once is met by 9…Nxd4 10.Qxd4 c6" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Ba4 exd4 Re1+ Be7 Nxd4 O-O` | Nc3 is a mistake | Nc3 loses 0.99 (-1.41; best Nf3 -0.42) | ✅ |
+| Ruy Lopez: Open Berlin Defense, Showalter Variation (white) | "9.Nc3? at once is met by 9…Nxd4 10.Qxd4 c6" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Ba4 exd4 Re1+ Be7 Nxd4 O-O` | Nc3 is a mistake | Nc3 loses 1.03 (-1.41; best Nf3 -0.38) | ✅ |
 | Ruy Lopez: Open Berlin Defense, Showalter Variation (white) | "9.Nc3? at once is met by 9…Nxd4 10.Qxd4 c6" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Ba4 exd4 Re1+ Be7 Nxd4 O-O Nc3` | Nxd4 is sound | Nxd4 -1.52, within 0.00 of best | ✅ |
 | Ruy Lopez: Open Berlin Defense, Showalter Variation (white) | "9.Nc3? at once is met by 9…Nxd4 10.Qxd4 c6" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Ba4 exd4 Re1+ Be7 Nxd4 O-O Nc3 Nxd4 Qxd4` | c6 is sound | c6 -1.37, within 0.00 of best | ✅ |
 | Ruy Lopez: Open Berlin Defense, Showalter Variation (black) | "Take with 6…exd4" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Ba4` | exd4 is sound | exd4 -0.24, within 0.00 of best | ✅ |
@@ -7016,21 +7016,21 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Ruy Lopez: Open Berlin Defense, Showalter Variation (black) | "Against 9.Nf3, develop with …Bf6" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Ba4 exd4 Re1+ Be7 Nxd4 O-O Nf3` | Bf6 is sound | Bf6 -0.33, within 0.00 of best | ✅ |
 | Ruy Lopez: Open Berlin Defense, Showalter Variation (black) | "…a5 and …b5 drive the a4 bishop back" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Ba4 exd4 Re1+ Be7 Nxd4 O-O Nf3 Bf6 Nc3` | a5 is sound | a5 -0.33, within 0.00 of best | ✅ |
 | Ruy Lopez: Open Berlin Defense, Showalter Variation (black) | "…a5 and …b5 drive the a4 bishop back" | `e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Ba4 exd4 Re1+ Be7 Nxd4 O-O Nf3 Bf6 Nc3 a5 Nd5` | b5 is sound | b5 -0.19, within 0.00 of best | ✅ |
-| Ruy Lopez: Berlin Defense, Anti-Berlin Variation (white) | "Castle, then c3, h3 and Re1" | `e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5` | O-O is sound | O-O -0.03, within 0.13 of best | ✅ |
+| Ruy Lopez: Berlin Defense, Anti-Berlin Variation (white) | "Castle, then c3, h3 and Re1" | `e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5` | O-O is sound | O-O -0.03, within 0.11 of best | ✅ |
 | Ruy Lopez: Berlin Defense, Anti-Berlin Variation (white) | "Castle, then c3, h3 and Re1" | `e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 O-O d6` | c3 is sound | c3 +0.16, within 0.00 of best | ✅ |
 | Ruy Lopez: Berlin Defense, Anti-Berlin Variation (white) | "Castle, then c3, h3 and Re1" | `e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 O-O d6 c3 O-O` | h3 is sound | h3 +0.17, within 0.00 of best | ✅ |
 | Ruy Lopez: Berlin Defense, Anti-Berlin Variation (white) | "Castle, then c3, h3 and Re1" | `e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 O-O d6 c3 O-O h3 Bb6` | Re1 is sound | Re1 +0.19, within 0.00 of best | ✅ |
 | Ruy Lopez: Berlin Defense, Anti-Berlin Variation (white) | "d4 when you are ready" | `e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 O-O d6 c3 O-O h3 Bb6 Re1 Ne7` | d4 is sound | d4 +0.24, within 0.00 of best | ✅ |
 | Ruy Lopez: Berlin Defense, Anti-Berlin Variation (black) | "4…Bc5 and 5…d6" | `e4 e5 Nf3 Nc6 Bb5 Nf6 d3` | Bc5 is sound | Bc5 +0.07, within 0.00 of best | ✅ |
-| Ruy Lopez: Berlin Defense, Anti-Berlin Variation (black) | "4…Bc5 and 5…d6" | `e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 O-O` | d6 is sound | d6 +0.16, within 0.06 of best | ✅ |
-| Ruy Lopez: Berlin Defense, Anti-Berlin Variation (black) | "5…O-O?! 6.Bxc6 bxc6 7.Nxe5 wins a pawn" | `e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 O-O` | O-O is dubious | O-O loses 0.72 (+0.82; best Nd4 +0.10) | ✅ |
+| Ruy Lopez: Berlin Defense, Anti-Berlin Variation (black) | "4…Bc5 and 5…d6" | `e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 O-O` | d6 is sound | d6 +0.16, within 0.15 of best | ✅ |
+| Ruy Lopez: Berlin Defense, Anti-Berlin Variation (black) | "5…O-O?! 6.Bxc6 bxc6 7.Nxe5 wins a pawn" | `e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 O-O` | O-O is dubious | O-O loses 0.81 (+0.82; best Nd4 +0.01) | ✅ |
 | Ruy Lopez: Berlin Defense, Anti-Berlin Variation (black) | "5…O-O?! 6.Bxc6 bxc6 7.Nxe5 wins a pawn" | `e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 O-O O-O Bxc6 bxc6 Nxe5` | White clearly better | +0.70 (d5 d4 Bb6 exd5) | ✅ |
 | Ruy Lopez: Berlin Defense, Anti-Berlin Variation (black) | "When c3 comes, castle, then drop the bishop to b6" | `e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 O-O d6 c3` | O-O is sound | O-O +0.17, within 0.00 of best | ✅ |
-| Ruy Lopez: Berlin Defense, Anti-Berlin Variation (black) | "When c3 comes, castle, then drop the bishop to b6" | `e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 O-O d6 c3 O-O h3` | Bb6 is sound | Bb6 +0.18, within 0.00 of best | ✅ |
+| Ruy Lopez: Berlin Defense, Anti-Berlin Variation (black) | "When c3 comes, castle, then drop the bishop to b6" | `e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 O-O d6 c3 O-O h3` | Bb6 is sound | Bb6 +0.18, within 0.13 of best | ✅ |
 | Ruy Lopez: Berlin Defense, Anti-Berlin Variation, Kaufmann Variation (white) | "After 5…Bxe3 6.fxe3" | `e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 Be3 Bxe3` | fxe3 is sound | fxe3 -0.14, within 0.00 of best | ✅ |
 | Ruy Lopez: Berlin Defense, Anti-Berlin Variation, Kaufmann Variation (white) | "Castle, and your rook lands on the half-open f-file" | `e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 Be3 Bxe3 fxe3 d6` | O-O is sound | O-O -0.01, within 0.00 of best | ✅ |
 | Ruy Lopez: Berlin Defense, Anti-Berlin Variation, Kaufmann Variation (black) | "Take with 5…Bxe3" | `e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 Be3` | Bxe3 is sound | Bxe3 -0.11, within 0.00 of best | ✅ |
-| Ruy Lopez: Berlin Defense, Anti-Berlin Variation, Kaufmann Variation (black) | "Then …d6" | `e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 Be3 Bxe3 fxe3` | d6 is sound | d6 -0.05, within 0.03 of best | ✅ |
+| Ruy Lopez: Berlin Defense, Anti-Berlin Variation, Kaufmann Variation (black) | "Then …d6" | `e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 Be3 Bxe3 fxe3` | d6 is sound | d6 -0.05, within 0.04 of best | ✅ |
 | Ruy Lopez: Berlin Defense, Anti-Berlin Variation, Kaufmann Variation (black) | "…d6, castle" | `e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 Be3 Bxe3 fxe3 d6 O-O` | O-O is sound | O-O -0.09, within 0.00 of best | ✅ |
 | Ruy Lopez: Berlin Defense, Anti-Berlin Variation, Kaufmann Variation (black) | "…Ne7–g6" | `e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 Be3 Bxe3 fxe3 d6 O-O O-O Nc3` | Ne7 is sound | Ne7 -0.04, within 0.00 of best | ✅ |
 | Ruy Lopez: Berlin Defense, Anti-Berlin Variation, Kaufmann Variation (black) | "…Ne7–g6" | `e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 Be3 Bxe3 fxe3 d6 O-O O-O Nc3 Ne7 d4 c6 Bd3` | Ng6 is sound | Ng6 -0.12, within 0.00 of best | ✅ |
@@ -7057,35 +7057,35 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Ruy Lopez: Schliemann Defense (black) | "…fxe4, …Nf6 and …d5 to grab the centre" | `e4 e5 Nf3 Nc6 Bb5 f5 Nc3 fxe4 Nxe4` | Nf6 is sound | Nf6 +0.48, within 0.00 of best | ✅ |
 | Ruy Lopez: Steinitz Defense (white) | "d4 at once" | `e4 e5 Nf3 Nc6 Bb5 d6` | d4 is sound | d4 +0.60, within 0.00 of best | ✅ |
 | Ruy Lopez: Steinitz Defense (black) | "…Bd7 to unpin" | `e4 e5 Nf3 Nc6 Bb5 d6 d4` | Bd7 is sound | Bd7 +0.82, within 0.25 of best | ✅ |
-| Ruy Lopez: Steinitz Defense, Nimzowitsch Attack (white) | "After …Bxc6, Qd3 backs up d4 and e4" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 d6 Bb5 Bd7 Bxc6 Bxc6` | Qd3 is sound | Qd3 +0.98, within 0.17 of best | ✅ |
+| Ruy Lopez: Steinitz Defense, Nimzowitsch Attack (white) | "After …Bxc6, Qd3 backs up d4 and e4" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 d6 Bb5 Bd7 Bxc6 Bxc6` | Qd3 is sound | Qd3 +0.98, within 0.00 of best | ✅ |
 | Three Knights Opening (white) | "Against …Bc5, the fork trick Nxe5 and d4" | `e4 e5 Nf3 Nc6 Nc3 Bc5` | Nxe5 is sound | Nxe5 +0.62, within 0.00 of best | ✅ |
 | Three Knights Opening (white) | "Against …Bc5, the fork trick Nxe5 and d4" | `e4 e5 Nf3 Nc6 Nc3 Bc5 Nxe5 Nxe5` | d4 is sound | d4 +0.69, within 0.00 of best | ✅ |
 | Three Knights Opening (black) | "…Nf6 is simplest" | `e4 e5 Nf3 Nc6 Nc3` | Nf6 is sound | Nf6 +0.04, within 0.00 of best | ✅ |
-| Three Knights Opening (black) | "…Bb4 avoids it and is playable" | `e4 e5 Nf3 Nc6 Nc3` | Bb4 is playable | Bb4 loses 0.40 (+0.53; best Nf6 +0.13) | ✅ |
-| Three Knights Opening (black) | "…g6 is dubious" | `e4 e5 Nf3 Nc6 Nc3` | g6 is dubious | g6 loses 0.88 (+1.01; best Nf6 +0.13) | ✅ |
-| Three Knights Opening (black) | "Don't play …Bc5 without …d6: the fork trick works" | `e4 e5 Nf3 Nc6 Nc3` | Bc5 is dubious | Bc5 loses 0.50 (+0.63; best Nf6 +0.13) | ✅ |
+| Three Knights Opening (black) | "…Bb4 avoids it and is playable" | `e4 e5 Nf3 Nc6 Nc3` | Bb4 is playable | Bb4 loses 0.43 (+0.53; best Nf6 +0.10) | ✅ |
+| Three Knights Opening (black) | "…g6 is dubious" | `e4 e5 Nf3 Nc6 Nc3` | g6 is dubious | g6 loses 0.91 (+1.01; best Nf6 +0.10) | ✅ |
+| Three Knights Opening (black) | "Don't play …Bc5 without …d6: the fork trick works" | `e4 e5 Nf3 Nc6 Nc3` | Bc5 is dubious | Bc5 loses 0.53 (+0.63; best Nf6 +0.10) | ✅ |
 | Four Knights Game (black) | "…Nd4 against Bb5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5` | Nd4 is sound | Nd4 +0.10, within 0.00 of best | ✅ |
 | Four Knights Game (black) | "…exd4 against d4" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4` | exd4 is sound | exd4 +0.03, within 0.00 of best | ✅ |
 | Four Knights Game (black) | "the …Nxe4 fork trick against Bc4" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bc4` | Nxe4 is sound | Nxe4 -0.18, within 0.00 of best | ✅ |
-| Four Knights Game (black) | "…d5 against slow moves" | `e4 e5 Nf3 Nc6 Nc3 Nf6 g3` | d5 is sound | d5 +0.03, within 0.22 of best | ✅ |
+| Four Knights Game (black) | "…d5 against slow moves" | `e4 e5 Nf3 Nc6 Nc3 Nf6 g3` | d5 is sound | d5 +0.03, within 0.21 of best | ✅ |
 | Four Knights Game (black) | "…d5 against slow moves" | `e4 e5 Nf3 Nc6 Nc3 Nf6 a3` | d5 is sound | d5 -0.11, within 0.00 of best | ✅ |
 | Four Knights Game: Spanish Variation (black) | "4…Nd4 (Rubinstein) is the most testing" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5` | Nd4 is sound | Nd4 +0.10, within 0.00 of best | ✅ |
-| Four Knights Game: Spanish Variation (black) | "Don't try 4…Nxe4" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5` | Nxe4 is dubious | Nxe4 loses 5.62 (+5.64; best Nd4 +0.02) | ✅ |
+| Four Knights Game: Spanish Variation (black) | "Don't try 4…Nxe4" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5` | Nxe4 is dubious | Nxe4 loses 5.64 (+5.64; best Nd4 +0.00) | ✅ |
 | Four Knights Game: Spanish Variation (white) | "Doubled c-pawns after …Bxc3 bxc3 are fine" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 Bxc3` | bxc3 is sound | bxc3 +0.27, within 0.00 of best | ✅ |
 | Four Knights Game: Spanish Variation (white) | "Doubled c-pawns after …Bxc3 bxc3 are fine" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 Bxc3 bxc3` | level | +0.28 (d6 Bg5 h6 Bh4) | ✅ |
 | Four Knights Game: Spanish Variation, Classical Variation (idea) | "it allows the fork trick: Nxe5, and d4 forks bishop and knight" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5` | Nxe5 is sound | Nxe5 +0.30, within 0.00 of best | ✅ |
 | Four Knights Game: Spanish Variation, Classical Variation (idea) | "it allows the fork trick: Nxe5, and d4 forks bishop and knight" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5 Nxe5 Nxe5` | d4 is sound | d4 +0.14, within 0.00 of best | ✅ |
-| Four Knights Game: Spanish Variation, Classical Variation (white) | "Castle, then Nxe5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5` | O-O is sound | O-O +0.19, within 0.01 of best | ✅ |
+| Four Knights Game: Spanish Variation, Classical Variation (white) | "Castle, then Nxe5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5` | O-O is sound | O-O +0.19, within 0.02 of best | ✅ |
 | Four Knights Game: Spanish Variation, Classical Variation (white) | "Castle, then Nxe5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5 O-O O-O` | Nxe5 is sound | Nxe5 +0.22, within 0.00 of best | ✅ |
 | Four Knights Game: Spanish Variation, Classical Variation (white) | "after …Nxe5 d4" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5 O-O O-O Nxe5 Nxe5` | d4 is sound | d4 +0.13, within 0.00 of best | ✅ |
 | Four Knights Game: Spanish Variation, Classical Variation (white) | "chase with f4, e5 and d5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5 O-O O-O Nxe5 Nxe5 d4 Bd6` | f4 is sound | f4 +0.33, within 0.00 of best | ✅ |
 | Four Knights Game: Spanish Variation, Classical Variation (white) | "chase with f4, e5 and d5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5 O-O O-O Nxe5 Nxe5 d4 Bd6 f4 Nc6` | e5 is sound | e5 +0.27, within 0.00 of best | ✅ |
-| Four Knights Game: Spanish Variation, Classical Variation (white) | "chase with f4, e5 and d5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5 O-O O-O Nxe5 Nxe5 d4 Bd6 f4 Nc6 e5 Be7` | d5 is sound | d5 +0.08, within 0.20 of best | ✅ |
-| Four Knights Game: Spanish Variation, Classical Variation (white) | "though best play stays level" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5 O-O O-O Nxe5 Nxe5 d4 Bd6 f4 Nc6 e5 Be7 d5` | level | -0.02 (Bc5+ Kh1 Nxd5 Qxd5) | ✅ |
+| Four Knights Game: Spanish Variation, Classical Variation (white) | "chase with f4, e5 and d5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5 O-O O-O Nxe5 Nxe5 d4 Bd6 f4 Nc6 e5 Be7` | d5 is sound | d5 +0.08, within 0.06 of best | ✅ |
+| Four Knights Game: Spanish Variation, Classical Variation (white) | "though best play stays level" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5 O-O O-O Nxe5 Nxe5 d4 Bd6 f4 Nc6 e5 Be7 d5` | level | +0.00 (Bc5+ Kh1 Nxd5 Qxd5) | ✅ |
 | Four Knights Game: Spanish Variation, Classical Variation (white) | "If Black plays …d6, hit the centre with d4" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5 O-O d6` | d4 is sound | d4 +0.67, within 0.00 of best | ✅ |
-| Four Knights Game: Spanish Variation, Classical Variation (black) | "play 5…d6 to stop it" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5 O-O` | d6 is playable | d6 loses 0.47 (+0.59; best O-O +0.12) | ✅ |
+| Four Knights Game: Spanish Variation, Classical Variation (black) | "play 5…d6 to stop it" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5 O-O` | d6 is playable | d6 loses 0.43 (+0.59; best O-O +0.16) | ✅ |
 | Four Knights Game: Spanish Variation, Classical Variation (black) | "though d4 then gains time" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5 O-O d6` | d4 is sound | d4 +0.67, within 0.00 of best | ✅ |
-| Four Knights Game: Spanish Variation, Classical Variation (black) | "6…Nd4 (the Marshall Variation) gives a pawn instead" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5 O-O O-O Nxe5` | Nd4 is playable | Nd4 +0.44, within 0.30 of best | ✅ |
+| Four Knights Game: Spanish Variation, Classical Variation (black) | "6…Nd4 (the Marshall Variation) gives a pawn instead" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5 O-O O-O Nxe5` | Nd4 is playable | Nd4 loses 0.33 (+0.44; best Nxe5 +0.11) | ✅ |
 | Four Knights Game: Spanish Variation, Bardeleben Variation (white) | "Win the f6 knight back" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5 O-O O-O Nxe5 Nxe5 d4 Bd6 f4 Nc6 e5 Bb4` | exf6 is sound | exf6 +0.45, within 0.00 of best | ✅ |
 | Four Knights Game: Spanish Variation, Bardeleben Variation (black) | "After exf6 Qxf6" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5 O-O O-O Nxe5 Nxe5 d4 Bd6 f4 Nc6 e5 Bb4 exf6` | Qxf6 is sound | Qxf6 +0.30, within 0.00 of best | ✅ |
 | Four Knights Game: Spanish Variation, Rubinstein Variation, Marshall Variation (white) | "Drop the bishop to c4, not a4" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5 O-O O-O Nxe5 Nd4` | Bc4 is sound | Bc4 +0.53, within 0.00 of best | ✅ |
@@ -7094,17 +7094,17 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Four Knights Game: Spanish Variation, Rubinstein Variation, Marshall Variation (white) | "Bring the e5 knight back to f3" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5 O-O O-O Nxe5 Nd4 Bc4 d6` | Nf3 is sound | Nf3 +0.55, within 0.00 of best | ✅ |
 | Four Knights Game: Spanish Variation, Rubinstein Variation, Marshall Variation (black) | "…d6 to open lines" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5 O-O O-O Nxe5 Nd4 Ba4` | d6 is sound | d6 -1.77, within 0.00 of best | ✅ |
 | Four Knights Game: Spanish Variation, Double Spanish (white) | "Against an early …d6, Nd5! hits the b4 bishop" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O d6` | Nd5 is sound | Nd5 +1.62, within 0.00 of best | ✅ |
-| Four Knights Game: Spanish Variation, Double Spanish (black) | "5…d6? 6.Nd5! wins material" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O` | d6 is a mistake | d6 loses 1.50 (+1.52; best O-O +0.02) | ✅ |
-| Four Knights Game: Spanish Variation, Double Spanish (black) | "5…d6? 6.Nd5! wins material" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O d6 Nd5` | White winning | +1.70 (Ba5 d4 a6 dxe5) | ✅ |
+| Four Knights Game: Spanish Variation, Double Spanish (black) | "5…d6? 6.Nd5! wins material" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O` | d6 is a mistake | d6 loses 1.46 (+1.52; best O-O +0.06) | ✅ |
+| Four Knights Game: Spanish Variation, Double Spanish (black) | "5…d6? 6.Nd5! wins material" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O d6 Nd5` | White winning | +1.71 (Ba5 d4 a6 Bxc6+) | ✅ |
 | Four Knights Game: Spanish Variation, Nimzowitsch Variation (white) | "After …dxc6, d3 and Bg5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O Bxc6 dxc6` | d3 is sound | d3 +0.00, within 0.10 of best | ✅ |
 | Four Knights Game: Spanish Variation, Nimzowitsch Variation (black) | "Recapture …dxc6" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O Bxc6` | dxc6 is sound | dxc6 +0.06, within 0.00 of best | ✅ |
-| Four Knights Game: Spanish Variation, Symmetrical Variation (white) | "Bg5 pins" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6` | Bg5 is sound | Bg5 +0.05, within 0.10 of best | ✅ |
+| Four Knights Game: Spanish Variation, Symmetrical Variation (white) | "Bg5 pins" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6` | Bg5 is sound | Bg5 +0.05, within 0.20 of best | ✅ |
 | Four Knights Game: Spanish Variation, Symmetrical Variation (white) | "Nd5 hits the pinned knight" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5 Be6` | Nd5 is sound | Nd5 +0.84, within 0.00 of best | ✅ |
 | Four Knights Game: Spanish Variation, Symmetrical Variation (white) | "bxc3 gives you the bishop pair and d4" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5 Bxc3` | bxc3 is sound | bxc3 +0.18, within 0.00 of best | ✅ |
-| Four Knights Game: Spanish Variation, Symmetrical Variation (black) | "…Bxc3 and …Qe7 (the Metger Unpin), or …Ne7 to reroute toward g6" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5` | Bxc3 is sound | Bxc3 +0.16, within 0.16 of best | ✅ |
+| Four Knights Game: Spanish Variation, Symmetrical Variation (black) | "…Bxc3 and …Qe7 (the Metger Unpin), or …Ne7 to reroute toward g6" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5` | Bxc3 is sound | Bxc3 +0.16, within 0.08 of best | ✅ |
 | Four Knights Game: Spanish Variation, Symmetrical Variation (black) | "…Bxc3 and …Qe7 (the Metger Unpin), or …Ne7 to reroute toward g6" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5` | Ne7 is sound | Ne7 +0.07, within 0.00 of best | ✅ |
-| Four Knights Game: Spanish Variation, Symmetrical Variation (black) | "Avoid …Be6?!, which lets Nd5 add to the pressure" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5` | Be6 is dubious | Be6 loses 0.82 (+0.82; best Ne7 +0.00) | ✅ |
-| Four Knights Game: Spanish Variation, Symmetrical Variation, Metger Unpin (white) | "Re1, d4, and Bc1 when …Ne6 hits g5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5 Bxc3 bxc3 Qe7` | Re1 is sound | Re1 +0.03, within 0.00 of best | ✅ |
+| Four Knights Game: Spanish Variation, Symmetrical Variation (black) | "Avoid …Be6?!, which lets Nd5 add to the pressure" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5` | Be6 is dubious | Be6 loses 0.74 (+0.82; best Ne7 +0.08) | ✅ |
+| Four Knights Game: Spanish Variation, Symmetrical Variation, Metger Unpin (white) | "Re1, d4, and Bc1 when …Ne6 hits g5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5 Bxc3 bxc3 Qe7` | Re1 is sound | Re1 +0.03, within 0.12 of best | ✅ |
 | Four Knights Game: Spanish Variation, Symmetrical Variation, Metger Unpin (white) | "Re1, d4, and Bc1 when …Ne6 hits g5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5 Bxc3 bxc3 Qe7 Re1 Nd8 d4 Ne6` | Bc1 is sound | Bc1 +0.42, within 0.00 of best | ✅ |
 | Four Knights Game: Spanish Variation, Symmetrical Variation, Tarrasch Variation (white) | "Nd5 hits the b4 bishop and the pinned f6 knight" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5 Be6` | Nd5 is sound | Nd5 +0.84, within 0.00 of best | ✅ |
 | Four Knights Game: Spanish Variation, Ranken Variation (white) | "After …dxc6 Nxe5 Nxe4 Nxe4 Qd4, castle" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 a6 Bxc6 dxc6 Nxe5 Nxe4 Nxe4 Qd4` | O-O is sound | O-O +0.41, within 0.00 of best | ✅ |
@@ -7112,25 +7112,25 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Four Knights Game: Spanish Variation, Ranken Variation (black) | "Recapture …dxc6" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 a6 Bxc6` | dxc6 is sound | dxc6 +0.35, within 0.00 of best | ✅ |
 | Four Knights Game: Spanish Variation, Ranken Variation (black) | "after Nxe5 play …Nxe4!" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 a6 Bxc6 dxc6 Nxe5` | Nxe4 is sound | Nxe4 +0.32, within 0.00 of best | ✅ |
 | Four Knights Game: Spanish Variation, Ranken Variation (black) | "then …Qd4 to win the material back" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 a6 Bxc6 dxc6 Nxe5 Nxe4 Nxe4` | Qd4 is sound | Qd4 +0.25, within 0.00 of best | ✅ |
-| Four Knights Game: Spanish Variation, Ranken Variation (black) | "…bxc6 or 6…Qd4 leave you a pawn down" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 a6 Bxc6` | bxc6 is dubious | bxc6 loses 1.10 (+1.47; best dxc6 +0.37) | ✅ |
-| Four Knights Game: Spanish Variation, Ranken Variation (black) | "…bxc6 or 6…Qd4 leave you a pawn down" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 a6 Bxc6 dxc6 Nxe5` | Qd4 is dubious | Qd4 loses 1.85 (+2.05; best Nxe4 +0.20) | ✅ |
-| Four Knights Game: Spanish Variation, Rubinstein Variation (white) | "Avoid 5.Nxe5?! Qe7!, which gives Black the better game" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxe5 Qe7` | Black slightly better | -0.33 (Nf3 Nxb5 Nxb5 Qxe4+) | ✅ |
-| Four Knights Game: Spanish Variation, Rubinstein Variation (white) | "Avoid 5.Nxe5?! Qe7!" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4` | Nxe5 is dubious | Nxe5 loses 0.38 (-0.32; best Nxd4 +0.06) | ✅ |
+| Four Knights Game: Spanish Variation, Ranken Variation (black) | "…bxc6 or 6…Qd4 leave you a pawn down" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 a6 Bxc6` | bxc6 is dubious | bxc6 loses 1.17 (+1.47; best dxc6 +0.30) | ✅ |
+| Four Knights Game: Spanish Variation, Ranken Variation (black) | "…bxc6 or 6…Qd4 leave you a pawn down" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 a6 Bxc6 dxc6 Nxe5` | Qd4 is dubious | Qd4 loses 1.69 (+2.05; best Nxe4 +0.36) | ✅ |
+| Four Knights Game: Spanish Variation, Rubinstein Variation (white) | "Avoid 5.Nxe5?! Qe7!, which gives Black the better game" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxe5 Qe7` | Black slightly better | -0.41 (Nf3 Nxb5 Nxb5 Qxe4+) | ✅ |
+| Four Knights Game: Spanish Variation, Rubinstein Variation (white) | "Avoid 5.Nxe5?! Qe7!" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4` | Nxe5 is dubious | Nxe5 loses 0.38 (-0.32; best Bc4 +0.06) | ✅ |
 | Four Knights Game: Spanish Variation, Rubinstein Variation (idea) | "The most testing reply to 4.Bb5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5` | Nd4 is sound | Nd4 +0.10, within 0.00 of best | ✅ |
 | Four Knights Game: Spanish Variation, Rubinstein Variation (white) | "5.Nxd4 is safe" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4` | Nxd4 is sound | Nxd4 +0.06, within 0.00 of best | ✅ |
-| Four Knights Game: Spanish Variation, Rubinstein Variation (white) | "5.Nxd4 is safe and leads to a level ending" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6 dxc3 Qe5+ Qe2 Qxe2+ Kxe2` | level | +0.02 (c6 Bd3 d5 Be3) | ✅ |
+| Four Knights Game: Spanish Variation, Rubinstein Variation (white) | "5.Nxd4 is safe and leads to a level ending" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6 dxc3 Qe5+ Qe2 Qxe2+ Kxe2` | level | +0.05 (a6 Bd3 h5 Re1) | ✅ |
 | Four Knights Game: Spanish Variation, Rubinstein Variation (white) | "5.Ba4, 5.Bc4 and 5.O-O are alternatives" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4` | Ba4 is playable | Ba4 -0.22, within 0.28 of best | ✅ |
-| Four Knights Game: Spanish Variation, Rubinstein Variation (white) | "5.Ba4, 5.Bc4 and 5.O-O are alternatives" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4` | Bc4 is playable | Bc4 +0.00, within 0.06 of best | ✅ |
+| Four Knights Game: Spanish Variation, Rubinstein Variation (white) | "5.Ba4, 5.Bc4 and 5.O-O are alternatives" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4` | Bc4 is playable | Bc4 +0.00, within 0.00 of best | ✅ |
 | Four Knights Game: Spanish Variation, Rubinstein Variation (white) | "5.Ba4, 5.Bc4 and 5.O-O are alternatives" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4` | O-O is playable | O-O +0.00, within 0.06 of best | ✅ |
 | Four Knights Game: Spanish Variation, Rubinstein Variation (black) | "Against 5.Nxe5?! play …Qe7" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxe5` | Qe7 is sound | Qe7 -0.37, within 0.00 of best | ✅ |
-| Four Knights Game: Spanish Variation, Rubinstein Variation (black) | "Against 5.Ba4, …Bc5 and castle" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Ba4` | Bc5 is sound | Bc5 +0.00, within 0.25 of best | ✅ |
-| Four Knights Game: Spanish Variation, Rubinstein Variation (black) | "against 5.O-O, …Nxb5 for the bishop pair" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 O-O` | Nxb5 is sound | Nxb5 +0.02, within 0.02 of best | ✅ |
-| Four Knights Game: Spanish Variation, Rubinstein Variation Accepted (idea) | "a burst of captures leads to a level, queenless position" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6 dxc3 Qe5+ Qe2 Qxe2+ Kxe2` | level | +0.02 (c6 Bd3 d5 Be3) | ✅ |
+| Four Knights Game: Spanish Variation, Rubinstein Variation (black) | "Against 5.Ba4, …Bc5 and castle" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Ba4` | Bc5 is sound | Bc5 +0.00, within 0.27 of best | ✅ |
+| Four Knights Game: Spanish Variation, Rubinstein Variation (black) | "against 5.O-O, …Nxb5 for the bishop pair" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 O-O` | Nxb5 is sound | Nxb5 +0.02, within 0.06 of best | ✅ |
+| Four Knights Game: Spanish Variation, Rubinstein Variation Accepted (idea) | "a burst of captures leads to a level, queenless position" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6 dxc3 Qe5+ Qe2 Qxe2+ Kxe2` | level | +0.05 (a6 Bd3 h5 Re1) | ✅ |
 | Four Knights Game: Spanish Variation, Rubinstein Variation Accepted (white) | "Trade queens and recapture with the king" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6 dxc3 Qe5+ Qe2 Qxe2+` | Kxe2 is sound | Kxe2 +0.07, within 0.00 of best | ✅ |
 | Four Knights Game: Spanish Variation, Rubinstein Variation Accepted (black) | "Trade queens and play …c6" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6 dxc3 Qe5+ Qe2` | Qxe2+ is sound | Qxe2+ +0.10, within 0.00 of best | ✅ |
-| Four Knights Game: Spanish Variation, Rubinstein Variation Accepted (black) | "Don't play 7…cxd2+?" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6` | cxd2+ is a mistake | cxd2+ loses 2.35 (+2.40; best Qxf6 +0.05) | ✅ |
+| Four Knights Game: Spanish Variation, Rubinstein Variation Accepted (black) | "Don't play 7…cxd2+?" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6` | cxd2+ is a mistake | cxd2+ loses 2.42 (+2.40; best Qxf6 -0.02) | ✅ |
 | Four Knights Game: Spanish Variation, Rubinstein Variation, Henneberger Variation (white) | "After …Nxb5 Nxb5 c6, Nc3" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 O-O Nxb5 Nxb5 c6` | Nc3 is sound | Nc3 +0.10, within 0.00 of best | ✅ |
-| Four Knights Game: Spanish Variation, Rubinstein Variation, Henneberger Variation (black) | "Take the bishop with …Nxb5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 O-O` | Nxb5 is sound | Nxb5 +0.02, within 0.02 of best | ✅ |
+| Four Knights Game: Spanish Variation, Rubinstein Variation, Henneberger Variation (black) | "Take the bishop with …Nxb5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 O-O` | Nxb5 is sound | Nxb5 +0.02, within 0.06 of best | ✅ |
 | Four Knights Game: Spanish Variation, Rubinstein Variation, Henneberger Variation (black) | "kick the knight with …c6" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 O-O Nxb5 Nxb5` | c6 is sound | c6 +0.06, within 0.00 of best | ✅ |
 | Four Knights Game: Spanish Variation, Rubinstein Variation, Marshall Gambit (white) | "Keep the pawn with Nd3 (guarding f2)" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Ba4 Bc5 Nxe5 O-O` | Nd3 is sound | Nd3 -0.03, within 0.00 of best | ✅ |
 | Four Knights Game: Spanish Variation, Rubinstein Variation, Marshall Gambit (white) | "e5 to kick the f6 knight" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Ba4 Bc5 Nxe5 O-O Nd3 Bb6` | e5 is sound | e5 +0.00, within 0.00 of best | ✅ |
@@ -7141,66 +7141,66 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Four Knights Game: Scotch Variation (black) | "4…exd4 is normal" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4` | exd4 is sound | exd4 +0.03, within 0.00 of best | ✅ |
 | Four Knights Game: Scotch Variation (black) | "pin with …Bb4" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4` | Bb4 is sound | Bb4 +0.15, within 0.00 of best | ✅ |
 | Four Knights Game: Scotch Variation (black) | "recapture …bxc6" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6` | bxc6 is sound | bxc6 +0.13, within 0.00 of best | ✅ |
-| Four Knights Game: Scotch Variation (black) | "strike with …d5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3` | d5 is sound | d5 +0.12, within 0.00 of best | ✅ |
+| Four Knights Game: Scotch Variation (black) | "strike with …d5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3` | d5 is sound | d5 +0.12, within 0.03 of best | ✅ |
 | Four Knights Game: Scotch Variation Accepted (white) | "5.Nxd4, then Nxc6 against …Bb4 or …Bc5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4` | Nxd4 is sound | Nxd4 +0.14, within 0.00 of best | ✅ |
 | Four Knights Game: Scotch Variation Accepted (white) | "5.Nxd4, then Nxc6 against …Bb4 or …Bc5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4` | Nxc6 is sound | Nxc6 +0.17, within 0.00 of best | ✅ |
-| Four Knights Game: Scotch Variation Accepted (white) | "5.Nxd4, then Nxc6 against …Bb4 or …Bc5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bc5` | Nxc6 is sound | Nxc6 +0.20, within 0.20 of best | ✅ |
+| Four Knights Game: Scotch Variation Accepted (white) | "5.Nxd4, then Nxc6 against …Bb4 or …Bc5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bc5` | Nxc6 is sound | Nxc6 +0.20, within 0.24 of best | ✅ |
 | Four Knights Game: Scotch Variation Accepted (white) | "If Black swaps on d4, Qxd4 is strong" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Nxd4` | Qxd4 is sound | Qxd4 +1.39, within 0.00 of best | ✅ |
 | Four Knights Game: Scotch Variation Accepted (black) | "5…Bb4 is the main line" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4` | Bb4 is sound | Bb4 +0.15, within 0.00 of best | ✅ |
 | Four Knights Game: Scotch Variation Accepted (black) | "…bxc6 and …d5 give you a solid c6–d5 centre" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6` | bxc6 is sound | bxc6 +0.13, within 0.00 of best | ✅ |
 | Four Knights Game: Scotch Variation Accepted (black) | "you must play …d6" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Nxd4 Qxd4` | d6 is sound | d6 +1.39, within 0.00 of best | ✅ |
-| Four Knights Game: Scotch Variation Accepted (black) | "5…Nxd4?" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4` | Nxd4 is a mistake | Nxd4 loses 1.12 (+1.16; best Bb4 +0.04) | ✅ |
-| Four Knights Game: Scotch Variation Accepted (black) | "6.Qxd4 leaves White clearly better" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Nxd4 Qxd4` | White clearly better | +1.15 (d6 Bf4 Be7 f3) | ✅ |
+| Four Knights Game: Scotch Variation Accepted (black) | "5…Nxd4?" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4` | Nxd4 is a mistake | Nxd4 loses 1.09 (+1.16; best Bb4 +0.07) | ✅ |
+| Four Knights Game: Scotch Variation Accepted (black) | "6.Qxd4 leaves White clearly better" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Nxd4 Qxd4` | White clearly better | +1.20 (d6 Bf4 Be7 O-O-O) | ✅ |
 | Four Knights Game: Scotch Variation Accepted (black) | "or e5 is crushing" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Nxd4 Qxd4 Be7` | e5 is sound | e5 +5.49, within 0.00 of best | ✅ |
-| Four Knights Game: Scotch Variation Accepted (black) | "or e5 is crushing" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Nxd4 Qxd4 Be7 e5` | White winning | +5.90 (d5 exf6 Bxf6 Qd1) | ✅ |
-| Four Knights Game: Scotch Variation Accepted, Main Line (white) | "Castle, then Bg5 and Qf3 after …cxd5 and …c6" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 d5 exd5 O-O O-O cxd5` | Bg5 is sound | Bg5 +0.00, within 0.00 of best | ✅ |
-| Four Knights Game: Scotch Variation Accepted, Main Line (white) | "Castle, then Bg5 and Qf3 after …cxd5 and …c6" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 d5 exd5 O-O O-O cxd5 Bg5 c6` | Qf3 is sound | Qf3 +0.03, within 0.00 of best | ✅ |
+| Four Knights Game: Scotch Variation Accepted (black) | "or e5 is crushing" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Nxd4 Qxd4 Be7 e5` | White winning | +5.50 (Ng8 Bf4 h5 O-O-O) | ✅ |
+| Four Knights Game: Scotch Variation Accepted, Main Line (white) | "Castle, then Bg5 and Qf3 after …cxd5 and …c6" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 d5 exd5 O-O O-O cxd5` | Bg5 is sound | Bg5 +0.00, within 0.14 of best | ✅ |
+| Four Knights Game: Scotch Variation Accepted, Main Line (white) | "Castle, then Bg5 and Qf3 after …cxd5 and …c6" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 d5 exd5 O-O O-O cxd5 Bg5 c6` | Qf3 is sound | Qf3 +0.03, within 0.04 of best | ✅ |
 | Four Knights Game: Scotch Variation Accepted, Main Line (white) | "Castle, then Bg5 and Qf3 after …cxd5 and …c6" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 d5 exd5 O-O` | O-O is sound | O-O +0.06, within 0.00 of best | ✅ |
 | Four Knights Game: Scotch Variation Accepted, Main Line (white) | "9.dxc6 is greedy: after …Re8+" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 d5 exd5 O-O dxc6` | Re8+ is sound | Re8+ -0.03, within 0.00 of best | ✅ |
 | Four Knights Game: Scotch Variation Accepted, Main Line (white) | "9.dxc6 is greedy: after …Re8+ your king is stuck in the centre and Black is fine" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 d5 exd5 O-O dxc6` | level | +0.00 (Re8+ Kf1 Qd6 h3) | ✅ |
 | Four Knights Game: Scotch Variation Accepted, Main Line (black) | "Recapture …cxd5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 d5 exd5 O-O O-O` | cxd5 is sound | cxd5 +0.10, within 0.00 of best | ✅ |
 | Four Knights Game: Scotch Variation, Belgrade Gambit (white) | "Against …Nxe4, Qe2 leads to sharp tactics" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nd5 Nxe4` | Qe2 is sound | Qe2 -0.16, within 0.10 of best | ✅ |
-| Four Knights Game: Scotch Variation, Belgrade Gambit (black) | "Stay calm: …Be7 and castle" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nd5` | Be7 is sound | Be7 -0.16, within 0.04 of best | ✅ |
-| Four Knights Game: Scotch Variation, Belgrade Gambit (black) | "5…Nxe4 is playable but wild" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nd5` | Nxe4 is sound | Nxe4 -0.11, within 0.09 of best | ✅ |
+| Four Knights Game: Scotch Variation, Belgrade Gambit (black) | "Stay calm: …Be7 and castle" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nd5` | Be7 is sound | Be7 -0.16, within 0.00 of best | ✅ |
+| Four Knights Game: Scotch Variation, Belgrade Gambit (black) | "5…Nxe4 is playable but wild" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nd5` | Nxe4 is sound | Nxe4 -0.11, within 0.00 of best | ✅ |
 | Four Knights Game: Scotch Variation, Krause Gambit (white) | "Take with 5.Nxe5." | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 Bb4` | Nxe5 is sound | Nxe5 +0.36, within 0.00 of best | ✅ |
-| Four Knights Game: Scotch Variation, Krause Gambit (white) | "If …Nxe4? Qg4 hits g7 and the knight" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 Bb4 Nxe5` | Nxe4 is a mistake | Nxe4 loses 0.86 (+1.22; best Bxc3+ +0.36) | ✅ |
+| Four Knights Game: Scotch Variation, Krause Gambit (white) | "If …Nxe4? Qg4 hits g7 and the knight" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 Bb4 Nxe5` | Nxe4 is a mistake | Nxe4 loses 0.80 (+1.22; best Bxc3+ +0.42) | ✅ |
 | Four Knights Game: Scotch Variation, Krause Gambit (white) | "If …Nxe4? Qg4 hits g7 and the knight" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 Bb4 Nxe5 Nxe4` | Qg4 is sound | Qg4 +1.18, within 0.00 of best | ✅ |
-| Four Knights Game: Scotch Variation, Krause Gambit (white) | "if …Nxe5? dxe5 and Qg4 again" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 Bb4 Nxe5` | Nxe5 is a mistake | Nxe5 loses 2.74 (+3.10; best Bxc3+ +0.36) | ✅ |
+| Four Knights Game: Scotch Variation, Krause Gambit (white) | "if …Nxe5? dxe5 and Qg4 again" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 Bb4 Nxe5` | Nxe5 is a mistake | Nxe5 loses 2.68 (+3.10; best Bxc3+ +0.42) | ✅ |
 | Four Knights Game: Scotch Variation, Krause Gambit (white) | "if …Nxe5? dxe5 and Qg4 again" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 Bb4 Nxe5 Nxe5` | dxe5 is sound | dxe5 +3.15, within 0.00 of best | ✅ |
 | Four Knights Game: Scotch Variation, Krause Gambit (white) | "if …Nxe5? dxe5 and Qg4 again" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 Bb4 Nxe5 Nxe5 dxe5 Nxe4` | Qg4 is sound | Qg4 +3.31, within 0.00 of best | ✅ |
 | Four Knights Game: Scotch Variation, Krause Gambit (white) | "Against …Qe7, Qd3 holds e4" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 Bb4 Nxe5 Qe7` | Qd3 is sound | Qd3 +0.42, within 0.00 of best | ✅ |
-| Four Knights Game: Scotch Variation, Krause Gambit (black) | "5…Qe7 (the Leonhardt) is best" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 Bb4 Nxe5` | Qe7 is sound | Qe7 +0.52, within 0.16 of best | ✅ |
-| Four Knights Game: Scotch Variation, Krause Gambit (black) | "5…Nxe4? and 5…Nxe5? both run into Qg4 tactics" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 Bb4 Nxe5` | Nxe4 is a mistake | Nxe4 loses 0.86 (+1.22; best Bxc3+ +0.36) | ✅ |
-| Four Knights Game: Scotch Variation, Krause Gambit (black) | "5…Nxe4? and 5…Nxe5? both run into Qg4 tactics" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 Bb4 Nxe5` | Nxe5 is a mistake | Nxe5 loses 2.74 (+3.10; best Bxc3+ +0.36) | ✅ |
+| Four Knights Game: Scotch Variation, Krause Gambit (black) | "5…Qe7 (the Leonhardt) is best" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 Bb4 Nxe5` | Qe7 is sound | Qe7 +0.52, within 0.10 of best | ✅ |
+| Four Knights Game: Scotch Variation, Krause Gambit (black) | "5…Nxe4? and 5…Nxe5? both run into Qg4 tactics" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 Bb4 Nxe5` | Nxe4 is a mistake | Nxe4 loses 0.80 (+1.22; best Bxc3+ +0.42) | ✅ |
+| Four Knights Game: Scotch Variation, Krause Gambit (black) | "5…Nxe4? and 5…Nxe5? both run into Qg4 tactics" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 Bb4 Nxe5` | Nxe5 is a mistake | Nxe5 loses 2.68 (+3.10; best Bxc3+ +0.42) | ✅ |
 | Four Knights Game: Scotch Variation, Krause Gambit, Leonhardt Defense (white) | "6.Qd3 Bxc3+ 7.Qxc3 Nxe4 8.Qe3" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 Bb4 Nxe5 Qe7` | Qd3 is sound | Qd3 +0.42, within 0.00 of best | ✅ |
 | Four Knights Game: Scotch Variation, Krause Gambit, Leonhardt Defense (white) | "6.Qd3 Bxc3+ 7.Qxc3 Nxe4 8.Qe3" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 Bb4 Nxe5 Qe7 Qd3 Bxc3+` | Qxc3 is sound | Qxc3 +0.48, within 0.00 of best | ✅ |
 | Four Knights Game: Scotch Variation, Krause Gambit, Leonhardt Defense (white) | "6.Qd3 Bxc3+ 7.Qxc3 Nxe4 8.Qe3" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 Bb4 Nxe5 Qe7 Qd3 Bxc3+ Qxc3 Nxe4` | Qe3 is sound | Qe3 +0.36, within 0.00 of best | ✅ |
 | Four Knights Game: Scotch Variation, Krause Gambit, Leonhardt Defense (black) | "…Bxc3+ and …Nxe4 regain the pawn" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 Bb4 Nxe5 Qe7 Qd3` | Bxc3+ is sound | Bxc3+ +0.42, within 0.00 of best | ✅ |
 | Four Knights Game: Scotch Variation, Krause Gambit, Leonhardt Defense (black) | "…Bxc3+ and …Nxe4 regain the pawn" | `e4 e5 Nf3 Nc6 Nc3 Nf6 d4 Bb4 Nxe5 Qe7 Qd3 Bxc3+ Qxc3` | Nxe4 is sound | Nxe4 +0.29, within 0.00 of best | ✅ |
 | Four Knights Game: Italian Variation (white) | "Against the fork trick play 6.Bd3" | `e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Nxe4 d5` | Bd3 is sound | Bd3 -0.09, within 0.00 of best | ✅ |
-| Four Knights Game: Italian Variation (white) | "never 6.Bxd5?" | `e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Nxe4 d5` | Bxd5 is a mistake | Bxd5 loses 1.36 (-1.47; best Bd3 -0.11) | ✅ |
+| Four Knights Game: Italian Variation (white) | "never 6.Bxd5?" | `e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Nxe4 d5` | Bxd5 is a mistake | Bxd5 loses 1.40 (-1.47; best Bd3 -0.07) | ✅ |
 | Four Knights Game: Italian Variation (white) | "Against …Bc5, …Bb4 or …Be7, the quiet setup: d3" | `e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Bc5` | d3 is sound | d3 +0.23, within 0.00 of best | ✅ |
-| Four Knights Game: Italian Variation (white) | "Against …Bc5, …Bb4 or …Be7, the quiet setup: d3" | `e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Bb4` | d3 is playable | d3 loses 0.37 (+0.17; best Nd5 +0.54) | ✅ |
-| Four Knights Game: Italian Variation (white) | "Against …Bc5, …Bb4 or …Be7, the quiet setup: d3" | `e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Be7` | d3 is sound | d3 +0.29, within 0.14 of best | ✅ |
+| Four Knights Game: Italian Variation (white) | "Against …Bc5, …Bb4 or …Be7, the quiet setup: d3" | `e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Bb4` | d3 is playable | d3 +0.17, within 0.14 of best | ✅ |
+| Four Knights Game: Italian Variation (white) | "Against …Bc5, …Bb4 or …Be7, the quiet setup: d3" | `e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Be7` | d3 is sound | d3 +0.29, within 0.12 of best | ✅ |
 | Four Knights Game: Italian Variation (black) | "4…Nxe4! 5.Nxe4 d5 forks bishop and knight" | `e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3` | Nxe4 is sound | Nxe4 -0.18, within 0.00 of best | ✅ |
 | Four Knights Game: Italian Variation (black) | "4…Nxe4! 5.Nxe4 d5 forks bishop and knight" | `e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Nxe4` | d5 is sound | d5 -0.06, within 0.00 of best | ✅ |
-| Four Knights Game: Italian Variation (black) | "play …d6 and …a6" | `e4 e5 Nf3 Nc6 Bc4 Bc5 Nc3 Nf6 d3` | d6 is sound | d6 +0.40, within 0.02 of best | ✅ |
-| Four Knights Game: Italian Variation (black) | "play …d6 and …a6" | `e4 e5 Nf3 Nc6 Bc4 Bc5 Nc3 Nf6 d3 d6 h3` | a6 is sound | a6 +0.04, within 0.11 of best | ✅ |
-| Four Knights Game: Italian Variation (black) | "White's fork trick, Nxe5 and d4, fails to …Nxc4" | `e4 e5 Nf3 Nc6 Bc4 Bc5 Nc3 Nf6` | Nxe5 is a mistake | Nxe5 loses 4.55 (-4.14; best d3 +0.41) | ✅ |
+| Four Knights Game: Italian Variation (black) | "play …d6 and …a6" | `e4 e5 Nf3 Nc6 Bc4 Bc5 Nc3 Nf6 d3` | d6 is sound | d6 +0.40, within 0.27 of best | ✅ |
+| Four Knights Game: Italian Variation (black) | "play …d6 and …a6" | `e4 e5 Nf3 Nc6 Bc4 Bc5 Nc3 Nf6 d3 d6 h3` | a6 is sound | a6 +0.04, within 0.00 of best | ✅ |
+| Four Knights Game: Italian Variation (black) | "White's fork trick, Nxe5 and d4, fails to …Nxc4" | `e4 e5 Nf3 Nc6 Bc4 Bc5 Nc3 Nf6` | Nxe5 is a mistake | Nxe5 loses 4.25 (-4.14; best d3 +0.11) | ✅ |
 | Four Knights Game: Italian Variation (black) | "White's fork trick, Nxe5 and d4, fails to …Nxc4" | `e4 e5 Nf3 Nc6 Bc4 Bc5 Nc3 Nf6 Nxe5 Nxe5 d4` | Nxc4 is sound | Nxc4 -3.75, within 0.00 of best | ✅ |
-| Four Knights Game: Italian Variation (black) | "wins the piece back with full equality" | `e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Nxe4 d5 Bd3 dxe4 Bxe4` | level | -0.14 (Bd6 d4 exd4 O-O) | ✅ |
+| Four Knights Game: Italian Variation (black) | "wins the piece back with full equality" | `e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Nxe4 d5 Bd3 dxe4 Bxe4` | level | -0.05 (Bd6 d4 exd4 O-O) | ✅ |
 | Four Knights Game: Italian Variation (black) | "Against 6.Bxd5? take with the queen" | `e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Nxe4 d5 Bxd5` | Qxd5 is sound | Qxd5 -1.54, within 0.00 of best | ✅ |
-| Four Knights Game: Italian Variation, Noa Gambit (white) | "objectively Black is much better" | `e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Bxf7+ Kxf7 Nxe4` | Black winning | -1.83 (d5 Ng3 e4 Ng1) | ✅ |
+| Four Knights Game: Italian Variation, Noa Gambit (white) | "objectively Black is much better" | `e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Bxf7+ Kxf7 Nxe4` | Black winning | -1.69 (d5 Ng3 e4 Ng1) | ✅ |
 | Four Knights Game: Italian Variation, Noa Gambit (black) | "Take with the king" | `e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Bxf7+` | Kxf7 is sound | Kxf7 -1.71, within 0.00 of best | ✅ |
 | Four Knights Game: Italian Variation, Noa Gambit (black) | "then …d5 builds a big centre" | `e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3 Nxe4 Bxf7+ Kxf7 Nxe4` | d5 is sound | d5 -1.62, within 0.00 of best | ✅ |
-| Four Knights Game: Glek System (black) | "Strike with …d5 at once" | `e4 e5 Nf3 Nc6 Nc3 Nf6 g3` | d5 is sound | d5 +0.03, within 0.22 of best | ✅ |
+| Four Knights Game: Glek System (black) | "Strike with …d5 at once" | `e4 e5 Nf3 Nc6 Nc3 Nf6 g3` | d5 is sound | d5 +0.03, within 0.21 of best | ✅ |
 | Four Knights Game: Glek System (black) | "swap on c3" | `e4 e5 Nf3 Nc6 Nc3 Nf6 g3 d5 exd5 Nxd5 Bg2` | Nxc3 is sound | Nxc3 +0.08, within 0.00 of best | ✅ |
-| Four Knights Game: Glek System (black) | "then …Bd6 to guard e5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 g3 d5 exd5 Nxd5 Bg2 Nxc3 bxc3` | Bd6 is sound | Bd6 +0.10, within 0.10 of best | ✅ |
+| Four Knights Game: Glek System (black) | "then …Bd6 to guard e5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 g3 d5 exd5 Nxd5 Bg2 Nxc3 bxc3` | Bd6 is sound | Bd6 +0.10, within 0.04 of best | ✅ |
 | Four Knights Game: Gunsberg Variation (white) | "Against …Bc5, the fork trick works: Nxe5, and d4 forks bishop and knight" | `e4 e5 Nf3 Nc6 Nc3 Nf6 a3 Bc5` | Nxe5 is sound | Nxe5 +0.63, within 0.00 of best | ✅ |
 | Four Knights Game: Gunsberg Variation (white) | "Against …Bc5, the fork trick works: Nxe5, and d4 forks bishop and knight" | `e4 e5 Nf3 Nc6 Nc3 Nf6 a3 Bc5 Nxe5 Nxe5` | d4 is sound | d4 +0.51, within 0.00 of best | ✅ |
 | Four Knights Game: Gunsberg Variation (black) | "hit the centre with …d5" | `e4 e5 Nf3 Nc6 Nc3 Nf6 a3` | d5 is sound | d5 -0.11, within 0.00 of best | ✅ |
 | Four Knights Game: Gunsberg Variation (black) | "Avoid …Bc5 unless you have prepared …d6" | `e4 e5 Nf3 Nc6 Nc3 Nf6 a3` | Bc5 is dubious | Bc5 loses 0.55 (+0.42; best d5 -0.13) | ✅ |
-| Four Knights Game: Halloween Gambit (idea) | "It is unsound." | `e4 e5 Nf3 Nc6 Nc3 Nf6` | Nxe5 is a mistake | Nxe5 loses 2.02 (-1.90; best d4 +0.12) | ✅ |
+| Four Knights Game: Halloween Gambit (idea) | "It is unsound." | `e4 e5 Nf3 Nc6 Nc3 Nf6` | Nxe5 is a mistake | Nxe5 loses 1.96 (-1.90; best d4 +0.06) | ✅ |
 | Four Knights Game: Halloween Gambit (white) | "d4, e5 (and often d5 and f4) drive the knights back" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Nxe5 Nxe5` | d4 is sound | d4 -2.11, within 0.00 of best | ✅ |
 | Four Knights Game: Halloween Gambit (black) | "Take, retreat to g6 and g8" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Nxe5` | Nxe5 is sound | Nxe5 -2.62, within 0.00 of best | ✅ |
 | Four Knights Game: Halloween Gambit (black) | "Take, retreat to g6 and g8" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Nxe5 Nxe5 d4` | Ng6 is sound | Ng6 -2.74, within 0.00 of best | ✅ |
@@ -7208,8 +7208,8 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Four Knights Game: Halloween Gambit (black) | "a piece for two pawns still wins" | `e4 e5 Nf3 Nc6 Nc3 Nf6 Nxe5 Nxe5 d4 Ng6 e5 Ng8 Bc4 d5 Bxd5` | Black winning | -1.80 (N8e7 Be4 c5 d5) | ✅ |
 | King's Gambit Declined: Queen's Knight Defense (white) | "Don't play an early fxe5" | `e4 e5 f4 Nc6` | fxe5 is a blunder | fxe5 loses 7.99 (-7.86; best Nf3 +0.13) | ✅ |
 | Sicilian Defense (white) | "Either open up with Nf3 and d4" | `e4 c5` | Nf3 is sound | Nf3 +0.31, within 0.00 of best | ✅ |
-| Sicilian Defense (white) | "an anti-Sicilian such as 2.c3" | `e4 c5` | c3 is sound | c3 +0.10, within 0.18 of best | ✅ |
-| Sicilian Defense (white) | "2.Nc3" | `e4 c5` | Nc3 is sound | Nc3 +0.26, within 0.02 of best | ✅ |
+| Sicilian Defense (white) | "an anti-Sicilian such as 2.c3" | `e4 c5` | c3 is sound | c3 +0.10, within 0.24 of best | ✅ |
+| Sicilian Defense (white) | "2.Nc3" | `e4 c5` | Nc3 is sound | Nc3 +0.26, within 0.08 of best | ✅ |
 | Sicilian Defense (white) | "or 3.Bb5" | `e4 c5 Nf3 Nc6` | Bb5 is sound | Bb5 +0.32, within 0.00 of best | ✅ |
 | Sicilian Defense: Accelerated Dragon (white) | "The critical try is c4 (the Maróczy Bind)" | `e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6` | c4 is sound | c4 +0.42, within 0.00 of best | ✅ |
 | Sicilian Defense: Accelerated Dragon (white) | "Otherwise Nc3, Be3 and Bc4, but then Black gets …d5 in one go." | `e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6 Bc4 O-O Bb3` | d5 is sound | d5 +0.21, within 0.00 of best | ✅ |
@@ -7217,72 +7217,72 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Sicilian Defense: Accelerated Dragon (black) | "swap knights with …Nxd4" | `e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 c4 Nf6 Nc3 d6 Be2` | Nxd4 is sound | Nxd4 +0.45, within 0.00 of best | ✅ |
 | Sicilian Defense: Alapin Variation (white) | "Play d4 and meet …cxd4 with cxd4" | `e4 c5 c3 e6 d4 cxd4` | cxd4 is sound | cxd4 +0.49, within 0.00 of best | ✅ |
 | Sicilian Defense: Alapin Variation (white) | "Against 2…d5, take on d5" | `e4 c5 c3 d5` | exd5 is sound | exd5 +0.23, within 0.00 of best | ✅ |
-| Sicilian Defense: Alapin Variation (white) | "play d4 and Nf3" | `e4 c5 c3 d5 exd5 Qxd5` | d4 is sound | d4 +0.21, within 0.13 of best | ✅ |
+| Sicilian Defense: Alapin Variation (white) | "play d4 and Nf3" | `e4 c5 c3 d5 exd5 Qxd5` | d4 is sound | d4 +0.21, within 0.00 of best | ✅ |
 | Sicilian Defense: Alapin Variation (white) | "play d4 and Nf3" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nf6` | Nf3 is sound | Nf3 +0.17, within 0.00 of best | ✅ |
-| Sicilian Defense: Alapin Variation (white) | "then develop with Be2 and castling" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4` | Be2 is sound | Be2 +0.10, within 0.14 of best | ✅ |
-| Sicilian Defense: Alapin Variation (white) | "then develop with Be2 and castling" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4 Be2 e6` | O-O is sound | O-O +0.03, within 0.00 of best | ✅ |
+| Sicilian Defense: Alapin Variation (white) | "then develop with Be2 and castling" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4` | Be2 is sound | Be2 +0.10, within 0.11 of best | ✅ |
+| Sicilian Defense: Alapin Variation (white) | "then develop with Be2 and castling" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4 Be2 e6` | O-O is sound | O-O +0.03, within 0.06 of best | ✅ |
 | Sicilian Defense: Alapin Variation (white) | "h3 asks a bishop on g4" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nc6 Nf3 Bg4 Be2 e6` | h3 is sound | h3 +0.51, within 0.00 of best | ✅ |
-| Sicilian Defense: Alapin Variation (white) | "c4 or Nc3 gains time on the queen" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nc6 Nf3 Bg4 Be2 e6 h3 Bh5` | c4 is sound | c4 +0.45, within 0.06 of best | ✅ |
+| Sicilian Defense: Alapin Variation (white) | "c4 or Nc3 gains time on the queen" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nc6 Nf3 Bg4 Be2 e6 h3 Bh5` | c4 is sound | c4 +0.45, within 0.00 of best | ✅ |
 | Sicilian Defense: Alapin Variation (white) | "c4 or Nc3 gains time on the queen" | `e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nf6` | Nc3 is sound | Nc3 +0.27, within 0.00 of best | ✅ |
 | Sicilian Defense: Alapin Variation (white) | "a kingside attack with Nc3, Bd3, castling and Re1" | `e4 c5 c3 Nc6 d4 cxd4 cxd4 d5 exd5 Qxd5 Nf3 e6` | Nc3 is sound | Nc3 +0.46, within 0.00 of best | ✅ |
-| Sicilian Defense: Alapin Variation (white) | "a kingside attack with Nc3, Bd3, castling and Re1" | `e4 c5 c3 Nc6 d4 cxd4 cxd4 d5 exd5 Qxd5 Nf3 e6 Nc3 Qd8` | Bd3 is sound | Bd3 +0.50, within 0.12 of best | ✅ |
+| Sicilian Defense: Alapin Variation (white) | "a kingside attack with Nc3, Bd3, castling and Re1" | `e4 c5 c3 Nc6 d4 cxd4 cxd4 d5 exd5 Qxd5 Nf3 e6 Nc3 Qd8` | Bd3 is sound | Bd3 +0.50, within 0.00 of best | ✅ |
 | Sicilian Defense: Alapin Variation (white) | "a kingside attack with Nc3, Bd3, castling and Re1" | `e4 c5 c3 Nc6 d4 cxd4 cxd4 d5 exd5 Qxd5 Nf3 e6 Nc3 Qd8 Bd3 Nf6` | O-O is sound | O-O +0.49, within 0.00 of best | ✅ |
 | Sicilian Defense: Alapin Variation (white) | "a kingside attack with Nc3, Bd3, castling and Re1" | `e4 c5 c3 Nc6 d4 cxd4 cxd4 d5 exd5 Qxd5 Nf3 e6 Nc3 Qd8 Bd3 Nf6 O-O Be7` | Re1 is sound | Re1 +0.49, within 0.00 of best | ✅ |
 | Sicilian Defense: Alapin Variation (white) | "Against 2…Nf6, push e5" | `e4 c5 c3 Nf6` | e5 is sound | e5 +0.15, within 0.00 of best | ✅ |
-| Sicilian Defense: Alapin Variation (white) | "build with d4 and Nf3" | `e4 c5 c3 Nf6 e5 Nd5` | d4 is sound | d4 +0.10, within 0.08 of best | ✅ |
+| Sicilian Defense: Alapin Variation (white) | "build with d4 and Nf3" | `e4 c5 c3 Nf6 e5 Nd5` | d4 is sound | d4 +0.10, within 0.09 of best | ✅ |
 | Sicilian Defense: Alapin Variation (white) | "build with d4 and Nf3" | `e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 cxd4 d6` | Nf3 is sound | Nf3 +0.08, within 0.00 of best | ✅ |
 | Sicilian Defense: Alapin Variation (white) | "hit the knight with Bc4" | `e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 cxd4 d6 Nf3 Nc6` | Bc4 is sound | Bc4 +0.05, within 0.00 of best | ✅ |
-| Sicilian Defense: Alapin Variation (black) | "2…d5 (recapturing with the queen)" | `e4 c5 c3` | d5 is sound | d5 +0.15, within 0.03 of best | ✅ |
+| Sicilian Defense: Alapin Variation (black) | "2…d5 (recapturing with the queen)" | `e4 c5 c3` | d5 is sound | d5 +0.15, within 0.05 of best | ✅ |
 | Sicilian Defense: Alapin Variation (black) | "2…d5 (recapturing with the queen)" | `e4 c5 c3 d5 exd5` | Qxd5 is sound | Qxd5 +0.15, within 0.00 of best | ✅ |
 | Sicilian Defense: Alapin Variation (black) | "2…Nf6 (3.e5 Nd5)" | `e4 c5 c3` | Nf6 is sound | Nf6 +0.15, within 0.00 of best | ✅ |
 | Sicilian Defense: Alapin Variation (black) | "2…Nf6 (3.e5 Nd5)" | `e4 c5 c3 Nf6 e5` | Nd5 is sound | Nd5 +0.13, within 0.00 of best | ✅ |
 | Sicilian Defense: Alapin Variation, Anti-Alapin Gambit (white) | "4.Nf3 and 5.d4" | `e4 c5 c3 d5 exd5 Nf6` | Nf3 is sound | Nf3 +0.16, within 0.27 of best | ✅ |
-| Sicilian Defense: Alapin Variation, Anti-Alapin Gambit (white) | "4.Nf3 and 5.d4" | `e4 c5 c3 d5 exd5 Nf6 Nf3 Nxd5` | d4 is sound | d4 +0.11, within 0.00 of best | ✅ |
-| Sicilian Defense: Alapin Variation, Anti-Alapin Gambit (white) | "4.Qa4+ and 4.Bb5+ are sharper ways" | `e4 c5 c3 d5 exd5 Nf6` | Qa4+ is sound | Qa4+ +0.35, within 0.08 of best | ✅ |
-| Sicilian Defense: Alapin Variation, Anti-Alapin Gambit (white) | "4.Qa4+ and 4.Bb5+ are sharper ways" | `e4 c5 c3 d5 exd5 Nf6` | Bb5+ is sound | Bb5+ +0.37, within 0.00 of best | ✅ |
+| Sicilian Defense: Alapin Variation, Anti-Alapin Gambit (white) | "4.Nf3 and 5.d4" | `e4 c5 c3 d5 exd5 Nf6 Nf3 Nxd5` | d4 is sound | d4 +0.11, within 0.02 of best | ✅ |
+| Sicilian Defense: Alapin Variation, Anti-Alapin Gambit (white) | "4.Qa4+ and 4.Bb5+ are sharper ways" | `e4 c5 c3 d5 exd5 Nf6` | Qa4+ is sound | Qa4+ +0.35, within 0.00 of best | ✅ |
+| Sicilian Defense: Alapin Variation, Anti-Alapin Gambit (white) | "4.Qa4+ and 4.Bb5+ are sharper ways" | `e4 c5 c3 d5 exd5 Nf6` | Bb5+ is sound | Bb5+ +0.37, within 0.06 of best | ✅ |
 | Sicilian Defense: Alapin Variation, Anti-Alapin Gambit (black) | "Take back with …Nxd5 next" | `e4 c5 c3 d5 exd5 Nf6 Nf3` | Nxd5 is sound | Nxd5 +0.15, within 0.00 of best | ✅ |
 | Sicilian Defense: Alapin Variation, Anti-Alapin Gambit (black) | "then …cxd4 or …e6" | `e4 c5 c3 d5 exd5 Nf6 Nf3 Nxd5 d4` | cxd4 is sound | cxd4 +0.06, within 0.00 of best | ✅ |
-| Sicilian Defense: Alapin Variation, Anti-Alapin Gambit (black) | "then …cxd4 or …e6" | `e4 c5 c3 d5 exd5 Nf6 Nf3 Nxd5 d4` | e6 is sound | e6 +0.23, within 0.11 of best | ✅ |
+| Sicilian Defense: Alapin Variation, Anti-Alapin Gambit (black) | "then …cxd4 or …e6" | `e4 c5 c3 d5 exd5 Nf6 Nf3 Nxd5 d4` | e6 is sound | e6 +0.23, within 0.12 of best | ✅ |
 | Sicilian Defense: Alapin Variation, Anti-Alapin Gambit (black) | "If White holds the pawn with c4, play …e6" | `e4 c5 c3 d5 exd5 Nf6 c4` | e6 is sound | e6 +0.18, within 0.00 of best | ✅ |
-| Sicilian Defense: Alapin Variation, Barmen Defense (white) | "Play d4 and Nf3" | `e4 c5 c3 d5 exd5 Qxd5` | d4 is sound | d4 +0.21, within 0.13 of best | ✅ |
+| Sicilian Defense: Alapin Variation, Barmen Defense (white) | "Play d4 and Nf3" | `e4 c5 c3 d5 exd5 Qxd5` | d4 is sound | d4 +0.21, within 0.00 of best | ✅ |
 | Sicilian Defense: Alapin Variation, Barmen Defense (white) | "Play d4 and Nf3" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nc6` | Nf3 is sound | Nf3 +0.24, within 0.00 of best | ✅ |
 | Sicilian Defense: Alapin Variation, Barmen Defense (white) | "then Be2 and castle" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6` | Be2 is sound | Be2 +0.08, within 0.23 of best | ✅ |
-| Sicilian Defense: Alapin Variation, Barmen Defense (white) | "then Be2 and castle" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6 Be2 Nc6` | O-O is sound | O-O +0.10, within 0.10 of best | ✅ |
+| Sicilian Defense: Alapin Variation, Barmen Defense (white) | "then Be2 and castle" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6 Be2 Nc6` | O-O is sound | O-O +0.10, within 0.00 of best | ✅ |
 | Sicilian Defense: Alapin Variation, Barmen Defense (white) | "If Black swaps on d4, take back with the c-pawn" | `e4 c5 c3 d5 exd5 Qxd5 d4 cxd4` | cxd4 is sound | cxd4 +0.15, within 0.00 of best | ✅ |
 | Sicilian Defense: Alapin Variation, Barmen Defense (white) | "Nc3 gains time on the queen" | `e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nf6` | Nc3 is sound | Nc3 +0.27, within 0.00 of best | ✅ |
 | Sicilian Defense: Alapin Variation, Barmen Defense (white) | "Against …Bg4 and …e6, h3 and c4 drive the bishop and queen back" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nc6 Nf3 Bg4 Be2 e6` | h3 is sound | h3 +0.51, within 0.00 of best | ✅ |
-| Sicilian Defense: Alapin Variation, Barmen Defense (white) | "Against …Bg4 and …e6, h3 and c4 drive the bishop and queen back" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nc6 Nf3 Bg4 Be2 e6 h3 Bh5` | c4 is sound | c4 +0.45, within 0.06 of best | ✅ |
-| Sicilian Defense: Alapin Variation, Barmen Defense (black) | "Develop with …Nf6 or …Nc6" | `e4 c5 c3 d5 exd5 Qxd5 d4` | Nf6 is sound | Nf6 +0.25, within 0.00 of best | ✅ |
-| Sicilian Defense: Alapin Variation, Barmen Defense (black) | "Develop with …Nf6 or …Nc6" | `e4 c5 c3 d5 exd5 Qxd5 d4` | Nc6 is sound | Nc6 +0.26, within 0.00 of best | ✅ |
-| Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange (white) | "Unpin with Be2, or play the sharper 7.Nc3" | `e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4` | Be2 is playable | Be2 +0.22, within 0.10 of best | ✅ |
+| Sicilian Defense: Alapin Variation, Barmen Defense (white) | "Against …Bg4 and …e6, h3 and c4 drive the bishop and queen back" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nc6 Nf3 Bg4 Be2 e6 h3 Bh5` | c4 is sound | c4 +0.45, within 0.00 of best | ✅ |
+| Sicilian Defense: Alapin Variation, Barmen Defense (black) | "Develop with …Nf6 or …Nc6" | `e4 c5 c3 d5 exd5 Qxd5 d4` | Nf6 is sound | Nf6 +0.25, within 0.04 of best | ✅ |
+| Sicilian Defense: Alapin Variation, Barmen Defense (black) | "Develop with …Nf6 or …Nc6" | `e4 c5 c3 d5 exd5 Qxd5 d4` | Nc6 is sound | Nc6 +0.26, within 0.05 of best | ✅ |
+| Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange (white) | "Unpin with Be2, or play the sharper 7.Nc3" | `e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4` | Be2 is playable | Be2 +0.22, within 0.24 of best | ✅ |
 | Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange (white) | "Unpin with Be2, or play the sharper 7.Nc3" | `e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4` | Nc3 is sound | Nc3 +0.41, within 0.00 of best | ✅ |
-| Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange (white) | "After Be2, Nc3 gains time on the queen and castling follows" | `e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4 Be2 e6` | Nc3 is sound | Nc3 +0.16, within 0.00 of best | ✅ |
+| Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange (white) | "After Be2, Nc3 gains time on the queen and castling follows" | `e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4 Be2 e6` | Nc3 is sound | Nc3 +0.16, within 0.05 of best | ✅ |
 | Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange (white) | "After Be2, Nc3 gains time on the queen and castling follows" | `e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4 Be2 e6 Nc3 Bb4` | O-O is sound | O-O +0.20, within 0.00 of best | ✅ |
 | Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange (white) | "If Black swaps on f3, take back with the bishop" | `e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4 Be2 Bxf3` | Bxf3 is sound | Bxf3 +2.06, within 0.00 of best | ✅ |
-| Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange (white) | "…Qxd4?? then loses the queen to Bxc6+" | `e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4 Be2 Bxf3 Bxf3` | Qxd4 is a blunder | Qxd4 loses 7.18 (+9.55; best Qd7 +2.37) | ✅ |
-| Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange (white) | "…Qxd4?? then loses the queen to Bxc6+" | `e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4 Be2 Bxf3 Bxf3 Qxd4 Bxc6+` | White winning | +9.78 (bxc6 Qxd4 e6 Nc3) | ✅ |
+| Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange (white) | "…Qxd4?? then loses the queen to Bxc6+" | `e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4 Be2 Bxf3 Bxf3` | Qxd4 is a blunder | Qxd4 loses 7.22 (+9.55; best Qd8 +2.33) | ✅ |
+| Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange (white) | "…Qxd4?? then loses the queen to Bxc6+" | `e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4 Be2 Bxf3 Bxf3 Qxd4 Bxc6+` | White winning | +9.38 (bxc6 Qxd4 e6 Nc3) | ✅ |
 | Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange (black) | "…e6, then …Bb4 or …Qa5" | `e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4 Be2` | e6 is sound | e6 +0.19, within 0.00 of best | ✅ |
-| Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange (black) | "…e6, then …Bb4 or …Qa5" | `e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4 Be2 e6 Nc3` | Bb4 is sound | Bb4 +0.18, within 0.04 of best | ✅ |
-| Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange (black) | "…e6, then …Bb4 or …Qa5" | `e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4 Be2 e6 Nc3` | Qa5 is sound | Qa5 +0.21, within 0.00 of best | ✅ |
-| Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange (black) | "Don't take on f3 and then grab d4." | `e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4 Be2` | Bxf3 is a mistake | Bxf3 loses 2.09 (+2.27; best e6 +0.18) | ✅ |
-| Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange (black) | "Don't take on f3 and then grab d4." | `e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4 Be2 Bxf3 Bxf3` | Qxd4 is a blunder | Qxd4 loses 7.18 (+9.55; best Qd7 +2.37) | ✅ |
-| Sicilian Defense: Alapin Variation, Barmen Defense, Modern Line (white) | "Be2 and castle" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4` | Be2 is sound | Be2 +0.10, within 0.14 of best | ✅ |
-| Sicilian Defense: Alapin Variation, Barmen Defense, Modern Line (white) | "Be2 and castle" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4 Be2 e6` | O-O is sound | O-O +0.03, within 0.00 of best | ✅ |
+| Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange (black) | "…e6, then …Bb4 or …Qa5" | `e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4 Be2 e6 Nc3` | Bb4 is sound | Bb4 +0.18, within 0.00 of best | ✅ |
+| Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange (black) | "…e6, then …Bb4 or …Qa5" | `e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4 Be2 e6 Nc3` | Qa5 is sound | Qa5 +0.21, within 0.01 of best | ✅ |
+| Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange (black) | "Don't take on f3 and then grab d4." | `e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4 Be2` | Bxf3 is a mistake | Bxf3 loses 2.02 (+2.27; best e6 +0.25) | ✅ |
+| Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange (black) | "Don't take on f3 and then grab d4." | `e4 c5 c3 d5 exd5 Qxd5 d4 cxd4 cxd4 Nc6 Nf3 Bg4 Be2 Bxf3 Bxf3` | Qxd4 is a blunder | Qxd4 loses 7.22 (+9.55; best Qd8 +2.33) | ✅ |
+| Sicilian Defense: Alapin Variation, Barmen Defense, Modern Line (white) | "Be2 and castle" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4` | Be2 is sound | Be2 +0.10, within 0.11 of best | ✅ |
+| Sicilian Defense: Alapin Variation, Barmen Defense, Modern Line (white) | "Be2 and castle" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4 Be2 e6` | O-O is sound | O-O +0.03, within 0.06 of best | ✅ |
 | Sicilian Defense: Alapin Variation, Barmen Defense, Modern Line (white) | "then h3 to ask the bishop" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4 Be2 e6 O-O Nc6` | h3 is sound | h3 +0.08, within 0.00 of best | ✅ |
 | Sicilian Defense: Alapin Variation, Barmen Defense, Modern Line (white) | "If Black plays …Nc6 before …e6, h3 at once is strong" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4 Be2 Nc6` | h3 is sound | h3 +0.46, within 0.00 of best | ✅ |
 | Sicilian Defense: Alapin Variation, Barmen Defense, Modern Line (white) | "after …Bh5, c4 hits the queen" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4 Be2 Nc6 h3 Bh5` | c4 is sound | c4 +0.46, within 0.00 of best | ✅ |
 | Sicilian Defense: Alapin Variation, Barmen Defense, Modern Line (black) | "…e6, …Nc6 and …Be7" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4 Be2` | e6 is sound | e6 +0.03, within 0.00 of best | ✅ |
 | Sicilian Defense: Alapin Variation, Barmen Defense, Modern Line (black) | "…e6, …Nc6 and …Be7" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4 Be2 e6 O-O` | Nc6 is sound | Nc6 +0.03, within 0.00 of best | ✅ |
-| Sicilian Defense: Alapin Variation, Barmen Defense, Modern Line (black) | "…e6, …Nc6 and …Be7" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4 Be2 e6 O-O` | Be7 is sound | Be7 +0.27, within 0.13 of best | ✅ |
-| Sicilian Defense: Alapin Variation, Smith-Morra Declined (white) | "5.cxd4, then Nf3 and Bc4" | `e4 c5 c3 Nf6 e5 Nd5 d4 cxd4` | cxd4 is sound | cxd4 +0.10, within 0.00 of best | ✅ |
+| Sicilian Defense: Alapin Variation, Barmen Defense, Modern Line (black) | "…e6, …Nc6 and …Be7" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4 Be2 e6 O-O` | Be7 is sound | Be7 +0.27, within 0.19 of best | ✅ |
+| Sicilian Defense: Alapin Variation, Smith-Morra Declined (white) | "5.cxd4, then Nf3 and Bc4" | `e4 c5 c3 Nf6 e5 Nd5 d4 cxd4` | cxd4 is sound | cxd4 +0.10, within 0.13 of best | ✅ |
 | Sicilian Defense: Alapin Variation, Smith-Morra Declined (white) | "5.cxd4, then Nf3 and Bc4" | `e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 cxd4 d6` | Nf3 is sound | Nf3 +0.08, within 0.00 of best | ✅ |
 | Sicilian Defense: Alapin Variation, Smith-Morra Declined (white) | "5.cxd4, then Nf3 and Bc4" | `e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 cxd4 d6 Nf3 Nc6` | Bc4 is sound | Bc4 +0.05, within 0.00 of best | ✅ |
 | Sicilian Defense: Alapin Variation, Smith-Morra Declined (white) | "Bb5 pins the c6 knight" | `e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 cxd4 d6 Nf3 Nc6 Bc4 Nb6` | Bb5 is sound | Bb5 +0.00, within 0.00 of best | ✅ |
 | Sicilian Defense: Alapin Variation, Smith-Morra Declined (white) | "take back with the d-pawn or the knight" | `e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 cxd4 d6 Nf3 dxe5` | dxe5 is sound | dxe5 +0.19, within 0.00 of best | ✅ |
-| Sicilian Defense: Alapin Variation, Smith-Morra Declined (white) | "take back with the d-pawn or the knight" | `e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 cxd4 d6 Nf3 dxe5` | Nxe5 is sound | Nxe5 +0.02, within 0.15 of best | ✅ |
+| Sicilian Defense: Alapin Variation, Smith-Morra Declined (white) | "take back with the d-pawn or the knight" | `e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 cxd4 d6 Nf3 dxe5` | Nxe5 is sound | Nxe5 +0.02, within 0.14 of best | ✅ |
 | Sicilian Defense: Alapin Variation, Smith-Morra Declined (black) | "…d6 and …Nc6 to attack e5" | `e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 cxd4` | d6 is sound | d6 +0.01, within 0.00 of best | ✅ |
 | Sicilian Defense: Alapin Variation, Smith-Morra Declined (black) | "…d6 and …Nc6 to attack e5" | `e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 cxd4 d6 Nf3` | Nc6 is sound | Nc6 +0.00, within 0.00 of best | ✅ |
-| Sicilian Defense: Alapin Variation, Smith-Morra Declined (black) | "or …e6 for a solid French-style set-up" | `e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 cxd4` | e6 is sound | e6 +0.22, within 0.08 of best | ✅ |
+| Sicilian Defense: Alapin Variation, Smith-Morra Declined (black) | "or …e6 for a solid French-style set-up" | `e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 cxd4` | e6 is sound | e6 +0.22, within 0.12 of best | ✅ |
 | Sicilian Defense: Bowdler Attack (idea) | "this is an offbeat, slightly toothless sideline" | `e4 c5 Bc4` | level | -0.01 (e6 Nf3 a6 d4) | ✅ |
 | Sicilian Defense: Bowdler Attack (black) | "…e6 and …d5 hit the bishop and take the centre" | `e4 c5 Bc4` | e6 is sound | e6 -0.05, within 0.00 of best | ✅ |
 | Sicilian Defense: Bowdler Attack (black) | "…e6 and …d5 hit the bishop and take the centre" | `e4 c5 Bc4 e6 Nf3` | d5 is sound | d5 +0.07, within 0.11 of best | ✅ |
@@ -7293,11 +7293,11 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Sicilian Defense: Closed (black) | "Develop flexibly with …Nc6" | `e4 c5 Nc3` | Nc6 is sound | Nc6 +0.21, within 0.00 of best | ✅ |
 | Sicilian Defense: Closed (black) | "or …e6 and …d5 to hit the centre" | `e4 c5 Nc3` | e6 is sound | e6 +0.36, within 0.14 of best | ✅ |
 | Sicilian Defense: Delayed Alapin Variation (white) | "develop with Be2 and castle" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6` | Be2 is sound | Be2 +0.08, within 0.23 of best | ✅ |
-| Sicilian Defense: Delayed Alapin Variation (white) | "develop with Be2 and castle" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6 Be2 Be7` | O-O is sound | O-O +0.23, within 0.11 of best | ✅ |
+| Sicilian Defense: Delayed Alapin Variation (white) | "develop with Be2 and castle" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6 Be2 Be7` | O-O is sound | O-O +0.23, within 0.09 of best | ✅ |
 | Sicilian Defense: Delayed Alapin Variation (white) | "then c4 hits it and gains space" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6 Be2 Be7 O-O O-O` | c4 is sound | c4 +0.23, within 0.00 of best | ✅ |
 | Sicilian Defense: Delayed Alapin Variation (white) | "If Black swaps on d4, take back with the c-pawn" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6 Be2 Nc6 O-O cxd4` | cxd4 is sound | cxd4 +0.14, within 0.00 of best | ✅ |
 | Sicilian Defense: Delayed Alapin Variation (black) | "play …Nc6 and …Be7" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6 Be2` | Nc6 is sound | Nc6 +0.07, within 0.00 of best | ✅ |
-| Sicilian Defense: Delayed Alapin Variation (black) | "play …Nc6 and …Be7" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6 Be2` | Be7 is sound | Be7 +0.27, within 0.05 of best | ✅ |
+| Sicilian Defense: Delayed Alapin Variation (black) | "play …Nc6 and …Be7" | `e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6 Be2` | Be7 is sound | Be7 +0.27, within 0.14 of best | ✅ |
 | Sicilian Defense: Delayed Alapin Variation, with d6 (idea) | "Black usually hits e4 with the knight instead" | `e4 c5 Nf3 d6 c3` | Nf6 is sound | Nf6 -0.03, within 0.00 of best | ✅ |
 | Sicilian Defense: Delayed Alapin Variation, with d6 (black) | "If White plays d4 anyway, take the pawn with …Nxe4" | `e4 c5 Nf3 d6 c3 Nf6 d4` | Nxe4 is sound | Nxe4 -0.13, within 0.00 of best | ✅ |
 | Sicilian Defense: Delayed Alapin Variation, with d6 (white) | "defend e4 first with Be2 or Bd3" | `e4 c5 Nf3 d6 c3 Nf6` | Be2 is sound | Be2 +0.03, within 0.00 of best | ✅ |
@@ -7395,9 +7395,9 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | French Defense: Advance Variation, Main Line (white) | "If Black closes the queenside with …c4, the knight goes to d2" | `e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Qb6 a3 c4` | Nbd2 is sound | Nbd2 +0.34, within 0.00 of best | ✅ |
 | French Defense: Advance Variation, Main Line (black) | "…Nh6 heading for f5" | `e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Qb6 a3` | Nh6 is sound | Nh6 +0.17, within 0.00 of best | ✅ |
 | French Defense: Advance Variation, Main Line (black) | "…a5 to stop b4" | `e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Qb6 a3` | a5 is sound | a5 +0.27, within 0.00 of best | ✅ |
-| French Defense: Advance Variation, Main Line (black) | "…c4 to lock the queenside" | `e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Qb6 a3` | c4 is sound | c4 +0.31, within 0.04 of best | ✅ |
-| French Defense: Advance Variation, Main Line (black) | "or the quiet …Bd7" | `e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Qb6 a3` | Bd7 is sound | Bd7 +0.38, within 0.11 of best | ✅ |
-| French Defense: Advance Variation, Paulsen Attack (white) | "Against …Qb6, a3 prepares b4" | `e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Qb6` | a3 is sound | a3 +0.20, within 0.14 of best | ✅ |
+| French Defense: Advance Variation, Main Line (black) | "…c4 to lock the queenside" | `e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Qb6 a3` | c4 is sound | c4 +0.31, within 0.00 of best | ✅ |
+| French Defense: Advance Variation, Main Line (black) | "or the quiet …Bd7" | `e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Qb6 a3` | Bd7 is sound | Bd7 +0.38, within 0.05 of best | ✅ |
+| French Defense: Advance Variation, Paulsen Attack (white) | "Against …Qb6, a3 prepares b4" | `e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Qb6` | a3 is sound | a3 +0.20, within 0.00 of best | ✅ |
 | French Defense: Advance Variation, Paulsen Attack (white) | "Against …Bd7, Be2 and Na3–c2 hold d4" | `e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Bd7` | Be2 is sound | Be2 +0.26, within 0.00 of best | ✅ |
 | French Defense: Advance Variation, Paulsen Attack (white) | "Against …Bd7, Be2 and Na3–c2 hold d4" | `e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3 Bd7 Be2 Nge7` | Na3 is sound | Na3 +0.12, within 0.19 of best | ✅ |
 | French Defense: Advance Variation, Paulsen Attack (black) | "…Qb6 or …Bd7" | `e4 c5 c3 e6 d4 d5 e5 Nc6 Nf3` | Qb6 is sound | Qb6 +0.18, within 0.00 of best | ✅ |
@@ -7550,17 +7550,17 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Nimzowitsch Defense: Kennedy Variation (black) | "keep the knight active (it can drop to g6)" | `e4 e5 d4 Nc6 dxe5 Nxe5 f4` | Ng6 is sound | Ng6 +0.67, within 0.03 of best | ✅ |
 | Sicilian Defense: Bowdler Attack (black) | "If White already has Nc3 in, prepare …d5" | `e4 c5 Bc4 e6 Nc3` | d5 is dubious | d5 loses 2.08 (+1.93; best a6 -0.15) | ✅ |
 | French Defense: Advance Variation (black) | "so …Nxd4 just drops a piece" | `e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4` | Nxd4 is a blunder | Nxd4 loses 5.49 (+5.49; best Bd7 +0.00) | ✅ |
-| Queen's Pawn Game (black) | "Either meet it head-on with 1…d5" | `d4` | d5 is sound | d5 +0.23, within 0.05 of best | ✅ |
+| Queen's Pawn Game (black) | "Either meet it head-on with 1…d5" | `d4` | d5 is sound | d5 +0.23, within 0.00 of best | ✅ |
 | Queen's Pawn Game (black) | "or play 1…Nf6" | `d4` | Nf6 is sound | Nf6 +0.27, within 0.00 of best | ✅ |
 | Queen's Pawn Game: Zukertort Variation (black) | "…Nf6, then …e6 and …c5 against the quiet systems" | `d4 d5 Nf3` | Nf6 is sound | Nf6 +0.26, within 0.00 of best | ✅ |
-| Queen's Pawn Game: Zukertort Variation (black) | "…Nf6, then …e6 and …c5 against the quiet systems" | `d4 d5 Nf3 Nf6 e3` | e6 is sound | e6 +0.12, within 0.03 of best | ✅ |
+| Queen's Pawn Game: Zukertort Variation (black) | "…Nf6, then …e6 and …c5 against the quiet systems" | `d4 d5 Nf3 Nf6 e3` | e6 is sound | e6 +0.12, within 0.00 of best | ✅ |
 | Queen's Pawn Game: Zukertort Variation (black) | "…Nf6, then …e6 and …c5 against the quiet systems" | `d4 d5 Nf3 Nf6 e3 e6 Bd3` | c5 is sound | c5 +0.13, within 0.00 of best | ✅ |
-| Queen's Pawn Game: Zukertort Variation (black) | "…e6 and a Queen's Gambit Declined if White plays c4" | `d4 d5 Nf3 Nf6 c4` | e6 is sound | e6 +0.20, within 0.03 of best | ✅ |
-| Queen's Pawn Game: Zukertort Variation (black) | "…c5 and …Nc6 put pressure on d4" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3` | Nc6 is sound | Nc6 +0.12, within 0.23 of best | ✅ |
-| Queen's Pawn Game: Symmetrical Variation (black) | "…e6 and …c5 is the simplest answer to every quiet system" | `d4 d5 Nf3 Nf6 e3` | e6 is sound | e6 +0.12, within 0.03 of best | ✅ |
+| Queen's Pawn Game: Zukertort Variation (black) | "…e6 and a Queen's Gambit Declined if White plays c4" | `d4 d5 Nf3 Nf6 c4` | e6 is sound | e6 +0.20, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Zukertort Variation (black) | "…c5 and …Nc6 put pressure on d4" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3` | Nc6 is sound | Nc6 +0.12, within 0.18 of best | ✅ |
+| Queen's Pawn Game: Symmetrical Variation (black) | "…e6 and …c5 is the simplest answer to every quiet system" | `d4 d5 Nf3 Nf6 e3` | e6 is sound | e6 +0.12, within 0.00 of best | ✅ |
 | Queen's Pawn Game: Symmetrical Variation (black) | "…e6 and …c5 is the simplest answer to every quiet system" | `d4 d5 Nf3 Nf6 Bf4` | e6 is sound | e6 +0.07, within 0.00 of best | ✅ |
 | Queen's Pawn Game: Symmetrical Variation (black) | "…e6 and …c5 is the simplest answer to every quiet system" | `d4 d5 Nf3 Nf6 e3 e6 Bd3` | c5 is sound | c5 +0.13, within 0.00 of best | ✅ |
-| Queen's Pawn Game: Symmetrical Variation (black) | "Against the Colle, don't release the tension with …c4" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2` | c4 is dubious | c4 loses 0.79 (+0.80; best b6 +0.01) | ✅ |
+| Queen's Pawn Game: Symmetrical Variation (black) | "Against the Colle, don't release the tension with …c4" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2` | c4 is dubious | c4 loses 0.70 (+0.80; best b6 +0.10) | ✅ |
 | Queen's Pawn Game: Symmetrical Variation (black) | "when e4 comes, swap in the centre with …cxd4 or …dxe4" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O e4` | cxd4 is sound | cxd4 -0.02, within 0.00 of best | ✅ |
 | Queen's Pawn Game: Symmetrical Variation (black) | "when e4 comes, swap in the centre with …cxd4 or …dxe4" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O e4` | dxe4 is sound | dxe4 +0.10, within 0.12 of best | ✅ |
 | Queen's Pawn Game: Anti-Torre (white) | "Hit the bishop with Ne5" | `d4 d5 Nf3 Bg4` | Ne5 is sound | Ne5 +0.76, within 0.00 of best | ✅ |
@@ -7574,12 +7574,12 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Queen's Pawn Game: Krause Variation (black) | "(or …Qa5+)" | `d4 d5 Nf3 c5 dxc5` | Qa5+ is sound | Qa5+ +0.49, within 0.27 of best | ✅ |
 | Queen's Pawn Game: Krause Variation (black) | "Otherwise …Nc6 and …Nf6 keep pressure on d4" | `d4 d5 Nf3 c5 e3` | Nc6 is sound | Nc6 +0.16, within 0.10 of best | ✅ |
 | Queen's Pawn Game: Chigorin Variation (black) | "Stop e4 with …Nf6 and …Bf5" | `d4 d5 Nc3` | Nf6 is sound | Nf6 -0.03, within 0.00 of best | ✅ |
-| Queen's Pawn Game: Chigorin Variation (black) | "or counter with …c5" | `d4 d5 Nc3` | c5 is sound | c5 +0.20, within 0.19 of best | ✅ |
-| Queen's Pawn Game: Accelerated London System (black) | "…Nf6, …e6 and …c5 hit d4" | `d4 d5 Bf4` | Nf6 is sound | Nf6 +0.07, within 0.09 of best | ✅ |
+| Queen's Pawn Game: Chigorin Variation (black) | "or counter with …c5" | `d4 d5 Nc3` | c5 is sound | c5 +0.20, within 0.17 of best | ✅ |
+| Queen's Pawn Game: Accelerated London System (black) | "…Nf6, …e6 and …c5 hit d4" | `d4 d5 Bf4` | Nf6 is sound | Nf6 +0.07, within 0.00 of best | ✅ |
 | Queen's Pawn Game: Accelerated London System (black) | "…Nf6, …e6 and …c5 hit d4" | `d4 d5 Bf4 Nf6 e3` | e6 is sound | e6 +0.08, within 0.00 of best | ✅ |
-| Queen's Pawn Game: Accelerated London System (black) | "…Nf6, …e6 and …c5 hit d4" | `d4 d5 Bf4 Nf6 e3 e6 Nf3` | c5 is sound | c5 +0.09, within 0.01 of best | ✅ |
-| Queen's Pawn Game: Accelerated London System (black) | "Then …Nc6, and …Bd6 to offer a swap of White's good bishop" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3` | Nc6 is sound | Nc6 +0.12, within 0.10 of best | ✅ |
-| Queen's Pawn Game: Accelerated London System (black) | "Then …Nc6, and …Bd6 to offer a swap of White's good bishop" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2` | Bd6 is sound | Bd6 +0.10, within 0.02 of best | ✅ |
+| Queen's Pawn Game: Accelerated London System (black) | "…Nf6, …e6 and …c5 hit d4" | `d4 d5 Bf4 Nf6 e3 e6 Nf3` | c5 is sound | c5 +0.09, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Accelerated London System (black) | "Then …Nc6, and …Bd6 to offer a swap of White's good bishop" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3` | Nc6 is sound | Nc6 +0.12, within 0.04 of best | ✅ |
+| Queen's Pawn Game: Accelerated London System (black) | "Then …Nc6, and …Bd6 to offer a swap of White's good bishop" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2` | Bd6 is sound | Bd6 +0.10, within 0.00 of best | ✅ |
 | Queen's Pawn Game: Accelerated London System, Steinitz Countergambit (white) | "e3 and c3 to hold d4" | `d4 d5 Bf4 c5` | e3 is sound | e3 +0.05, within 0.00 of best | ✅ |
 | Queen's Pawn Game: Accelerated London System, Steinitz Countergambit (white) | "Meet …Qb6 by covering b2 with Qb3 or Qc1" | `d4 d5 Bf4 c5 e3 Nc6 c3 Qb6` | Qb3 is sound | Qb3 -0.17, within 0.26 of best | ✅ |
 | Queen's Pawn Game: Accelerated London System, Steinitz Countergambit (white) | "Meet …Qb6 by covering b2 with Qb3 or Qc1" | `d4 d5 Bf4 c5 e3 Nc6 c3 Qb6` | Qc1 is sound | Qc1 -0.13, within 0.22 of best | ✅ |
@@ -7587,74 +7587,74 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Queen's Pawn Game: Accelerated London System, Steinitz Countergambit (black) | "If White takes on c5, regain with …e6 and …Bxc5" | `d4 d5 Bf4 c5 dxc5` | e6 is sound | e6 +0.00, within 0.00 of best | ✅ |
 | Queen's Pawn Game: London System (white) | "If Black's bishop comes to d6, Bg3 keeps the London bishop" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6` | Bg3 is sound | Bg3 +0.20, within 0.00 of best | ✅ |
 | Queen's Pawn Game: London System (black) | "…e6 and …c5" | `d4 d5 Nf3 Nf6 Bf4` | e6 is sound | e6 +0.07, within 0.00 of best | ✅ |
-| Queen's Pawn Game: London System (black) | "…e6 and …c5" | `d4 d5 Nf3 Nf6 Bf4 e6 e3` | c5 is sound | c5 +0.09, within 0.01 of best | ✅ |
-| Queen's Pawn Game: London System (black) | "then …Nc6 and …Bd6 to offer the swap" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3` | Nc6 is sound | Nc6 +0.12, within 0.10 of best | ✅ |
-| Queen's Pawn Game: London System (black) | "then …Nc6 and …Bd6 to offer the swap" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2` | Bd6 is sound | Bd6 +0.10, within 0.02 of best | ✅ |
-| Queen's Pawn Game: London System (black) | "Don't take a knight on e5 with the d6 bishop" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Ne5` | Bxe5 is a mistake | Bxe5 loses 0.88 (+0.83; best Qc7 -0.05) | ✅ |
+| Queen's Pawn Game: London System (black) | "…e6 and …c5" | `d4 d5 Nf3 Nf6 Bf4 e6 e3` | c5 is sound | c5 +0.09, within 0.00 of best | ✅ |
+| Queen's Pawn Game: London System (black) | "then …Nc6 and …Bd6 to offer the swap" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3` | Nc6 is sound | Nc6 +0.12, within 0.04 of best | ✅ |
+| Queen's Pawn Game: London System (black) | "then …Nc6 and …Bd6 to offer the swap" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2` | Bd6 is sound | Bd6 +0.10, within 0.00 of best | ✅ |
+| Queen's Pawn Game: London System (black) | "Don't take a knight on e5 with the d6 bishop" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Ne5` | Bxe5 is a mistake | Bxe5 loses 0.91 (+0.83; best Qc7 -0.08) | ✅ |
 | Queen's Pawn Game: London System (black) | "dxe5 kicks your f6 knight, and Qg4 hits g7" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Ne5 Bxe5 dxe5 Nd7` | Qg4 is sound | Qg4 +1.09, within 0.00 of best | ✅ |
-| Queen's Pawn Game: London System, with e6 (white) | "Against …c5, c3 holds d4" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5` | c3 is sound | c3 +0.05, within 0.11 of best | ✅ |
-| Queen's Pawn Game: London System, with e6 (white) | "Bb5 can pin a knight on c6 before Black castles" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6` | Bb5 is playable | Bb5 -0.10, within 0.25 of best | ✅ |
-| Queen's Pawn Game: London System, with e6 (black) | "…c5 and …Nc6 against d4" | `d4 d5 Nf3 Nf6 Bf4 e6 e3` | c5 is sound | c5 +0.09, within 0.01 of best | ✅ |
-| Queen's Pawn Game: London System, with e6 (black) | "…c5 and …Nc6 against d4" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3` | Nc6 is sound | Nc6 +0.12, within 0.10 of best | ✅ |
-| Queen's Pawn Game: London System, with e6 (black) | "then …Bd6 and castle" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2` | Bd6 is sound | Bd6 +0.10, within 0.02 of best | ✅ |
+| Queen's Pawn Game: London System, with e6 (white) | "Against …c5, c3 holds d4" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5` | c3 is sound | c3 +0.05, within 0.10 of best | ✅ |
+| Queen's Pawn Game: London System, with e6 (white) | "Bb5 can pin a knight on c6 before Black castles" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6` | Bb5 is playable | Bb5 -0.10, within 0.27 of best | ✅ |
+| Queen's Pawn Game: London System, with e6 (black) | "…c5 and …Nc6 against d4" | `d4 d5 Nf3 Nf6 Bf4 e6 e3` | c5 is sound | c5 +0.09, within 0.00 of best | ✅ |
+| Queen's Pawn Game: London System, with e6 (black) | "…c5 and …Nc6 against d4" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3` | Nc6 is sound | Nc6 +0.12, within 0.04 of best | ✅ |
+| Queen's Pawn Game: London System, with e6 (black) | "then …Bd6 and castle" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2` | Bd6 is sound | Bd6 +0.10, within 0.00 of best | ✅ |
 | Queen's Pawn Game: London System, with e6 (black) | "then …Bd6 and castle" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3` | O-O is sound | O-O +0.16, within 0.00 of best | ✅ |
-| Queen's Pawn Game: London System, with e6 (black) | "Castle before …b6" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3` | b6 is dubious | b6 loses 0.55 (+0.68; best O-O +0.13) | ✅ |
+| Queen's Pawn Game: London System, with e6 (black) | "Castle before …b6" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3` | b6 is dubious | b6 loses 0.49 (+0.68; best O-O +0.19) | ✅ |
 | Queen's Pawn Game: London System, with e6 (black) | "otherwise Bb5 pins the c6 knight" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 b6` | Bb5 is sound | Bb5 +0.59, within 0.00 of best | ✅ |
-| Queen's Pawn Game: Colle System (white) | "Bd3, c3, Nbd2 and O-O" | `d4 d5 Nf3 Nf6 e3 e6` | Bd3 is sound | Bd3 +0.07, within 0.02 of best | ✅ |
-| Queen's Pawn Game: Colle System (white) | "then e4, often after dxc5" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O` | e4 is sound | e4 +0.00, within 0.07 of best | ✅ |
+| Queen's Pawn Game: Colle System (white) | "Bd3, c3, Nbd2 and O-O" | `d4 d5 Nf3 Nf6 e3 e6` | Bd3 is sound | Bd3 +0.07, within 0.07 of best | ✅ |
+| Queen's Pawn Game: Colle System (white) | "then e4, often after dxc5" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O` | e4 is sound | e4 +0.00, within 0.16 of best | ✅ |
 | Queen's Pawn Game: Colle System (white) | "then e4, often after dxc5" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O` | dxc5 is sound | dxc5 +0.04, within 0.00 of best | ✅ |
-| Queen's Pawn Game: Colle System (black) | "…e6, …c5, …Nc6 and …Bd6" | `d4 d5 Nf3 Nf6 e3` | e6 is sound | e6 +0.12, within 0.03 of best | ✅ |
+| Queen's Pawn Game: Colle System (black) | "…e6, …c5, …Nc6 and …Bd6" | `d4 d5 Nf3 Nf6 e3` | e6 is sound | e6 +0.12, within 0.00 of best | ✅ |
 | Queen's Pawn Game: Colle System (black) | "…e6, …c5, …Nc6 and …Bd6" | `d4 d5 Nf3 Nf6 e3 e6 Bd3` | c5 is sound | c5 +0.13, within 0.00 of best | ✅ |
-| Queen's Pawn Game: Colle System (black) | "…e6, …c5, …Nc6 and …Bd6" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3` | Nc6 is sound | Nc6 +0.12, within 0.23 of best | ✅ |
-| Queen's Pawn Game: Colle System (black) | "…e6, …c5, …Nc6 and …Bd6" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2` | Bd6 is sound | Bd6 +0.07, within 0.06 of best | ✅ |
-| Queen's Pawn Game: Colle System (black) | "Keep the tension: …c4 lets e4 come with force" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2` | c4 is dubious | c4 loses 0.79 (+0.80; best b6 +0.01) | ✅ |
+| Queen's Pawn Game: Colle System (black) | "…e6, …c5, …Nc6 and …Bd6" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3` | Nc6 is sound | Nc6 +0.12, within 0.18 of best | ✅ |
+| Queen's Pawn Game: Colle System (black) | "…e6, …c5, …Nc6 and …Bd6" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2` | Bd6 is sound | Bd6 +0.07, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Colle System (black) | "Keep the tension: …c4 lets e4 come with force" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2` | c4 is dubious | c4 loses 0.70 (+0.80; best b6 +0.10) | ✅ |
 | Queen's Pawn Game: Colle System, Traditional Colle (white) | "Nbd2 and O-O" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6` | Nbd2 is sound | Nbd2 +0.03, within 0.09 of best | ✅ |
 | Queen's Pawn Game: Colle System, Traditional Colle (white) | "then dxc5 and e4" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O dxc5 Bxc5` | e4 is sound | e4 +0.00, within 0.06 of best | ✅ |
-| Queen's Pawn Game: Colle System, Traditional Colle (black) | "…Nc6, …Bd6 and castle" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3` | Nc6 is sound | Nc6 +0.12, within 0.23 of best | ✅ |
-| Queen's Pawn Game: Colle System, Traditional Colle (black) | "…Nc6, …Bd6 and castle" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2` | Bd6 is sound | Bd6 +0.07, within 0.06 of best | ✅ |
+| Queen's Pawn Game: Colle System, Traditional Colle (black) | "…Nc6, …Bd6 and castle" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3` | Nc6 is sound | Nc6 +0.12, within 0.18 of best | ✅ |
+| Queen's Pawn Game: Colle System, Traditional Colle (black) | "…Nc6, …Bd6 and castle" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2` | Bd6 is sound | Bd6 +0.07, within 0.00 of best | ✅ |
 | Queen's Pawn Game: Colle System, Traditional Colle (black) | "Answer dxc5 Bxc5 e4 with …Qc7" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O dxc5 Bxc5 e4` | Qc7 is sound | Qc7 +0.00, within 0.00 of best | ✅ |
-| Queen's Pawn Game: Colle System, Traditional Colle (black) | "An early …cxd4 exd4 only frees White's c1 bishop" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3` | cxd4 is dubious | cxd4 loses 0.54 (+0.43; best b6 -0.11) | ✅ |
+| Queen's Pawn Game: Colle System, Traditional Colle (black) | "An early …cxd4 exd4 only frees White's c1 bishop" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3` | cxd4 is dubious | cxd4 loses 0.49 (+0.43; best b6 -0.06) | ✅ |
 | Rubinstein Opening (black) | "…Nc6, …Bd6 and castle" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3` | Nc6 is sound | Nc6 +0.15, within 0.00 of best | ✅ |
 | Rubinstein Opening (black) | "…Nc6, …Bd6 and castle" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 Bb2` | Bd6 is sound | Bd6 +0.25, within 0.18 of best | ✅ |
 | Rubinstein Opening (black) | "then …b6 and …Bb7 to match White's bishop" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 Bb2` | b6 is sound | b6 +0.02, within 0.00 of best | ✅ |
 | Queen's Pawn Game: Symmetrical Variation, Pseudo-Catalan (white) | "Bg2 and O-O" | `d4 d5 Nf3 Nf6 g3 c5` | Bg2 is sound | Bg2 +0.12, within 0.00 of best | ✅ |
-| Queen's Pawn Game: Symmetrical Variation, Pseudo-Catalan (black) | "Strike with …c5 before White castles" | `d4 d5 Nf3 Nf6 g3` | c5 is sound | c5 +0.06, within 0.05 of best | ✅ |
-| Queen's Pawn Game: Symmetrical Variation, Pseudo-Catalan (black) | "then …e6, …Nc6 and castle" | `d4 d5 Nf3 Nf6 g3 c5 Bg2` | e6 is sound | e6 +0.20, within 0.18 of best | ✅ |
-| Queen's Pawn Game: Symmetrical Variation, Pseudo-Catalan (black) | "then …e6, …Nc6 and castle" | `d4 d5 Nf3 Nf6 g3 c5 Bg2 e6 O-O` | Nc6 is sound | Nc6 +0.20, within 0.07 of best | ✅ |
+| Queen's Pawn Game: Symmetrical Variation, Pseudo-Catalan (black) | "Strike with …c5 before White castles" | `d4 d5 Nf3 Nf6 g3` | c5 is sound | c5 +0.06, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Symmetrical Variation, Pseudo-Catalan (black) | "then …e6, …Nc6 and castle" | `d4 d5 Nf3 Nf6 g3 c5 Bg2` | e6 is sound | e6 +0.20, within 0.11 of best | ✅ |
+| Queen's Pawn Game: Symmetrical Variation, Pseudo-Catalan (black) | "then …e6, …Nc6 and castle" | `d4 d5 Nf3 Nf6 g3 c5 Bg2 e6 O-O` | Nc6 is sound | Nc6 +0.20, within 0.05 of best | ✅ |
 | Queen's Pawn Game: Symmetrical Variation, Pseudo-Catalan (black) | "If White plays c4, …dxc4" | `d4 d5 Nf3 Nf6 g3 c5 Bg2 e6 O-O Nc6 c4` | dxc4 is sound | dxc4 +0.16, within 0.00 of best | ✅ |
-| Queen's Pawn Game: Torre Attack (white) | "e3, c3, Nbd2 and Bd3" | `d4 d5 Nf3 Nf6 Bg5 e6` | e3 is sound | e3 +0.06, within 0.00 of best | ✅ |
-| Queen's Pawn Game: Torre Attack (black) | "…e6 and …c5" | `d4 d5 Nf3 Nf6 Bg5` | e6 is sound | e6 +0.03, within 0.14 of best | ✅ |
+| Queen's Pawn Game: Torre Attack (white) | "e3, c3, Nbd2 and Bd3" | `d4 d5 Nf3 Nf6 Bg5 e6` | e3 is sound | e3 +0.06, within 0.09 of best | ✅ |
+| Queen's Pawn Game: Torre Attack (black) | "…e6 and …c5" | `d4 d5 Nf3 Nf6 Bg5` | e6 is sound | e6 +0.03, within 0.12 of best | ✅ |
 | Queen's Pawn Game: Torre Attack (black) | "…e6 and …c5" | `d4 d5 Nf3 Nf6 Bg5 e6 e3` | c5 is sound | c5 +0.04, within 0.00 of best | ✅ |
 | Queen's Pawn Game: Torre Attack (black) | "then …Nbd7 so Bxf6 can be met by …Nxf6" | `d4 d5 Nf3 Nf6 Bg5 e6 e3 c5 c3` | Nbd7 is sound | Nbd7 -0.01, within 0.00 of best | ✅ |
 | Queen's Pawn Game: Torre Attack (black) | "…h6 asks the bishop to choose" | `d4 d5 Nf3 Nf6 Bg5 e6 e3 c5 c3` | h6 is sound | h6 +0.00, within 0.00 of best | ✅ |
-| Queen's Pawn Game: Veresov Attack, Classical Defense (white) | "e3, Bd3 and O-O" | `d4 d5 Nf3 Nf6 Nc3 e6 Bg5 Be7` | e3 is sound | e3 -0.16, within 0.08 of best | ✅ |
+| Queen's Pawn Game: Veresov Attack, Classical Defense (white) | "e3, Bd3 and O-O" | `d4 d5 Nf3 Nf6 Nc3 e6 Bg5 Be7` | e3 is sound | e3 -0.16, within 0.00 of best | ✅ |
 | Queen's Pawn Game: Veresov Attack, Classical Defense (white) | "or Bxf6 and e4 at once" | `d4 d5 Nf3 Nf6 Nc3 e6 Bg5 Be7` | Bxf6 is sound | Bxf6 -0.14, within 0.00 of best | ✅ |
 | Queen's Pawn Game: Veresov Attack, Classical Defense (black) | "…Be7 breaks the pin" | `d4 d5 Nf3 Nf6 Nc3 e6 Bg5` | Be7 is sound | Be7 -0.12, within 0.00 of best | ✅ |
 | Queen's Pawn Game: Veresov Attack, Classical Defense (black) | "Castle, then hit back with …c5" | `d4 d5 Nf3 Nf6 Nc3 e6 Bg5 Be7 Bxf6 Bxf6 e4` | O-O is sound | O-O -0.12, within 0.00 of best | ✅ |
 | Queen's Pawn Game: Veresov Attack, Classical Defense (black) | "Castle, then hit back with …c5" | `d4 d5 Nf3 Nf6 Nc3 e6 Bg5 Be7 Bxf6 Bxf6 e4 O-O Qd2` | c5 is sound | c5 -0.11, within 0.00 of best | ✅ |
 | Rapport-Jobava System (white) | "Nb5 at once if Black allows it" | `d4 d5 Nc3 Nf6 Bf4 e6` | Nb5 is sound | Nb5 -0.01, within 0.00 of best | ✅ |
-| Rapport-Jobava System (white) | "or e3, Bd3 and Nf3" | `d4 d5 Nc3 Nf6 Bf4 e6` | e3 is sound | e3 -0.26, within 0.23 of best | ✅ |
+| Rapport-Jobava System (white) | "or e3, Bd3 and Nf3" | `d4 d5 Nc3 Nf6 Bf4 e6` | e3 is sound | e3 -0.26, within 0.24 of best | ✅ |
 | Rapport-Jobava System (black) | "…e6, then …Bb4 against e3" | `d4 d5 Nc3 Nf6 Bf4` | e6 is sound | e6 -0.04, within 0.00 of best | ✅ |
 | Rapport-Jobava System (black) | "…e6, then …Bb4 against e3" | `d4 d5 Nc3 Nf6 Bf4 e6 e3` | Bb4 is sound | Bb4 -0.29, within 0.00 of best | ✅ |
 | Rapport-Jobava System (black) | "or …Na6 against Nb5 to guard c7" | `d4 d5 Nc3 Nf6 Bf4 e6 Nb5` | Na6 is sound | Na6 -0.10, within 0.00 of best | ✅ |
-| Rapport-Jobava System (black) | "Don't play an early …c5" | `d4 d5 Nc3 Nf6 Bf4 e6 e3` | c5 is dubious | c5 loses 0.59 (+0.35; best Bb4 -0.24) | ✅ |
-| Richter-Veresov Attack (white) | "f3 and e4" | `d4 d5 Nc3 Nf6 Bg5 Nbd7` | f3 is sound | f3 -0.27, within 0.12 of best | ✅ |
-| Richter-Veresov Attack (white) | "or Nf3, e3 and Bd3" | `d4 d5 Nc3 Nf6 Bg5 Nbd7` | Nf3 is sound | Nf3 -0.14, within 0.00 of best | ✅ |
+| Rapport-Jobava System (black) | "Don't play an early …c5" | `d4 d5 Nc3 Nf6 Bf4 e6 e3` | c5 is dubious | c5 loses 0.63 (+0.35; best Bb4 -0.28) | ✅ |
+| Richter-Veresov Attack (white) | "f3 and e4" | `d4 d5 Nc3 Nf6 Bg5 Nbd7` | f3 is sound | f3 -0.27, within 0.14 of best | ✅ |
+| Richter-Veresov Attack (white) | "or Nf3, e3 and Bd3" | `d4 d5 Nc3 Nf6 Bg5 Nbd7` | Nf3 is sound | Nf3 -0.14, within 0.01 of best | ✅ |
 | Richter-Veresov Attack (white) | "or Nf3, e3 and Bd3" | `d4 d5 Nc3 Nf6 Bg5 Nbd7` | e3 is sound | e3 -0.11, within 0.00 of best | ✅ |
-| Richter-Veresov Attack (black) | "…Nbd7, so Bxf6 can be met by …Nxf6" | `d4 d5 Nc3 Nf6 Bg5` | Nbd7 is sound | Nbd7 -0.12, within 0.08 of best | ✅ |
+| Richter-Veresov Attack (black) | "…Nbd7, so Bxf6 can be met by …Nxf6" | `d4 d5 Nc3 Nf6 Bg5` | Nbd7 is sound | Nbd7 -0.12, within 0.00 of best | ✅ |
 | Richter-Veresov Attack (black) | "Then …c5 against f3" | `d4 d5 Nc3 Nf6 Bg5 Nbd7 f3` | c5 is sound | c5 -0.32, within 0.06 of best | ✅ |
 | Richter-Veresov Attack (black) | "or …e6, …Be7 and castle" | `d4 d5 Nc3 Nf6 Bg5 Nbd7 Nf3` | e6 is sound | e6 -0.08, within 0.00 of best | ✅ |
-| Richter-Veresov Attack (black) | "…e6 at once lets the bishop pin the knight to the queen" | `d4 d5 Nc3 Nf6 Bg5` | e6 is dubious | e6 loses 0.48 (+0.28; best h6 -0.20) | ✅ |
+| Richter-Veresov Attack (black) | "…e6 at once lets the bishop pin the knight to the queen" | `d4 d5 Nc3 Nf6 Bg5` | e6 is dubious | e6 loses 0.42 (+0.28; best Nbd7 -0.14) | ✅ |
 | Queen's Pawn Game: Hübsch Gambit (white) | "f3 to reach the Blackmar-Diemer" | `d4 d5 Nc3 Nf6 e4 dxe4` | f3 is sound | f3 -0.69, within 0.00 of best | ✅ |
 | Queen's Pawn Game: Hübsch Gambit (black) | "Take with …dxe4" | `d4 d5 Nc3 Nf6 e4` | dxe4 is sound | dxe4 -0.67, within 0.00 of best | ✅ |
 | Queen's Pawn Game: Hübsch Gambit (black) | "After f3, take again with …exf3" | `d4 d5 Nc3 Nf6 e4 dxe4 f3` | exf3 is sound | exf3 -0.70, within 0.00 of best | ✅ |
 | Queen's Pawn Game: Levitsky Attack (white) | "e3, Nd2 and Ngf3" | `d4 d5 Bg5 Nf6` | e3 is sound | e3 +0.03, within 0.00 of best | ✅ |
-| Queen's Pawn Game: Levitsky Attack (white) | "or Bxf6 when the knight comes to f6" | `d4 d5 Bg5 Nf6` | Bxf6 is sound | Bxf6 +0.00, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Levitsky Attack (white) | "or Bxf6 when the knight comes to f6" | `d4 d5 Bg5 Nf6` | Bxf6 is sound | Bxf6 +0.00, within 0.04 of best | ✅ |
 | Queen's Pawn Game: Levitsky Attack (white) | "then c4 to open lines" | `d4 d5 Bg5 Nf6 Bxf6 exf6 e3 Bd6` | c4 is sound | c4 -0.10, within 0.00 of best | ✅ |
-| Queen's Pawn Game: Levitsky Attack (black) | "…Nf6, and if Bxf6, …exf6" | `d4 d5 Bg5` | Nf6 is sound | Nf6 +0.00, within 0.23 of best | ✅ |
+| Queen's Pawn Game: Levitsky Attack (black) | "…Nf6, and if Bxf6, …exf6" | `d4 d5 Bg5` | Nf6 is sound | Nf6 +0.00, within 0.16 of best | ✅ |
 | Queen's Pawn Game: Levitsky Attack (black) | "…Nf6, and if Bxf6, …exf6" | `d4 d5 Bg5 Nf6 Bxf6` | exf6 is sound | exf6 -0.13, within 0.00 of best | ✅ |
-| Queen's Pawn Game: Levitsky Attack (black) | "…h6, …c5 and …f6 are good too" | `d4 d5 Bg5` | h6 is sound | h6 -0.16, within 0.07 of best | ✅ |
-| Queen's Pawn Game: Levitsky Attack (black) | "…h6, …c5 and …f6 are good too" | `d4 d5 Bg5` | c5 is sound | c5 -0.17, within 0.06 of best | ✅ |
+| Queen's Pawn Game: Levitsky Attack (black) | "…h6, …c5 and …f6 are good too" | `d4 d5 Bg5` | h6 is sound | h6 -0.16, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Levitsky Attack (black) | "…h6, …c5 and …f6 are good too" | `d4 d5 Bg5` | c5 is sound | c5 -0.17, within 0.00 of best | ✅ |
 | Queen's Pawn Game: Levitsky Attack (black) | "…h6, …c5 and …f6 are good too" | `d4 d5 Bg5` | f6 is sound | f6 -0.24, within 0.00 of best | ✅ |
 | Queen's Pawn Game: Mason Attack (white) | "Nf3, e3 and Bd3" | `d4 d5 f4 Nf6` | Nf3 is sound | Nf3 -0.48, within 0.02 of best | ✅ |
 | Queen's Pawn Game: Mason Attack (white) | "Nf3, e3 and Bd3" | `d4 d5 f4 Nf6` | e3 is sound | e3 -0.50, within 0.00 of best | ✅ |
@@ -7665,27 +7665,27 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Bird Opening: Double Duck Formation (white) | "Nf3, e3, Bd3 and O-O" | `d4 d5 f4 f5` | e3 is sound | e3 +0.05, within 0.00 of best | ✅ |
 | Bird Opening: Double Duck Formation (black) | "…Nf6, …e6, …Bd6 and castle" | `d4 d5 f4 f5 Nf3` | Nf6 is sound | Nf6 +0.05, within 0.00 of best | ✅ |
 | Bird Opening: Double Duck Formation (black) | "…Nf6, …e6, …Bd6 and castle" | `d4 d5 f4 f5 Nf3 Nf6 e3` | e6 is sound | e6 +0.10, within 0.00 of best | ✅ |
-| Queen's Pawn Game: Stonewall Attack (white) | "Nf3 and O-O (the Colle) is sounder than f4" | `d4 d5 e3 Nf6 Bd3 c5 c3 Nc6` | Nf3 is sound | Nf3 -0.29, within 0.15 of best | ✅ |
-| Queen's Pawn Game: Stonewall Attack (white) | "Nf3 and O-O (the Colle) is sounder than f4" | `d4 d5 e3 Nf6 Bd3 c5 c3 Nc6` | f4 is dubious | f4 loses 0.57 (-0.71; best dxc5 -0.14) | ✅ |
+| Queen's Pawn Game: Stonewall Attack (white) | "Nf3 and O-O (the Colle) is sounder than f4" | `d4 d5 e3 Nf6 Bd3 c5 c3 Nc6` | Nf3 is sound | Nf3 -0.29, within 0.09 of best | ✅ |
+| Queen's Pawn Game: Stonewall Attack (white) | "Nf3 and O-O (the Colle) is sounder than f4" | `d4 d5 e3 Nf6 Bd3 c5 c3 Nc6` | f4 is dubious | f4 loses 0.51 (-0.71; best dxc5 -0.20) | ✅ |
 | Queen's Pawn Game: Stonewall Attack (white) | "which allows …Bg4 hitting the queen" | `d4 d5 e3 Nf6 Bd3 c5 c3 Nc6 f4` | Bg4 is sound | Bg4 -0.90, within 0.00 of best | ✅ |
 | Queen's Pawn Game: Stonewall Attack (black) | "…c5 and …Nc6" | `d4 d5 e3 Nf6 Bd3` | c5 is sound | c5 -0.19, within 0.00 of best | ✅ |
-| Queen's Pawn Game: Stonewall Attack (black) | "…c5 and …Nc6" | `d4 d5 e3 Nf6 Bd3 c5 c3` | Nc6 is sound | Nc6 -0.16, within 0.00 of best | ✅ |
+| Queen's Pawn Game: Stonewall Attack (black) | "…c5 and …Nc6" | `d4 d5 e3 Nf6 Bd3 c5 c3` | Nc6 is sound | Nc6 -0.16, within 0.04 of best | ✅ |
 | Queen's Pawn Game: Stonewall Attack (black) | "then …Bg4 against the queen" | `d4 d5 e3 Nf6 Bd3 c5 c3 Nc6 f4` | Bg4 is sound | Bg4 -0.90, within 0.00 of best | ✅ |
-| Queen's Pawn Game: Stonewall Attack (black) | "Playing …e6 first shuts it in" | `d4 d5 e3 Nf6 Bd3 c5 c3 Nc6 f4` | e6 is dubious | e6 loses 0.55 (-0.26; best Bg4 -0.81) | ✅ |
-| Queen's Pawn Game: Stonewall Attack (black) | "…Bf5 simply drops the bishop to Bxf5" | `d4 d5 e3 Nf6 Bd3 c5 c3 Nc6 f4` | Bf5 is a blunder | Bf5 loses 8.22 (+7.41; best Bg4 -0.81) | ✅ |
+| Queen's Pawn Game: Stonewall Attack (black) | "Playing …e6 first shuts it in" | `d4 d5 e3 Nf6 Bd3 c5 c3 Nc6 f4` | e6 is dubious | e6 loses 0.48 (-0.26; best Bg4 -0.74) | ✅ |
+| Queen's Pawn Game: Stonewall Attack (black) | "…Bf5 simply drops the bishop to Bxf5" | `d4 d5 e3 Nf6 Bd3 c5 c3 Nc6 f4` | Bf5 is a blunder | Bf5 loses 8.15 (+7.41; best Bg4 -0.74) | ✅ |
 | Queen's Pawn Game: Stonewall Attack (black) | "…Bf5 simply drops the bishop to Bxf5" | `d4 d5 e3 Nf6 Bd3 c5 c3 Nc6 f4 Bf5` | Bxf5 is sound | Bxf5 +7.16, within 0.00 of best | ✅ |
 | Queen's Pawn Game: Modern Defense (white) | "Take the centre with c4 and e4 (or e4 alone)" | `d4 g6` | e4 is sound | e4 +0.65, within 0.00 of best | ✅ |
 | Queen's Pawn Game: Modern Defense (white) | "Take the centre with c4 and e4 (or e4 alone)" | `d4 g6` | c4 is sound | c4 +0.31, within 0.21 of best | ✅ |
 | Blackmar-Diemer Gambit (black) | "Accept and develop safely" | `d4 d5 e4 dxe4 Nc3 Nf6 f3` | exf3 is sound | exf3 -0.70, within 0.00 of best | ✅ |
 | Blackmar-Diemer Gambit (black) | "…c6, …g6 or …e6, then castle" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3` | c6 is sound | c6 -0.63, within 0.00 of best | ✅ |
-| Blackmar-Diemer Gambit (black) | "…c6, …g6 or …e6, then castle" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3` | e6 is playable | e6 loses 0.33 (-0.29; best c6 -0.62) | ✅ |
-| Blackmar-Diemer Gambit (black) | "…c6, …g6 or …e6, then castle" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3` | g6 is sound | g6 -0.51, within 0.11 of best | ✅ |
-| Blackmar-Diemer Gambit (black) | "Declining with 4…Bf5 is fine too" | `d4 d5 e4 dxe4 Nc3 Nf6 f3` | Bf5 is sound | Bf5 -0.45, within 0.22 of best | ✅ |
+| Blackmar-Diemer Gambit (black) | "…c6, …g6 or …e6, then castle" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3` | e6 is playable | e6 loses 0.36 (-0.29; best c6 -0.65) | ✅ |
+| Blackmar-Diemer Gambit (black) | "…c6, …g6 or …e6, then castle" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3` | g6 is sound | g6 -0.51, within 0.14 of best | ✅ |
+| Blackmar-Diemer Gambit (black) | "Declining with 4…Bf5 is fine too" | `d4 d5 e4 dxe4 Nc3 Nf6 f3` | Bf5 is sound | Bf5 -0.45, within 0.17 of best | ✅ |
 | Blackmar-Diemer Gambit Accepted (white) | "Nxf3, then Bd3" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3` | Nxf3 is sound | Nxf3 -0.68, within 0.00 of best | ✅ |
 | Blackmar-Diemer Gambit Accepted (white) | "Qxf3, the Ryder Gambit, gives up the d4 pawn as well" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Qxf3` | Qxd4 is sound | Qxd4 -1.95, within 0.00 of best | ✅ |
-| Blackmar-Diemer Gambit Accepted (black) | "…e6 (the Euwe), …c6 or …g6" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3` | e6 is playable | e6 loses 0.33 (-0.29; best c6 -0.62) | ✅ |
+| Blackmar-Diemer Gambit Accepted (black) | "…e6 (the Euwe), …c6 or …g6" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3` | e6 is playable | e6 loses 0.36 (-0.29; best c6 -0.65) | ✅ |
 | Blackmar-Diemer Gambit Accepted (black) | "…e6 (the Euwe), …c6 or …g6" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3` | c6 is sound | c6 -0.63, within 0.00 of best | ✅ |
-| Blackmar-Diemer Gambit Accepted (black) | "…e6 (the Euwe), …c6 or …g6" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3` | g6 is sound | g6 -0.51, within 0.11 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted (black) | "…e6 (the Euwe), …c6 or …g6" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3` | g6 is sound | g6 -0.51, within 0.14 of best | ✅ |
 | Blackmar-Diemer Gambit Accepted: Euwe Defense (black) | "…c5 to hit d4" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3` | c5 is sound | c5 -0.26, within 0.00 of best | ✅ |
 | Blackmar-Diemer Gambit Accepted: Euwe Defense (black) | "a3 makes you retreat it or give up the bishop pair" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3 Bb4` | a3 is sound | a3 +0.28, within 0.00 of best | ✅ |
 | Blackmar-Diemer Gambit Accepted: Euwe Defense, Duthilleul Gambit (white) | "Be3 to guard d4" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3 c5` | Be3 is sound | Be3 -0.29, within 0.00 of best | ✅ |
@@ -7694,15 +7694,15 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Blackmar-Diemer Gambit Accepted: Ryder Gambit (white) | "Be3 to gain time on the queen" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Qxf3 Qxd4` | Be3 is sound | Be3 -2.02, within 0.00 of best | ✅ |
 | Blackmar-Diemer Gambit Accepted: Ryder Gambit (white) | "Qf2 to dodge the queen swap" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Qxf3 Qxd4 Be3 Qg4` | Qf2 is sound | Qf2 -1.74, within 0.00 of best | ✅ |
 | Blackmar-Diemer Gambit Accepted: Ryder Gambit (black) | "Take with …Qxd4" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Qxf3` | Qxd4 is sound | Qxd4 -1.95, within 0.00 of best | ✅ |
-| Blackmar-Diemer Gambit Accepted: Ryder Gambit (black) | "then …Qg4 to offer the queen swap" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Qxf3 Qxd4 Be3` | Qg4 is sound | Qg4 -1.70, within 0.21 of best | ✅ |
-| Blackmar-Diemer Gambit Accepted: Ryder Gambit (black) | "Watch b7: …Bg4 allows Qxb7" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Qxf3` | Bg4 is a blunder | Bg4 loses 2.16 (+0.30; best Qxd4 -1.86) | ✅ |
+| Blackmar-Diemer Gambit Accepted: Ryder Gambit (black) | "then …Qg4 to offer the queen swap" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Qxf3 Qxd4 Be3` | Qg4 is playable | Qg4 loses 0.33 (-1.70; best Qh4+ -2.03) | ✅ |
+| Blackmar-Diemer Gambit Accepted: Ryder Gambit (black) | "Watch b7: …Bg4 allows Qxb7" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Qxf3` | Bg4 is a mistake | Bg4 loses 1.98 (+0.30; best Qxd4 -1.68) | ✅ |
 | Blackmar-Diemer Gambit Accepted: Ryder Gambit (black) | "Watch b7: …Bg4 allows Qxb7" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Qxf3 Bg4` | Qxb7 is sound | Qxb7 +0.48, within 0.00 of best | ✅ |
 | Blackmar-Diemer Gambit Declined (white) | "often with g4 against …Bf5" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 Bf5` | g4 is sound | g4 -0.53, within 0.00 of best | ✅ |
-| Blackmar-Diemer Gambit Declined (black) | "…Bf5 (the Vienna) is the solid way" | `d4 d5 e4 dxe4 Nc3 Nf6 f3` | Bf5 is sound | Bf5 -0.45, within 0.22 of best | ✅ |
-| Blackmar-Diemer Gambit Declined (black) | "4…e5, the Elbert Countergambit, is a mistake" | `d4 d5 e4 dxe4 Nc3 Nf6 f3` | e5 is a mistake | e5 loses 1.93 (+1.26; best exf3 -0.67) | ✅ |
+| Blackmar-Diemer Gambit Declined (black) | "…Bf5 (the Vienna) is the solid way" | `d4 d5 e4 dxe4 Nc3 Nf6 f3` | Bf5 is sound | Bf5 -0.45, within 0.17 of best | ✅ |
+| Blackmar-Diemer Gambit Declined (black) | "4…e5, the Elbert Countergambit, is a mistake" | `d4 d5 e4 dxe4 Nc3 Nf6 f3` | e5 is a mistake | e5 loses 1.88 (+1.26; best exf3 -0.62) | ✅ |
 | Blackmar-Diemer Gambit Declined (black) | "dxe5 kicks the f6 knight and leaves White clearly better" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 e5` | dxe5 is sound | dxe5 +1.22, within 0.00 of best | ✅ |
 | Blackmar-Diemer Gambit Declined (black) | "dxe5 kicks the f6 knight and leaves White clearly better" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 e5 dxe5` | White clearly better | +1.26 (Nfd7 f4 Bb4 Ne2) | ✅ |
-| Queen's Pawn Game: Colle System, Traditional Colle (white) | "or Qe2 and e4" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O` | Qe2 is sound | Qe2 +0.01, within 0.06 of best | ✅ |
+| Queen's Pawn Game: Colle System, Traditional Colle (white) | "or Qe2 and e4" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O` | Qe2 is sound | Qe2 +0.01, within 0.15 of best | ✅ |
 | Queen's Pawn Game: Colle System, Traditional Colle (white) | "or Qe2 and e4" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O Qe2 Qc7` | e4 is sound | e4 -0.12, within 0.15 of best | ✅ |
 | Blackmar-Diemer Gambit Accepted: Euwe Defense, Duthilleul Gambit (white) | "then O-O and Kh1" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3 c5 Be3 cxd4 Nxd4 Bb4` | O-O is sound | O-O -0.23, within 0.00 of best | ✅ |
 | Blackmar-Diemer Gambit Accepted: Euwe Defense, Duthilleul Gambit (white) | "then O-O and Kh1" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3 c5 Be3 cxd4 Nxd4 Bb4 O-O O-O` | Kh1 is sound | Kh1 -0.43, within 0.25 of best | ✅ |
@@ -7714,7 +7714,7 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Queen's Pawn Game: London System (white) | "Finish the set-up with Bd3 and castle" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3 a5` | O-O is sound | O-O +0.17, within 0.00 of best | ✅ |
 | Queen's Pawn Game: London System (white) | "then Qe2 and e4" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3 a5 O-O b6` | Qe2 is sound | Qe2 +0.12, within 0.00 of best | ✅ |
 | Queen's Pawn Game: London System (white) | "then Qe2 and e4" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3 a5 O-O b6 Qe2 Bb7` | e4 is sound | e4 -0.08, within 0.22 of best | ✅ |
-| Queen's Pawn Game: London System, with e6 (white) | "then Ne5, or Bd3 and e4" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6` | Ne5 is playable | Ne5 -0.06, within 0.28 of best | ✅ |
+| Queen's Pawn Game: London System, with e6 (white) | "then Ne5, or Bd3 and e4" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6` | Ne5 is playable | Ne5 -0.06, within 0.25 of best | ✅ |
 | Queen's Pawn Game: London System, with e6 (white) | "then Ne5, or Bd3 and e4" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O` | Bd3 is sound | Bd3 +0.16, within 0.00 of best | ✅ |
 | Queen's Pawn Game: London System, with e6 (white) | "then Ne5, or Bd3 and e4" | `d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3 b6` | e4 is sound | e4 +0.35, within 0.00 of best | ✅ |
 | Rubinstein Opening (white) | "Bb2 and O-O" | `d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6` | Bb2 is sound | Bb2 +0.14, within 0.00 of best | ✅ |
@@ -7728,99 +7728,99 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Queen's Pawn Game: Torre Attack (white) | "then castle and play for e4" | `d4 d5 Nf3 Nf6 Bg5 e6 e3 c5 c3 Nbd7 Nbd2 Bd6 Bd3 O-O O-O Qc7` | e4 is sound | e4 -0.11, within 0.23 of best | ✅ |
 | Blackmar-Diemer Gambit Accepted: Euwe Defense (white) | "Bd3 and Be3 (or Bg5)" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6` | Bd3 is sound | Bd3 -0.36, within 0.00 of best | ✅ |
 | Blackmar-Diemer Gambit Accepted: Euwe Defense (white) | "Bd3 and Be3 (or Bg5)" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3 c5` | Be3 is sound | Be3 -0.29, within 0.00 of best | ✅ |
-| Blackmar-Diemer Gambit Accepted: Euwe Defense (white) | "Bd3 and Be3 (or Bg5)" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6` | Bg5 is sound | Bg5 -0.51, within 0.18 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted: Euwe Defense (white) | "Bd3 and Be3 (or Bg5)" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6` | Bg5 is sound | Bg5 -0.51, within 0.20 of best | ✅ |
 | Blackmar-Diemer Gambit Accepted: Euwe Defense (white) | "then castling" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3 c5 Be3 cxd4 Nxd4 Bb4` | O-O is sound | O-O -0.23, within 0.00 of best | ✅ |
 | Blackmar-Diemer Gambit Accepted: Euwe Defense (black) | "then …cxd4 and …Bb4 or …Be7, and castle" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3 c5 Be3` | cxd4 is sound | cxd4 -0.28, within 0.00 of best | ✅ |
 | Blackmar-Diemer Gambit Accepted: Euwe Defense (black) | "then …cxd4 and …Bb4 or …Be7, and castle" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3 c5 Be3 cxd4 Nxd4` | Bb4 is sound | Bb4 -0.19, within 0.00 of best | ✅ |
 | Blackmar-Diemer Gambit Accepted: Euwe Defense (black) | "then …cxd4 and …Bb4 or …Be7, and castle" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3 c5 Be3 cxd4 Nxd4` | Be7 is sound | Be7 -0.15, within 0.08 of best | ✅ |
 | Blackmar-Diemer Gambit Accepted: Euwe Defense (black) | "then …cxd4 and …Bb4 or …Be7, and castle" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3 c5 Be3 cxd4 Nxd4 Bb4 O-O` | O-O is sound | O-O -0.12, within 0.12 of best | ✅ |
-| Blackmar-Diemer Gambit Accepted: Euwe Defense (black) | "Don't play …Bb4 before …c5" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3` | Bb4 is dubious | Bb4 loses 0.51 (+0.25; best c5 -0.26) | ✅ |
+| Blackmar-Diemer Gambit Accepted: Euwe Defense (black) | "Don't play …Bb4 before …c5" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3` | Bb4 is dubious | Bb4 loses 0.48 (+0.25; best Be7 -0.23) | ✅ |
 | Blackmar-Diemer Gambit Accepted (white) | "Nxf3, then Bd3 or Bg5 and castling" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6` | Bd3 is sound | Bd3 -0.36, within 0.00 of best | ✅ |
-| Blackmar-Diemer Gambit Accepted (white) | "Nxf3, then Bd3 or Bg5 and castling" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6` | Bg5 is sound | Bg5 -0.51, within 0.18 of best | ✅ |
+| Blackmar-Diemer Gambit Accepted (white) | "Nxf3, then Bd3 or Bg5 and castling" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6` | Bg5 is sound | Bg5 -0.51, within 0.20 of best | ✅ |
 | Blackmar-Diemer Gambit Accepted (white) | "Nxf3, then Bd3 or Bg5 and castling" | `d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6 Bd3 c5 Be3 cxd4 Nxd4 Bb4` | O-O is sound | O-O -0.23, within 0.00 of best | ✅ |
 | Neo-Grünfeld Defense: with Nf3 (black) | "leaves White a pawn up but behind in development" | `d4 d5 Nf3 Nf6 c4 g6 cxd5 Bg7 Qa4+ c6 dxc6 Nxc6` | White slightly better | +0.70 (Nc3 Bf5 e3 a6) | ✅ |
 | Queen's Gambit (white) | "play e4 for the ideal centre (or the quieter e3)" | `d4 d5 c4 dxc4` | e3 is sound | e3 +0.29, within 0.05 of best | ✅ |
 | Queen's Gambit (white) | "play e4 for the ideal centre (or the quieter e3)" | `d4 d5 c4 dxc4` | e4 is sound | e4 +0.30, within 0.00 of best | ✅ |
 | Queen's Gambit (black) | "hold d5 with …e6 (Declined)" | `d4 d5 c4` | e6 is sound | e6 +0.24, within 0.00 of best | ✅ |
 | Queen's Gambit (black) | "or …c6 (Slav)" | `d4 d5 c4` | c6 is sound | c6 +0.25, within 0.00 of best | ✅ |
-| Queen's Gambit (black) | "or take with …dxc4 (Accepted)" | `d4 d5 c4` | dxc4 is sound | dxc4 +0.28, within 0.03 of best | ✅ |
+| Queen's Gambit (black) | "or take with …dxc4 (Accepted)" | `d4 d5 c4` | dxc4 is sound | dxc4 +0.28, within 0.01 of best | ✅ |
 | Queen's Gambit (black) | "Don't try to hang on to the c4 pawn" | `d4 d5 c4 dxc4 e3` | b5 is dubious | b5 loses 0.68 (+0.91; best c5 +0.23) | ✅ |
 | Queen's Gambit Accepted (white) | "e3 or e4, then Bxc4 and Nf3" | `d4 d5 c4 dxc4` | e3 is sound | e3 +0.29, within 0.05 of best | ✅ |
 | Queen's Gambit Accepted (white) | "e3 or e4, then Bxc4 and Nf3" | `d4 d5 c4 dxc4` | e4 is sound | e4 +0.30, within 0.00 of best | ✅ |
 | Queen's Gambit Accepted (white) | "3.e3 b5?!" | `d4 d5 c4 dxc4 e3` | b5 is dubious | b5 loses 0.68 (+0.91; best c5 +0.23) | ✅ |
 | Queen's Gambit Accepted (white) | "5.axb5 cxb5??" | `d4 d5 c4 dxc4 e3 b5 a4 c6 axb5` | cxb5 is a blunder | cxb5 loses 4.04 (+5.90; best e6 +1.86) | ✅ |
 | Queen's Gambit Accepted (white) | "6.Qf3 wins material" | `d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5 Qf3` | White winning | +5.88 (Nc6 Qxc6+ Bd7 Qa6) | ✅ |
-| Queen's Gambit Declined: Queen's Knight Variation (white) | "Bg5 to pin a knight on f6" | `d4 d5 c4 e6 Nc3 Nf6` | Bg5 is sound | Bg5 +0.21, within 0.02 of best | ✅ |
-| Queen's Gambit Declined: Queen's Knight Variation (white) | "Or cxd5 exd5" | `d4 d5 c4 e6 Nc3 Nf6` | cxd5 is sound | cxd5 +0.23, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Queen's Knight Variation (black) | "…Nf6 and …Be7 is the classical way" | `d4 d5 c4 e6 Nc3` | Nf6 is sound | Nf6 +0.22, within 0.02 of best | ✅ |
-| Queen's Gambit Declined: Queen's Knight Variation (black) | "…c6 aims for the Semi-Slav" | `d4 d5 c4 e6 Nc3` | c6 is playable | c6 loses 0.34 (+0.54; best Bb4 +0.20) | ✅ |
+| Queen's Gambit Declined: Queen's Knight Variation (white) | "Bg5 to pin a knight on f6" | `d4 d5 c4 e6 Nc3 Nf6` | Bg5 is sound | Bg5 +0.21, within 0.13 of best | ✅ |
+| Queen's Gambit Declined: Queen's Knight Variation (white) | "Or cxd5 exd5" | `d4 d5 c4 e6 Nc3 Nf6` | cxd5 is sound | cxd5 +0.23, within 0.11 of best | ✅ |
+| Queen's Gambit Declined: Queen's Knight Variation (black) | "…Nf6 and …Be7 is the classical way" | `d4 d5 c4 e6 Nc3` | Nf6 is sound | Nf6 +0.22, within 0.00 of best | ✅ |
+| Queen's Gambit Declined: Queen's Knight Variation (black) | "…c6 aims for the Semi-Slav" | `d4 d5 c4 e6 Nc3` | c6 is playable | c6 loses 0.32 (+0.54; best Bb4 +0.22) | ✅ |
 | Queen's Gambit Declined: Queen's Knight Variation (black) | "…Bb4 pins the knight" | `d4 d5 c4 e6 Nc3` | Bb4 is sound | Bb4 +0.34, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Normal Defense (idea) | "3…Nf6 develops and adds a third defender to d5" | `d4 d5 c4 e6 Nc3` | Nf6 is sound | Nf6 +0.22, within 0.02 of best | ✅ |
-| Queen's Gambit Declined: Normal Defense (idea) | "the Bg5 pin, the Exchange with cxd5, Nf3, or a quiet e3" | `d4 d5 c4 e6 Nc3 Nf6` | Bg5 is sound | Bg5 +0.21, within 0.02 of best | ✅ |
-| Queen's Gambit Declined: Normal Defense (idea) | "the Bg5 pin, the Exchange with cxd5, Nf3, or a quiet e3" | `d4 d5 c4 e6 Nc3 Nf6` | cxd5 is sound | cxd5 +0.23, within 0.00 of best | ✅ |
+| Queen's Gambit Declined: Normal Defense (idea) | "3…Nf6 develops and adds a third defender to d5" | `d4 d5 c4 e6 Nc3` | Nf6 is sound | Nf6 +0.22, within 0.00 of best | ✅ |
+| Queen's Gambit Declined: Normal Defense (idea) | "the Bg5 pin, the Exchange with cxd5, Nf3, or a quiet e3" | `d4 d5 c4 e6 Nc3 Nf6` | Bg5 is sound | Bg5 +0.21, within 0.13 of best | ✅ |
+| Queen's Gambit Declined: Normal Defense (idea) | "the Bg5 pin, the Exchange with cxd5, Nf3, or a quiet e3" | `d4 d5 c4 e6 Nc3 Nf6` | cxd5 is sound | cxd5 +0.23, within 0.11 of best | ✅ |
 | Queen's Gambit Declined: Normal Defense (idea) | "the Bg5 pin, the Exchange with cxd5, Nf3, or a quiet e3" | `d4 d5 c4 e6 Nc3 Nf6` | Nf3 is sound | Nf3 +0.26, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Normal Defense (idea) | "the Bg5 pin, the Exchange with cxd5, Nf3, or a quiet e3" | `d4 d5 c4 e6 Nc3 Nf6` | e3 is sound | e3 +0.00, within 0.23 of best | ✅ |
-| Queen's Gambit Declined: Normal Defense (white) | "Bg5 is the main move" | `d4 d5 c4 e6 Nc3 Nf6` | Bg5 is sound | Bg5 +0.21, within 0.02 of best | ✅ |
-| Queen's Gambit Declined: Normal Defense (white) | "cxd5 exd5 fixes the structure" | `d4 d5 c4 e6 Nc3 Nf6` | cxd5 is sound | cxd5 +0.23, within 0.00 of best | ✅ |
+| Queen's Gambit Declined: Normal Defense (idea) | "the Bg5 pin, the Exchange with cxd5, Nf3, or a quiet e3" | `d4 d5 c4 e6 Nc3 Nf6` | e3 is playable | e3 loses 0.34 (+0.00; best Nf3 +0.34) | ✅ |
+| Queen's Gambit Declined: Normal Defense (white) | "Bg5 is the main move" | `d4 d5 c4 e6 Nc3 Nf6` | Bg5 is sound | Bg5 +0.21, within 0.13 of best | ✅ |
+| Queen's Gambit Declined: Normal Defense (white) | "cxd5 exd5 fixes the structure" | `d4 d5 c4 e6 Nc3 Nf6` | cxd5 is sound | cxd5 +0.23, within 0.11 of best | ✅ |
 | Queen's Gambit Declined: Normal Defense (white) | "cxd5 exd5 fixes the structure" | `d4 d5 c4 e6 Nc3 Nf6 cxd5` | exd5 is sound | exd5 +0.25, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Normal Defense (white) | "Nf3 keeps both Bg5 and Bf4 in reserve" | `d4 d5 c4 e6 Nc3 Nf6` | Nf3 is sound | Nf3 +0.26, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Normal Defense (black) | "Answer almost everything with …Be7 and castling" | `d4 d5 c4 e6 Nc3 Nf6 Bg5` | Be7 is sound | Be7 +0.17, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Normal Defense (black) | "Answer almost everything with …Be7 and castling" | `d4 d5 c4 e6 Nc3 Nf6 Nf3` | Be7 is sound | Be7 +0.16, within 0.06 of best | ✅ |
-| Queen's Gambit Declined: Normal Defense (black) | "Answer almost everything with …Be7 and castling" | `d4 d5 c4 e6 Nc3 Nf6 e3` | Be7 is sound | Be7 +0.06, within 0.17 of best | ✅ |
+| Queen's Gambit Declined: Normal Defense (black) | "Answer almost everything with …Be7 and castling" | `d4 d5 c4 e6 Nc3 Nf6 Nf3` | Be7 is sound | Be7 +0.16, within 0.00 of best | ✅ |
+| Queen's Gambit Declined: Normal Defense (black) | "Answer almost everything with …Be7 and castling" | `d4 d5 c4 e6 Nc3 Nf6 e3` | Be7 is sound | Be7 +0.06, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Normal Defense (black) | "After cxd5, take back with the e-pawn" | `d4 d5 c4 e6 Nc3 Nf6 cxd5` | exd5 is sound | exd5 +0.25, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Normal Defense (black) | "Against an early Bf4, hit d4 with …c5" | `d4 d5 c4 e6 Nc3 Nf6 Bf4` | c5 is sound | c5 +0.01, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Modern Variation (white) | "e3 and Nf3, keeping the bishop on g5" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7` | e3 is sound | e3 +0.08, within 0.03 of best | ✅ |
-| Queen's Gambit Declined: Modern Variation (white) | "e3 and Nf3, keeping the bishop on g5" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7` | Nf3 is sound | Nf3 +0.06, within 0.00 of best | ✅ |
+| Queen's Gambit Declined: Modern Variation (white) | "e3 and Nf3, keeping the bishop on g5" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7` | e3 is sound | e3 +0.08, within 0.00 of best | ✅ |
+| Queen's Gambit Declined: Modern Variation (white) | "e3 and Nf3, keeping the bishop on g5" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7` | Nf3 is sound | Nf3 +0.06, within 0.02 of best | ✅ |
 | Queen's Gambit Declined: Modern Variation (white) | "then Rc1 or Qc2" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7` | Rc1 is sound | Rc1 +0.20, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Modern Variation (white) | "then Rc1 or Qc2" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7` | Qc2 is sound | Qc2 +0.18, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Modern Variation (black) | "Break the pin with …Be7 and castle" | `d4 d5 c4 e6 Nc3 Nf6 Bg5` | Be7 is sound | Be7 +0.17, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Modern Variation (black) | "Break the pin with …Be7 and castle" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3` | O-O is sound | O-O +0.13, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Modern Variation (black) | "then ask the bishop with …h6" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3` | h6 is sound | h6 +0.10, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Modern Variation (black) | "Don't play …h6 before …Be7" | `d4 d5 c4 e6 Nc3 Nf6 Bg5` | h6 is dubious | h6 loses 0.85 (+0.96; best Be7 +0.11) | ✅ |
+| Queen's Gambit Declined: Modern Variation (black) | "Don't play …h6 before …Be7" | `d4 d5 c4 e6 Nc3 Nf6 Bg5` | h6 is dubious | h6 loses 0.89 (+0.96; best Be7 +0.07) | ✅ |
 | Queen's Gambit Declined: Modern Variation (black) | "after Bxf6, …Qxf6 drops d5" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 h6 Bxf6` | Qxf6 is dubious | Qxf6 loses 0.48 (+1.38; best gxf6 +0.90) | ✅ |
 | Queen's Gambit Declined: Modern Variation (black) | "…gxf6 wrecks your kingside" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 h6 Bxf6 gxf6` | White clearly better | +0.98 (cxd5 exd5 e3 c6) | ✅ |
-| Queen's Gambit Declined: Modern Variation, Normal Line (white) | "Keep the pressure on f6 with Bh4 if Black asks with …h6" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6` | Bh4 is sound | Bh4 +0.05, within 0.02 of best | ✅ |
+| Queen's Gambit Declined: Modern Variation, Normal Line (white) | "Keep the pressure on f6 with Bh4 if Black asks with …h6" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6` | Bh4 is sound | Bh4 +0.05, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Modern Variation, Normal Line (white) | "or take on f6 and use the time for Rc1 and cxd5" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6` | Bxf6 is sound | Bxf6 +0.14, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Modern Variation, Normal Line (white) | "or take on f6 and use the time for Rc1 and cxd5" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bxf6 Bxf6` | Rc1 is sound | Rc1 +0.08, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Modern Variation, Normal Line (white) | "or take on f6 and use the time for Rc1 and cxd5" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bxf6 Bxf6` | cxd5 is sound | cxd5 +0.08, within 0.00 of best | ✅ |
+| Queen's Gambit Declined: Modern Variation, Normal Line (white) | "or take on f6 and use the time for Rc1 and cxd5" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bxf6 Bxf6` | cxd5 is sound | cxd5 +0.08, within 0.01 of best | ✅ |
 | Queen's Gambit Declined: Modern Variation, Normal Line (black) | "…h6 is the most flexible move" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3` | h6 is sound | h6 +0.10, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Modern Variation, Normal Line (black) | "after Bh4 comes …Ne4 (the Lasker Defense)" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4` | Ne4 is sound | Ne4 +0.12, within 0.09 of best | ✅ |
+| Queen's Gambit Declined: Modern Variation, Normal Line (black) | "after Bh4 comes …Ne4 (the Lasker Defense)" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4` | Ne4 is sound | Ne4 +0.12, within 0.07 of best | ✅ |
 | Queen's Gambit Declined: Modern Variation, Normal Line (black) | "or …b6 (the Tartakower Defense)" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4` | b6 is sound | b6 +0.06, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Modern Variation, Normal Line (black) | "…Nbd7 is the solid Orthodox Defense" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3` | Nbd7 is sound | Nbd7 +0.20, within 0.15 of best | ✅ |
-| Queen's Gambit Declined: Neo-Orthodox Variation (white) | "Bh4 is the main line" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6` | Bh4 is sound | Bh4 +0.05, within 0.02 of best | ✅ |
+| Queen's Gambit Declined: Modern Variation, Normal Line (black) | "…Nbd7 is the solid Orthodox Defense" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3` | Nbd7 is sound | Nbd7 +0.20, within 0.08 of best | ✅ |
+| Queen's Gambit Declined: Neo-Orthodox Variation (white) | "Bh4 is the main line" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6` | Bh4 is sound | Bh4 +0.05, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Neo-Orthodox Variation (white) | "Bxf6 hands Black the bishop pair but gains time for Rc1 and cxd5" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6` | Bxf6 is sound | Bxf6 +0.14, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Neo-Orthodox Variation (white) | "Bxf6 hands Black the bishop pair but gains time for Rc1 and cxd5" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bxf6 Bxf6` | Rc1 is sound | Rc1 +0.08, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Neo-Orthodox Variation (white) | "Bxf6 hands Black the bishop pair but gains time for Rc1 and cxd5" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bxf6 Bxf6` | cxd5 is sound | cxd5 +0.08, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Neo-Orthodox Variation (white) | "Bf4 dodges the swaps" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6` | Bf4 is sound | Bf4 +0.00, within 0.07 of best | ✅ |
-| Queen's Gambit Declined: Neo-Orthodox Variation (black) | "After Bh4, …Ne4 (the Lasker Defense)" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4` | Ne4 is sound | Ne4 +0.12, within 0.09 of best | ✅ |
+| Queen's Gambit Declined: Neo-Orthodox Variation (white) | "Bxf6 hands Black the bishop pair but gains time for Rc1 and cxd5" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bxf6 Bxf6` | cxd5 is sound | cxd5 +0.08, within 0.01 of best | ✅ |
+| Queen's Gambit Declined: Neo-Orthodox Variation (white) | "Bf4 dodges the swaps" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6` | Bf4 is sound | Bf4 +0.00, within 0.05 of best | ✅ |
+| Queen's Gambit Declined: Neo-Orthodox Variation (black) | "After Bh4, …Ne4 (the Lasker Defense)" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4` | Ne4 is sound | Ne4 +0.12, within 0.07 of best | ✅ |
 | Queen's Gambit Declined: Neo-Orthodox Variation (black) | "or …b6 (the Tartakower Defense)" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4` | b6 is sound | b6 +0.06, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Neo-Orthodox Variation (black) | "After Bxf6, take back with the bishop" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bxf6` | Bxf6 is sound | Bxf6 +0.05, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Neo-Orthodox Variation (black) | "After Bf4, hit d4 with …c5" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bf4` | c5 is sound | c5 +0.00, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Neo-Orthodox Variation, Main Line (idea) | "the Lasker Defense, 7…Ne4" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4` | Ne4 is sound | Ne4 +0.12, within 0.09 of best | ✅ |
+| Queen's Gambit Declined: Neo-Orthodox Variation, Main Line (idea) | "the Lasker Defense, 7…Ne4" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4` | Ne4 is sound | Ne4 +0.12, within 0.07 of best | ✅ |
 | Queen's Gambit Declined: Neo-Orthodox Variation, Main Line (idea) | "the Tartakower Defense, 7…b6" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4` | b6 is sound | b6 +0.06, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Neo-Orthodox Variation, Main Line (white) | "Against …Ne4, take on e7" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4` | Bxe7 is sound | Bxe7 +0.26, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Neo-Orthodox Variation, Main Line (white) | "then choose between Rc1 for the c-file, Qc2 to add the queen to the attack on e4, and cxd5" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7` | Rc1 is sound | Rc1 +0.21, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Neo-Orthodox Variation, Main Line (white) | "then choose between Rc1 for the c-file, Qc2 to add the queen to the attack on e4, and cxd5" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7` | Qc2 is playable | Qc2 loses 0.31 (-0.08; best Rc1 +0.23) | ✅ |
-| Queen's Gambit Declined: Neo-Orthodox Variation, Main Line (white) | "then choose between Rc1 for the c-file, Qc2 to add the queen to the attack on e4, and cxd5" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7` | cxd5 is sound | cxd5 +0.12, within 0.11 of best | ✅ |
+| Queen's Gambit Declined: Neo-Orthodox Variation, Main Line (white) | "then choose between Rc1 for the c-file, Qc2 to add the queen to the attack on e4, and cxd5" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7` | Qc2 is playable | Qc2 -0.08, within 0.25 of best | ✅ |
+| Queen's Gambit Declined: Neo-Orthodox Variation, Main Line (white) | "then choose between Rc1 for the c-file, Qc2 to add the queen to the attack on e4, and cxd5" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7` | cxd5 is sound | cxd5 +0.12, within 0.05 of best | ✅ |
 | Queen's Gambit Declined: Neo-Orthodox Variation, Main Line (white) | "Against …b6, Be2 or Rc1" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6` | Be2 is sound | Be2 +0.07, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Neo-Orthodox Variation, Main Line (white) | "Against …b6, Be2 or Rc1" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6` | Rc1 is sound | Rc1 +0.05, within 0.01 of best | ✅ |
-| Queen's Gambit Declined: Neo-Orthodox Variation, Main Line (black) | "then …c6, …Nxc3 and …dxc4 free your game" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 Rc1` | c6 is sound | c6 +0.19, within 0.09 of best | ✅ |
+| Queen's Gambit Declined: Neo-Orthodox Variation, Main Line (black) | "then …c6, …Nxc3 and …dxc4 free your game" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 Rc1` | c6 is sound | c6 +0.19, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Neo-Orthodox Variation, Main Line (black) | "then …c6, …Nxc3 and …dxc4 free your game" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 Rc1 c6 Bd3` | Nxc3 is sound | Nxc3 +0.10, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Neo-Orthodox Variation, Main Line (black) | "then …c6, …Nxc3 and …dxc4 free your game" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 Rc1 c6 Bd3 Nxc3 Rxc3` | dxc4 is sound | dxc4 +0.12, within 0.03 of best | ✅ |
-| Queen's Gambit Declined: Neo-Orthodox Variation, Main Line (black) | "Never take on c4 while your knight still stands on e4" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 Rc1` | dxc4 is a blunder | dxc4 loses 6.35 (+6.45; best Nxc3 +0.10) | ✅ |
-| Queen's Gambit Declined: Lasker Defense (idea) | "the game becomes calm and level" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7` | level | +0.23 (Rc1 c6 Bd3 Nxc3) | ✅ |
+| Queen's Gambit Declined: Neo-Orthodox Variation, Main Line (black) | "then …c6, …Nxc3 and …dxc4 free your game" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 Rc1 c6 Bd3 Nxc3 Rxc3` | dxc4 is sound | dxc4 +0.12, within 0.00 of best | ✅ |
+| Queen's Gambit Declined: Neo-Orthodox Variation, Main Line (black) | "Never take on c4 while your knight still stands on e4" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 Rc1` | dxc4 is a blunder | dxc4 loses 6.32 (+6.45; best c6 +0.13) | ✅ |
+| Queen's Gambit Declined: Lasker Defense (idea) | "the game becomes calm and level" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7` | level | +0.17 (Rc1 c6 Bd3 Nxc3) | ✅ |
 | Queen's Gambit Declined: Lasker Defense (white) | "Bxe7 is the usual answer" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4` | Bxe7 is sound | Bxe7 +0.26, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Lasker Defense (white) | "Rc1 brings a rook to the c-file" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7` | Rc1 is sound | Rc1 +0.21, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Lasker Defense (white) | "Then Qc2 adds the queen to the attack on e4" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7` | Qc2 is playable | Qc2 loses 0.31 (-0.08; best Rc1 +0.23) | ✅ |
-| Queen's Gambit Declined: Lasker Defense (white) | "and cxd5 changes the structure" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7` | cxd5 is sound | cxd5 +0.12, within 0.11 of best | ✅ |
+| Queen's Gambit Declined: Lasker Defense (white) | "Then Qc2 adds the queen to the attack on e4" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7` | Qc2 is playable | Qc2 -0.08, within 0.25 of best | ✅ |
+| Queen's Gambit Declined: Lasker Defense (white) | "and cxd5 changes the structure" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7` | cxd5 is sound | cxd5 +0.12, within 0.05 of best | ✅ |
 | Queen's Gambit Declined: Lasker Defense (black) | "After Bxe7 Qxe7" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7` | Qxe7 is sound | Qxe7 +0.28, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Lasker Defense (black) | "prop up d5 with …c6" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 Rc1` | c6 is sound | c6 +0.19, within 0.09 of best | ✅ |
-| Queen's Gambit Declined: Lasker Defense (black) | "or swap on c3 at once" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 Rc1` | Nxc3 is sound | Nxc3 +0.25, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Lasker Defense (black) | "…dxc4 while it stands on e4 drops it" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 Bd3` | dxc4 is a blunder | dxc4 loses 6.76 (+6.59; best Nxc3 -0.17) | ✅ |
-| Queen's Gambit Declined: Lasker Defense (black) | "After Nxe4 dxe4 Nd2, strike with …e5" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 Nxe4 dxe4 Nd2` | e5 is sound | e5 -0.34, within 0.06 of best | ✅ |
+| Queen's Gambit Declined: Lasker Defense (black) | "prop up d5 with …c6" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 Rc1` | c6 is sound | c6 +0.19, within 0.00 of best | ✅ |
+| Queen's Gambit Declined: Lasker Defense (black) | "or swap on c3 at once" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 Rc1` | Nxc3 is sound | Nxc3 +0.25, within 0.12 of best | ✅ |
+| Queen's Gambit Declined: Lasker Defense (black) | "…dxc4 while it stands on e4 drops it" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 Bd3` | dxc4 is a blunder | dxc4 loses 6.67 (+6.59; best Nxc3 -0.08) | ✅ |
+| Queen's Gambit Declined: Lasker Defense (black) | "After Nxe4 dxe4 Nd2, strike with …e5" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 Nxe4 dxe4 Nd2` | e5 is sound | e5 -0.34, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Lasker Defense, Main Line (white) | "Bd3 or Be2 and castling, or Qb3 at once" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 cxd5 Nxc3 bxc3 exd5` | Bd3 is sound | Bd3 +0.09, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Lasker Defense, Main Line (white) | "Bd3 or Be2 and castling, or Qb3 at once" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 cxd5 Nxc3 bxc3 exd5` | Be2 is sound | Be2 +0.04, within 0.05 of best | ✅ |
-| Queen's Gambit Declined: Lasker Defense, Main Line (white) | "Bd3 or Be2 and castling, or Qb3 at once" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 cxd5 Nxc3 bxc3 exd5` | Qb3 is sound | Qb3 +0.07, within 0.02 of best | ✅ |
+| Queen's Gambit Declined: Lasker Defense, Main Line (white) | "Bd3 or Be2 and castling, or Qb3 at once" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 cxd5 Nxc3 bxc3 exd5` | Be2 is sound | Be2 +0.04, within 0.00 of best | ✅ |
+| Queen's Gambit Declined: Lasker Defense, Main Line (white) | "Bd3 or Be2 and castling, or Qb3 at once" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 cxd5 Nxc3 bxc3 exd5` | Qb3 is sound | Qb3 +0.07, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Lasker Defense, Main Line (black) | "Take back on d5 with the e-pawn" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 cxd5 Nxc3 bxc3` | exd5 is sound | exd5 +0.21, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Lasker Defense, Main Line (black) | "then …Be6, …Nd7 and …c5" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 cxd5 Nxc3 bxc3 exd5 Bd3` | Be6 is sound | Be6 +0.12, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Lasker Defense, Main Line (black) | "Against Qb3, …Rd8 guards d5" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 cxd5 Nxc3 bxc3 exd5 Qb3` | Rd8 is sound | Rd8 +0.11, within 0.00 of best | ✅ |
@@ -7828,12 +7828,12 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Queen's Gambit Declined: Lasker Defense, Teichmann Variation (black) | "Swap on c3 first" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 Qc2` | Nxc3 is sound | Nxc3 +0.08, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Lasker Defense, Teichmann Variation (black) | "then take on c4 and play …b6 and …Bb7" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 Qc2 Nxc3 Qxc3` | dxc4 is sound | dxc4 +0.08, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Lasker Defense, Teichmann Variation (black) | "then take on c4 and play …b6 and …Bb7" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 Qc2 Nxc3 Qxc3 dxc4 Bxc4` | b6 is sound | b6 +0.06, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Lasker Defense, Teichmann Variation (black) | "Don't take on c4 while the knight is on e4: Qxe4 wins it" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 Qc2` | dxc4 is a blunder | dxc4 loses 6.83 (+6.78; best Nxc3 -0.05) | ✅ |
+| Queen's Gambit Declined: Lasker Defense, Teichmann Variation (black) | "Don't take on c4 while the knight is on e4: Qxe4 wins it" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 Qc2` | dxc4 is a blunder | dxc4 loses 6.80 (+6.78; best Nxc3 -0.02) | ✅ |
 | Queen's Gambit Declined: Anti-Tartakower Variation (white) | "Rc1 or cxd5, then Bd3 and castling" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bxf6 Bxf6` | Rc1 is sound | Rc1 +0.08, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Anti-Tartakower Variation (white) | "Rc1 or cxd5, then Bd3 and castling" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bxf6 Bxf6` | cxd5 is sound | cxd5 +0.08, within 0.00 of best | ✅ |
+| Queen's Gambit Declined: Anti-Tartakower Variation (white) | "Rc1 or cxd5, then Bd3 and castling" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bxf6 Bxf6` | cxd5 is sound | cxd5 +0.08, within 0.01 of best | ✅ |
 | Queen's Gambit Declined: Anti-Tartakower Variation (white) | "Rc1 or cxd5, then Bd3 and castling" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bxf6 Bxf6 Rc1 c6` | Bd3 is sound | Bd3 +0.13, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Anti-Tartakower Variation (black) | "Take back with the bishop" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bxf6` | Bxf6 is sound | Bxf6 +0.05, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Anti-Tartakower Variation (black) | "When White's f1 bishop moves, take on c4" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bxf6 Bxf6 Bd3` | dxc4 is sound | dxc4 -0.04, within 0.15 of best | ✅ |
+| Queen's Gambit Declined: Anti-Tartakower Variation (black) | "When White's f1 bishop moves, take on c4" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bxf6 Bxf6 Bd3` | dxc4 is sound | dxc4 -0.04, within 0.05 of best | ✅ |
 | Queen's Gambit Declined: Anti-Tartakower Variation (black) | "then break with …c5" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bxf6 Bxf6 Bd3 dxc4 Bxc4` | c5 is sound | c5 +0.01, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Modern Variation, Heral Variation (white) | "e3 or Nf3, then cxd5" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Bxf6 Bxf6` | e3 is sound | e3 -0.14, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Modern Variation, Heral Variation (white) | "e3 or Nf3, then cxd5" | `d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 Bxf6 Bxf6` | Nf3 is sound | Nf3 -0.03, within 0.00 of best | ✅ |
@@ -7847,86 +7847,86 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Queen's Gambit Declined: Exchange Variation (white) | "Bg5, e3, Bd3, Qc2 and Nf3 or Nge2" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O` | Bd3 is sound | Bd3 +0.31, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Exchange Variation (white) | "Bg5, e3, Bd3, Qc2 and Nf3 or Nge2" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 c6` | Qc2 is sound | Qc2 +0.26, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Exchange Variation (white) | "Bg5, e3, Bd3, Qc2 and Nf3 or Nge2" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 c6 Qc2 Nbd7` | Nf3 is sound | Nf3 +0.27, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Exchange Variation (white) | "Bg5, e3, Bd3, Qc2 and Nf3 or Nge2" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 c6 Qc2 Nbd7` | Nge2 is sound | Nge2 +0.20, within 0.00 of best | ✅ |
+| Queen's Gambit Declined: Exchange Variation (white) | "Bg5, e3, Bd3, Qc2 and Nf3 or Nge2" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 c6 Qc2 Nbd7` | Nge2 is sound | Nge2 +0.20, within 0.04 of best | ✅ |
 | Queen's Gambit Declined: Exchange Variation (black) | "Take back with the e-pawn" | `d4 d5 c4 e6 Nc3 Nf6 cxd5` | exd5 is sound | exd5 +0.25, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Exchange Variation (black) | "Then …Be7, castling, …c6, …Nbd7, …Re8 and …Nf8" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5` | Be7 is sound | Be7 +0.25, within 0.10 of best | ✅ |
-| Queen's Gambit Declined: Exchange Variation (black) | "Then …Be7, castling, …c6, …Nbd7, …Re8 and …Nf8" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3` | O-O is sound | O-O +0.34, within 0.24 of best | ✅ |
-| Queen's Gambit Declined: Exchange Variation (black) | "Then …Be7, castling, …c6, …Nbd7, …Re8 and …Nf8" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3` | c6 is sound | c6 +0.30, within 0.16 of best | ✅ |
-| Queen's Gambit Declined: Exchange Variation (black) | "Then …Be7, castling, …c6, …Nbd7, …Re8 and …Nf8" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 c6 Qc2` | Nbd7 is sound | Nbd7 +0.33, within 0.20 of best | ✅ |
+| Queen's Gambit Declined: Exchange Variation (black) | "Then …Be7, castling, …c6, …Nbd7, …Re8 and …Nf8" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5` | Be7 is sound | Be7 +0.25, within 0.00 of best | ✅ |
+| Queen's Gambit Declined: Exchange Variation (black) | "Then …Be7, castling, …c6, …Nbd7, …Re8 and …Nf8" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3` | O-O is sound | O-O +0.34, within 0.18 of best | ✅ |
+| Queen's Gambit Declined: Exchange Variation (black) | "Then …Be7, castling, …c6, …Nbd7, …Re8 and …Nf8" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3` | c6 is sound | c6 +0.30, within 0.05 of best | ✅ |
+| Queen's Gambit Declined: Exchange Variation (black) | "Then …Be7, castling, …c6, …Nbd7, …Re8 and …Nf8" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 c6 Qc2` | Nbd7 is sound | Nbd7 +0.33, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Exchange Variation (black) | "Then …Be7, castling, …c6, …Nbd7, …Re8 and …Nf8" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 c6 Qc2 Nbd7 Nge2` | Re8 is sound | Re8 +0.20, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Exchange Variation (black) | "Then …Be7, castling, …c6, …Nbd7, …Re8 and …Nf8" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 c6 Qc2 Nbd7 Nge2 Re8 O-O` | Nf8 is sound | Nf8 +0.15, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Exchange Variation, Positional Variation (white) | "e3, Bd3 and Qc2, then Nf3 or Nge2" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7` | e3 is sound | e3 +0.32, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Exchange Variation, Positional Variation (white) | "e3, Bd3 and Qc2, then Nf3 or Nge2" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O` | Bd3 is sound | Bd3 +0.31, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Exchange Variation, Positional Variation (white) | "e3, Bd3 and Qc2, then Nf3 or Nge2" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 c6` | Qc2 is sound | Qc2 +0.26, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Exchange Variation, Positional Variation (white) | "e3, Bd3 and Qc2, then Nf3 or Nge2" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 c6 Qc2 Nbd7` | Nf3 is sound | Nf3 +0.27, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Exchange Variation, Positional Variation (white) | "e3, Bd3 and Qc2, then Nf3 or Nge2" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 c6 Qc2 Nbd7` | Nge2 is sound | Nge2 +0.20, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Exchange Variation, Positional Variation (black) | "…Be7 breaks the pin" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5` | Be7 is sound | Be7 +0.25, within 0.10 of best | ✅ |
-| Queen's Gambit Declined: Exchange Variation, Positional Variation (black) | "castle, then …c6 and …Nbd7" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3` | O-O is sound | O-O +0.34, within 0.24 of best | ✅ |
-| Queen's Gambit Declined: Exchange Variation, Positional Variation (black) | "castle, then …c6 and …Nbd7" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3` | c6 is sound | c6 +0.30, within 0.16 of best | ✅ |
-| Queen's Gambit Declined: Exchange Variation, Positional Variation (black) | "castle, then …c6 and …Nbd7" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 c6 Qc2` | Nbd7 is sound | Nbd7 +0.33, within 0.20 of best | ✅ |
-| Queen's Gambit Declined: Exchange Variation, Positional Variation (black) | "Don't play …Bf5 while the bishop is on g5" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5` | Bf5 is a mistake | Bf5 loses 1.14 (+1.29; best c6 +0.15) | ✅ |
-| Queen's Gambit Declined: Exchange Variation, Positional Variation (black) | "Don't play …Bf5 while the bishop is on g5" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3` | Bf5 is dubious | Bf5 loses 1.00 (+1.10; best h6 +0.10) | ✅ |
+| Queen's Gambit Declined: Exchange Variation, Positional Variation (white) | "e3, Bd3 and Qc2, then Nf3 or Nge2" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 c6 Qc2 Nbd7` | Nge2 is sound | Nge2 +0.20, within 0.04 of best | ✅ |
+| Queen's Gambit Declined: Exchange Variation, Positional Variation (black) | "…Be7 breaks the pin" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5` | Be7 is sound | Be7 +0.25, within 0.00 of best | ✅ |
+| Queen's Gambit Declined: Exchange Variation, Positional Variation (black) | "castle, then …c6 and …Nbd7" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3` | O-O is sound | O-O +0.34, within 0.18 of best | ✅ |
+| Queen's Gambit Declined: Exchange Variation, Positional Variation (black) | "castle, then …c6 and …Nbd7" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3` | c6 is sound | c6 +0.30, within 0.05 of best | ✅ |
+| Queen's Gambit Declined: Exchange Variation, Positional Variation (black) | "castle, then …c6 and …Nbd7" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 c6 Qc2` | Nbd7 is sound | Nbd7 +0.33, within 0.00 of best | ✅ |
+| Queen's Gambit Declined: Exchange Variation, Positional Variation (black) | "Don't play …Bf5 while the bishop is on g5" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5` | Bf5 is a mistake | Bf5 loses 1.09 (+1.29; best Be7 +0.20) | ✅ |
+| Queen's Gambit Declined: Exchange Variation, Positional Variation (black) | "Don't play …Bf5 while the bishop is on g5" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3` | Bf5 is dubious | Bf5 loses 0.94 (+1.10; best c6 +0.16) | ✅ |
 | Queen's Gambit Declined: Exchange Variation, Reshevsky Variation (white) | "Bd3, then Nge2 or Nf3" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Qc2 c6` | Bd3 is sound | Bd3 +0.26, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Exchange Variation, Reshevsky Variation (white) | "Bd3, then Nge2 or Nf3" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 c6 Qc2 Nbd7` | Nge2 is sound | Nge2 +0.20, within 0.00 of best | ✅ |
+| Queen's Gambit Declined: Exchange Variation, Reshevsky Variation (white) | "Bd3, then Nge2 or Nf3" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 c6 Qc2 Nbd7` | Nge2 is sound | Nge2 +0.20, within 0.04 of best | ✅ |
 | Queen's Gambit Declined: Exchange Variation, Reshevsky Variation (white) | "Bd3, then Nge2 or Nf3" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 c6 Qc2 Nbd7` | Nf3 is sound | Nf3 +0.27, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Exchange Variation, Reshevsky Variation (black) | "…c6, …Nbd7, …Re8 and …Nf8 cover d5 and h7" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Qc2` | c6 is sound | c6 +0.23, within 0.21 of best | ✅ |
-| Queen's Gambit Declined: Exchange Variation, Reshevsky Variation (black) | "…c6, …Nbd7, …Re8 and …Nf8 cover d5 and h7" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 c6 Qc2` | Nbd7 is sound | Nbd7 +0.33, within 0.20 of best | ✅ |
+| Queen's Gambit Declined: Exchange Variation, Reshevsky Variation (black) | "…c6, …Nbd7, …Re8 and …Nf8 cover d5 and h7" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Qc2` | c6 is sound | c6 +0.23, within 0.10 of best | ✅ |
+| Queen's Gambit Declined: Exchange Variation, Reshevsky Variation (black) | "…c6, …Nbd7, …Re8 and …Nf8 cover d5 and h7" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 c6 Qc2` | Nbd7 is sound | Nbd7 +0.33, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Exchange Variation, Reshevsky Variation (black) | "…c6, …Nbd7, …Re8 and …Nf8 cover d5 and h7" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 c6 Qc2 Nbd7 Nge2` | Re8 is sound | Re8 +0.20, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Exchange Variation, Reshevsky Variation (black) | "…c6, …Nbd7, …Re8 and …Nf8 cover d5 and h7" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 c6 Qc2 Nbd7 Nge2 Re8 O-O` | Nf8 is sound | Nf8 +0.15, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Exchange Variation, Reshevsky Variation (black) | "Don't play …Bf5 while the d3 bishop covers f5: Bxf5 wins the piece" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 c6 Qc2` | Bf5 is a blunder | Bf5 loses 7.17 (+7.30; best h6 +0.13) | ✅ |
-| Queen's Gambit Declined: Exchange Variation, Reshevsky Variation (black) | "Before …Bg4, check that Bxf6 doesn't win h7" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 c6 Qc2` | Bg4 is a mistake | Bg4 loses 1.56 (+1.69; best h6 +0.13) | ✅ |
-| Queen's Gambit Declined: Three Knights Variation (white) | "Bg5 for the main lines, Bf4 for the Harrwitz Attack, e3 with Bd3 for a quiet game, or g3 for the Catalan Opening" | `d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7` | Bg5 is sound | Bg5 +0.13, within 0.11 of best | ✅ |
+| Queen's Gambit Declined: Exchange Variation, Reshevsky Variation (black) | "Don't play …Bf5 while the d3 bishop covers f5: Bxf5 wins the piece" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 c6 Qc2` | Bf5 is a blunder | Bf5 loses 7.13 (+7.30; best Nbd7 +0.17) | ✅ |
+| Queen's Gambit Declined: Exchange Variation, Reshevsky Variation (black) | "Before …Bg4, check that Bxf6 doesn't win h7" | `d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 c6 Qc2` | Bg4 is a mistake | Bg4 loses 1.52 (+1.69; best Nbd7 +0.17) | ✅ |
+| Queen's Gambit Declined: Three Knights Variation (white) | "Bg5 for the main lines, Bf4 for the Harrwitz Attack, e3 with Bd3 for a quiet game, or g3 for the Catalan Opening" | `d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7` | Bg5 is sound | Bg5 +0.13, within 0.14 of best | ✅ |
 | Queen's Gambit Declined: Three Knights Variation (white) | "Bg5 for the main lines, Bf4 for the Harrwitz Attack, e3 with Bd3 for a quiet game, or g3 for the Catalan Opening" | `d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7` | Bf4 is sound | Bf4 +0.23, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Three Knights Variation (white) | "Bg5 for the main lines, Bf4 for the Harrwitz Attack, e3 with Bd3 for a quiet game, or g3 for the Catalan Opening" | `d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7` | e3 is sound | e3 -0.05, within 0.29 of best | ✅ |
-| Queen's Gambit Declined: Three Knights Variation (white) | "Bg5 for the main lines, Bf4 for the Harrwitz Attack, e3 with Bd3 for a quiet game, or g3 for the Catalan Opening" | `d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7` | g3 is sound | g3 +0.08, within 0.16 of best | ✅ |
-| Queen's Gambit Declined: Three Knights Variation (black) | "…Be7 and castle" | `d4 d5 c4 e6 Nc3 Nf6 Nf3` | Be7 is sound | Be7 +0.16, within 0.06 of best | ✅ |
+| Queen's Gambit Declined: Three Knights Variation (white) | "Bg5 for the main lines, Bf4 for the Harrwitz Attack, e3 with Bd3 for a quiet game, or g3 for the Catalan Opening" | `d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7` | e3 is playable | e3 loses 0.32 (-0.05; best Bf4 +0.27) | ✅ |
+| Queen's Gambit Declined: Three Knights Variation (white) | "Bg5 for the main lines, Bf4 for the Harrwitz Attack, e3 with Bd3 for a quiet game, or g3 for the Catalan Opening" | `d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7` | g3 is sound | g3 +0.08, within 0.19 of best | ✅ |
+| Queen's Gambit Declined: Three Knights Variation (black) | "…Be7 and castle" | `d4 d5 c4 e6 Nc3 Nf6 Nf3` | Be7 is sound | Be7 +0.16, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Three Knights Variation (black) | "…Be7 and castle" | `d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 e3` | O-O is sound | O-O +0.14, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Three Knights Variation (black) | "Against e3 and Bd3, take on c4 when the bishop moves and play …c5" | `d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 e3 O-O Bd3` | dxc4 is sound | dxc4 -0.05, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Three Knights Variation (black) | "Against e3 and Bd3, take on c4 when the bishop moves and play …c5" | `d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 e3 O-O Bd3 dxc4 Bxc4` | c5 is sound | c5 +0.08, within 0.25 of best | ✅ |
+| Queen's Gambit Declined: Three Knights Variation (black) | "Against e3 and Bd3, take on c4 when the bishop moves and play …c5" | `d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 e3 O-O Bd3 dxc4 Bxc4` | c5 is sound | c5 +0.08, within 0.24 of best | ✅ |
 | Queen's Gambit Declined: Three Knights Variation (black) | "Against Bf4, castle and hit d4 with …c5" | `d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4` | O-O is sound | O-O +0.25, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Three Knights Variation (black) | "Against Bf4, castle and hit d4 with …c5" | `d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3` | c5 is sound | c5 +0.28, within 0.13 of best | ✅ |
+| Queen's Gambit Declined: Three Knights Variation (black) | "Against Bf4, castle and hit d4 with …c5" | `d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3` | c5 is sound | c5 +0.28, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Harrwitz Attack (white) | "e3 and Nf3" | `d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O` | e3 is sound | e3 +0.28, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Harrwitz Attack (white) | "If Black hits d4 with …c5, take on c5" | `d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5` | dxc5 is sound | dxc5 +0.35, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Harrwitz Attack (black) | "Hit d4 with …c5: at once against 4.Bf4" | `d4 d5 c4 e6 Nc3 Nf6 Bf4` | c5 is sound | c5 +0.01, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Harrwitz Attack (black) | "or after castling against 4.Nf3 Be7 5.Bf4" | `d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4` | O-O is sound | O-O +0.25, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Harrwitz Attack (black) | "or after castling against 4.Nf3 Be7 5.Bf4" | `d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3` | c5 is sound | c5 +0.28, within 0.13 of best | ✅ |
+| Queen's Gambit Declined: Harrwitz Attack (black) | "or after castling against 4.Nf3 Be7 5.Bf4" | `d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3` | c5 is sound | c5 +0.28, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Harrwitz Attack (black) | "If dxc5, take back with the bishop" | `d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 dxc5` | Bxc5 is sound | Bxc5 +0.21, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Harrwitz Attack, Main Line (white) | "Qc2 and a3, or cxd5" | `d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 dxc5 Bxc5` | Qc2 is sound | Qc2 +0.23, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Harrwitz Attack, Main Line (white) | "Qc2 and a3, or cxd5" | `d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 dxc5 Bxc5` | a3 is sound | a3 +0.17, within 0.04 of best | ✅ |
+| Queen's Gambit Declined: Harrwitz Attack, Main Line (white) | "Qc2 and a3, or cxd5" | `d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 dxc5 Bxc5` | a3 is sound | a3 +0.17, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Harrwitz Attack, Main Line (white) | "Qc2 and a3, or cxd5" | `d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 dxc5 Bxc5` | cxd5 is sound | cxd5 +0.29, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Harrwitz Attack, Main Line (black) | "…Nc6 and …Qa5" | `d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 dxc5 Bxc5 Qc2` | Nc6 is sound | Nc6 +0.25, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Harrwitz Attack, Main Line (black) | "…Nc6 and …Qa5" | `d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 dxc5 Bxc5 Qc2 Nc6 a3` | Qa5 is sound | Qa5 +0.33, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Traditional Variation (idea) | "Black can take on c4 at once" | `d4 d5 c4 e6 Nf3 Nf6 Bg5` | dxc4 is sound | dxc4 +0.00, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Traditional Variation (idea) | "or break the pin with …Be7" | `d4 d5 c4 e6 Nf3 Nf6 Bg5` | Be7 is sound | Be7 +0.09, within 0.13 of best | ✅ |
+| Queen's Gambit Declined: Traditional Variation (idea) | "or break the pin with …Be7" | `d4 d5 c4 e6 Nf3 Nf6 Bg5` | Be7 is sound | Be7 +0.09, within 0.17 of best | ✅ |
 | Queen's Gambit Declined: Traditional Variation (white) | "Nc3 or e3 next" | `d4 d5 c4 e6 Nf3 Nf6 Bg5 Be7` | Nc3 is sound | Nc3 +0.11, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Traditional Variation (white) | "Nc3 or e3 next" | `d4 d5 c4 e6 Nf3 Nf6 Bg5 Be7` | e3 is sound | e3 +0.06, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Traditional Variation (black) | "…Be7 and castle" | `d4 d5 c4 e6 Nf3 Nf6 Bg5 Be7 e3` | O-O is sound | O-O +0.08, within 0.01 of best | ✅ |
+| Queen's Gambit Declined: Traditional Variation (white) | "Nc3 or e3 next" | `d4 d5 c4 e6 Nf3 Nf6 Bg5 Be7` | e3 is sound | e3 +0.06, within 0.04 of best | ✅ |
+| Queen's Gambit Declined: Traditional Variation (black) | "…Be7 and castle" | `d4 d5 c4 e6 Nf3 Nf6 Bg5 Be7 e3` | O-O is sound | O-O +0.08, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Traditional Variation (black) | "then …h6 and …Ne4 once White has played Nc3" | `d4 d5 c4 e6 Nf3 Nf6 Bg5 Be7 e3 O-O Nc3` | h6 is sound | h6 +0.10, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Traditional Variation (black) | "then …h6 and …Ne4 once White has played Nc3" | `d4 d5 c4 e6 Nf3 Nf6 Bg5 Be7 e3 O-O Nc3 h6 Bh4` | Ne4 is sound | Ne4 +0.12, within 0.09 of best | ✅ |
+| Queen's Gambit Declined: Traditional Variation (black) | "then …h6 and …Ne4 once White has played Nc3" | `d4 d5 c4 e6 Nf3 Nf6 Bg5 Be7 e3 O-O Nc3 h6 Bh4` | Ne4 is sound | Ne4 +0.12, within 0.07 of best | ✅ |
 | Queen's Gambit Declined: Traditional Variation (black) | "Taking on c4 at once is sharper" | `d4 d5 c4 e6 Nf3 Nf6 Bg5` | dxc4 is sound | dxc4 +0.00, within 0.00 of best | ✅ |
-| Catalan Opening: Open Defense (idea) | "Black can take the c4 pawn" | `d4 d5 c4 e6 g3 Nf6 Bg2` | dxc4 is sound | dxc4 +0.27, within 0.24 of best | ✅ |
-| Catalan Opening: Open Defense (idea) | "Or Black keeps the centre closed with …Be7" | `d4 d5 c4 e6 g3 Nf6 Bg2` | Be7 is sound | Be7 +0.12, within 0.09 of best | ✅ |
+| Catalan Opening: Open Defense (idea) | "Black can take the c4 pawn" | `d4 d5 c4 e6 g3 Nf6 Bg2` | dxc4 is sound | dxc4 +0.27, within 0.19 of best | ✅ |
+| Catalan Opening: Open Defense (idea) | "Or Black keeps the centre closed with …Be7" | `d4 d5 c4 e6 g3 Nf6 Bg2` | Be7 is sound | Be7 +0.12, within 0.00 of best | ✅ |
 | Catalan Opening: Open Defense (white) | "Nf3 and castling" | `d4 d5 c4 e6 g3 Nf6 Bg2 dxc4` | Nf3 is sound | Nf3 +0.26, within 0.00 of best | ✅ |
 | Catalan Opening: Open Defense (white) | "Nf3 and castling" | `d4 d5 c4 e6 g3 Nf6 Bg2 dxc4 Nf3 Be7` | O-O is sound | O-O +0.20, within 0.19 of best | ✅ |
 | Catalan Opening: Open Defense (white) | "win the c4 pawn back with Qa4+ or Qc2" | `d4 d5 c4 e6 g3 Nf6 Bg2 dxc4` | Qa4+ is sound | Qa4+ +0.17, within 0.16 of best | ✅ |
 | Catalan Opening: Open Defense (white) | "win the c4 pawn back with Qa4+ or Qc2" | `d4 d5 c4 e6 g3 Nf6 Bg2 dxc4 Nf3 Be7 O-O O-O` | Qc2 is sound | Qc2 +0.13, within 0.00 of best | ✅ |
-| Catalan Opening: Open Defense (black) | "Take with …dxc4 and develop quickly" | `d4 d5 c4 e6 g3 Nf6 Bg2` | dxc4 is sound | dxc4 +0.27, within 0.24 of best | ✅ |
-| Catalan Opening: Open Defense (black) | "or play …Be7, castling and …c6 to keep the centre closed" | `d4 d5 c4 e6 g3 Nf6 Bg2` | Be7 is sound | Be7 +0.12, within 0.09 of best | ✅ |
-| Catalan Opening: Open Defense (black) | "or play …Be7, castling and …c6 to keep the centre closed" | `d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O` | c6 is sound | c6 +0.34, within 0.21 of best | ✅ |
-| Catalan Opening: Closed (idea) | "…Be7, castling and …c6" | `d4 d5 c4 e6 Nf3 Nf6 g3` | Be7 is sound | Be7 +0.24, within 0.21 of best | ✅ |
+| Catalan Opening: Open Defense (black) | "Take with …dxc4 and develop quickly" | `d4 d5 c4 e6 g3 Nf6 Bg2` | dxc4 is sound | dxc4 +0.27, within 0.19 of best | ✅ |
+| Catalan Opening: Open Defense (black) | "or play …Be7, castling and …c6 to keep the centre closed" | `d4 d5 c4 e6 g3 Nf6 Bg2` | Be7 is sound | Be7 +0.12, within 0.00 of best | ✅ |
+| Catalan Opening: Open Defense (black) | "or play …Be7, castling and …c6 to keep the centre closed" | `d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O` | c6 is sound | c6 +0.34, within 0.23 of best | ✅ |
+| Catalan Opening: Closed (idea) | "…Be7, castling and …c6" | `d4 d5 c4 e6 Nf3 Nf6 g3` | Be7 is sound | Be7 +0.24, within 0.00 of best | ✅ |
 | Catalan Opening: Closed (idea) | "…Be7, castling and …c6" | `d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2` | O-O is sound | O-O +0.12, within 0.00 of best | ✅ |
-| Catalan Opening: Closed (idea) | "…Be7, castling and …c6" | `d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O` | c6 is sound | c6 +0.34, within 0.21 of best | ✅ |
+| Catalan Opening: Closed (idea) | "…Be7, castling and …c6" | `d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O` | c6 is sound | c6 +0.34, within 0.23 of best | ✅ |
 | Catalan Opening: Closed (white) | "Castle, then Qc2, Nbd2 and e4" | `d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O` | O-O is sound | O-O +0.18, within 0.00 of best | ✅ |
-| Catalan Opening: Closed (white) | "Castle, then Qc2, Nbd2 and e4" | `d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O c6` | Qc2 is sound | Qc2 +0.29, within 0.06 of best | ✅ |
+| Catalan Opening: Closed (white) | "Castle, then Qc2, Nbd2 and e4" | `d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O c6` | Qc2 is sound | Qc2 +0.29, within 0.00 of best | ✅ |
 | Catalan Opening: Closed (white) | "Castle, then Qc2, Nbd2 and e4" | `d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O c6 Qc2 Nbd7` | Nbd2 is sound | Nbd2 +0.34, within 0.00 of best | ✅ |
 | Catalan Opening: Closed (white) | "Castle, then Qc2, Nbd2 and e4" | `d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O c6 Qc2 Nbd7 Nbd2 b6` | e4 is sound | e4 +0.45, within 0.00 of best | ✅ |
-| Catalan Opening: Closed (white) | "b3 with Bb2 is a slower plan" | `d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O c6` | b3 is sound | b3 +0.25, within 0.10 of best | ✅ |
-| Catalan Opening: Closed (black) | "…c6, …Nbd7, …b6 and …Bb7" | `d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O` | c6 is sound | c6 +0.34, within 0.21 of best | ✅ |
+| Catalan Opening: Closed (white) | "b3 with Bb2 is a slower plan" | `d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O c6` | b3 is sound | b3 +0.25, within 0.00 of best | ✅ |
+| Catalan Opening: Closed (black) | "…c6, …Nbd7, …b6 and …Bb7" | `d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O` | c6 is sound | c6 +0.34, within 0.23 of best | ✅ |
 | Catalan Opening: Closed (black) | "…c6, …Nbd7, …b6 and …Bb7" | `d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O c6 Qc2` | Nbd7 is sound | Nbd7 +0.28, within 0.00 of best | ✅ |
 | Catalan Opening: Closed (black) | "…c6, …Nbd7, …b6 and …Bb7" | `d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O c6 Qc2 Nbd7 Nbd2` | b6 is sound | b6 +0.48, within 0.20 of best | ✅ |
 | Catalan Opening: Closed (black) | "…c6, …Nbd7, …b6 and …Bb7" | `d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O c6 Qc2 Nbd7 Nbd2 b6 b3` | Bb7 is sound | Bb7 +0.16, within 0.00 of best | ✅ |
 | Catalan Opening: Closed (black) | "then free your game with …c5" | `d4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O c6 Qc2 Nbd7 Nbd2` | c5 is sound | c5 +0.29, within 0.00 of best | ✅ |
-| Queen's Indian Defense, with e3 (white) | "Bb2 or Bd3, castling" | `d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 e3 O-O b3 b6` | Bb2 is sound | Bb2 +0.02, within 0.00 of best | ✅ |
+| Queen's Indian Defense, with e3 (white) | "Bb2 or Bd3, castling" | `d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 e3 O-O b3 b6` | Bb2 is sound | Bb2 +0.02, within 0.04 of best | ✅ |
 | Queen's Indian Defense, with e3 (white) | "Bb2 or Bd3, castling" | `d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 e3 O-O b3 b6` | Bd3 is sound | Bd3 +0.07, within 0.00 of best | ✅ |
 | Queen's Indian Defense, with e3 (black) | "…Bb7 and …c5, so that your break comes first" | `d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 e3 O-O b3 b6 Bb2` | Bb7 is sound | Bb7 +0.02, within 0.00 of best | ✅ |
 | Queen's Indian Defense, with e3 (black) | "…Bb7 and …c5, so that your break comes first" | `d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 e3 O-O b3 b6 Bb2 Bb7 Bd3` | c5 is sound | c5 +0.00, within 0.00 of best | ✅ |
@@ -7950,7 +7950,7 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Tarrasch Defense (black) | "then …Nc6, …Nf6, …Be7 and castle" | `d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3` | Nc6 is sound | Nc6 +0.26, within 0.00 of best | ✅ |
 | Tarrasch Defense (black) | "then …Nc6, …Nf6, …Be7 and castle" | `d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3` | Nf6 is sound | Nf6 +0.23, within 0.00 of best | ✅ |
 | Tarrasch Defense (black) | "then …Nc6, …Nf6, …Be7 and castle" | `d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2` | Be7 is sound | Be7 +0.19, within 0.00 of best | ✅ |
-| Queen's Gambit Declined: Albin Countergambit (idea) | "Sharp and objectively dubious" | `d4 d5 c4` | e5 is dubious | e5 loses 0.49 (+0.74; best e6 +0.25) | ✅ |
+| Queen's Gambit Declined: Albin Countergambit (idea) | "Sharp and objectively dubious" | `d4 d5 c4` | e5 is dubious | e5 loses 0.47 (+0.74; best e6 +0.27) | ✅ |
 | Queen's Gambit Declined: Albin Countergambit (white) | "Nf3, g3, Bg2, O-O and Nbd2" | `d4 d5 c4 e5 dxe5 d4` | Nf3 is sound | Nf3 +0.80, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Albin Countergambit (white) | "Avoid 4.e3?" | `d4 d5 c4 e5 dxe5 d4` | e3 is a mistake | e3 loses 0.89 (-0.05; best Nf3 +0.84) | ✅ |
 | Queen's Gambit Declined: Albin Countergambit (white) | "6.Bxb4?? exf2+, winning" | `d4 d5 c4 e5 dxe5 d4 e3 Bb4+ Bd2 dxe3` | Bxb4 is a blunder | Bxb4 loses 8.10 (-8.10; best fxe3 +0.00) | ✅ |
@@ -7966,7 +7966,7 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Queen's Gambit Declined: Chigorin Defense (white) | "then Nc3 gains time on the queen" | `d4 d5 c4 Nc6 cxd5 Qxd5 e3 e5` | Nc3 is sound | Nc3 +0.50, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Chigorin Defense (white) | "(4.Nc3? Qxd4)" | `d4 d5 c4 Nc6 cxd5 Qxd5` | Nc3 is a mistake | Nc3 loses 1.42 (-0.95; best e3 +0.47) | ✅ |
 | Queen's Gambit Declined: Chigorin Defense (black) | "…Bg4 and …Bxf3" | `d4 d5 c4 Nc6 Nf3` | Bg4 is sound | Bg4 +0.86, within 0.30 of best | ✅ |
-| Queen's Gambit Declined: Marshall Defense (idea) | "so it's considered dubious" | `d4 d5 c4` | Nf6 is dubious | Nf6 loses 0.33 (+0.58; best e6 +0.25) | ✅ |
+| Queen's Gambit Declined: Marshall Defense (idea) | "so it's considered dubious" | `d4 d5 c4` | Nf6 is dubious | Nf6 loses 0.31 (+0.58; best e6 +0.27) | ✅ |
 | Queen's Gambit Declined: Marshall Defense (white) | "3.cxd5 Nxd5 4.e4" | `d4 d5 c4 Nf6` | cxd5 is sound | cxd5 +0.60, within 0.00 of best | ✅ |
 | Queen's Gambit Declined: Marshall Defense (white) | "3.cxd5 Nxd5 4.e4" | `d4 d5 c4 Nf6 cxd5 Nxd5` | e4 is sound | e4 +0.79, within 0.15 of best | ✅ |
 | Queen's Gambit Declined: Marshall Defense (black) | "If allowed, recapture …Nxd5" | `d4 d5 c4 Nf6 cxd5` | Nxd5 is sound | Nxd5 +0.87, within 0.30 of best | ✅ |
@@ -7994,8 +7994,8 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Slav Defense: Modern Line (black) | "or …a6 with …b5" | `d4 d5 c4 c6 Nf3 Nf6 Nc3` | a6 is sound | a6 +0.31, within 0.03 of best | ✅ |
 | Catalan Opening (white) | "then Qc2 or Qa4 to regain c4 if taken" | `d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 Be7 O-O O-O` | Qc2 is sound | Qc2 +0.13, within 0.00 of best | ✅ |
 | Catalan Opening (white) | "then Qc2 or Qa4 to regain c4 if taken" | `d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 Be7 O-O O-O` | Qa4 is sound | Qa4 +0.09, within 0.10 of best | ✅ |
-| Catalan Opening (black) | "Take on c4" | `d4 Nf6 c4 e6 g3 d5 Bg2` | dxc4 is sound | dxc4 +0.27, within 0.24 of best | ✅ |
-| Catalan Opening (black) | "or stay solid with …Be7" | `d4 Nf6 c4 e6 g3 d5 Bg2` | Be7 is sound | Be7 +0.12, within 0.09 of best | ✅ |
+| Catalan Opening (black) | "Take on c4" | `d4 Nf6 c4 e6 g3 d5 Bg2` | dxc4 is sound | dxc4 +0.27, within 0.19 of best | ✅ |
+| Catalan Opening (black) | "or stay solid with …Be7" | `d4 Nf6 c4 e6 g3 d5 Bg2` | Be7 is sound | Be7 +0.12, within 0.00 of best | ✅ |
 | Neo-Grünfeld Defense: with Nf3 (white) | "cxd5 at once is the most testing" | `d4 d5 Nf3 Nf6 c4 g6` | cxd5 is sound | cxd5 +0.51, within 0.00 of best | ✅ |
 | Neo-Grünfeld Defense: with Nf3 (white) | "if …Nxd5, e4 kicks the knight" | `d4 d5 Nf3 Nf6 c4 g6 cxd5 Nxd5` | e4 is sound | e4 +1.18, within 0.00 of best | ✅ |
 | Neo-Grünfeld Defense: with Nf3 (white) | "g3 and Bg2 is the quieter way" | `d4 d5 Nf3 Nf6 c4 g6` | g3 is playable | g3 loses 0.46 (+0.12; best cxd5 +0.58) | ✅ |
@@ -8019,7 +8019,7 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Indian Defense: Knights Variation (black) | "an early …c5 and …Qb6 at b2 is a good way to test White" | `d4 Nf6 Nf3 e6 Bf4 c5 e3` | Qb6 is sound | Qb6 +0.39, within 0.25 of best | ✅ |
 | Indian Defense: Accelerated London System (black) | "…c5 and …Qb6 targets b2" | `d4 Nf6 Bf4` | c5 is sound | c5 +0.23, within 0.13 of best | ✅ |
 | Indian Defense: Accelerated London System (black) | "…c5 and …Qb6 targets b2" | `d4 Nf6 Bf4 c5 e3` | Qb6 is sound | Qb6 +0.17, within 0.05 of best | ✅ |
-| Indian Defense: Accelerated London System (black) | "…d5 with …e6 and …Bd6 to challenge the bishop is also good" | `d4 Nf6 Bf4 d5 e3 e6 Nf3` | Bd6 is sound | Bd6 +0.18, within 0.00 of best | ✅ |
+| Indian Defense: Accelerated London System (black) | "…d5 with …e6 and …Bd6 to challenge the bishop is also good" | `d4 Nf6 Bf4 d5 e3 e6 Nf3` | Bd6 is sound | Bd6 +0.18, within 0.02 of best | ✅ |
 | Indian Defense: Accelerated London System (black) | "…d5 with …e6 and …Bd6 to challenge the bishop is also good" | `d4 Nf6 Bf4` | d5 is sound | d5 +0.16, within 0.06 of best | ✅ |
 | Indian Defense: Anti-Nimzo-Indian (black) | "…b6 and …Bb7 or …Ba6 (Queen's Indian)" | `d4 Nf6 c4 e6 Nf3` | b6 is sound | b6 +0.23, within 0.00 of best | ✅ |
 | Indian Defense: Anti-Nimzo-Indian (black) | "…Bb4+ (Bogo-Indian)" | `d4 Nf6 c4 e6 Nf3` | Bb4+ is sound | Bb4+ +0.40, within 0.12 of best | ✅ |
@@ -8061,7 +8061,7 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Old Indian Defense (black) | "…Nbd7, …e5" | `d4 Nf6 c4 d6 Nc3` | e5 is sound | e5 +0.68, within 0.10 of best | ✅ |
 | Pseudo Queen's Indian Defense (white) | "g3 and Bg2 to oppose the b7 bishop" | `d4 Nf6 Nf3 b6` | g3 is sound | g3 +0.32, within 0.00 of best | ✅ |
 | Pseudo Queen's Indian Defense (white) | "or e3, Bd3, O-O and c4/e4" | `d4 Nf6 Nf3 b6` | e3 is sound | e3 +0.08, within 0.22 of best | ✅ |
-| Trompowsky Attack (white) | "Take on f6 to damage Black's structure" | `d4 Nf6 Bg5 d5` | Bxf6 is sound | Bxf6 +0.00, within 0.00 of best | ✅ |
+| Trompowsky Attack (white) | "Take on f6 to damage Black's structure" | `d4 Nf6 Bg5 d5` | Bxf6 is sound | Bxf6 +0.00, within 0.04 of best | ✅ |
 | Trompowsky Attack (white) | "Or meet …Ne4 with Bf4 or h4" | `d4 Nf6 Bg5 Ne4` | Bf4 is sound | Bf4 +0.22, within 0.00 of best | ✅ |
 | Trompowsky Attack (white) | "Or meet …Ne4 with Bf4 or h4" | `d4 Nf6 Bg5 Ne4` | h4 is sound | h4 +0.02, within 0.24 of best | ✅ |
 | Trompowsky Attack (black) | "…Ne4 to chase the bishop" | `d4 Nf6 Bg5` | Ne4 is sound | Ne4 +0.29, within 0.29 of best | ✅ |
@@ -8078,7 +8078,7 @@ Concrete claims in the opening strategy notes (`src/data/strategies/*.claims.ts`
 | Benoni Defense: Old Benoni (black) | "Blocking with …e5 (and …f5 later) is passive" | `d4 c5 d5` | e5 is dubious | e5 loses 0.65 (+1.33; best Nf6 +0.68) | ✅ |
 | Benoni Defense: Benoni Gambit Accepted (black) | "…e6 and …Bxc5" | `d4 c5 dxc5` | e6 is sound | e6 +0.15, within 0.00 of best | ✅ |
 | Benoni Defense: Benoni Gambit Accepted (black) | "or …Qa5+ to take back at once" | `d4 c5 dxc5` | Qa5+ is playable | Qa5+ loses 0.51 (+0.57; best e6 +0.06) | ✅ |
-| Englund Gambit (idea) | "It's dubious" | `d4` | e5 is dubious | e5 loses 1.05 (+1.23; best Nf6 +0.18) | ✅ |
+| Englund Gambit (idea) | "It's dubious" | `d4` | e5 is dubious | e5 loses 0.93 (+1.23; best Nf6 +0.30) | ✅ |
 | Englund Gambit (white) | "6.Bc3?? is a trap" | `d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2` | Bc3 is a blunder | Bc3 loses 10.44 (-7.06; best Nc3 +3.38) | ✅ |
 | Englund Gambit (white) | "…Bb4 and …Qc1 mate" | `d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Bc3 Bb4` | Black winning | -7.13 (Bxb4 Nxb4 Na3 Qc3+) | ✅ |
 | Englund Gambit (white) | "Play 6.Nc3 instead" | `d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2` | Nc3 is sound | Nc3 +3.59, within 0.00 of best | ✅ |
