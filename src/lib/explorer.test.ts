@@ -91,11 +91,11 @@ describe('walk', () => {
 });
 
 describe('repertoire hits', () => {
-  it('group the eleven White repertoires when they share an explanation', () => {
+  it('group the fourteen White repertoires when they share an explanation', () => {
     const key = positionKey(new Chess().fen());
     const groups = groupHits(repertoireHits(reps, key, 'e4'));
     const own = groups.filter((g) => g.own);
-    expect(own.flatMap((g) => g.hits).filter((h) => h.rep.side === 'white')).toHaveLength(11);
+    expect(own.flatMap((g) => g.hits).filter((h) => h.rep.side === 'white')).toHaveLength(14);
   });
 
   it('find where each line hands over to its plan, unless it transposes into another line', () => {
@@ -135,10 +135,11 @@ describe('badge labels', () => {
 
   it('name the most specific repertoire, and how many more, when no group label fits exactly', () => {
     // 2.Nf3 and 2…Nc6: the 1…e5 sidelines repertoire plays them past its trunk (in the Ponziani), so no group label
-    // fits the Black hits. 3…Nf6: the Philidor is a 1.e4 e5 repertoire too, but it never meets it.
+    // fits the Black hits. 3…Nf6: the Philidor is a 1.e4 e5 repertoire too, but it never meets it, and the Nimzowitsch
+    // reaches it by 1.e4 Nc6 2.Nf3 e5 3.Nc3.
     expect(badges(reps, moves('e4 e5'), 'Nf3')).toEqual({ own: 'your 1.e4 e5 repertoires', prep: 'Four Knights +3' });
     expect(badges(reps, moves('e4 e5 Nf3'), 'Nc6')).toEqual({ own: 'Four Knights +3', prep: 'Spanish 4.Bb5 +3' });
-    expect(badges(reps, moves('e4 e5 Nf3 Nc6 Nc3'), 'Nf6')).toEqual({ own: 'Four Knights', prep: 'Spanish 4.Bb5 +2' });
+    expect(badges(reps, moves('e4 e5 Nf3 Nc6 Nc3'), 'Nf6')).toEqual({ own: 'Four Knights', prep: 'Spanish 4.Bb5 +3' });
     // The Rubinstein: the Four Knights' 4…Nd4, which the Berlin reaches by 3.Bb5 Nf6 4.Nc3.
     expect(badges(reps, moves('e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5'), 'Nd4')).toEqual({ own: 'Four Knights +1', prep: 'Spanish 4.Bb5' });
   });

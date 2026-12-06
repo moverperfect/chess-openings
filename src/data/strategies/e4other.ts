@@ -467,8 +467,85 @@ export const STRATEGIES_E4OTHER: Record<string, Strategy> = {
   // ─── Alekhine ────────────────────────────────────────────────────────────
   "Alekhine Defense": {
     idea: "1…Nf6 tempts White's pawns forward to chase the knight, then attacks the centre they have built.",
-    white: "Push 2.e5 and take space; 3.d4 builds the centre behind it, and c4 can chase the knight again.",
+    white: "Push 2.e5 and take space; 3.d4 builds the centre behind it. Then c4 can chase the knight again, or 4.Nf3 develops first and keeps c4 for when it gains time.",
     black: "After 2.e5 Nd5 3.d4, …d6 hits the head of the chain. Then develop quickly and keep pressing on e5 and d4.",
+  },
+  "Alekhine Defense: Normal Variation": {
+    idea: "2…Nd5 puts the knight in the centre. It stands well there, but c4 can kick it again, and Black has to hit White's e5 pawn soon or be cramped.",
+    white: "3.d4 takes the centre and keeps c4 in hand. 3.c4 Nb6 4.d4 is the more direct route to the same big centre.",
+    black: "3…d6 at once hits e5. 3…Nc6 and 3…b5 lose material.",
+  },
+  "Alekhine Defense: Modern Variation": {
+    idea: "4.Nf3 develops before pushing more pawns. White keeps a space edge with the pawn on e5, and plays c4 when it kicks the knight with gain.",
+    white: "Against …Bg4, Be2; after …e6, castle, then c4. Against …g6, c4 comes before castling, and exd6 before Black's pieces gang up on e5. Against …dxe5, take back with the knight.",
+    black: "4…Bg4 pins the knight that guards d4, 4…g6 brings the bishop to g7, and 4…dxe5 gives Black a half-open d-file. After 4…dxe5 5.Nxe5, …Nd7?! runs into Nxf7.",
+  },
+  "Alekhine Defense: Modern Variation, Main Line": {
+    idea: "4…Bg4 pins the f3 knight, which guards d4 and e5. Black plays …e6, …Be7 and often …Nc6, and swaps on f3 when it hurts White's centre.",
+    white: "5.Be2 breaks the pin; against …e6, castle, then c4 kicks the knight. 5.h3?! Bxf3 6.Qxf3 dxe5 is too early. Once Black has played …Nc6 and …Nb6, swap with exd6 and push d5; against …Nde7, take on d6 and develop with Nc3.",
+    black: "…e6 and …Be7, with …Nc6 to add pressure on d4; against c4 the knight goes back to b6, or to e7 once …Nc6 is in. After …dxe5 Nxe5 Bxe2 Qxe2 e6, Qb5+ hits b7.",
+  },
+  "Alekhine Defense: Modern Variation, Flohr Variation": {
+    idea: "5…c6 backs up the d5 knight and gives it c7 to drop back to. Black waits for White to commit before deciding where the pieces go.",
+    white: "6.c4 at once, then Nbd2, so that …Bxf3 is met by Nxf3; Ng5 is the sharper choice. Castling or h3 first lets Black swap on f3 and hit e5.",
+    black: "…Nb6 against c4, then …Bxf3 and …dxe5 to free the game, or …N8d7 and …e6.",
+  },
+  "Alekhine Defense: Modern Variation, Larsen Variation": {
+    idea: "4…dxe5 swaps on e5 at once. White's knight takes back on a strong central square, and Black's pieces get room.",
+    white: "5.Nxe5. Against …c6 or …g6, Be2 and castle, then c4 when it gains time; against …Bf5, c4 at once. Against 5…Nd7?!, the Nxf7 sacrifice drives Black's king into the open.",
+    black: "5…c6 or 5…g6 and develop calmly. Don't play …Nd7 while f7 has only the king to guard it.",
+  },
+  "Alekhine Defense: Modern Variation, Alburt Variation": {
+    idea: "4…g6 puts the bishop on g7, where it hits e5 and, behind it, d4. Black adds …Nc6 and …Bg4 to pile up on the centre.",
+    white: "Be2 and c4, then exd6 before castling, so that e5 is not lost. After …cxd6, h3 stops …Bg4. 5.c4 at once is a little more precise, and 5.Bc4 is the sharper choice.",
+    black: "After 5.Be2, 5…dxe5 6.Nxe5 Bg7 is the most accurate, a calm Larsen Variation. 5…Bg7?! lets White gain space with c4 and exd6.",
+  },
+  "Alekhine Defense: Modern Variation, Larsen-Haakert Variation": {
+    idea: "4…Nc6 develops with a hit on e5 and d4 at once. Black wants …dxe5 and …Bg4 to win the d4 pawn.",
+    white: "5.c4 kicks the d5 knight, then 6.exd6 releases the tension. After …cxd6, d5 kicks the c6 knight; after …exd6, Nc3 and Be2. 5.Be2? and 6.d5? both lose ground.",
+    black: "After 5.c4 Nb6 6.exd6, …exd6 and …Bg4 keep up the pressure on d4.",
+  },
+  "Alekhine Defense: Modern Variation, Schmid Variation": {
+    idea: "4…Nb6 retreats the knight before c4 can hit it. Black keeps the tension on e5 and waits.",
+    white: "5.a4 threatens a5, chasing the knight again; after …a5, Nc3. 5.exd6 and 5.Nc3 are simpler.",
+    black: "…a5 stops the a-pawn, and …g6 and …Bg7 follow.",
+  },
+  "Alekhine Defense: O'Sullivan Gambit": {
+    idea: "3…b5 offers a pawn to lure White's bishop to b5, hoping for …c5 and …Qa5+ tricks against it.",
+    white: "4.Bxb5, then 5.c4 to kick the knight before …Qa5+ can hit the bishop. After …cxd4, Qxd4 hits the d5 knight; after …Nb4, Qd1 guards c2.",
+    black: "4…c5 is the most testing try. 5.dxc5? Qa5+ wins the bishop back, so White has to know the line.",
+  },
+  "Alekhine Defense: Brooklyn Variation": {
+    idea: "2…Ng8 takes the knight back home. Black hopes the e5 pawn becomes a target, but White is two moves up.",
+    white: "3.d4, then Nf3 and develop. Against …d5, c4 hits the centre at once.",
+    black: "…d6 or …d5 to hit the centre, then develop.",
+  },
+  "Alekhine Defense: Mokele Mbembe": {
+    idea: "2…Ne4 puts the knight in front of White's pawns, where it has few safe squares.",
+    white: "3.d4 takes c5 from the knight, and f3 or Bd3 can chase it. Develop the king's knight to h3 so that the f-pawn stays free.",
+    black: "…e6 and …h6, so that the knight can drop back to g5 when f3 comes, then …d5. Hitting e5 with …d6 loses material.",
+  },
+  "Alekhine Defense: Mokele Mbembe, Vavra Defense": {
+    idea: "3…e6 opens the f8 bishop and the queen's path to h4, and gets ready for …d5 to hold the e4 knight.",
+    white: "4.Nh3 guards f2 and keeps the f-pawn free: after …d5?, f3 leaves the knight without a square. 4.Nd2?! lets Black swap it off.",
+    black: "After 4.Nh3, …h6 first, so that the knight has g5 to go back to, then …d5 and …c5 as in a French.",
+  },
+
+  // ─── Owen ────────────────────────────────────────────────────────────────
+  "Owen Defense": {
+    idea: "1…b6 prepares …Bb7 to hit e4 from the side. Black leaves the centre to White for now and aims to attack it with pieces and pawn breaks.",
+    white: "2.d4 Bb7 3.Bd3 guards e4 and keeps your options open. When …Nf6 hits e4 a second time, guard it with Qe2; once …e6 or …d6 has been played, e5 is often stronger. Keep b4 covered with c3 if a knight comes to c6.",
+    black: "…Bb7, …e6 and …c5 is the usual set-up; …Nf6 and …g6 are the alternatives. 3…f5? loses to 4.exf5 Bxg2 5.Qh5+.",
+  },
+  "Owen Defense: Guatemala Defense": {
+    idea: "2…Ba6 offers to swap light-squared bishops at once, so that White's bishop never reaches d3.",
+    white: "3.Bxa6 Nxa6 leaves Black's knight on the rim. Develop with Nf3 or Qe2, which hits the knight, then castle and play c4.",
+    black: "Bring the a6 knight back into play via b8 or c7, then …e6 and …d5.",
+  },
+  "Owen Defense: Matovinsky Gambit": {
+    idea: "After 3…f5? 4.exf5 Bxg2 5.Qh5+ g6, Black seems to be winning White's rook, but it is a trap.",
+    white: "6.fxg6 threatens gxh7+ with a discovered check. After 6…Nf6, 7.gxh7+ Nxh5 8.Bg6 is mate; after 6…Bg7, 7.gxh7+ Kf8 8.Nf3 keeps a winning attack.",
+    black: "Black is lost already. Don't play …f5 while the e8–h5 diagonal is open and the b7 bishop can be lured to g2.",
   },
 
   // ─── Pirc, Modern, Rat and Nimzowitsch ───────────────────────────────────
@@ -604,8 +681,8 @@ export const STRATEGIES_E4OTHER: Record<string, Strategy> = {
   },
   "Nimzowitsch Defense": {
     idea: "1…Nc6 develops at once and puts pressure on d4. Black follows with …d5 or …e5, since the knight blocks the c-pawn.",
-    white: "Build a centre with d4 and develop with Nc3 and Nf3. Against …d5, e5 or Nc3. Against …e5, 3.d5 or 3.dxe5 is stronger than 3.Nf3, which only transposes to a level Scotch.",
-    black: "Challenge the centre with …d5 or …e5 right away and develop quickly. Without a c-pawn break, these two moves are Black's main ways to fight.",
+    white: "2.Nf3 is the simple answer: after …e5, Nc3 gives a Three or Four Knights. To build a centre with d4 straight away, 2.d4 is sharper: against …d5, e5 or Nc3. Against …e5, 3.d5 or 3.dxe5 is stronger than 3.Nf3, which only transposes to a level Scotch.",
+    black: "Challenge the centre with …d5 or …e5 right away and develop quickly; against 2.Nf3, …e5 is the soundest. Without a c-pawn break, these two moves are Black's main ways to fight.",
   },
   "Nimzowitsch Defense: Mikenas Variation": {
     idea: "Black develops the queen's knight against d4 and plays …d6, keeping …e5 in mind. The knight blocks the c-pawn, so …c5 isn't available.",
@@ -616,5 +693,35 @@ export const STRATEGIES_E4OTHER: Record<string, Strategy> = {
     idea: "After 1.e4 e5 2.d4 (or 1.e4 Nc6 2.d4 e5), Black defends e5 with …Nc6 instead of taking on d4. White can take on e5, push d5, or transpose to the Scotch.",
     white: "3.dxe5 Nxe5 4.f4 or Nf3 gains time on the knight; 3.d5 Nce7 gains space. 3.Nf3 exd4 4.Nxd4 is only a level Scotch.",
     black: "After dxe5 Nxe5, keep the knight active (it can drop to g6) and develop with …Bc5 and …Nf6. After d5 …Nce7, play …Ng6, …Bc5 and …d6.",
+  },
+  "Nimzowitsch Defense: Declined Variation": {
+    idea: "2.Nf3 develops and invites 2…e5, which gives an ordinary open game: 1.e4 e5 2.Nf3 Nc6. Black's other moves keep the game in Nimzowitsch territory.",
+    white: "Against 2…e5, 3.Nc3 heads for the Four Knights. Against 2…d5, exd5 and Nc3 gain time on the queen. Against 2…d6, take the centre with d4. Against 2…f5, take the pawn.",
+    black: "2…e5 is the soundest. 2…d6, 2…d5 and 2…f5 give White an easy game.",
+  },
+  "Nimzowitsch Defense: Williams Variation": {
+    idea: "2…d6 keeps …e5 in reserve and prepares …Bg4 to pin the f3 knight.",
+    white: "3.d4 takes the centre. Against 3…Bg4, 4.d5 kicks the knight, and 4…Ne5 5.Nxe5! Bxd1 6.Bb5+ c6 7.dxc6 leaves White clearly better: the c6 pawn threatens to move with a discovered check. Against 3…Nf6, Nc3 guards e4; against 3…e5, d5.",
+    black: "After 3.d4, …Nf6 and …g6 or …Bg4 is a Pirc set-up with the knight on c6. After 3…Bg4 4.d5, …Nb8 is the safe retreat.",
+  },
+  "Nimzowitsch Defense: Colorado Countergambit": {
+    idea: "2…f5 hits e4 with the f-pawn. It is sharp, and it loosens Black's own king.",
+    white: "3.exf5 takes the pawn. After 3…d5 4.d4 Bxf5, Bb5 pins the c6 knight and Ne5 adds pressure.",
+    black: "3…d5 and …Bxf5 win the pawn back with quick development, but Black's kingside stays loose.",
+  },
+  "Nimzowitsch Defense: Colorado Countergambit Accepted": {
+    idea: "White has taken the f5 pawn. Black plays …d5 to take the centre and win the pawn back with the c8 bishop.",
+    white: "4.d4 Bxf5 5.Bb5: pin the c6 knight, then Ne5 and castle.",
+    black: "3…d5, then …Bxf5 and …e6.",
+  },
+  "Nimzowitsch Defense: El Columpio Defense": {
+    idea: "3…Ng4 jumps at e5 instead of going to d5. Black wants …d6 to win the e5 pawn.",
+    white: "4.d4 guards e5; after …d6, 5.h3 kicks the knight before it can take on e5. 4.h3? Ngxe5 drops the pawn.",
+    black: "…d6 to hit e5 a third time; after h3, …Nh6 keeps the knight.",
+  },
+  "Nimzowitsch Defense: Franco-Nimzowitsch Variation": {
+    idea: "2…e6 heads for a French with the knight already on c6, where it blocks Black's usual …c5 break.",
+    white: "3.d4, then e5 if Black plays …d5: with the knight on c6, …c5 is hard to arrange.",
+    black: "…d5, then …Nge7 and …f6 to hit e5, or …Nf6 before …d5.",
   },
 };

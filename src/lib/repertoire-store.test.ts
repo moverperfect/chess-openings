@@ -16,7 +16,8 @@ import {
 
 const full = buildAll();
 const stubs = CATALOG.map(stubOf);
-const [spanish, scotch, italian, e5Sidelines, philidor, sicilian, french, scandinavian, caroKann, pirc, modern, blackFourKnights, blackItalian, , blackE5Quiet, blackE5Gambits] = CATALOG.map((m) => m.id);
+const [spanish, scotch, italian, e5Sidelines, philidor, sicilian, french, scandinavian, caroKann, pirc, modern, alekhine, owen, nimzowitsch, blackFourKnights, blackItalian, , blackE5Quiet, blackE5Gambits] =
+  CATALOG.map((m) => m.id);
 
 describe('repertoire stubs', () => {
   it('give every trunk move the badge and explanation the full repertoire gives it', () => {
@@ -62,6 +63,9 @@ describe('repertoire store', () => {
     expect(repertoiresOnPath(['e4', 'c6'])).toEqual([caroKann]);
     expect(repertoiresOnPath(['e4', 'd6'])).toEqual([pirc]);
     expect(repertoiresOnPath(['e4', 'g6'])).toEqual([modern]);
+    expect(repertoiresOnPath(['e4', 'Nf6'])).toEqual([alekhine]);
+    expect(repertoiresOnPath(['e4', 'b6'])).toEqual([owen]);
+    expect(repertoiresOnPath(['e4', 'Nc6'])).toEqual([nimzowitsch]);
     expect(repertoiresOnPath(['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Bc5'])).toEqual([e5Sidelines, blackItalian, blackE5Quiet, blackE5Gambits]);
     // The Four Knights by transposition, through the Petrov.
     expect(repertoiresOnPath(['e4', 'e5', 'Nf3', 'Nf6', 'Nc3', 'Nc6', 'Bb5'])).toEqual([spanish, scotch, italian, e5Sidelines, blackFourKnights, blackE5Quiet, blackE5Gambits]);
@@ -72,7 +76,8 @@ describe('repertoire store', () => {
     const path = ['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Nf6', 'Nc3'];
     expect(repertoiresOnPath(path)).toEqual([e5Sidelines, blackItalian, blackE5Quiet, blackE5Gambits]);
     loadAllSlices();
-    expect(repertoiresOnPath(path)).toEqual([italian, e5Sidelines, blackFourKnights, blackItalian, blackE5Quiet, blackE5Gambits]);
+    // The Nimzowitsch meets the same Four Knights position by 1.e4 Nc6 2.Nf3 e5 3.Nc3 Nf6.
+    expect(repertoiresOnPath(path)).toEqual([italian, e5Sidelines, nimzowitsch, blackFourKnights, blackItalian, blackE5Quiet, blackE5Gambits]);
     // Only past a repertoire's trunk: 1.e4 alone loads nothing.
     expect(repertoiresOnPath(['e4'])).toEqual([]);
   });

@@ -26,9 +26,12 @@ import { whiteScandinavianMeta } from './white-scandinavian.meta';
 import { whiteCaroKannMeta } from './white-caro-kann.meta';
 import { whitePircMeta } from './white-pirc.meta';
 import { whiteModernMeta } from './white-modern.meta';
+import { whiteAlekhineMeta } from './white-alekhine.meta';
+import { whiteOwenMeta } from './white-owen.meta';
+import { whiteNimzowitschMeta } from './white-nimzowitsch.meta';
 
 /** Every repertoire, in the order shown in the app. */
-export const CATALOG: RepertoireMeta[] = [spanishMeta, scotchMeta, italianMeta, whiteE5SidelinesMeta, whitePhilidorMeta, whiteSicilianMeta, whiteFrenchMeta, whiteScandinavianMeta, whiteCaroKannMeta, whitePircMeta, whiteModernMeta, blackMeta, blackItalianMeta, blackBerlinMeta, blackE5QuietMeta, blackE5GambitsMeta, blackD4Meta, blackQgdMeta, blackEnglishMeta];
+export const CATALOG: RepertoireMeta[] = [spanishMeta, scotchMeta, italianMeta, whiteE5SidelinesMeta, whitePhilidorMeta, whiteSicilianMeta, whiteFrenchMeta, whiteScandinavianMeta, whiteCaroKannMeta, whitePircMeta, whiteModernMeta, whiteAlekhineMeta, whiteOwenMeta, whiteNimzowitschMeta, blackMeta, blackItalianMeta, blackBerlinMeta, blackE5QuietMeta, blackE5GambitsMeta, blackD4Meta, blackQgdMeta, blackEnglishMeta];
 
 const LINES: Record<string, () => Promise<Repertoire>> = {
   [spanishMeta.id]: () => import('./white').then((m) => m.spanishRepertoire),
@@ -42,6 +45,9 @@ const LINES: Record<string, () => Promise<Repertoire>> = {
   [whiteCaroKannMeta.id]: () => import('./white-caro-kann').then((m) => m.whiteCaroKannRepertoire),
   [whitePircMeta.id]: () => import('./white-pirc').then((m) => m.whitePircRepertoire),
   [whiteModernMeta.id]: () => import('./white-modern').then((m) => m.whiteModernRepertoire),
+  [whiteAlekhineMeta.id]: () => import('./white-alekhine').then((m) => m.whiteAlekhineRepertoire),
+  [whiteOwenMeta.id]: () => import('./white-owen').then((m) => m.whiteOwenRepertoire),
+  [whiteNimzowitschMeta.id]: () => import('./white-nimzowitsch').then((m) => m.whiteNimzowitschRepertoire),
   [blackMeta.id]: () => import('./black').then((m) => m.blackRepertoire),
   [blackItalianMeta.id]: () => import('./black-italian').then((m) => m.blackItalianRepertoire),
   [blackBerlinMeta.id]: () => import('./black-berlin').then((m) => m.blackBerlinRepertoire),
