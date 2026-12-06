@@ -16,7 +16,7 @@ import {
 
 const full = buildAll();
 const stubs = CATALOG.map(stubOf);
-const [spanish, scotch, italian, philidor, sicilian, french, scandinavian, caroKann, blackFourKnights, blackItalian, , blackE5Quiet, blackE5Gambits] = CATALOG.map((m) => m.id);
+const [spanish, scotch, italian, philidor, sicilian, french, scandinavian, caroKann, pirc, modern, blackFourKnights, blackItalian, , blackE5Quiet, blackE5Gambits] = CATALOG.map((m) => m.id);
 
 describe('repertoire stubs', () => {
   it('give every trunk move the badge and explanation the full repertoire gives it', () => {
@@ -60,6 +60,8 @@ describe('repertoire store', () => {
     expect(repertoiresOnPath(['e4', 'e6'])).toEqual([french]);
     expect(repertoiresOnPath(['e4', 'd5'])).toEqual([scandinavian]);
     expect(repertoiresOnPath(['e4', 'c6'])).toEqual([caroKann]);
+    expect(repertoiresOnPath(['e4', 'd6'])).toEqual([pirc]);
+    expect(repertoiresOnPath(['e4', 'g6'])).toEqual([modern]);
     expect(repertoiresOnPath(['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Bc5'])).toEqual([spanish, blackItalian, blackE5Quiet, blackE5Gambits]);
     // The Four Knights by transposition, through the Petroff.
     expect(repertoiresOnPath(['e4', 'e5', 'Nf3', 'Nf6', 'Nc3', 'Nc6', 'Bb5'])).toEqual([spanish, scotch, italian, blackFourKnights, blackE5Quiet, blackE5Gambits]);
