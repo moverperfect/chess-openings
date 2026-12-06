@@ -44,6 +44,16 @@ describe('explorer slices', () => {
     expect(twoPly).toBeGreaterThan(5);
   });
 
+  it("start at every position three plies into a repertoire's lines", () => {
+    for (const rep of buildAll()) {
+      for (const line of rep.lines) {
+        if (line.plies.length < 3) continue;
+        const key = positionKey(line.plies[2].fenAfter);
+        if (full.nodes[key]) expect(SLICE_ROOTS[key], `${rep.spec.id}: ${line.spec.id}`).toBeDefined();
+      }
+    }
+  });
+
   it("start at every repertoire's scope position", () => {
     for (const meta of CATALOG) {
       const scope = pathKeys(meta.trunk.map((m) => m.san)).at(-1)!;
