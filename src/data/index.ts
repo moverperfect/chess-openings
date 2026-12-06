@@ -7,8 +7,10 @@ import { blackRepertoire } from './black';
 import { blackItalianRepertoire } from './black-italian';
 import { blackBerlinRepertoire } from './black-berlin';
 import { blackD4Repertoire } from './black-d4';
+import { blackE5QuietRepertoire } from './black-e5-quiet';
 import { blackQgdRepertoire } from './black-qgd';
+import { blackE5GambitsRepertoire } from './black-e5-gambits';
 import type { Repertoire } from './types';
 
 /** Every repertoire with its lines, in the order shown in the app, for tests and scripts. The app loads them through catalog.ts. */
-export const ALL_REPERTOIRES: Repertoire[] = [spanishRepertoire, scotchRepertoire, italianRepertoire, whitePhilidorRepertoire, whiteSicilianRepertoire, blackRepertoire, blackItalianRepertoire, blackBerlinRepertoire, blackD4Repertoire, blackQgdRepertoire];
+export const ALL_REPERTOIRES: Repertoire[] = [spanishRepertoire, scotchRepertoire, italianRepertoire, whitePhilidorRepertoire, whiteSicilianRepertoire, blackRepertoire, blackItalianRepertoire, blackBerlinRepertoire, blackE5QuietRepertoire, blackE5GambitsRepertoire, blackD4Repertoire, blackQgdRepertoire];
