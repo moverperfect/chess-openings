@@ -8,6 +8,8 @@
 import roots from './explorer/roots.json';
 import { blackBerlinMeta } from './black-berlin.meta';
 import { blackD4Meta } from './black-d4.meta';
+import { blackE5GambitsMeta } from './black-e5-gambits.meta';
+import { blackE5QuietMeta } from './black-e5-quiet.meta';
 import { blackItalianMeta } from './black-italian.meta';
 import { blackMeta } from './black.meta';
 import { blackQgdMeta } from './black-qgd.meta';
@@ -17,9 +19,12 @@ import type { ExplorerSlice, Repertoire, RepertoireMeta } from './types';
 import { spanishMeta } from './white.meta';
 import { whitePhilidorMeta } from './white-philidor.meta';
 import { whiteSicilianMeta } from './white-sicilian.meta';
+import { whiteFrenchMeta } from './white-french.meta';
+import { whiteScandinavianMeta } from './white-scandinavian.meta';
+import { whiteCaroKannMeta } from './white-caro-kann.meta';
 
 /** Every repertoire, in the order shown in the app. */
-export const CATALOG: RepertoireMeta[] = [spanishMeta, scotchMeta, italianMeta, whitePhilidorMeta, whiteSicilianMeta, blackMeta, blackItalianMeta, blackBerlinMeta, blackD4Meta, blackQgdMeta];
+export const CATALOG: RepertoireMeta[] = [spanishMeta, scotchMeta, italianMeta, whitePhilidorMeta, whiteSicilianMeta, whiteFrenchMeta, whiteScandinavianMeta, whiteCaroKannMeta, blackMeta, blackItalianMeta, blackBerlinMeta, blackE5QuietMeta, blackE5GambitsMeta, blackD4Meta, blackQgdMeta];
 
 const LINES: Record<string, () => Promise<Repertoire>> = {
   [spanishMeta.id]: () => import('./white').then((m) => m.spanishRepertoire),
@@ -27,9 +32,14 @@ const LINES: Record<string, () => Promise<Repertoire>> = {
   [italianMeta.id]: () => import('./italian').then((m) => m.italianRepertoire),
   [whitePhilidorMeta.id]: () => import('./white-philidor').then((m) => m.whitePhilidorRepertoire),
   [whiteSicilianMeta.id]: () => import('./white-sicilian').then((m) => m.whiteSicilianRepertoire),
+  [whiteFrenchMeta.id]: () => import('./white-french').then((m) => m.whiteFrenchRepertoire),
+  [whiteScandinavianMeta.id]: () => import('./white-scandinavian').then((m) => m.whiteScandinavianRepertoire),
+  [whiteCaroKannMeta.id]: () => import('./white-caro-kann').then((m) => m.whiteCaroKannRepertoire),
   [blackMeta.id]: () => import('./black').then((m) => m.blackRepertoire),
   [blackItalianMeta.id]: () => import('./black-italian').then((m) => m.blackItalianRepertoire),
   [blackBerlinMeta.id]: () => import('./black-berlin').then((m) => m.blackBerlinRepertoire),
+  [blackE5QuietMeta.id]: () => import('./black-e5-quiet').then((m) => m.blackE5QuietRepertoire),
+  [blackE5GambitsMeta.id]: () => import('./black-e5-gambits').then((m) => m.blackE5GambitsRepertoire),
   [blackD4Meta.id]: () => import('./black-d4').then((m) => m.blackD4Repertoire),
   [blackQgdMeta.id]: () => import('./black-qgd').then((m) => m.blackQgdRepertoire),
 };
