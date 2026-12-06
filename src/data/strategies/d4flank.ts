@@ -172,6 +172,101 @@ export const STRATEGIES_D4FLANK: Record<string, Strategy> = {
     white: "Bg5 to pin a knight on f6, then e3, Nf3, Rc1. Or cxd5 exd5 with Bd3, Qc2 and the minority attack b4–b5 against c6.",
     black: "…Nf6 and …Be7 is the classical way. …c6 aims for the Semi-Slav, and …Bb4 pins the knight. Free the game later with …dxc4 and …c5.",
   },
+  "Queen's Gambit Declined: Normal Defense": {
+    idea: "3…Nf6 develops and adds a third defender to d5. White now picks a system: the Bg5 pin, the Exchange with cxd5, Nf3, or a quiet e3.",
+    white: "Bg5 is the main move, pinning the knight that guards d5. cxd5 exd5 fixes the structure for a minority attack, and Nf3 keeps both Bg5 and Bf4 in reserve.",
+    black: "Answer almost everything with …Be7 and castling. After cxd5, take back with the e-pawn. Against an early Bf4, hit d4 with …c5.",
+  },
+  "Queen's Gambit Declined: Modern Variation": {
+    idea: "4.Bg5 pins the f6 knight, one of d5's defenders, to the queen. It is White's most popular try and leads to the Orthodox Defense, the Lasker Defense and the Tartakower Defense.",
+    white: "e3 and Nf3, keeping the bishop on g5, then Rc1 or Qc2. Swap on d5 when the structure suits you, and take on f6 when it wins something.",
+    black: "Break the pin with …Be7 and castle, then ask the bishop with …h6. Don't play …h6 before …Be7: after Bxf6, …Qxf6 drops d5 and …gxf6 wrecks your kingside.",
+  },
+  "Queen's Gambit Declined: Modern Variation, Normal Line": {
+    idea: "Both sides have developed normally: White's knights, the g5 bishop and e3 against …Nf6, …Be7 and castling. Black now chooses how to free the game.",
+    white: "Keep the pressure on f6 with Bh4 if Black asks with …h6, or take on f6 and use the time for Rc1 and cxd5.",
+    black: "…h6 is the most flexible move: after Bh4 comes …Ne4 (the Lasker Defense) or …b6 (the Tartakower Defense). …Nbd7 is the solid Orthodox Defense.",
+  },
+  "Queen's Gambit Declined: Neo-Orthodox Variation": {
+    idea: "…h6 asks White's bishop to decide: keep the pressure on f6 with Bh4, give itself up with Bxf6, or drop back to f4.",
+    white: "Bh4 is the main line. Bxf6 hands Black the bishop pair but gains time for Rc1 and cxd5. Bf4 dodges the swaps.",
+    black: "After Bh4, …Ne4 (the Lasker Defense) or …b6 (the Tartakower Defense). After Bxf6, take back with the bishop. After Bf4, hit d4 with …c5.",
+  },
+  "Queen's Gambit Declined: Neo-Orthodox Variation, Main Line": {
+    idea: "7.Bh4 keeps the bishop's pressure on f6. Black's two main answers are the Lasker Defense, 7…Ne4, which trades pieces, and the Tartakower Defense, 7…b6, which puts the c8 bishop on the long diagonal.",
+    white: "Against …Ne4, take on e7, then choose between Rc1 for the c-file, Qc2 to add the queen to the attack on e4, and cxd5. Against …b6, Be2 or Rc1.",
+    black: "7…Ne4 swaps two pairs of minor pieces; then …c6, …Nxc3 and …dxc4 free your game. Never take on c4 while your knight still stands on e4: it needs the d5 pawn.",
+  },
+  "Queen's Gambit Declined: Lasker Defense": {
+    idea: "The Lasker Defense: …Ne4 offers to trade two pairs of minor pieces. Black's cramped position gets room, and the game becomes calm and level.",
+    white: "Bxe7 is the usual answer. Then Qc2 adds the queen to the attack on e4, Rc1 brings a rook to the c-file, and cxd5 changes the structure.",
+    black: "After Bxe7 Qxe7, prop up d5 with …c6, or swap on c3 at once. Take on c4 only after the knight has gone: …dxc4 while it stands on e4 drops it. After Nxe4 dxe4 Nd2, strike with …e5.",
+  },
+  "Queen's Gambit Declined: Lasker Defense, Main Line": {
+    idea: "White swaps on d5 and takes back on c3 towards the centre. After …exd5 Black's c8 bishop is free, but the d5 pawn has no pawn beside it to guard it.",
+    white: "Bd3 or Be2 and castling, or Qb3 at once to hit b7 and d5.",
+    black: "Take back on d5 with the e-pawn, then …Be6, …Nd7 and …c5 against White's c3 and d4 pawns. Against Qb3, …Rd8 guards d5.",
+  },
+  "Queen's Gambit Declined: Lasker Defense, Teichmann Variation": {
+    idea: "9.Qc2 adds the queen to the attack on e4 and keeps the c-file for a rook.",
+    white: "After …Nxc3 Qxc3 dxc4, take back with the bishop, castle and use the c-file against c7.",
+    black: "Swap on c3 first, then take on c4 and play …b6 and …Bb7, with …c5 to follow. Don't take on c4 while the knight is on e4: Qxe4 wins it.",
+  },
+  "Queen's Gambit Declined: Anti-Tartakower Variation": {
+    idea: "7.Bxf6 gives up the bishop before Black can choose the Lasker Defense or the Tartakower Defense. White gains time; Black gets the bishop pair.",
+    white: "Rc1 or cxd5, then Bd3 and castling. Keep the position closed, so Black's bishops have no open lines.",
+    black: "Take back with the bishop. When White's f1 bishop moves, take on c4, then break with …c5 to open lines for your bishops.",
+  },
+  "Queen's Gambit Declined: Modern Variation, Heral Variation": {
+    idea: "5.Bxf6 gives up the bishop pair at once to speed up development and keep the centre closed.",
+    white: "e3 or Nf3, then cxd5 and a quiet set-up. With the dark-squared bishop gone, White wants the position to stay closed.",
+    black: "Take back with the bishop and castle. Then …c6 and …Nd7, or …c5 to challenge d4: the more the position opens, the better for your bishops.",
+  },
+  "Queen's Gambit Declined: Exchange Variation": {
+    idea: "White swaps on d5 to fix the pawn structure. Black's c8 bishop is freed, but White gets a clear plan: the minority attack, b4 and b5, to leave Black with a weak c-pawn.",
+    white: "Bg5, e3, Bd3, Qc2 and Nf3 or Nge2. Then either b4 and b5 against c6, or f3 and e4 to open the centre.",
+    black: "Take back with the e-pawn. Then …Be7, castling, …c6, …Nbd7, …Re8 and …Nf8. The half-open e-file and the e4 square are yours.",
+  },
+  "Queen's Gambit Declined: Exchange Variation, Positional Variation": {
+    idea: "5.Bg5 pins the knight that guards d5. White develops with e3, Bd3 and Qc2 before choosing between the minority attack and a push in the centre.",
+    white: "e3, Bd3 and Qc2, then Nf3 or Nge2. Take on f6 whenever it wins the d5 pawn or opens h7.",
+    black: "…Be7 breaks the pin; castle, then …c6 and …Nbd7. Don't play …Bf5 while the bishop is on g5: Bxf6 takes away d5's defender.",
+  },
+  "Queen's Gambit Declined: Exchange Variation, Reshevsky Variation": {
+    idea: "White's queen comes to c2 behind the d3 bishop, so both aim at h7, and the bishop covers f5: Black's c8 bishop can't go there.",
+    white: "Bd3, then Nge2 or Nf3. Castle short for the minority attack, or long for a kingside pawn storm.",
+    black: "…c6, …Nbd7, …Re8 and …Nf8 cover d5 and h7. Don't play …Bf5 while the d3 bishop covers f5: Bxf5 wins the piece. Before …Bg4, check that Bxf6 doesn't win h7.",
+  },
+  "Queen's Gambit Declined: Three Knights Variation": {
+    idea: "4.Nf3 develops and keeps the c1 bishop's choice open: Bg5, Bf4, or a quiet e3. It often transposes to the main lines.",
+    white: "Bg5 for the main lines, Bf4 for the Harrwitz Attack, e3 with Bd3 for a quiet game, or g3 for the Catalan Opening.",
+    black: "…Be7 and castle. Against e3 and Bd3, take on c4 when the bishop moves and play …c5. Against Bf4, castle and hit d4 with …c5.",
+  },
+  "Queen's Gambit Declined: Harrwitz Attack": {
+    idea: "The bishop goes to f4, where …h6 can't question it. It eyes c7 and e5, but leaves b2 and the queenside without its help.",
+    white: "e3 and Nf3. If Black hits d4 with …c5, take on c5 and play for pressure on the d-file.",
+    black: "Hit d4 with …c5: at once against 4.Bf4, or after castling against 4.Nf3 Be7 5.Bf4. If dxc5, take back with the bishop.",
+  },
+  "Queen's Gambit Declined: Harrwitz Attack, Main Line": {
+    idea: "White has taken on c5 and Black has taken back with the bishop. Both sides develop quickly, and the fight is about the d-file and Black's d5 pawn.",
+    white: "Qc2 and a3, or cxd5 to give Black an isolated pawn.",
+    black: "…Nc6 and …Qa5. If cxd5 leaves you an isolated d-pawn, keep your pieces active: they can use the e4 and c4 squares.",
+  },
+  "Queen's Gambit Declined: Traditional Variation": {
+    idea: "White pins the f6 knight before playing Nc3. Black can take on c4 at once or break the pin with …Be7.",
+    white: "Nc3 or e3 next. With Nc3 it joins the main lines of the Modern Variation.",
+    black: "…Be7 and castle, then …h6 and …Ne4 once White has played Nc3. Taking on c4 at once is sharper.",
+  },
+  "Semi-Slav Defense": {
+    idea: "Black supports d5 with both …c6 and …e6. The centre is rock solid, but the c8 bishop stays shut in until …dxc4 and …b5 make room for …Bb7.",
+    white: "Nf3 and e3, then Qc2 and Bd3, or Bg5 to pin the f6 knight.",
+    black: "…Nf6, …Nbd7 and …Bd6, then …dxc4 and …b5, with …Bb7 to follow.",
+  },
+  "Tarrasch Defense": {
+    idea: "Black hits d4 with …c5 at once and accepts an isolated d-pawn in return for free and active pieces.",
+    white: "cxd5 exd5, then Nf3, g3 and Bg2 to aim at the isolated pawn. dxc5 is also strong when it wins time.",
+    black: "Take back on d5 with the e-pawn, then …Nc6, …Nf6, …Be7 and castle. Keep your pieces active: in an endgame the pawn is a weakness.",
+  },
   "Queen's Gambit Declined: Albin Countergambit": {
     idea: "2…e5 3.dxe5 d4 gives a pawn to plant a cramping pawn on d4 and play for an attack. Sharp and objectively dubious.",
     white: "Nf3, g3, Bg2, O-O and Nbd2, then attack d4 or give the pawn back for the bishop pair. Avoid 4.e3? Bb4+ 5.Bd2 dxe3 6.Bxb4?? exf2+, winning.",
@@ -211,6 +306,16 @@ export const STRATEGIES_D4FLANK: Record<string, Strategy> = {
     idea: "3.g3 puts the bishop on g2 to press on d5 and along the long diagonal to b7. White happily gives the c4 pawn to open that diagonal.",
     white: "Bg2, Nf3, O-O, then Qc2 or Qa4 to regain c4 if taken. Queenside pressure with the g2 bishop, Rc1 and Ne5 is the long-term plan.",
     black: "Take on c4 and play …a6, …b5 or …c5, or stay solid with …Be7, …c6 and …Nbd7. The key is freeing the c8 bishop with …b6 or …c5.",
+  },
+  "Catalan Opening: Open Defense": {
+    idea: "Black can take the c4 pawn, since the g2 bishop and the queen need time to win it back. Or Black keeps the centre closed with …Be7.",
+    white: "Nf3 and castling, then win the c4 pawn back with Qa4+ or Qc2. The long diagonal is the real point of the opening, so don't hurry.",
+    black: "Take with …dxc4 and develop quickly, or play …Be7, castling and …c6 to keep the centre closed.",
+  },
+  "Catalan Opening: Closed": {
+    idea: "Black keeps the d5 pawn and the centre closed with …Be7, castling and …c6. The g2 bishop sits behind the f3 knight, aimed at d5 and b7, and both sides manoeuvre.",
+    white: "Castle, then Qc2, Nbd2 and e4 to open the centre. b3 with Bb2 is a slower plan.",
+    black: "…c6, …Nbd7, …b6 and …Bb7, then free your game with …c5.",
   },
   // ---------------------------------------------------------------- 1.d4 Nf6 and other first replies
   "Indian Defense": {
@@ -277,6 +382,11 @@ export const STRATEGIES_D4FLANK: Record<string, Strategy> = {
     idea: "2…d6 aims for …e5 with the bishop on e7 rather than g7. Solid but a little passive compared with the King's Indian.",
     white: "Nc3, e4, Nf3, Be2 and O-O for a space advantage. Push d5 to gain more space or play on the queenside with b4.",
     black: "…Nbd7, …e5, …Be7, …c6, …O-O and …Re8. Keep the tension; trade on d4 only if it gives your pieces good squares.",
+  },
+  "Queen's Indian Defense, with e3": {
+    idea: "A quiet system: White plays e3 and keeps the c1 bishop for b3 and Bb2, and Black answers with …b6 and …Bb7. The centre stays closed for a long time.",
+    white: "Bb2 or Bd3, castling, then a break in the centre at the right moment.",
+    black: "…Bb7 and …c5, so that your break comes first. Keep an eye on e4, where White wants to break.",
   },
   "Pseudo Queen's Indian Defense": {
     idea: "2…b6 is a Queen's Indian set-up without White's c4, focusing on e4 with …Bb7.",
