@@ -52,10 +52,25 @@ export const STRATEGIES_E4OTHER: Record<string, Strategy> = {
     white: "After …Nc6, pin with Bb5 and swap on c6, then Nc3, Bg5 and 0-0-0 with the rooks aimed at d6. White gives up the bishop pair for a lead in development.",
     black: "Gain time on the queen with …Nc6. After Bb5 …Bd7 and Bxc6 Bxc6 you have the bishop pair; continue …Nf6, …e6, …Be7 and keep d6 well covered.",
   },
+  "Sicilian Defense: Classical Variation": {
+    idea: "5…Nc6 is the Classical Sicilian: the queen's knight comes out towards d4 and e5, and Black keeps …e5, …e6 and …g6 all in hand.",
+    white: "6.Bg5, the Richter-Rauzer, then Qd2 and long castling; or 6.Bc4, the Sozin, aiming at e6 and f7.",
+    black: "Against 6.Bg5, play …e6 and …Be7 or …a6: 6…e5?! 7.Bxf6 gxf6 8.Nf5 leaves your kingside full of holes. Against 6.Bc4, …e6 or …Qb6. Against 6.Be3, …Ng4! hits the bishop at once; …g6?! lets f3 and Qd2 set up a strong attack.",
+  },
   "Sicilian Defense: Closed": {
     idea: "2.Nc3 keeps the centre closed and delays or skips d4. It usually leads to the Closed Sicilian (g3, Bg2) or the Grand Prix Attack (f4).",
     white: "Either fianchetto with g3, Bg2, d3, Be3, Qd2 and push f4–f5, or play f4, Nf3 and Bb5 or Bc4 (Grand Prix) with a direct kingside attack.",
     black: "Develop flexibly with …Nc6 and …g6/…Bg7, or …e6 and …d5 to hit the centre. Long-term play is on the queenside with …Rb8 and …b5–b4.",
+  },
+  "Sicilian Defense: Closed, Chameleon Variation": {
+    idea: "3.Nge2 keeps two plans open: d4, taking back with the e2 knight, for an Open Sicilian, or g3 and Bg2 for a Closed Sicilian with the f-pawn still free to advance.",
+    white: "4.d4 is the most testing answer to …g6, …e6 or …d6: after …cxd4 Nxd4 you have an Open Sicilian. 4.Ng3? does nothing: the knight blocks the g-pawn and Black gets a free hand.",
+    black: "…g6 and …Bg7, …e6 with …d5, or …d6 and …Nf6 are all sound. If White plays d4, take with …cxd4 and develop as in the Open Sicilian.",
+  },
+  "Sicilian Defense: Closed, Fianchetto Variation": {
+    idea: "3.g3 commits White to the Closed Sicilian: the bishop goes to g2 and d4 is put off, maybe for good. Black can mirror with …g6 and …Bg7, or take space with …e6 and …d5, or …e5 and …d6.",
+    white: "Bg2, d3 and Be3, with Nge2 rather than Nf3 so the f-pawn can still go to f4.",
+    black: "…g6, …Bg7 and …d6, then …Rb8 and …b5 on the queenside. There is no hurry: nothing is exchanged early, and the play is slow.",
   },
   "Sicilian Defense: Closed, Traditional": {
     idea: "The classic Closed Sicilian set-up: no early d4 from White, both sides fianchetto, and play happens on opposite wings.",
@@ -77,20 +92,55 @@ export const STRATEGIES_E4OTHER: Record<string, Strategy> = {
     white: "Play d4. If Black plays …d5, either push e5 for an Advance French-type structure or allow exd5 positions with an isolated d-pawn and active pieces.",
     black: "3…d5 or 3…Nf6 (4.e5 Nd5) challenge the centre at once. In French-type structures, attack d4 with …Nc6 and …Qb6.",
   },
+  "Sicilian Defense: Dragon Variation": {
+    idea: "5…g6 is the Dragon: once the f6 knight moves, the g7 bishop bears down the long diagonal on d4, c3 and b2. …d5 is Black's freeing break whenever White allows it; otherwise the play comes on the c-file, with …Rc8, …Ne5–c4 and sometimes …Rxc3.",
+    white: "The Yugoslav Attack: Be3, f3, Qd2 and long castling, then h4–h5 against the fianchetto and Bh6 to swap off the g7 bishop. Bc4 stops …d5 and aims at f7. 6.Bg5?! and 6.Bd3?! are too slow and give Black an easy game.",
+    black: "…Bg7, …O-O and …Nc6. Against 9.O-O-O, strike at once with 9…d5. Against 9.Bc4, swap knights with …Nxd4, then …Qa5 and …Be6; against 9.g4, …Be6.",
+  },
   "Sicilian Defense: Dragon Variation, Accelerated Dragon": {
     idea: "Black plays …g6 before …Nf6. This avoids some anti-Dragon lines, but with no knight on f6 attacking e4, White can set up the Maróczy Bind with c4.",
     white: "Either 5.c4 (Maróczy Bind) to clamp down on d5, or Nc3, Be3, f3, Qd2 and 0-0-0, transposing to Yugoslav Attack-style Dragons with h4–h5.",
     black: "…Bg7, …Nf6, …Nc6 and …0-0, using the bishop on the long diagonal. Against the Bind, trade knights with …Nxd4 and play on the dark squares with …Be6 and …a5.",
+  },
+  "Sicilian Defense: Drazic Variation": {
+    idea: "3…a6 is a waiting move: Black keeps …cxd4 back for a move and takes b5 from White's pieces. It lets White gain space with 4.d5.",
+    white: "4.d5! is the strongest, and White is clearly better: Black is cramped and has no easy way to free the game. 4.Nc3 cxd4 5.Nxd4 is a normal Kan.",
+    black: "Answer 4.d5 with …Nf6 and …d6. 4…b5? is too loose: 5.a4 hits the pawn at once.",
+  },
+  "Sicilian Defense: Franco-Sicilian Variation": {
+    idea: "3…e6 doesn't take on d4. That lets White push 4.d5, and the c6 knight has no good square: White is winning.",
+    white: "4.d5! at once. After …exd5 exd5 the knight is still attacked and has to move, and Black's position falls apart. Quieter moves such as 4.Nc3? let Black take on d4 for a normal Open Sicilian.",
+    black: "Take on d4 first: 3…cxd4 4.Nxd4 e6 is a sound Taimanov. After 4.d5, …Na5 is the least bad; 4…exd5? 5.exd5 only helps White.",
   },
   "Sicilian Defense: French Variation": {
     idea: "2…e6 keeps options open: the Kan (…a6), the Taimanov (…Nc6) or the Scheveningen. It also allows a quick …d5 in some lines.",
     white: "Usually 3.d4 for an Open Sicilian, with Nc3, Bd3 or Be2 and kingside play. Quieter options are 3.c3 and a King's Indian Attack set-up with d3, g3 and Bg2.",
     black: "Develop flexibly with …a6, …Qc7, …Nc6 and …Nf6, keeping the dark-squared bishop free to go to b4, c5 or e7. Look for …b5 and the …d5 break.",
   },
+  "Sicilian Defense: French Variation, Normal": {
+    idea: "4…Nf6 hits e4 at once, asking White to guard it before choosing a system.",
+    white: "5.Nc3 is the main move. 5.e5? drops the pawn to …Qa5+ and …Qxe5. Against 5…Bb4, push 6.e5: the f6 knight is hit, and Qg4 hits g7.",
+    black: "After 5.Nc3, …Nc6 is the most solid, and …d6 gives a Scheveningen. 5…a6? lets 6.e5 drive the knight back.",
+  },
+  "Sicilian Defense: French Variation, Open": {
+    idea: "3…cxd4 gives Black a half-open c-file at once. White takes back with the knight; taking back with the queen or gambiting with c3 gives Black an easy game.",
+    white: "4.Nxd4, then Nc3 or Bd3. 4.c3?! offers a Smith-Morra pawn: after …dxc3 Nxc3, Black keeps it and is fine.",
+    black: "After 4.Nxd4, …a6 (the Kan), …Nc6 (the Taimanov) and …Nf6 are all sound. 4…Bc5?! is riskier: Nb3 hits the bishop, and Be3 blunts it.",
+  },
+  "Sicilian Defense: Grand Prix Attack": {
+    idea: "3.f4 is the Grand Prix Attack: White plans Nf3, Bb5 or Bc4, castling, and f5 or Qe1–h4 against Black's king, without opening the centre with d4.",
+    white: "Nf3, then Bb5 to hit the c6 knight or Bc4 aimed at f7, then castle and d3. With best play Black is fine, so the attack needs Black to be careless.",
+    black: "…g6 and …Bg7, or …e6 and …d5, hit the long diagonal and the centre: after 3…g6 4.Nf3 Bg7 the game is level. 3…e5? 4.fxe5 is good for White: after 4…Nxe5 5.d4 cxd4 6.Qxd4 the queen hits the knight, and White is clearly better.",
+  },
   "Sicilian Defense: Hyperaccelerated Dragon": {
     idea: "2…g6 fianchettoes straight away, keeping …d5 in reserve. It invites 3.d4 and gives White some extra options against the slow set-up.",
     white: "3.c3 followed by d4 puts a pawn wall against the bishop on g7. After 3.d4 cxd4 4.Qxd4 the queen attacks the rook on h8, gaining time.",
     black: "…Bg7, …Nc6 and …Nf6. After 3.d4 cxd4 4.Qxd4, play …Nf6 and …Nc6 with gains of time on the queen. Against c3 set-ups, …d5 hits the centre.",
+  },
+  "Sicilian Defense: Kan Variation": {
+    idea: "4…a6 keeps every piece flexible: Black takes b5 from White's knights and prepares …Qc7 and …b5, holding back …Nf6 and …Nc6.",
+    white: "5.Bd3 guards e4 so that c4 can follow, a Maróczy-style bind; 5.Nc3 and 5.c4 are the other main moves.",
+    black: "Against 5.Bd3, …Bc5 hits the d4 knight, and …Nf6 or …Qc7 are solid too. Against 5.Nc3, …Qc7 or …b5. Against 5.c4, …Nf6 first.",
   },
   "Sicilian Defense: Kramnik Variation": {
     idea: "3.c4 grabs space and makes …d5 hard to play, giving a Maróczy-style grip on d5 before White has committed to d4.",
@@ -101,6 +151,11 @@ export const STRATEGIES_E4OTHER: Record<string, Strategy> = {
     idea: "4…e5 kicks the d4 knight at once, accepting a hole on d5 and a backward d-pawn in return for quick development.",
     white: "5.Nb5 heads for d6. After …a6, Nd6+ Bxd6 Qxd6 wins the bishop pair and the dark squares. Then put pieces on d5 with c4 and Nc3.",
     black: "After 5.Nb5, …a6 6.Nd6+ Bxd6 7.Qxd6 Qf6 offers a queen trade and develops fast; …d6 instead leads to the Kalashnikov. Use the lead in development.",
+  },
+  "Sicilian Defense: Marshall Counterattack": {
+    idea: "3…d5 hits e4 at once, a French-style counter in the Sicilian. After exd5 exd5 Black's d-pawn can become isolated, and the king is still in the centre.",
+    white: "4.exd5 exd5 5.Bb5+, then castle and take on c5 when it leaves Black's d-pawn isolated: White is clearly better. 4.e5? gives a French Advance where Black has already hit d4.",
+    black: "Take back with 4…exd5, not 4…Qxd5?, which lets Nc3 gain time on the queen. Then …Nc6 and …Nf6, and keep d4 under pressure.",
   },
   "Sicilian Defense: McDonnell Attack": {
     idea: "2.f4 is a Grand Prix-style kingside attack without Nc3 first. It weakens White's king and leaves e4 without a knight to defend it.",
@@ -122,10 +177,45 @@ export const STRATEGIES_E4OTHER: Record<string, Strategy> = {
     white: "Usually 3.d4 for the Open Sicilian. To avoid theory, play 3.Bb5+ (Moscow Variation) or 3.c3 (Delayed Alapin).",
     black: "After 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3, choose a system. If White recaptures 4.Qxd4, …Nc6 or …a6 with …Nc6 gains time on the queen.",
   },
+  "Sicilian Defense: Morphy Gambit": {
+    idea: "3.Nf3 doesn't take back on d4 at once. White can still play Nxd4 for an Open Sicilian, or gambit with c3 if Black holds on to the d4 pawn.",
+    white: "Take back with Nxd4 next. Against 3…Nc6, 4.c3?! transposes to the Smith-Morra main line after 4…dxc3 5.Nxc3, a gambit where Black can keep the pawn with a good game. Your repertoire plays 2.c3 instead.",
+    black: "3…e5 holds the pawn for now: after 4.c3 Nc6 5.cxd4 exd4 6.Nxd4 the game is level. …Nc6 or …d6 are also playable and lead to an Open Sicilian.",
+  },
   "Sicilian Defense: Moscow Variation": {
     idea: "3.Bb5+ avoids the Open Sicilian. White usually trades the light-squared bishops and gets an easy position with a grip on d5.",
     white: "After 3…Bd7 4.Bxd7+ Qxd7, play c4 and Nc3 for a Maróczy-style bind, or 0-0, c3 and d4 for a big centre.",
     black: "3…Bd7 trades bishops and gives a solid game with …Nc6, …Nf6 and …g6 or …e6. 3…Nd7 keeps the bishops for a sharper position.",
+  },
+  "Sicilian Defense: Najdorf Variation": {
+    idea: "5…a6 is the Najdorf: it keeps White's pieces off b5 and prepares …e5 or …e6 with …b5. Black waits to see White's set-up before choosing.",
+    white: "Every main system works: 6.Be3 (the English Attack), 6.Bg5, 6.Be2, 6.Bc4, 6.h3 or 6.f3. After 6.Bg5 e6, Qd2 and long castling, or f4 and Qf3.",
+    black: "Against 6.Bg5, play …e6 or …Nbd7: 6…e5? 7.Nf5 leaves Black in trouble. Against 6.Be3, …e5, …e6 or …Ng4; against 6.Be2, …e5.",
+  },
+  "Sicilian Defense: Najdorf Variation, Adams Attack": {
+    idea: "6.h3 prepares g4 to drive the f6 knight from the centre. It also takes g4 from Black's knight.",
+    white: "After 6…e6, 7.g4 at once: 7.Be3?! lets …b5 come first. After 6…e5, drop the knight back with Nde2 or Nb3; 7.Nf5? runs into …d5.",
+    black: "…e5 and …e6 are both good. After 6…e5 7.Nde2, …h5 holds up g4.",
+  },
+  "Sicilian Defense: Najdorf Variation, English Attack": {
+    idea: "6.Be3 is the English Attack: White plans f3, Qd2 and long castling, then a kingside pawn storm with g4 and g5.",
+    white: "Against …e5, Nb3 (or Nf3), then f3, Qd2 and long castling; 7.Nf5? runs into …d5. Against …e6, f3, Qd2 and g4. Against 6…Ng4, 7.Bg5 or 7.Bc1 keeps the bishop.",
+    black: "…e5 with …Be6 and …Be7, or …e6 with …b5, or 6…Ng4 to chase the bishop. 6…b5? is too early: 7.Nd5 is good for White.",
+  },
+  "Sicilian Defense: Najdorf Variation, Lipnitsky Attack": {
+    idea: "6.Bc4 points the bishop at e6 and f7. Black usually blunts it with …e6 and then hits it with …b5.",
+    white: "After 6…e6, Bb3 or a4 (to stop …b5), then castle. Against 6…e5?!, 7.Nf5 is strong. Against 6…b5, 7.Bd5 hits the a8 rook: after …Nxd5 exd5, the d5 pawn cramps Black.",
+    black: "…e6, then …Be7 and castle, and …b5 when it gains time on the bishop.",
+  },
+  "Sicilian Defense: Najdorf Variation, Opocensky Variation": {
+    idea: "6.Be2 is the quiet Opocensky: White castles short and plays f4 or a queenside plan, hoping Black overreaches.",
+    white: "After 6…e5, 7.Nb3, then Be3, castle and f4 or a4; 7.Nf5?! d5! frees Black's game with gain of time. After 6…e6, Be3 or castle.",
+    black: "6…e5 is the main move, with …Be7, …Be6 and castling. 6…b5? 7.Nd5 is good for White.",
+  },
+  "Sicilian Defense: Najdorf Variation, Yates Variation": {
+    idea: "6.Bd3 guards e4 with the bishop and keeps f4 possible. It is quiet: the bishop blocks the d-file, and Black has time to hit the centre.",
+    white: "After 6…e5, drop the knight back with Nde2 or Nb3, then castle and f4. After 6…e6, f4 or castle, aiming for a kingside attack.",
+    black: "6…e5 is the most direct: the d4 knight must move, and …Be7, castling and …b5 follow. 6…Nc6 and 6…g6 are also sound.",
   },
   "Sicilian Defense: Nyezhmetdinov-Rossolimo Attack": {
     idea: "3.Bb5 eyes the c6 knight and can take it to double Black's pawns. White avoids the Open Sicilian and plays a slower game.",
@@ -147,15 +237,50 @@ export const STRATEGIES_E4OTHER: Record<string, Strategy> = {
     white: "After 3…cxd4 4.Nxd4, develop with Nc3, Be3 or Bc4 and castle. The knight on d4 is a target, so watch for …e5 and …Nxd4. c4 (Maróczy Bind) is an option against …g6.",
     black: "Choose …Nf6 (Sveshnikov or Classical), …e6 (Taimanov), …g6 (Accelerated Dragon) or …e5. Play down the c-file and aim for …d5 to free the game.",
   },
+  "Sicilian Defense: Paulsen-Basman Defense": {
+    idea: "4…Bc5 develops the bishop at once and hits the d4 knight. It is active but loose: Nb3, or Nc3 and Na4, can hit the bishop with gain of time.",
+    white: "5.Be3 backs up the knight; 5.Nb3, hitting the bishop, and 5.Nc3 are playable too. 5.c3?! is too slow.",
+    black: "…Qb6, hitting b2 and lining up on d4, against 5.Be3 or 5.Nc3; …Bb6 against 5.Nb3. Keep the queen off f6: 5.Nc3 Qf6?? or 5.Be3 Qf6?? lets White's knights jump in, and Black is losing.",
+  },
   "Sicilian Defense: Prins Variation": {
     idea: "5.f3 defends e4 with a pawn rather than Nc3, keeping the c-pawn free so White can play c4 for a Maróczy Bind.",
     white: "Play c4, Nc3, Be3 and Be2 to clamp down on d5 and cramp Black. The f3 pawn also supports a later g4 if Black castles short.",
     black: "Strike at once with 5…e5, chasing the knight; with no knight on c3, …d5 becomes possible. Slow play lets White set up the bind with c4.",
   },
+  "Sicilian Defense: Scheveningen Variation": {
+    idea: "Black sets up the small centre with pawns on d6 and e6: solid, covering d5 and e5, with …a6, …Qc7, …Be7 and …Nc6 to come, and later …b5 or …d5.",
+    white: "6.g4!, the Keres Attack, is the most testing: g5 will drive the f6 knight from the centre. 6.Be3 with f3, Qd2 and long castling is the calmer plan.",
+    black: "Against 6.g4, …h6 slows the pawn down; …Be7?! or …Nc6?! lets g5 drive the knight back. Otherwise …a6, …Qc7, …Be7 and …Nc6, with …b5 and …Bb7 on the queenside.",
+  },
   "Sicilian Defense: Smith-Morra Gambit": {
     idea: "2.d4 cxd4 3.c3 offers a pawn. After …dxc3 Nxc3, White has fast development and open c- and d-files against Black's queen and d6 pawn.",
     white: "Nc3, Nf3, Bc4, 0-0, Qe2 and Rd1, aiming at d6 and f7. Nd5 sacrifices and Nb5 jumps are typical. Against a careful defence the pawn is hard to win back.",
     black: "Accept and develop carefully: …Nc6, …e6, …d6, …a6 and …Nf6 or …Nge7, castling before opening lines. Declining with 3…Nf6 or 3…d5 leads to Alapin-type positions.",
+  },
+  "Sicilian Defense: Smith-Morra Gambit Accepted": {
+    idea: "Black has taken the c3 pawn. White should recapture with the knight at once, and the gambit's whole idea is the time that knight gains.",
+    white: "4.Nxc3: 4.Bc4?! cxb2 5.Bxb2 hands over a second pawn, and Black is clearly better. Then Nf3, Bc4, O-O and Qe2.",
+    black: "After 4.Nxc3, …Nc6, …e6 and …d6, with …a6 and …Nf6 or …Nge7, and castle before opening lines. 4…e5?! leaves d5 and f7 weak: Bc4, Nf3 and Ng5 follow.",
+  },
+  "Sicilian Defense: Smith-Morra Gambit Declined, Alapin Formation": {
+    idea: "3…Nf6 declines the pawn and hits e4. After 4.e5 Nd5 the position is the Alapin's 2.c3 Nf6 3.e5 Nd5 4.d4 cxd4, which your repertoire knows.",
+    white: "4.e5 Nd5 at once, then 5.cxd4 or 5.Nf3. 4.cxd4? Nxe4 just drops the e-pawn, and 4.Bd3?! lets …dxc3 win a pawn.",
+    black: "After 4.e5 Nd5, play as against the Alapin: …d6 and …Nc6 against e5, or …e6.",
+  },
+  "Sicilian Defense: Smith-Morra Gambit Declined, Center Formation": {
+    idea: "3…e5 holds the d4 pawn with another pawn instead of taking on c3. White wins it back, and Black is left with a hole on d5.",
+    white: "4.Nf3, hitting e5, then cxd4. 4.cxd4 exd4 is fine too: 5.Qxd4 takes back at once, or 5.Nf3 develops first and takes on d4 next.",
+    black: "After 4.Nf3, defend with …Nc6: 4…dxc3?! 5.Nxc3 is a Smith-Morra where …e5 has weakened d5. After 4.cxd4, take back with …exd4.",
+  },
+  "Sicilian Defense: Smith-Morra Gambit Declined, Push Variation": {
+    idea: "3…d3 gives the pawn back at once so that White can't gain time with Nxc3. White's c3 pawn now takes c3 from the queen's knight, but White keeps a free hand in the centre.",
+    white: "Take with 4.Bxd3, then c4 and Nc3 for a Maróczy-style grip on d5, or Nf3 and castle.",
+    black: "Develop with …Nc6, …d6, …g6 or …e5, and fight for d4: White has the centre but no lead in development.",
+  },
+  "Sicilian Defense: Smith-Morra Gambit Declined, Scandinavian Formation": {
+    idea: "3…d5 hits e4 and gives the d4 pawn back. After 4.exd5 Qxd5 5.cxd4 it is the Alapin's 2.c3 d5 3.exd5 Qxd5 4.d4 cxd4 5.cxd4, with an isolated d-pawn for White.",
+    white: "4.exd5 is best. 4.e5?, 4.cxd4? and 4.Qxd4?! all let Black take on c3 or e4 with a good game.",
+    black: "Take back with 4…Qxd5, and after 5.cxd4 play …e5 or …Nc6.",
   },
   "Sicilian Defense: Taimanov Variation": {
     idea: "4…e6 keeps the d-pawn flexible and the dark-squared bishop free to go to b4. It is a flexible system built on …a6 and …Qc7.",
@@ -209,6 +334,11 @@ export const STRATEGIES_E4OTHER: Record<string, Strategy> = {
     white: "Develop quickly with Bd3, Nf3, 0-0 and Re1, and use the e-file. c4 creates an isolated d-pawn position if White wants more tension.",
     black: "Easy development: …Bd6, …Nf6 or …Ne7, …Bg4 or …Bf5, and castle. The position is level; castling queenside is an option for a sharper game.",
   },
+  "French Defense: Exchange Variation, Monte Carlo Variation": {
+    idea: "4.c4 hits d5 and aims for an isolated d-pawn for White: open lines and quick development in return for a weak pawn.",
+    white: "Nc3 and Nf3, then Bd3 or Be2 and castle. If Black takes on c4, take back with the bishop and keep the pieces active.",
+    black: "…Nf6 and …Bb4 or …Be7, and castle. If White ends up with an isolated pawn on d4, put a knight on d5 in front of it. 4…Bb4+ first is just as good. Swap pieces: the isolated pawn grows weaker as the board empties.",
+  },
   "French Defense: Franco-Sicilian Defense": {
     idea: "After 1.e4 c5 2.d4, 2…e6 declines to take on d4 at once and keeps French-style …d5 ideas, avoiding a Smith-Morra Gambit.",
     white: "3.Nf3 cxd4 4.Nxd4 gives an Open Sicilian. 3.d5 grabs space and gives a Benoni structure after …exd5 exd5. 3.c3 leads to the Alapin Sicilian, 1.e4 c5 2.c3 e6 3.d4.",
@@ -228,6 +358,11 @@ export const STRATEGIES_E4OTHER: Record<string, Strategy> = {
     idea: "2.f4 grabs kingside space and supports a later e5, but weakens White's dark squares and the g1–a7 diagonal.",
     white: "Nf3, then e5 and d4 for an Advance French with f4 already played, or d3 and a King's Indian Attack set-up. f4–f5 is the long-term attacking idea.",
     black: "2…d5, and if 3.e5, then …c5, …Nc6 and …Qb6 to aim at d4 and g1. The weakened dark squares give Black good piece play.",
+  },
+  "French Defense: Marshall Gambit": {
+    idea: "3…c5 hits d4 before Black has developed. It opens the position while Black's king is still in the centre, and White can exploit it at once.",
+    white: "4.exd5 exd5, then Bb5+ (dxc5 is playable too): Black's d5 pawn and king are both exposed, and White is clearly better. 4.Nf3? and 4.dxc5? let Black off: after 4.dxc5, …d4 hits the knight.",
+    black: "3…c5 is the problem: prefer 3…Nf6 or 3…Bb4. If you are here, after 4.exd5 exd5 5.Bb5+ block with …Nc6 and develop fast.",
   },
   "French Defense: Mediterranean Defense": {
     idea: "2…Nf6 hits e4 with the knight instead of a pawn. White can push 3.e5, and the knight has to move again.",
@@ -273,6 +408,11 @@ export const STRATEGIES_E4OTHER: Record<string, Strategy> = {
     idea: "2.Nf3 d5 3.Nc3 develops both knights before deciding on d4, keeping e5 and exd5 options open.",
     white: "e5 to cramp Black, then d4 for main-line French positions, or exd5 for open play. Developing quickly is the priority.",
     black: "3…Nf6 heads for normal French play; if 4.e5, …Nfd7 and …c5. 3…d4 grabs space and gains time on the c3 knight.",
+  },
+  "French Defense: Winawer Variation": {
+    idea: "3…Bb4 pins the c3 knight to the king, so …dxe4 is a threat. White usually closes the centre with 4.e5, and Black hits d4 with …c5, ready to give the bishop for the knight. Your repertoire plays 3.e5 instead.",
+    white: "4.e5 is the main line: after …c5 5.a3 Bxc3+ 6.bxc3 Ne7, play Qg4 against g7. Quiet moves such as 4.a3? or 4.Bd2?! let Black take on e4.",
+    black: "Against 4.e5, …c5 and …Ne7, and take on c3 only when a3 asks: 4…Bxc3+? at once hands over the dark-squared bishop before a3 has cost White a move. Against 4.Bd3, …dxe4 or …c5; 4…Nf6? runs into 5.e5.",
   },
 
   // ─── Caro-Kann ───────────────────────────────────────────────────────────
@@ -330,6 +470,11 @@ export const STRATEGIES_E4OTHER: Record<string, Strategy> = {
     idea: "3.Nd2 (like 3.Nc3) usually leads to 3…dxe4 4.Nxe4, after which Black chooses …Bf5, …Nd7 or …Nf6.",
     white: "Against …Bf5, chase the bishop with Ng3, h4 and h5, gain space and often castle queenside. Against …Nd7, develop quickly with Bc4 or Nf3 and aim at e6.",
     black: "…Bf5, …e6, …Nd7 and …Ngf6, then …c5 or …Qc7 and castle. …Nd7 first prepares …Ngf6 without doubled pawns after a knight swap.",
+  },
+  "Caro-Kann Defense: Panov Attack": {
+    idea: "4.c4 hits d5 again. Once the c- and d-pawns are swapped, White usually has an isolated d-pawn: open lines and attacking chances in return for a long-term weakness. Your repertoire plays 3.e5 instead.",
+    white: "Nc3 and Nf3, then Bd3 or cxd5 and an attack with the pieces. Against 4…Bf5?!, Qb3 hits b7, which the c8 bishop no longer guards. Against 4…Nc6, 5.c5?! lets …e5 break the centre.",
+    black: "4…Nf6 is the main move, then …e6 with …Bb4 or …Be7, or …Nc6 and …Bg4 against Nf3. Once White's d4 pawn is isolated, put a knight on d5 in front of it and swap pieces.",
   },
   "Caro-Kann Defense: Two Knights Attack": {
     idea: "2.Nf3 d5 3.Nc3 develops both knights first. The usual answer is …Bg4, and after h3 Black often gives up the bishop for the knight.",

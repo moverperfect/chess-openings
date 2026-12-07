@@ -87,6 +87,11 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
     white: "4.Bc4 is the strongest reply, aiming down the open diagonal at g8. After …fxe4, take with Nxe5, and Qh5+ is coming. 5.Ng5? is a common mistake that lets …d5 hit the bishop.",
     black: "If you play it, meet 4.Bc4 with …Nc6, not …fxe4. After …fxe4 Nxe5, never take the knight: …dxe5? Qh5+ wins.",
   },
+  "Philidor Defense: Lopez Countergambit": {
+    idea: "3…f5 hits e4 while White's bishop is already on c4, aimed at g8 down the diagonal that …f5 has just opened. After 4.d4 it is the same position as the Philidor Countergambit's 3.d4 f5 4.Bc4.",
+    white: "4.d4 is the strongest, and White is winning; it is the line your repertoire plays against 3.d4 f5. 4.d3 is safe but gives away about half the edge. After 4.exf5 Bxf5, castle quickly: 5.d3? gives Black time to catch up.",
+    black: "Against 4.d4, …Nc6 is the only decent reply: 4…fxe4? 5.Nxe5 d5 6.Qh5+ g6 7.Nxg6 wins for White. Against 4.d3, develop with …Nf6 and …c6 or …Nc6; 4…f4?! gives up the fight for the centre.",
+  },
   "Elephant Gambit": {
     idea: "2…d5 hits back in the centre at once, leaving e5 hanging. It is a dubious gambit: White has two good ways to win a pawn.",
     white: "3.exd5 is cleanest: against …e4, Qe2 pins the pawn and d3 breaks it up; against …Bd6, d4 hits e5. 3.Nxe5 is also playable.",
@@ -242,6 +247,11 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
     idea: "2…Nf6 counterattacks e4 at once, asking White how to defend it.",
     white: "3.d3 is solid and leads to a quiet Italian-type game. 3.d4 exd4 4.Nf3 is the Urusov Gambit; 3.Nc3 heads into the Vienna.",
     black: "Against 3.d3, …c6 and …d5 build a strong centre. Against 3.d4, take on d4 and develop; …Nc6 and …Bc5 lead back to an Italian.",
+  },
+  "Bishop's Opening: Ponziani Gambit": {
+    idea: "3.d4 offers the d-pawn to open lines for White's pieces. After 3…exd4 4.Nf3 it is the Urusov Gambit; 4.e5 hits the f6 knight at once.",
+    white: "4.Nf3 is the best follow-up: you win the pawn back or get a lead in development. 4.e5?! d5! hits the bishop and frees Black's game.",
+    black: "Take with 3…exd4: after 4.Nf3, …Bb4+, …Nc6 and …Nxe4 are all good. 3…Nxe4? 4.dxe5 leaves White clearly better, and so does 3…d6?: after 4.dxe5 dxe5 5.Bxf7+ Kxf7 6.Qxd8 Bb4+ 7.Qd2 Bxd2+ 8.Nxd2, White is a pawn up and Black's king can no longer castle. Your repertoire avoids all this with 2…Nc6.",
   },
   "Bishop's Opening: Urusov Gambit": {
     idea: "White gives up e4 for fast development: after …Nxe4, Qxd4 wins one pawn back and hits the knight.",
@@ -722,6 +732,26 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
     idea: "A Spanish where White has developed with Nc3 instead of c3, so the d4 break isn't supported by a pawn.",
     white: "Castle, d3 or d4, and Re1. With Nc3 out, your play is simpler but less ambitious than the Closed Spanish.",
     black: "…b5 (Bb3) gains space, then …Bc5 or …Be7, …d6 and castle. With no c3 pawn, White has no big centre to fear.",
+  },
+  "Ruy Lopez: Morphy Defense, Caro Variation": {
+    idea: "4…b5 drives the bishop to b3 before …Nf6. Black gains queenside space at once and keeps …Bb7 or …Na5 in hand, but the b5 pawn can become a target for a4.",
+    white: "5.Bb3, then castle, c3 and d4, or a4 to hit b5. Against 5…Bc5, 6.c3 and d4 gain time on the bishop.",
+    black: "…Bb7 and …Nf6 come first, then …Be7 and castle; …Na5 swaps off the b3 bishop. 5…Bc5?! lets c3 and d4 gain time on the bishop.",
+  },
+  "Ruy Lopez: Morphy Defense, Classical Defense Deferred": {
+    idea: "4…Bc5 puts the bishop on its most active diagonal, with …a6 and Ba4 already played. White's d4, prepared by c3, will hit it, so Black has to be ready before it comes.",
+    white: "5.c3 and 6.d4 gain time on the bishop. 5.O-O is fine too.",
+    black: "Against 5.c3, …Nge7 is the most accurate: after 6.d4 exd4 7.cxd4, …Bb4+ keeps the bishop active. After 5.O-O, …b5 and …Nf6 or …d6.",
+  },
+  "Ruy Lopez: Morphy Defense, Modern Steinitz Defense": {
+    idea: "4…d6 holds e5 with a pawn and keeps …b5 ready to break the pin on the c6 knight. If White plays d4 too early, …b5 and …Nxd4 set up the Noah's Ark trap against the b3 bishop.",
+    white: "Castle or play 5.c3 first, then d4 with the centre supported. 5.d4 at once is playable, but after 5…b5 6.Bb3 Nxd4 7.Nxd4 exd4, 8.Qxd4?? c5 9.Qd5 Be6 10.Qc6+ Bd7 11.Qd5 c4 traps the bishop; 8.c3 or 8.a4 keeps the game going.",
+    black: "Against 5.c3, …Bd7 is solid and …f5, the Siesta, is sharp. Against 5.O-O, …Bg4 pins the f3 knight; …Nf6, …b5 and …Be7 are the calm way.",
+  },
+  "Ruy Lopez: Exchange Variation": {
+    idea: "4.Bxc6 gives up the bishop at once. Black gets the two bishops and a half-open d-file; White gets the healthier pawns, since Black's doubled c-pawns can't make a passed pawn. White aims for an endgame, Black for open lines.",
+    white: "Castle first: 5.Nxe5?! Qd4 wins the pawn back, and Black is slightly better. Then d4 or d3, and swap pieces towards an endgame.",
+    black: "Take back with …dxc6, which frees the c8 bishop: 4…bxc6?! lets d4 give White a free centre. After 5.O-O, Nxe5 is a real threat, so guard e5 with …f6 or …Qd6, or pin the knight with …Bg4.",
   },
   "Ruy Lopez: Schliemann Defense": {
     idea: "3…f5 is a sharp counter-gambit: Black hits e4 and wants to open the f-file.",
