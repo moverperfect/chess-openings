@@ -74,6 +74,11 @@ export interface TreeMove {
   white: number;
   draws: number;
   black: number;
+  /**
+   * True when the position this move leads to has its club data in another slice, one whose root a line of moves
+   * through here needn't pass: a transposition, which the explorer store finds through the position index.
+   */
+  elsewhere?: true;
 }
 
 export interface TreeNode {
@@ -93,8 +98,8 @@ export interface OpeningName {
 }
 
 /**
- * One file of the explorer snapshot in src/data/explorer/, written by `npm run build-explorer`: the positions
- * reachable from its root without passing another root, the opening names of those positions and of the
+ * One file of the explorer snapshot in src/data/explorer/, written by `npm run build-explorer` (see lib/slices.ts): the
+ * club data of the positions nearer its root than any other, the opening names of those positions and of the
  * positions their moves lead to, and the strategy note each of those names falls back to.
  */
 export interface ExplorerSlice {

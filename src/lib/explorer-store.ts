@@ -53,27 +53,35 @@ export function loadSliceOnce(file: string): Promise<void> {
   return p;
 }
 
-/** The slices that hold what these moves need: core, then the slice of every root on the path, in order. */
+/**
+ * The slices on these moves' path: core, then the slice of every root on the path, in order. They hold what the moves
+ * need, except where the moves transpose into another slice or leave the club tree (see `missingOn`).
+ */
 export function slicesOnPath(sans: string[]): string[] {
   return [...new Set(pathKeys(sans).flatMap((key) => SLICE_ROOTS[key] ?? []))];
 }
 
 /**
- * The position index (position → a slice holding it), loaded only when a line of moves reaches a position its path's
- * slices don't hold: a detour off the club tree that comes back into it past another slice root.
+ * The position index (position → the slice holding its club data, or its name for a leaf), loaded only when a line of
+ * moves reaches a position its path's slices may not hold (see `missingOn`): after a move marked `elsewhere`, a move the
+ * club tree doesn't list, or a second move past the tree's end.
  */
 let positionIndex: Promise<Record<string, string>> | undefined;
 let index: Record<string, string> | undefined;
 let indexFailed = false;
 
 /**
- * Positions on the path that may be held by a slice the path doesn't pass. A position reached by a move a loaded
- * position lists is not one of them: its name came with that position's slice, and any club data of its own would
- * be in the same slice or start a slice on the path. So an ordinary line ending past the tree never needs the index.
+ * Positions on the path, without club data in `loaded`, that may be held by a slice the path doesn't pass: those
+ * reached by a move no loaded position lists (a detour), or by one marked `elsewhere` (a transposition). A position
+ * reached by any other listed move isn't one of them: its name came with that position's slice, and any club data of
+ * its own is in the same slice or starts a slice on the path. So a line that stays in its slices, or ends one move
+ * past the tree, never needs the index.
  */
-const missingOn = (sans: string[]) => {
+export const missingOn = (sans: string[], loaded: Readonly<Record<string, TreeNode>> = nodes): string[] => {
   const keys = pathKeys(sans);
-  return keys.filter((key, i) => !nodes[key] && !(i > 0 && nodes[keys[i - 1]]?.moves.some((m) => m.san === sans[i - 1])));
+  return keys.filter(
+    (key, i) => !loaded[key] && !(i > 0 && loaded[keys[i - 1]]?.moves.some((m) => m.san === sans[i - 1] && !m.elsewhere)),
+  );
 };
 
 /** Every slice these moves need: the ones on the path, and those the index names for positions they miss. */
