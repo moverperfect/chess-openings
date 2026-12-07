@@ -147,8 +147,17 @@ function sanMatchesCastle(a: string, b: string) {
 async function checkEdge(rep: BuiltRepertoire, edge: Edge): Promise<MoveCheck> {
   const top = await analyse(edge.fenBefore);
   const bookLine = top.find((l) => sanMatchesCastle(l.uci, uciOf(edge))) ?? (await analyse(edge.fenBefore, [uciOf(edge)]))[0];
-  const best = top[0];
-  const loss = Math.max(0, best.cp - bookLine.cp);
+  let best = top[0];
+  let book = bookLine;
+  let loss = Math.max(0, best.cp - book.cp);
+  // In sharp positions a search restricted to one move can come out far worse than the same move found by an
+  // unrestricted search, and the multi-line search can miss it altogether (1.e4 e5 2.f4 exf4 3.Nc3 Qh4+ 4.Ke2 d5:
+  // d5 is the single-line search's own choice at −1.24, but its restricted search gives −0.2). Before flagging a
+  // move, ask the single-line search: when it picks the book move itself, the move loses nothing.
+  if (loss >= WARN_CP) {
+    const [single] = await analyse(edge.fenBefore, undefined, 1);
+    if (single && sanMatchesCastle(single.uci, uciOf(edge))) [best, book, loss] = [single, single, 0];
+  }
   const [m, c] = [await explorer('masters', edge.fenBefore), await explorer('lichess', edge.fenBefore)];
   const masters = moveStats(m, uciOf(edge), edge.mover);
   const club = moveStats(c, uciOf(edge), edge.mover);
@@ -163,7 +172,7 @@ async function checkEdge(rep: BuiltRepertoire, edge: Edge): Promise<MoveCheck> {
   }
   return {
     edge,
-    bookEval: evalText(bookLine, edge.fenBefore),
+    bookEval: evalText(book, edge.fenBefore),
     best: { san: sanOf(edge.fenBefore, best.uci), eval: evalText(best, edge.fenBefore), pv: pvSan(edge.fenBefore, best.pv) },
     loss,
     masters,
