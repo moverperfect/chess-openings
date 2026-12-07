@@ -287,9 +287,19 @@ export const STRATEGIES_E4OTHER: Record<string, Strategy> = {
     black: "2…d5 3.exd5 cxd5 4.cxd5 Nf6 regains the pawn. 2…e5 is a playable alternative: it fixes White's d-pawn and grabs the dark squares around d4.",
   },
   "Caro-Kann Defense: Advance Variation": {
-    idea: "3.e5 gains space and shuts the f6 square to Black's knight. Black gets the bishop out to f5 before …e6, then hits d4 with …c5.",
-    white: "Calmly with Nf3, Be2, 0-0 and c3, or aggressively with Nc3 and g4 or h4 to chase the f5 bishop and gain kingside space.",
-    black: "…Bf5, …e6, then …c5 against d4 with …Nc6 and …Qb6. Knights go to e7 and d7. Keep an escape route for the f5 bishop against h4 or g4.",
+    idea: "3.e5 gains space and takes f6 from Black's king's knight. Unlike the French, Black gets the bishop out to f5 before …e6, then hits d4 with …c5.",
+    white: "Calmly with the Short set-up: Nf3, Be2 and castle, then Be3 against an early …c5, and often c4 against …c5 once you have castled. Or aggressively with Nc3 and g4 or h4 to chase the f5 bishop and gain kingside space. Against 3…c5, c3 holds d4 as in the French.",
+    black: "…Bf5, …e6, then …c5 against d4, with …Nc6 and …Qb6, which hits b2 and lines up behind the c5 pawn. Knights go to e7 and d7 or c6. Keep an escape route for the f5 bishop against h4 or g4.",
+  },
+  "Caro-Kann Defense: Advance Variation, Botvinnik-Carls Defense": {
+    idea: "3…c5 hits d4 at once, moving the c-pawn a second time. Black gets a French Advance structure in which the c8 bishop can still come out.",
+    white: "c3 holds d4, and Be2 before Nf3 stops …Bg4 from pinning the knight. Castle, and if Black's queen comes to b6 while the c5 pawn is still there, take on c5 and gain time on the queen or bishop with b4 or Be3. 4.dxc5 is the sharper main line.",
+    black: "…Nc6 and …Bf5 before …e6. …Qb6 hits b2 and lines up behind the c5 pawn against d4, and …cxd4 opens that line. After 4.c3, 4…e6 is playable, but it gives a French a tempo down with the bishop shut in.",
+  },
+  "Caro-Kann Defense: Advance Variation, Short Variation": {
+    idea: "4.Nf3 develops quietly: Nf3, Be2 and castle, with no early pawn storm. White's edge is the space that e5 gives.",
+    white: "Be2 rather than Bd3, which lets Black swap off the f5 bishop. Against an early …c5, Be3 guards d4, and after …Qb6, Nc3 leaves b2 as bait: …Qxb2 is met by Qb1, or after castling by Qe1 and Rb1. Once you have castled, c4 is often the best answer to …c5. After …e6, Nh4?? drops the knight to …Qxh4 while the queen is on d8 and nothing stands on e7.",
+    black: "…e6, then …c5 and …Nc6 against d4, with …Qb6 hitting b2, or a slower set-up with …Nd7, …Ne7 and …h6. After 6.Be3 Qb6 7.Nc3 Nc6 8.O-O, …cxd4? loses material: Nxd4 hits the f5 bishop and opens your bishop's line to the queen. …Bg6 before castling costs time.",
   },
   "Caro-Kann Defense: Breyer Variation": {
     idea: "2.d3 is a quiet move aiming for a King's Indian Attack set-up instead of a direct central fight.",
