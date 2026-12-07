@@ -1,6 +1,6 @@
 import type { MoveSpec } from './types';
 
-/** 1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6, explained from White's side: the Scotch and Italian trunk, and how the Spanish reaches 4.Bb5. */
+/** 1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6, explained from White's side: the trunk of the Spanish, Scotch and Italian Four Knights. */
 export const whiteTrunk: MoveSpec[] = [
   {
     san: 'e4',

@@ -34,8 +34,13 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
   },
   "Petrov's Defense: Three Knights Game": {
     idea: "3.Nc3 guards e4 and invites Black back into a Four Knights with …Nc6. It avoids Petrov theory.",
-    white: "After …Nc6 play Bb5 and carry on with your Spanish Four Knights. 3.Nxe5 is a little stronger, but Nc3 keeps you on familiar ground.",
-    black: "…Nc6 gives a Four Knights where your repertoire applies. …Bb4 keeps a Petrov flavour, pinning the c3 knight that guards e4.",
+    white: "After …Nc6 it is the Four Knights: play your usual fourth move. Against …Bc5 or …Bb4, take on e5, which nothing guards. Against …d6, d4 reaches the Philidor. 3.Nxe5 is a little stronger, but Nc3 keeps you on familiar ground.",
+    black: "…Nc6 gives a Four Knights where your repertoire applies. …Bb4 keeps a Petrov flavour, eyeing the c3 knight that guards e4. …Bc5 is a mistake: Nxe5 takes a pawn, as nothing guards e5, and even when Black wins it back with 4…Bd4, …Bxc3 and …Nxe4, White keeps the bishop pair and a clear edge.",
+  },
+  "Petrov's Defense: Stafford Gambit Accepted": {
+    idea: "3.Nxe5 Nc6 4.Nxc6 dxc6: Black gives the e5 pawn for quick development and tricks against f2, with …Bc5 and …Ng4 or …Qd4. It can also come from the Petrov Three Knights: 3.Nc3 Bc5 4.Nxe5 Nc6 5.Nxc6 dxc6.",
+    white: "Develop with Nc3 or d3, and once …Bc5 is in, take away the tricks: h3 keeps the knight and bishop off g4, and Qf3 guards f2 against …Qd4. Then Be2 and O-O, and the extra pawn tells.",
+    black: "Black's play has to come quickly: …Qd4 and …Ng4 against f2, and …h5 to back up …Ng4. Against careful defence, White is winning.",
   },
   "Philidor Defense": {
     idea: "2…d6 holds e5 with a pawn. It is solid but passive: the f8 bishop is shut in and Black has less space.",
@@ -87,10 +92,40 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
     white: "3.exd5 is cleanest: against …e4, Qe2 pins the pawn and d3 breaks it up; against …Bd6, d4 hits e5. 3.Nxe5 is also playable.",
     black: "If you play it, rely on fast development: …Bd6, …Nf6 and …O-O, and hope White grabs too much. Objectively 2…Nc6 is better.",
   },
+  "Elephant Gambit: Paulsen Countergambit": {
+    idea: "3…e4 pushes past the knight instead of taking back on d5, hoping to win the d5 pawn back later with a lead in development.",
+    white: "4.Qe2 pins the e4 pawn, so it can't take the knight. Then d3 hits the pawn again, and after …Qxd5, Nbd2 and dxe4 win it. Don't retreat the knight to d4 or e5: …Qxd5 gives Black an easy game.",
+    black: "4…Nf6 guards the pawn. After 5.d3, take back on d5 with the queen: …Bb4+ runs into c3, which gains more time. White wins the e4 pawn back sooner or later and keeps a clear edge.",
+  },
   "King's Pawn Game: Busch-Gass Gambit": {
     idea: "2…Bc5 develops the bishop but leaves e5 undefended, offering a pawn. It is unsound.",
-    white: "Take it: 3.Nxe5, and d4 next gains time on the c5 bishop. Watch f2: Black's only play is …Qh4 hitting f2 and e4, and …Bxf2+ tricks.",
+    white: "Take it: 3.Nxe5. Against …Qh4, …Qe7 or …Nf6, d4 gains time on the c5 bishop; against …d6 or …Nc6, which hit the knight, drop it back to f3 first. Watch f2: Black's only play is …Qh4 hitting f2 and e4, and …Bxf2+ tricks.",
     black: "After 3.Nxe5 you are a pawn down and White is much better. Don't lash out with …Qh4?: d4 hits the bishop and the attack fizzles. Develop with …Nc6 or …d6. 2…Nc6 is the sound move.",
+  },
+  "King's Pawn Game: McConnell Defense": {
+    idea: "2…Qf6 guards e5 with the queen. It takes f6 from Black's own knight, and the queen soon becomes a target.",
+    white: "Develop with 3.Nc3, which threatens Nd5. After …c6, open the centre with d4, and after …exd4 hit the queen with Bg5 before you take back. If the queen goes to g6, recapture on d4 with the queen, not the knight: Nxd4?? drops the g5 bishop to …Qxg5.",
+    black: "…Nc6 is the best try; the popular …c6 loses time, and d4 at once opens the centre against Black's queen. After 3.Nc3, White is clearly better.",
+  },
+  "Latvian Gambit": {
+    idea: "2…f5 hits e4 at once, like a King's Gambit for Black, but a move down. It opens the e8–h5 diagonal to Black's own king, and it is unsound.",
+    white: "Take e5 with 3.Nxe5, and Qh5+ is in the air. After …Qf6, guard the knight with d4; when …d6 kicks it, retreat to c4, not f3. After …Nf6, Bc4 aims at f7 and g8.",
+    black: "If you play it, the main line is 3…Qf6 4.d4 d6 5.Nc4 fxe4 6.Nc3, and Black's king stays exposed. Objectively 2…Nc6 is much better.",
+  },
+  "Latvian Gambit Accepted": {
+    idea: "White takes a gambit pawn. Lichess uses this name for 3.exf5 and for the lines after 3.Nxe5 Qf6. After 3.exf5, Black kicks the knight with …e4.",
+    white: "Prefer 3.Nxe5: after …Qf6 4.d4 d6, retreat the knight to c4. After 3.exf5 e4, centralise it with Nd4.",
+    black: "Against 3.exf5, kick the knight with …e4, then …Qf6 and …Qxf5 win the pawn back. Against 3.Nxe5, …Qf6 is the main move.",
+  },
+  "Latvian Gambit Accepted: Main Line": {
+    idea: "3…Qf6 hits the e5 knight; 4.d4 guards it with a pawn and takes the centre.",
+    white: "When …d6 kicks the knight, go back to c4: there it eyes d6 and e3, and …fxe4 can't hit it. After …fxe4, Nc3 attacks the pawn.",
+    black: "4…d6 is nearly always played. After 5.Nc4 fxe4 6.Nc3, White is much better.",
+  },
+  "Latvian Gambit Accepted: Bilguer Variation": {
+    idea: "5.Nc4 retreats the knight to a square where …fxe4 can't hit it, eyeing d6 and e3.",
+    white: "After …fxe4, Nc3 hits the pawn, then Ne3 adds pressure while Black's king is still in the middle.",
+    black: "5…fxe4 6.Nc3 Qg6 is the main line, hitting g2. Material is level, but Black's king has no safe home, and White is much better.",
   },
   "King's Pawn Game: Maróczy Defense": {
     idea: "2.d4 d6 defends e5 with a pawn, Philidor-style, before White has played Nf3.",
@@ -687,8 +722,23 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
   // ─────────────────────────────── Three Knights
   "Three Knights Opening": {
     idea: "3.Nc3 develops and guards e4. If Black plays …Nf6, it is the Four Knights.",
-    white: "Against …Nf6 play your Four Knights. Against …Bc5, the fork trick Nxe5 and d4 gives you the bishop pair and a big centre.",
+    white: "Against …Nf6 play your Four Knights. Against …Bc5, the fork trick Nxe5 and d4 wins the piece back with the freer game; meet …Bxf2+ with Kxf2 and castle by hand. Against …Bb4, Nd5 and c3. Against …d6 and the slow moves, take the centre with d4.",
     black: "…Nf6 is simplest, reaching the Four Knights. …Bb4 avoids it and is playable; …g6 is dubious, as d4 gives White a strong centre. Don't play …Bc5 without …d6: the fork trick works.",
+  },
+  "Three Knights Opening: Schlechter Variation": {
+    idea: "3…Bb4 4.Nd5 Nf6: Black develops and hits the d5 knight, leaving the b4 bishop to be chased.",
+    white: "Play c3: it hits the bishop and blocks the pin on d2. If …Nxd5, exd5 attacks the c6 knight too, and Black loses a piece. Against …Bc5, Bc4 and d4; against …Be7, guard e4 with Bd3; against …Ba5, push d4 at once. Don't grab e5 with the knight: …Nxd5 leaves Black clearly better.",
+    black: "Retreat the bishop to e7 or c5 and castle. Don't take on d5: exd5 hits two pieces at once. …Ba5 is a mistake here, as a4, b4 and d4 hunt the bishop.",
+  },
+  "Three Knights Opening: Winawer Defense": {
+    idea: "3…f5 hits e4 at once, a Latvian-style gambit after 3.Nc3. It opens the e8–h5 diagonal to Black's king.",
+    white: "Open the centre with 4.d4. After …fxe4, Nxe5 threatens Qh5+, and Black's king has no shelter. Taking on f5 is the club favourite, but it gives Black time to develop.",
+    black: "It is a mistake: after 4.d4, Black's king is exposed whatever happens. 3…Nf6, the Four Knights, is the sound move.",
+  },
+  "Three Knights Opening: Steinitz Defense": {
+    idea: "3…g6 prepares …Bg7, aiming the bishop at d4 and down the long diagonal.",
+    white: "Take the centre with 4.d4. After …exd4 Nxd4 Bg7, guard the knight with Be3, then Qd2 and O-O-O. Against …Nf6, take on c6 first: after …bxc6, e5 kicks the knight.",
+    black: "It is dubious: d4 gives White a strong centre, and the g7 bishop bites on a well-guarded knight. 3…Nf6 is sounder.",
   },
 
   // ─────────────────────────────── Four Knights

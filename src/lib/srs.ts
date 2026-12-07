@@ -74,12 +74,53 @@ export function describeDue(p: LineProgress | undefined, now = Date.now()): stri
 
 const STORAGE_PREFIX = 'opening-coach:v1:progress:';
 
-export function loadProgress(repId: string): Progress {
+/**
+ * Lines that moved to another repertoire, by line id: where each was and where it is now. Their saved progress moves
+ * with them the first time either repertoire's progress loads.
+ */
+export const MOVED_LINES: Readonly<Record<string, { from: string; to: string }>> = {
+  // December 2026: the Spanish's two early exits from the Four Knights joined the 1…e5 sidelines.
+  'w-3bc5': { from: 'white-spanish-four-knights', to: 'white-e5-sidelines' },
+  'w-petroff-transpose': { from: 'white-spanish-four-knights', to: 'white-e5-sidelines' },
+};
+
+/** A repertoire's saved progress, or an error if it can't be read or parsed. */
+function readStrict(repId: string): Progress {
+  return JSON.parse(localStorage.getItem(STORAGE_PREFIX + repId) ?? '{}') as Progress;
+}
+
+function readProgress(repId: string): Progress {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_PREFIX + repId) ?? '{}') as Progress;
+    return readStrict(repId);
   } catch {
     return {};
   }
+}
+
+/**
+ * Move a moved line's saved progress to its new repertoire and drop it from the old one. If both hold it (a tab on an
+ * older build saved to the old one after the move), the more recently played entry wins. A key that can't be read
+ * stops the move, so it never overwrites progress it couldn't see; the next load tries again. Once done there is
+ * nothing left to move, so running it again changes nothing.
+ */
+function moveProgress(repId: string): void {
+  for (const [lineId, { from, to }] of Object.entries(MOVED_LINES)) {
+    if (repId !== from && repId !== to) continue;
+    const { [lineId]: old, ...rest } = readStrict(from);
+    if (!old) continue;
+    const moved = readStrict(to);
+    if (!moved[lineId] || old.lastPlayed > moved[lineId].lastPlayed) saveProgress(to, { ...moved, [lineId]: old });
+    saveProgress(from, rest);
+  }
+}
+
+export function loadProgress(repId: string): Progress {
+  try {
+    moveProgress(repId);
+  } catch {
+    // Storage is blocked, full or corrupt: the progress stays where it was, and the next load tries again.
+  }
+  return readProgress(repId);
 }
 
 export function saveProgress(repId: string, progress: Progress): void {
