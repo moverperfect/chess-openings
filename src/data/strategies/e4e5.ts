@@ -763,7 +763,7 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
 
   // ─────────────────────────────── Four Knights
   "Four Knights Game": {
-    idea: "All four knights are out. White picks the plan at move 4: Bb5 (Spanish), d4 (Scotch) or Bc4 (Italian); g3, a3 and Nxe5 are sidelines.",
+    idea: "All four knights are out. White picks the plan at move 4: Bb5 (Spanish), d4 (Scotch) or Bc4 (Italian); d3, a3, Be2, h3, g3 and Nxe5 are sidelines.",
     white: "Knights first, then bishops. Keep e4 guarded, castle early, and put pressure on e5 through the c6 knight.",
     black: "Each 4th move has a clear answer: …Nd4 against Bb5, …exd4 against d4, the …Nxe4 fork trick against Bc4, and …d5 against slow moves.",
   },
@@ -820,12 +820,12 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
   "Four Knights Game: Spanish Variation, Rubinstein Variation": {
     idea: "4…Nd4 jumps forward, hitting the b5 bishop and the f3 knight and offering the e5 pawn for activity. The most testing reply to 4.Bb5.",
     white: "5.Nxd4 is safe and leads to a level ending; 5.Ba4, 5.Bc4 and 5.O-O are alternatives. Avoid 5.Nxe5?! Qe7!, which gives Black the better game.",
-    black: "Against 5.Nxe5?! play …Qe7, hitting the knight and e4. Against 5.Ba4, …Bc5 and castle; against 5.O-O, …Nxb5 for the bishop pair.",
+    black: "Against 5.Nxe5?! play …Qe7, hitting the knight and e4. Against 5.Ba4, …Bc5 and castle: if White castles too and then takes on e5, …d6 and …Bg4 punish it. Against 5.Bc4, …Bc5, and …Qe7 if White grabs e5; against 5.O-O, …Nxb5 for the bishop pair.",
   },
   "Four Knights Game: Spanish Variation, Rubinstein Variation Accepted": {
     idea: "5.Nxd4 exd4 6.e5 dxc3 7.exf6 Qxf6 8.dxc3 Qe5+ 9.Qe2 Qxe2+ 10.Kxe2: a burst of captures leads to a level, queenless position.",
     white: "Trade queens and recapture with the king. Then Be3 or Bf4, Rhe1 and Rad1 on the open files. Safe and low-theory, not a winning try.",
-    black: "Trade queens and play …c6, …d5, …Bd6 and castle. Don't play 7…cxd2+?: Bxd2 gives White a big lead in development.",
+    black: "After 6.e5, trade queens if White offers, then play …c6 and …d5; against 9.Be2, castle behind …Bc5. Against 6.Ne2, …c6 kicks the bishop: if it goes to c4 or a4, take e4. Don't play 7…cxd2+?: Bxd2 gives White a big lead in development.",
   },
   "Four Knights Game: Spanish Variation, Rubinstein Variation, Henneberger Variation": {
     idea: "5.O-O ignores the knight and castles, giving up the b5 bishop for quick development.",
@@ -846,7 +846,7 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
   "Four Knights Game: Scotch Variation Accepted": {
     idea: "4…exd4 gives up the centre. White chooses between 5.Nxd4 (the main line) and 5.Nd5 (the Belgrade Gambit).",
     white: "5.Nxd4, then Nxc6 against …Bb4 or …Bc5. If Black swaps on d4, Qxd4 is strong; against a slow move, e5 kicks the f6 knight.",
-    black: "5…Bb4 is the main line: …bxc6 and …d5 give you a solid c6–d5 centre. 5…Nxd4? 6.Qxd4 leaves White clearly better: you must play …d6, or e5 is crushing.",
+    black: "5…Bb4 is the main line: …bxc6 and …d5 give you a solid c6–d5 centre; after 7.Bd3 d5 8.e5, …Ng4 hits the pawn. Meet 7.e5 and 7.Qd4 with …Qe7, and 7.Bg5 with …h6. 5…Nxd4? 6.Qxd4 leaves White clearly better: you must play …d6, or e5 is crushing.",
   },
   "Four Knights Game: Scotch Variation Accepted, Main Line": {
     idea: "After 7…d5 8.exd5, Black castles before recapturing. Both sides castle and Black takes back with …cxd5.",
@@ -877,7 +877,7 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
   "Four Knights Game: Italian Variation": {
     idea: "4.Bc4 aims at f7 but leaves e4 guarded only by the c3 knight, allowing the fork trick 4…Nxe4 5.Nxe4 d5.",
     white: "Against the fork trick play 6.Bd3, never 6.Bxd5?. Against …Bc5, …Bb4 or …Be7, the quiet setup: d3, O-O, h3 and a3 or a4.",
-    black: "4…Nxe4! 5.Nxe4 d5 forks bishop and knight and wins the piece back with full equality. Against 6.Bxd5? take with the queen. With …Bc5 already played (via 3.Bc4 Bc5 4.Nc3 Nf6), play …d6 and …a6; White's fork trick, Nxe5 and d4, fails to …Nxc4.",
+    black: "4…Nxe4! 5.Nxe4 d5 forks bishop and knight and wins the piece back with full equality. Against 6.Bxd5? take with the queen; if White leaves the e4 knight with 6.Bb3? or 6.Bb5?, take it. Against 5.d3, swap on c3 and play …d5. With …Bc5 already played (via 3.Bc4 Bc5 4.Nc3 Nf6), play …d6 and …a6; White's fork trick, Nxe5 and d4, fails to …Nxc4.",
   },
   "Four Knights Game: Italian Variation, Noa Gambit": {
     idea: "After 4…Nxe4, 5.Bxf7+ Kxf7 6.Nxe4 wins the knight back: material is level, but Black's king has lost castling.",
@@ -891,8 +891,8 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
   },
   "Four Knights Game: Gunsberg Variation": {
     idea: "4.a3 is a slow waiting move that takes b4 away from Black's bishop.",
-    white: "Follow with d4, Bc4 or g3. Against …Bc5, the fork trick works: Nxe5, and d4 forks bishop and knight.",
-    black: "As against every slow move, hit the centre with …d5. Avoid …Bc5 unless you have prepared …d6, because of the fork trick.",
+    white: "Against …d5, take with exd5 and play Bb5 after …Nxd5; Nxd5?! only brings Black's queen to the centre. Against …Bc5, the fork trick works: Nxe5, and d4 forks bishop and knight.",
+    black: "As against every slow move, hit the centre with …d5, and against 5.Bb5 push on with …d4. Avoid …Bc5 unless you have prepared …d6, because of the fork trick.",
   },
   "Four Knights Game: Halloween Gambit": {
     idea: "4.Nxe5 gives a whole knight for a pawn to chase Black's knights with a pawn storm. It is unsound.",
