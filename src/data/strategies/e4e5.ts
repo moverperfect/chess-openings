@@ -780,7 +780,7 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
   "Four Knights Game: Spanish Variation, Symmetrical Variation": {
     idea: "Both sides castle and play d3/…d6. The symmetry breaks with 7.Bg5, pinning the f6 knight.",
     white: "Bg5 pins, and Nd5 hits the pinned knight. Bxf6 …gxf6 wrecks Black's king cover; if …Bxc3, bxc3 gives you the bishop pair and d4.",
-    black: "Deal with the pin: …Bxc3 and …Qe7 (the Metger Unpin), or …Ne7 to reroute toward g6. Avoid …Be6?!, which lets Nd5 add to the pressure. Don't copy White blindly.",
+    black: "Deal with the pin: …Bxc3 and …Qe7 (the Metger Unpin), or …Ne7 to reroute toward g6. Avoid …Be6?!, which lets Nd5 add to the pressure. …h6? and …Bg4? are mistakes while the bishop is still on b4: after Bxf6, …Qxf6 loses a piece to Nd5, which hits the queen and the bishop, and …gxf6 breaks up Black's king cover. Don't copy White blindly.",
   },
   "Four Knights Game: Spanish Variation, Symmetrical Variation, Metger Unpin": {
     idea: "Black gives up the bishop for the c3 knight, then unpins with …Qe7 so …Nd8–e6 can kick the g5 bishop.",
@@ -830,13 +830,18 @@ export const STRATEGIES_E4E5: Record<string, Strategy> = {
   },
   "Four Knights Game: Scotch Variation Accepted, Main Line": {
     idea: "After 7…d5 8.exd5, Black castles before recapturing. Both sides castle and Black takes back with …cxd5.",
-    white: "Castle, then Bg5 and Qf3 after …cxd5 and …c6. Rook to e1, and target the c6 and d5 pawns. 9.dxc6 is greedy: after …Re8+ your king is stuck in the centre and Black is fine.",
-    black: "Recapture …cxd5, then …c6, …Bd6, …h6 to question the pin, …Rb8 on the half-open b-file, and …Re8. Watch Nxd5 tactics.",
+    white: "Castle, then Bg5 and Qf3 after …cxd5 and …c6. Rook to e1, and target the c6 and d5 pawns. Against an early …h6, Bxf6 and Nxd5 win the d5 pawn; against …Bg4, Be2 offers a trade. 9.dxc6 is greedy: after …Re8+ your king is stuck in the centre and Black is fine.",
+    black: "Recapture …cxd5, then …c6, …Bd6, …h6 to question the pin once …c6 guards d5, …Rb8 on the half-open b-file, and …Re8. Watch Nxd5 tactics.",
   },
   "Four Knights Game: Scotch Variation, Belgrade Gambit": {
     idea: "5.Nd5 gambits the d4 pawn for central activity and tactical chances, especially if Black grabs e4.",
     white: "Win the pawn back with Nxd4 if you can, or keep the pressure with Bc4 and Bf4. Against …Nxe4, Qe2 leads to sharp tactics.",
     black: "Stay calm: …Be7 and castle, then …d6 and …Nxd5 at a good moment. 5…Nxe4 is playable but wild; …Be7 keeps the pawn safely.",
+  },
+  "Four Knights Game: Scotch Variation, Schmid Defense": {
+    idea: "5…Nxe4 grabs the e4 pawn. After 6.Nxe4 Qe7 the knight is pinned to White's king, so Black wins the piece back.",
+    white: "6.Nxe4 Qe7 7.f3 holds the knight. After …d5, swap on c6 and offer the queen trade with Qe2: the ending is level, and Black's c-pawns are doubled.",
+    black: "After 6.Nxe4, …Qe7 wins the piece back, then …d5 against f3. Don't play …Nxd4 after f3: Qxd4 leaves White a piece up.",
   },
   "Four Knights Game: Scotch Variation, Krause Gambit": {
     idea: "4…Bb4 pins the c3 knight instead of taking on d4, leaving e5 to be taken.",
