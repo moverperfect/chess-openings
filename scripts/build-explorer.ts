@@ -12,20 +12,23 @@
  * Slices start at a root: the start position (core.json), every position two plies in (e4-e5.json), every
  * position three plies into a repertoire's lines (e4-e5-bc4.json), and every repertoire's scope position
  * (e4-e5-nf3-nc6-bc4.json). The three-ply roots keep a repertoire that starts at a two-ply position, such as Black's
- * answers to the sidelines after 1.e4 e5, out of the slice everyone reaching that position loads. A slice holds every position reachable from its root
- * without passing another root, so a transposition reachable from two roots is in both. Its `names` cover its
- * positions and the positions their moves lead to, and its `notes` hold the note each of those names falls back
- * to. Each position also lists the repertoires that play from it or end a line there, so the app can load them when
- * a transposition reaches it. roots.json maps each root's position key to its slice's file name.
+ * answers to the sidelines after 1.e4 e5, out of the slice everyone reaching that position loads. Each position's
+ * club data is in one slice, its nearest root's (see src/lib/slices.ts), and a slice over SLICE_CAP gzipped is split
+ * at its root's heaviest children, only as many as it takes (e4-e5-nf3-nc6-bc4-bc5.json). A slice's `names` cover its
+ * positions and the positions their moves lead to, and its `notes` hold the note each of those names falls back to.
+ * Each position also lists the repertoires that play from it or end a line there, so the app can load them when a
+ * transposition reaches it. roots.json maps each root's position key to its slice's file name, and where.json each
+ * position to its slice.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { gzipSync } from 'node:zlib';
 import { Chess } from 'chess.js';
 import { ALL_REPERTOIRES } from '../src/data';
 import { STRATEGIES } from '../src/data/strategies';
-import type { ExplorerSlice, TreeMove, TreeNode } from '../src/data/types';
+import type { TreeMove, TreeNode } from '../src/data/types';
 import { buildRepertoire, pathKeys, positionKey, scopeOf } from '../src/lib/repertoire';
-import { findStrategy } from '../src/lib/strategy';
+import { SLICE_CAP, sliceSnapshot, slug } from '../src/lib/slices';
 import { cachedAnswer, cachedExplore } from './cache';
 import { total, type ExplorerResult } from './explorer';
 
@@ -122,16 +125,13 @@ const after = (key: string, san: string) => {
   chess.move(san);
   return positionKey(chess.fen());
 };
-const childrenOf = (key: string) => nodes[key].moves.map((m) => after(key, m.san));
-/** "e4-e5-nf3": a readable file name for the position after these moves. */
-const slug = (sans: string[]) => sans.map((san) => san.toLowerCase().replace(/[+#=]/g, '')).join('-');
 
-const roots = new Map<string, string>([[START, 'core']]);
+const roots = new Map<string, string>([[START, 'core.json']]);
 for (const m1 of nodes[START].moves) {
   const k1 = after(START, m1.san);
   for (const m2 of nodes[k1]?.moves ?? []) {
     const k2 = after(k1, m2.san);
-    if (nodes[k2] && !roots.has(k2)) roots.set(k2, slug([m1.san, m2.san]));
+    if (nodes[k2] && !roots.has(k2)) roots.set(k2, `${slug([m1.san, m2.san])}.json`);
   }
 }
 for (const rep of BUILT) {
@@ -139,14 +139,14 @@ for (const rep of BUILT) {
     if (line.plies.length < 3) continue;
     const sans = line.plies.slice(0, 3).map((p) => p.san);
     const key = positionKey(line.plies[2].fenAfter);
-    if (nodes[key] && !roots.has(key)) roots.set(key, slug(sans));
+    if (nodes[key] && !roots.has(key)) roots.set(key, `${slug(sans)}.json`);
   }
 }
 for (const rep of ALL_REPERTOIRES) {
   const sans = rep.trunk.map((m) => m.san);
   const key = pathKeys(sans).at(-1)!;
   if (!nodes[key]) throw new Error(`${rep.name}: its scope (${scopeOf(rep)}) isn't in the snapshot`);
-  if (!roots.has(key)) roots.set(key, slug(sans));
+  if (!roots.has(key)) roots.set(key, `${slug(sans)}.json`);
 }
 if (new Set(roots.values()).size !== roots.size) throw new Error('Two slice roots have the same file name');
 
@@ -159,48 +159,33 @@ for (const rep of BUILT) {
   for (const key of keys) if (!trunk.has(key)) repsAt.set(key, [...(repsAt.get(key) ?? []), rep.spec.id]);
 }
 
-const slices = new Map<string, ExplorerSlice>();
-for (const [root, file] of roots) {
-  const keys = [root];
-  const seen = new Set(keys);
-  for (let i = 0; i < keys.length; i++) {
-    for (const child of childrenOf(keys[i])) {
-      if (seen.has(child) || roots.has(child) || !nodes[child]) continue;
-      seen.add(child);
-      keys.push(child);
-    }
-  }
-  const slice: ExplorerSlice = { nodes: {}, names: {}, notes: {} };
-  for (const key of keys) {
-    const reps = repsAt.get(key);
-    slice.nodes[key] = reps ? { ...nodes[key], reps } : nodes[key];
-    for (const k of [key, ...childrenOf(key)]) {
-      const n = names.get(k);
-      if (n) slice.names[k] = n;
-    }
-  }
-  for (const { name } of Object.values(slice.names)) {
-    const found = findStrategy(STRATEGIES, name);
-    if (found) slice.notes[found.from] = found.strategy;
-  }
-  slices.set(`${file}.json`, slice);
+const tagged: Record<string, TreeNode> = {};
+for (const [key, node] of Object.entries(nodes)) {
+  const reps = repsAt.get(key);
+  tagged[key] = reps ? { ...node, reps } : node;
 }
+const gzipped = (data: unknown) => gzipSync(JSON.stringify(data)).length;
+const sliced = sliceSnapshot({
+  nodes: tagged,
+  roots,
+  names,
+  notes: STRATEGIES,
+  sizeOf: gzipped,
+  cap: SLICE_CAP,
+});
 
 mkdirSync(OUT_DIR, { recursive: true });
 for (const f of readdirSync(OUT_DIR)) if (f.endsWith('.json')) rmSync(join(OUT_DIR, f));
-writeFileSync(join(OUT_DIR, 'roots.json'), JSON.stringify(Object.fromEntries([...roots].map(([key, file]) => [key, `${file}.json`]))));
-for (const [file, slice] of slices) writeFileSync(join(OUT_DIR, file), JSON.stringify(slice));
-// The position index, which the app loads only when a line of moves reaches a position without passing its slice's
-// root (a detour off the club tree that comes back into it). Each position names the first slice holding its club
-// data, or, for a named position with none (a leaf of the tree), the first slice holding its name.
-const where: Record<string, string> = {};
-for (const [file, slice] of slices) for (const key of Object.keys(slice.nodes)) where[key] ??= file;
-for (const [file, slice] of slices) for (const key of Object.keys(slice.names)) where[key] ??= file;
-writeFileSync(join(OUT_DIR, 'where.json'), JSON.stringify(where));
+writeFileSync(join(OUT_DIR, 'roots.json'), JSON.stringify(Object.fromEntries(sliced.roots)));
+for (const [file, slice] of sliced.slices) writeFileSync(join(OUT_DIR, file), JSON.stringify(slice));
+writeFileSync(join(OUT_DIR, 'where.json'), JSON.stringify(sliced.where));
 
 const named = [...new Set([...Object.keys(nodes), ...reached])].filter((key) => names.has(key)).length;
-const sizes = [...slices].map(([file, slice]) => [file, Object.keys(slice.nodes).length] as const).sort((a, b) => b[1] - a[1]);
+const kb = (bytes: number) => `${(bytes / 1000).toFixed(1)} KB`;
+const sizes = [...sliced.slices].map(([file, slice]) => [file, gzipped(slice)] as const).sort((a, b) => b[1] - a[1]);
+const over = sizes.filter(([, size]) => size > SLICE_CAP).map(([file]) => file);
 console.log(
-  `${Object.keys(nodes).length} positions, ${named} named, ${calls} new Lichess calls → ${slices.size} slices in ${OUT_DIR}` +
-    ` (largest: ${sizes.slice(0, 3).map(([f, n]) => `${f} ${n}`).join(', ')})`,
+  `${Object.keys(nodes).length} positions, ${named} named, ${calls} new Lichess calls → ${sliced.slices.size} slices in ${OUT_DIR}` +
+    ` (largest, gzipped: ${sizes.slice(0, 5).map(([f, n]) => `${f} ${kb(n)}`).join(', ')}; where.json ${kb(gzipped(sliced.where))})` +
+    (over.length ? `\nOver ${kb(SLICE_CAP)} but holding only their root: ${over.join(', ')}` : ''),
 );
