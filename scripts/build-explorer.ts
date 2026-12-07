@@ -9,8 +9,10 @@
  * A position is expanded when at least MIN_REACH of club games reach it (default 1%), or when
  * it's in one of the repertoires. Lichess answers are cached in scripts/.cache.
  *
- * Slices start at a root: the start position (core.json), every position two plies in (e4-e5.json), and every
- * repertoire's scope position (e4-e5-nf3-nc6-bc4.json). A slice holds every position reachable from its root
+ * Slices start at a root: the start position (core.json), every position two plies in (e4-e5.json), every
+ * position three plies into a repertoire's lines (e4-e5-bc4.json), and every repertoire's scope position
+ * (e4-e5-nf3-nc6-bc4.json). The three-ply roots keep a repertoire that starts at a two-ply position, such as Black's
+ * answers to the sidelines after 1.e4 e5, out of the slice everyone reaching that position loads. A slice holds every position reachable from its root
  * without passing another root, so a transposition reachable from two roots is in both. Its `names` cover its
  * positions and the positions their moves lead to, and its `notes` hold the note each of those names falls back
  * to. Each position also lists the repertoires that play from it or end a line there, so the app can load them when
@@ -130,6 +132,14 @@ for (const m1 of nodes[START].moves) {
   for (const m2 of nodes[k1]?.moves ?? []) {
     const k2 = after(k1, m2.san);
     if (nodes[k2] && !roots.has(k2)) roots.set(k2, slug([m1.san, m2.san]));
+  }
+}
+for (const rep of BUILT) {
+  for (const line of rep.lines) {
+    if (line.plies.length < 3) continue;
+    const sans = line.plies.slice(0, 3).map((p) => p.san);
+    const key = positionKey(line.plies[2].fenAfter);
+    if (nodes[key] && !roots.has(key)) roots.set(key, slug(sans));
   }
 }
 for (const rep of ALL_REPERTOIRES) {
