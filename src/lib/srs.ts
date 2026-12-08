@@ -4,6 +4,8 @@
  * Any mistake sends it back to box 0, which is due again straight away.
  */
 
+import { writeStored } from './storage';
+
 export interface LineProgress {
   box: number;
   due: number;
@@ -85,13 +87,18 @@ export const MOVED_LINES: Readonly<Record<string, { from: string; to: string }>>
 };
 
 /** A repertoire's saved progress, or an error if it can't be read or parsed. */
-function readStrict(repId: string): Progress {
+function readOrThrow(repId: string): Progress {
   return JSON.parse(localStorage.getItem(STORAGE_PREFIX + repId) ?? '{}') as Progress;
+}
+
+/** Save a repertoire's progress, or throw if storage can't be written, so a move never drops a line it didn't save. */
+function writeOrThrow(repId: string, progress: Progress): void {
+  localStorage.setItem(STORAGE_PREFIX + repId, JSON.stringify(progress));
 }
 
 function readProgress(repId: string): Progress {
   try {
-    return readStrict(repId);
+    return readOrThrow(repId);
   } catch {
     return {};
   }
@@ -106,11 +113,11 @@ function readProgress(repId: string): Progress {
 function moveProgress(repId: string): void {
   for (const [lineId, { from, to }] of Object.entries(MOVED_LINES)) {
     if (repId !== from && repId !== to) continue;
-    const { [lineId]: old, ...rest } = readStrict(from);
+    const { [lineId]: old, ...rest } = readOrThrow(from);
     if (!old) continue;
-    const moved = readStrict(to);
-    if (!moved[lineId] || old.lastPlayed > moved[lineId].lastPlayed) saveProgress(to, { ...moved, [lineId]: old });
-    saveProgress(from, rest);
+    const moved = readOrThrow(to);
+    if (!moved[lineId] || old.lastPlayed > moved[lineId].lastPlayed) writeOrThrow(to, { ...moved, [lineId]: old });
+    writeOrThrow(from, rest);
   }
 }
 
@@ -123,6 +130,7 @@ export function loadProgress(repId: string): Progress {
   return readProgress(repId);
 }
 
+/** Save a repertoire's progress. When storage is blocked or full it isn't saved: the visit keeps it, and the next result in that repertoire tries again. */
 export function saveProgress(repId: string, progress: Progress): void {
-  localStorage.setItem(STORAGE_PREFIX + repId, JSON.stringify(progress));
+  writeStored(STORAGE_PREFIX + repId, JSON.stringify(progress));
 }

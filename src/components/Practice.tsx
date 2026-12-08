@@ -4,6 +4,7 @@ import type { BuiltRepertoire, Edge } from '../lib/repertoire';
 import { findElsewhere, formatMove, groupLines, quizOptions, shortName } from '../lib/repertoire';
 import { ensureRepertoiresOnPath } from '../lib/repertoire-store';
 import { describeDue, pickNext, type Progress } from '../lib/srs';
+import { readStored, writeStored } from '../lib/storage';
 import { Board } from './Board';
 import { MasteryDots } from './common';
 
@@ -34,10 +35,8 @@ function freshRun(lineId: string): Run {
 }
 
 function useQuizSetting() {
-  const [on, setOn] = useState(() => localStorage.getItem('opening-coach:quiz') !== 'off');
-  useEffect(() => {
-    localStorage.setItem('opening-coach:quiz', on ? 'on' : 'off');
-  }, [on]);
+  const [on, setOn] = useState(() => readStored('opening-coach:quiz') !== 'off');
+  useEffect(() => writeStored('opening-coach:quiz', on ? 'on' : 'off'), [on]);
   return [on, setOn] as const;
 }
 

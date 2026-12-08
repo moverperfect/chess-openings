@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ALL_REPERTOIRES } from '../data';
-import { MOVED_LINES, gradeIn, loadProgress, type LineProgress, type Progress } from './srs';
+import { MOVED_LINES, gradeIn, loadProgress, saveProgress, type LineProgress, type Progress } from './srs';
 
 const DAY = 24 * 60 * 60 * 1000;
 const NOW = 1_000 * DAY;
@@ -36,17 +36,23 @@ describe('progress of lines that moved to another repertoire', () => {
   const sidelines = 'white-e5-sidelines';
   /** Keys whose reads throw, as when storage is blocked. */
   const unreadable = new Set<string>();
+  /** Keys whose writes throw, as when storage is blocked or full. */
+  const unwritable = new Set<string>();
   const played = (daysAgo: number): LineProgress => ({ ...seen(1), lastPlayed: NOW - daysAgo * DAY });
 
   beforeEach(() => {
     store.clear();
     unreadable.clear();
+    unwritable.clear();
     vi.stubGlobal('localStorage', {
       getItem: (k: string) => {
         if (unreadable.has(k)) throw new Error('blocked');
         return store.get(k) ?? null;
       },
-      setItem: (k: string, v: string) => void store.set(k, v),
+      setItem: (k: string, v: string) => {
+        if (unwritable.has(k)) throw new DOMException('full', 'QuotaExceededError');
+        store.set(k, v);
+      },
     });
   });
   afterEach(() => vi.unstubAllGlobals());
@@ -102,6 +108,23 @@ describe('progress of lines that moved to another repertoire', () => {
     unreadable.clear();
     expect(loadProgress(sidelines)).toEqual({ 'we5-f5': seen(2), 'w-3bc5': seen(3) });
     expect(saved(spanish)).toEqual({});
+  });
+
+  it("leaves the line in the old repertoire when the new one can't be written, and moves it on a later load", () => {
+    put(spanish, { 'w-3bc5': seen(3) });
+    unwritable.add(key(sidelines));
+    expect(() => loadProgress(sidelines)).not.toThrow();
+    expect(saved(spanish)).toEqual({ 'w-3bc5': seen(3) });
+    unwritable.clear();
+    expect(loadProgress(sidelines)).toEqual({ 'w-3bc5': seen(3) });
+    expect(saved(spanish)).toEqual({});
+  });
+
+  it("drops a result without an error when storage can't be written, so practice carries on", () => {
+    put(spanish, { 'w-sym-metger': seen(1) });
+    unwritable.add(key(spanish));
+    expect(() => saveProgress(spanish, { 'w-sym-metger': seen(5, 2) })).not.toThrow();
+    expect(saved(spanish)).toEqual({ 'w-sym-metger': seen(1) });
   });
 
   it('never overwrites a corrupt key in the new repertoire', () => {

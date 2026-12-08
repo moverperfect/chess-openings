@@ -7,6 +7,7 @@ import type { BuiltRepertoire } from './lib/repertoire';
 import { ensureRepertoire, useRepertoires } from './lib/repertoire-store';
 import { retrying } from './lib/retry';
 import { gradeIn, loadProgress, saveProgress, type Progress } from './lib/srs';
+import { readStored, writeStored } from './lib/storage';
 import { LoadFailed, Loading, useChunk } from './components/common';
 import { Explorer, type ExplorerPosition } from './components/Explorer';
 import { Practice } from './components/Practice';
@@ -16,18 +17,17 @@ import { RepertoirePicker } from './components/RepertoirePicker';
 // A review across repertoires starts from the picker's menu, so it loads then, not with the first screen.
 const loadReview = retrying(() => import('./components/Review'));
 
+/** State saved across visits. Where storage is blocked or full it lasts only for the visit. */
 function usePersistentState<T>(key: string, initial: T) {
   const [value, setValue] = useState<T>(() => {
+    const raw = readStored(key);
     try {
-      const raw = localStorage.getItem(key);
       return raw === null ? initial : (JSON.parse(raw) as T);
     } catch {
-      return initial;
+      return initial; // not JSON (edited by hand, say)
     }
   });
-  useEffect(() => {
-    localStorage.setItem(key, JSON.stringify(value));
-  }, [key, value]);
+  useEffect(() => writeStored(key, JSON.stringify(value)), [key, value]);
   return [value, setValue] as const;
 }
 
