@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { CATALOG } from '../data/catalog';
 import type { Side } from '../data/types';
-import { colourName } from '../lib/library';
+import { reviewLabel } from '../lib/library';
 import { shortName, type BuiltRepertoire } from '../lib/repertoire';
 import { retrying } from '../lib/retry';
 import type { Progress } from '../lib/srs';
@@ -68,7 +68,7 @@ export function RepertoirePicker({
 
   const meta = CATALOG.find((m) => m.id === selectedId) ?? CATALOG[0];
   const side = review ?? meta.side;
-  const label = review ? `All ${colourName(review)} · due` : shortName(meta);
+  const label = review ? `${reviewLabel(review)} · due` : shortName(meta);
 
   return (
     <>

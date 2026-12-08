@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { CATALOG } from './data/catalog';
 import type { Side } from './data/types';
 import { countLines } from './lib/library';
+import { APP_NAME, TAB_NAMES, asTab, pageTitle, type Tab } from './lib/page-title';
 import type { BuiltRepertoire } from './lib/repertoire';
 import { ensureRepertoire, useRepertoires } from './lib/repertoire-store';
 import { retrying } from './lib/retry';
@@ -11,8 +12,6 @@ import { Explorer, type ExplorerPosition } from './components/Explorer';
 import { Practice } from './components/Practice';
 import { MapView } from './components/MapView';
 import { RepertoirePicker } from './components/RepertoirePicker';
-
-type Tab = 'learn' | 'practice' | 'map';
 
 // A review across repertoires starts from the picker's menu, so it loads then, not with the first screen.
 const loadReview = retrying(() => import('./components/Review'));
@@ -35,7 +34,8 @@ function usePersistentState<T>(key: string, initial: T) {
 export function App() {
   const reps = useRepertoires();
   const [repId, setRepId] = usePersistentState('opening-coach:rep-id', CATALOG[0].id);
-  const [tab, setTab] = usePersistentState<Tab>('opening-coach:tab', 'learn');
+  const [savedTab, setTab] = usePersistentState<Tab>('opening-coach:tab', 'learn');
+  const tab = asTab(savedTab);
   const meta = CATALOG.find((m) => m.id === repId) ?? CATALOG[0];
   /** The selected repertoire: a stub until its lines load. */
   const rep = reps.find((r) => r.spec.id === meta.id)!;
@@ -101,6 +101,10 @@ export function App() {
     window.scrollTo(0, 0);
   };
 
+  useEffect(() => {
+    document.title = pageTitle(tab, meta.name, review?.side);
+  }, [tab, review, meta.name]);
+
   const counts = countLines(rep.lines.map((l) => l.spec.id), repProgress);
   // What's waiting in the selected repertoire. A review across repertoires shows its own counts, by the board.
   const waiting = review || rep.stub ? null : counts;
@@ -111,7 +115,7 @@ export function App() {
         <div className="brand">
           <span className="brand-icon">♞</span>
           <div>
-            <div className="brand-name">Opening Coach</div>
+            <div className="brand-name">{APP_NAME}</div>
             <div className="brand-sub">Know the move. Know the reason.</div>
           </div>
         </div>
@@ -134,14 +138,14 @@ export function App() {
 
         <nav className="tabs" role="tablist">
           <button role="tab" aria-selected={tab === 'learn'} className={tab === 'learn' ? 'active' : ''} onClick={() => showTab('learn')}>
-            Learn
+            {TAB_NAMES.learn}
           </button>
           <button role="tab" aria-selected={tab === 'practice'} className={tab === 'practice' ? 'active' : ''} onClick={() => tab !== 'practice' && openPractice(null)}>
-            Practise
+            {TAB_NAMES.practice}
             {waiting && waiting.due + waiting.new > 0 && <span className="badge">{waiting.due + waiting.new}</span>}
           </button>
           <button role="tab" aria-selected={tab === 'map'} className={tab === 'map' ? 'active' : ''} onClick={() => showTab('map')}>
-            Map &amp; Ideas
+            {TAB_NAMES.map}
           </button>
         </nav>
       </header>
