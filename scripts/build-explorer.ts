@@ -4,9 +4,9 @@
  * strategy note each name uses (from src/data/strategies), split into slices the app loads on demand.
  *
  *   npm run build-explorer               # needs LICHESS_TOKEN in .env.local
- *   MIN_REACH=0.005 npm run build-explorer
+ *   MIN_REACH=0.0025 npm run build-explorer
  *
- * A position is expanded when at least MIN_REACH of club games reach it (default 1%), or when
+ * A position is expanded when at least MIN_REACH of club games reach it (default 0.005, 1 game in 200), or when
  * it's in one of the repertoires. Lichess answers are cached in scripts/.cache.
  *
  * Slices start at a root: the start position (core.json), every position two plies in (e4-e5.json), every
@@ -32,7 +32,7 @@ import { SLICE_CAP, sliceSnapshot, slug } from '../src/lib/slices';
 import { cachedAnswer, cachedExplore } from './cache';
 import { total, type ExplorerResult } from './explorer';
 
-const MIN_REACH = Number(process.env.MIN_REACH ?? 0.01);
+const MIN_REACH = Number(process.env.MIN_REACH ?? 0.005);
 /** Moves played less often than this are left out, unless a repertoire plays them. */
 const MIN_SHARE = 0.02;
 const MAX_MOVES = 8;

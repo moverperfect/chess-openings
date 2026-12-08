@@ -162,6 +162,21 @@ export const STRATEGIES_D4FLANK: Record<string, Strategy> = {
     white: "e3 or e4, then Bxc4 and Nf3. Aim for d4–d5 or an isolated d-pawn with active pieces. Trap: 3.e3 b5?! 4.a4 c6 5.axb5 cxb5?? 6.Qf3 wins material.",
     black: "…Nf6, …e6, …c5 and …a6 with …b5 to gain queenside space. Swap on d4 to leave White an isolated pawn, then blockade d5.",
   },
+  "Queen's Gambit Accepted: Old Variation": {
+    idea: "3.e3 is the quiet way to win the pawn back: the f1 bishop takes on c4 next. It keeps d4 firm, but it shuts in the c1 bishop and gives Black time to hit the centre.",
+    white: "Take on c4 with the bishop, then Nf3 and castle. Against 3…e5, 4.Bxc4 exd4 5.exd4 leaves you an isolated d-pawn but open lines for both bishops. Against 3…b5, play 4.a4 at once: after 4…c6 5.axb5 cxb5?? 6.Qf3 hits the a8 rook and wins material. 4.Qf3? at once is premature, since 4…c6 shuts the diagonal, and 4.Nc3? is too slow.",
+    black: "3…e5 is the most direct: after 4.Bxc4 exd4 5.exd4, play …Bd6 and …Nf6 and castle, with easy play against the isolated pawn. 3…Nf6, 3…e6 and 3…c5 are calmer and just as good. 3…b5?! tries to keep the pawn and fails to 4.a4.",
+  },
+  "Queen's Gambit Accepted: Saduleto Variation": {
+    idea: "3.e4 builds the full centre at once and leaves the c4 pawn for later. Black has to hit back straight away, with …e5, …Nf6, …Nc6 or …b5.",
+    white: "Against 3…e5, 4.Nf3 is the only good move: 4.d5? lets …Nf6 hit e4, and Black is clearly better, while 4.Bxc4? simply drops the d4 pawn. Against 3…b5, play 4.a4 at once.",
+    black: "3…e5 is the cleanest: after 4.Nf3 exd4 5.Bxc4, develop with …Nc6 and …Bb4+. 3…b5 is sound here, unlike after 3.e3: with a pawn on e4, Qf3 no longer hits the a8 rook.",
+  },
+  "Queen's Gambit Accepted: Normal Variation": {
+    idea: "3.Nf3 develops first and rules out …e5 for now. White wins the pawn back later with e3 and Bxc4, or with Qa4+.",
+    white: "e3 and Bxc4, then castle and Qe2, with Rd1 or e4 to follow. Against 3…Bg4?, 4.Ne5 hits the bishop and the c4 pawn at once.",
+    black: "…Nf6, …e6, …c5 and …a6 lead to the main lines. 3…Bg4? is a common slip: after 4.Ne5, White is clearly better.",
+  },
   "Queen's Gambit Declined": {
     idea: "2…e6 keeps a firm pawn on d5. Black is solid, but the c8 bishop is shut in and Black must free the game with …c5 or …e5.",
     white: "Nc3, Bg5, e3, Nf3 and Rc1 to press on d5 and the c-file. In the Exchange (cxd5 exd5), the minority attack b4–b5 creates a weak c-pawn.",
@@ -373,6 +388,36 @@ export const STRATEGIES_D4FLANK: Record<string, Strategy> = {
     white: "Nc3 and e4 for a big centre (King's Indian), then queenside play with c5. Against …d5, cxd5 and e4 to build a centre.",
     black: "King's Indian: …Bg7, …d6, …O-O, …e5, then …f5 to attack on the kingside. Grünfeld: …d5, then hit d4 with …Bg7, …c5 and …Nc6.",
   },
+  "King's Indian Defense": {
+    idea: "Black fianchettoes with …g6 and …Bg7, castles, and lets White build a big centre with c4, d4 and e4. Then …e5 or …c5 hits back, and the g7 bishop comes alive once the centre opens.",
+    white: "Take the centre with e4, then pick a set-up: Nf3 and Be2 (the Classical) or f3 and Be3 (the Sämisch). When the centre locks after …e5 and d5, attack on the queenside with b4 and c5.",
+    black: "…Bg7, …d6 and …O-O, then …e5. If White closes the centre with d5, move the f6 knight (…Ne8 or …Nd7) and push …f5, then storm the kingside. 3…d5 instead is the Grünfeld.",
+  },
+  "King's Indian Defense: Normal Variation": {
+    idea: "4.e4 builds the big centre the King's Indian invites. Black answers …d6, so that e5 can't drive the f6 knight away, and castles before choosing …e5 or …c5.",
+    white: "Nf3 and Be2 is the Classical, f3 the Sämisch, f4 the Four Pawns Attack and h3 the Makogonov: each holds the centre in its own way. Against 4…O-O, 5.e5?! drives the knight to e8 only for a while: the e5 pawn soon becomes a target.",
+    black: "…d6 and …O-O, then …e5 against the Classical, or …c5 against f3 or f4.",
+  },
+  "King's Indian Defense: Normal Variation, King's Knight Variation": {
+    idea: "White has played Nf3 before Nc3. With the knight on f3, the Sämisch (f3) and the Four Pawns Attack (f4) are off the board, so Black can expect a Classical King's Indian or a fianchetto.",
+    white: "Nc3 and e4, then Be2 and castle for the Classical, or g3 and Bg2 for the Fianchetto Variation.",
+    black: "…Bg7 and …O-O, then …d6 and …e5 against e4. …d5 is a Grünfeld once White's knight is on c3.",
+  },
+  "King's Indian Defense: Fianchetto Variation, Immediate Fianchetto": {
+    idea: "3.g3 fianchettoes before Nc3 or Nf3. The g2 bishop guards White's king, so Black's usual kingside attack has less bite.",
+    white: "Bg2, Nc3 and Nf3, then castle. Against …d5, cxd5 Nxd5 and e4 gains space with tempo on the knight.",
+    black: "…Bg7, …O-O and …d6, then …Nc6 and …e5; or …c6 and …d5 for a solid, Slav-like game.",
+  },
+  "Grünfeld Defense": {
+    idea: "3…d5 invites White to take on d5 and build a big pawn centre with e4. Black then attacks that centre from the side: the g7 bishop, …c5 and …Nc6 all aim at d4.",
+    white: "The Exchange is the most direct: 4.cxd5 Nxd5 5.e4 Nxc3 6.bxc3 Bg7, then Nf3 or Bc4, with Be3 or Rb1 next, keeping d4 well guarded. 4.Nf3 and 4.Bg5 are quieter.",
+    black: "After the Exchange, …c5, …Bg4, …Nc6 and castling put d4 under fire; swap on d4 when it suits you. Don't retreat the knight after 5.e4: …Nb6? or …Nf6? hands White the centre for free. Against 4.Bg5, …Ne4 hits the bishop and the c3 knight.",
+  },
+  "Nimzo-Indian Defense": {
+    idea: "3…Bb4 pins the c3 knight to the king, so White can't push e4 yet. Black is ready to give up the bishop on c3 to double White's c-pawns, and fights for e4 with …b6, …d5 or …Ne4.",
+    white: "4.Qc2 takes back on c3 with the queen, 4.e3 develops calmly with Bd3 and Nf3 or Ne2, and 4.Nf3 keeps things flexible. 4.a3 asks the bishop to decide: after 4…Bxc3+ 5.bxc3 you get the two bishops and play f3 and e4, while a retreat such as 4…Be7 just loses time.",
+    black: "Castle, then …d5 or …c5, and take on c3 when it costs White something. Against 4.Qc2, …d5, …O-O or …c5; 4…b6?! lets e4 in at once. Against doubled c-pawns, …c5, …b6 and …Ba6 make the c4 pawn a target.",
+  },
   "East Indian Defense": {
     idea: "1.d4 Nf6 2.Nf3 g6: a King's Indian or Grünfeld set-up without c4 yet, so White can still pick a quiet system.",
     white: "c4 transposes to main lines. Otherwise Bf4 or Bg5 with e3, or g3 and Bg2, keeping things safe.",
@@ -418,6 +463,16 @@ export const STRATEGIES_D4FLANK: Record<string, Strategy> = {
     white: "3.Nf3 Qe7 4.Bf4 Qb4+ 5.Bd2 Qxb2 6.Bc3?? is a trap: …Bb4 and …Qc1 mate. Play 6.Nc3 instead, or keep it simple with 4.Nc3.",
     black: "…Nc6, …Qe7 and …Nxe5 to regain the pawn; …Qb4+ hitting b2. Traps aside, Black ends up a pawn down, so play it only for surprise.",
   },
+  "Englund Gambit: Hartlaub-Charlick Gambit": {
+    idea: "2…d6 offers a second pawn. After exd6 Bxd6, Black is still only one pawn down, with the bishop out, aimed at h2, and quick development to follow.",
+    white: "3.Nf3 is the strongest: 3…dxe5? 4.Qxd8+ Kxd8 5.Nxe5 is winning for White, a clean pawn up with Black's king stuck in the middle. After 3.exd6 Bxd6, Nc3 and Nb5 hunt the d6 bishop.",
+    black: "After exd6 Bxd6, develop fast with …Nf6, …O-O and …Nc6. Against 3.Nf3, don't take on e5: …Nc6 keeps the pressure on it.",
+  },
+  "Englund Gambit: Soller Gambit": {
+    idea: "2…f6 offers a second pawn for quick development and a half-open f-file. It also opens the e8–h5 diagonal to Black's king, so a check on h5 is always in the air.",
+    white: "Don't take with 3.exf6, which gives Black the free development the gambit is after: 3.e4 or 3.Nf3 keeps the extra pawn without that. After 3.e4, 3…fxe5?? 4.Qh5+ g6 5.Qxe5+ wins the h8 rook. After 3.Nf3 fxe5 4.Nxe5, Qd5 threatens mate on f7.",
+    black: "Against 3.e4, …Nc6. Against 3.Nf3, take with …fxe5, and after 4.Nxe5 play …Nf6, which stops Qd5. After 3.exf6, take back with the knight: 3…Qxf6? just loses time.",
+  },
   "Englund Gambit Declined": {
     idea: "2.d5 refuses the pawn and gains space, giving a closed position like a King's Indian, with d5 against …e5.",
     white: "e4, c4 and Nc3 for space. Later push c4–c5 to open the queenside.",
@@ -437,6 +492,26 @@ export const STRATEGIES_D4FLANK: Record<string, Strategy> = {
     idea: "1…e6 keeps options open: it can become a French (2.e4), Queen's Gambit Declined (…d5), Dutch (…f5) or English Defence (…b6).",
     white: "2.c4 or 2.Nf3 heads for d4 lines; 2.e4 invites a French. Pick whichever suits your repertoire.",
     black: "…d5 for a QGD, …Nf6 for Nimzo/Queen's Indian, …f5 for a Dutch, or …b6 and …Bb7 fighting for e4. 2.c4 Bb4+ is also possible.",
+  },
+  "Kangaroo Defense": {
+    idea: "2…Bb4+ checks before White's knight reaches c3. Black keeps the choice of a Nimzo-Indian, once the knight is on c3 and …Nf6 follows, or a Dutch with …f5, and the dark-squared bishop is already out.",
+    white: "3.Bd2 offers to swap the dark-squared bishops, 3.Nd2 keeps them on, and 3.Nc3 allows a Nimzo-Indian. After 3.Nc3 Bxc3+ 4.bxc3, f3 and e4 build a big centre behind the doubled pawns.",
+    black: "Against 3.Nc3, …Nf6 makes it a Nimzo-Indian; 3…Bxc3+?! hands White the two bishops before a3 has cost a move. Against 3.Bd2, swap with …Bxd2+, or keep the bishop with …a5 or …Qe7, then …Nf6 and …d5.",
+  },
+  "Dutch Defense": {
+    idea: "1…f5 takes control of e4 at once and prepares play on the kingside. The price is a looser king: the e8–h5 diagonal is open, so Black has to develop with care.",
+    white: "The usual plan is g3, Bg2, Nf3 and c4, then castle. 2.Bg5 is a sharper try, and 2.e4, the Staunton Gambit, gives a pawn after …fxe4 for quick development.",
+    black: "…Nf6, then …e6 or …g6, …Be7 or …Bg7 and castle: the Stonewall (…e6 and …d5), the Classical (…e6 and …d6) and the Leningrad (…g6 and …d6) all start this way. Against 2.Bg5, be careful with the kingside pawns: 2…h6 3.Bh4 g5 4.Bg3 f4 5.e3 h5 6.Bd3 Rh6?? 7.Qxh5+ mates next move: 7…Rxh5 8.Bg6 or 7…Rg6 8.Qxg6.",
+  },
+  "Dutch Defense: Classical Variation": {
+    idea: "…e6 and …f5 make a Dutch with the e-pawn backing up the f-pawn. Black has a firm grip on e4 and can still choose the Stonewall (…d5), the Classical (…d6 and …Be7) or a pin with …Bb4.",
+    white: "g3, Bg2, Nf3 and castle, then Nc3 and a break with e4 or d5. 3.Nc3 gets ready for e4 at once, so Black must keep watch on that square.",
+    black: "…Nf6 first, then …Be7 or …Bb4 and castle. Against 3.Nc3, 3…c6? is too slow: e4 opens the centre while your king is still at home.",
+  },
+  "English Defense": {
+    idea: "Black meets c4 with …e6 and …b6, aiming the b7 bishop at e4 and inviting White to build a big centre. The plan is to hit it with …Bb4, …f5 and sometimes …Qh4.",
+    white: "Take the centre with e4 and Nc3, or e4 and Bd3: 3.e4 Bb7 4.Bd3 is the most solid way to hold e4. After Nc3 and …Bb4, f3 holds e4 too, but it opens the e1–h4 diagonal for …Qh4+.",
+    black: "…Bb7, then …Bb4 to pin a knight on c3, and …f5 or …Qh4 against e4. Take care with …f5 against a bishop on d3: 3.e4 Bb7 4.Bd3 f5? 5.exf5 Bxg2?? 6.Qh5+ g6 7.fxg6 wins for White.",
   },
   // ---------------------------------------------------------------- 1.c4
   "English Opening": {
@@ -529,6 +604,16 @@ export const STRATEGIES_D4FLANK: Record<string, Strategy> = {
     white: "Nc3 and g3, or Nf3, or d4 to transpose to queen's pawn lines. Nc3 with e4 is a direct try against …e6.",
     black: "…e5, …g6, …e6 or …c5 all work. Pick a set-up and stop White grabbing e4 for free.",
   },
+  "English Opening: Anglo-Indian Defense, King's Knight Variation": {
+    idea: "White has played c4 and Nf3 but kept the d-pawn back. The knight guards e5, so Black can't strike there, and the game often becomes a Queen's Gambit or an Indian Defence once White plays d4.",
+    white: "g3 and Bg2 against …e6, then d4 for a Catalan; Nc3 against …g6, aiming for e4; or d4 at once for a 1.d4 opening.",
+    black: "…e6, …g6 and …c5 are all sound; your repertoire meets 1.c4 with 1…e5 and 1.Nf3 with 1…d5, so it doesn't come here. 2…d5?! 3.cxd5 Nxd5 4.d4 leaves White a strong centre.",
+  },
+  "English Opening: Anglo-Indian Defense, Queen's Knight Variation": {
+    idea: "2.Nc3 adds a second attacker on d5 and gets ready for e4. Black's most solid answer is …e5, which reaches the same position as 1.c4 e5 2.Nc3 Nf6.",
+    white: "Against …g6, e4 and d4 give a King's Indian. Against …e6, d4 or e4; after 3.g3, …d5 hits c4 at once and Black is fine.",
+    black: "2…e5 is the simplest: after 3.Nf3 Nc6 it is the Four Knights English, which your 1…e5 repertoire meets with …Bb4, or with …d5 against 4.a3. After …g6, be ready for White to take the whole centre with e4 and d4.",
+  },
   "English Opening: Agincourt Defense": {
     idea: "1…e6 prepares …d5, aiming for Queen's Gambit Declined or Catalan-like positions.",
     white: "Nf3, g3, Bg2 and O-O for a Catalan structure, or Nc3 and e4 for a big centre if Black delays …d5.",
@@ -614,6 +699,21 @@ export const STRATEGIES_D4FLANK: Record<string, Strategy> = {
     idea: "With Nf3 and e4 against …d5, White gives up the e4 pawn for development and pressure on f7. Considered dubious.",
     white: "After …dxe4, Ng5, then d3 or Bc4 and Nc3. Trap: 3.Ng5 Nf6 4.d3 exd3 5.Bxd3 h6?? 6.Nxf7 Kxf7 7.Bg6+ wins the queen.",
     black: "Take, then …Bf5 guards the e4 pawn. Against Bc4, block the diagonal to f7 with …e6; against Qe2, …Nc6 heads for d4, where the knight hits the queen. 3…Nf6? allows Bc4, hitting f7 twice.",
+  },
+  "Zukertort Opening: Nimzo-Larsen Variation": {
+    idea: "2.b3 prepares Bb2, aiming the bishop down the long diagonal before White commits a centre pawn. White chooses c4, d4 or e3 later, depending on Black's set-up.",
+    white: "Bb2 next, then e3, Be2 and castle, with c4 or d4 to follow. Against …g6, Black's g7 bishop will contest the long diagonal once the f6 knight moves, so g3 and Bg2 is a calm answer.",
+    black: "…d5 with …c5, or …e6 with …c5, builds a broad centre. …g6 and …Bg7 gets ready to contest the long diagonal once the f6 knight moves.",
+  },
+  "Zukertort Opening: Quiet System": {
+    idea: "2.e3 opens the f1 bishop and keeps every plan in hand: b3 and Bb2, c4 for an English, or d4 for a Colle. White waits to see Black's set-up first.",
+    white: "Against …d5, d4 gives a Colle and b3 a Zukertort set-up; c4 keeps it an English. Against …g6, d4 and c4 take the centre.",
+    black: "…d5 with …e6 and …c5, or …g6 and …Bg7, are both sound. With no pawn on d4 yet, …c5 can come early and fight for d4.",
+  },
+  "Zukertort Opening: Wade Defense": {
+    idea: "2…Bg4 pins the f3 knight to the queen before White has played d4. Black is happy to give up the bishop for the knight and build a solid set-up behind …d6, with …Nf6, …e6 or …e5 and …Nd7.",
+    white: "3.d4 takes the centre at once, and White is clearly better. Then h3 asks the bishop; after …Bxf3 Qxf3 you have the two bishops. 3.Bc4 is less testing: …e6 blunts the bishop's aim at f7.",
+    black: "Against 3.d4, develop first with …Nf6 or …Nd7: taking on f3 at once, 3…Bxf3?!, hands White the two bishops and the centre for nothing. Against 3.h3, take on f3 and play …c5 to stop d4.",
   },
   "Réti Opening": {
     idea: "1.Nf3 d5 2.c4 attacks d5 from the side instead of supporting it with d4. White often adds g3 or b3 and keeps the d-pawn back.",
