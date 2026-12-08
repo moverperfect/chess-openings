@@ -9,6 +9,9 @@ import { statusOf, type LineStatus, type Progress } from './srs';
 
 export const colourName = (side: Side) => (side === 'white' ? 'White' : 'Black');
 
+/** What a review across every repertoire of one colour is called: "All White". */
+export const reviewLabel = (side: Side) => `All ${colourName(side)}`;
+
 /** "1.e4 e5 2.Nf3" for the first plies of a game. */
 export function movesText(sans: readonly string[]): string {
   return sans.map((san, i) => (i % 2 === 0 ? `${i / 2 + 1}.${san}` : san)).join(' ');
