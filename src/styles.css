@@ -254,6 +254,10 @@ main {
 }
 .board-frame {
   width: min(100%, calc(100vh - 11rem), 680px);
+  /* In a window squashed to almost no height the width above reaches 0, and chessground, which sizes its board in
+     whole multiples of 8 device pixels, then draws arrows at NaN coordinates (#68). 32px is 8 device pixels even at
+     the browsers' lowest zoom, 25%. */
+  min-width: 32px;
   aspect-ratio: 1;
   border-radius: 6px;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);

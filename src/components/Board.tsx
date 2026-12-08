@@ -77,10 +77,9 @@ export function Board({ fen, orientation, lastMove, arrows, onMove, resetToken, 
       premovable: { enabled: false },
       drawable: { enabled: true, eraseOnClick: true },
     });
-    const observer = new ResizeObserver(() => api.current?.redrawAll());
-    observer.observe(el.current);
+    // No resize handling here: chessground watches the board's size itself, moves the pieces to match, and its arrows
+    // scale with their SVG. Rebuilding the board on every resize drew the arrows at NaN while it measured 0×0 (#68).
     return () => {
-      observer.disconnect();
       api.current?.destroy();
       api.current = null;
     };
