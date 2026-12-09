@@ -1,0 +1,10 @@
+{
+  // The scripts (npm run verify, build-explorer, probe, club) and vite.config.ts, which run in Node through tsx and
+  // Vite: neither checks types, so `npm run typecheck` checks them here. The app's own config is tsconfig.json.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022"],
+    "types": ["node"]
+  },
+  "include": ["scripts", "vite.config.ts"]
+}
