@@ -7,16 +7,16 @@
  *   npm run verify -- --depth 26   # deeper search
  *   npm run verify -- --strategies # only the strategy claims, written to docs/strategy-claims.md (git-ignored)
  *   npm run verify -- --rep <id>   # one repertoire while authoring, written to scripts/.cache/verify-<id>.md
+ *   npm run verify -- --quick      # a quick first pass, with a full search only where it matters; goes with the others
  *
  * Results are cached in scripts/.cache so re-runs only analyse new or changed positions.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { Chess } from 'chess.js';
 import { ALL_REPERTOIRES } from '../src/data';
 import { buildRepertoire, formatMove, positionKey, scopeOf, type BuiltRepertoire, type Edge } from '../src/lib/repertoire';
-import { Engine, type EngineLine } from './engine';
+import { Engine, EnginePool, STOCKFISH, type EngineLine } from './engine';
 import { cacheKey, cachedExplore, writeFileAtomic } from './cache';
 import { total, type ExplorerDb, type ExplorerResult } from './explorer';
 import { BAND_SLACK, BANDS, CLAIMS, MOVE_KINDS, describeCheck, evalHolds, moveHolds, type Claim } from '../src/data/strategies/claims';
@@ -29,15 +29,17 @@ const argValue = (name: string) => {
 };
 const DEPTH = Number(argValue('--depth') ?? 22);
 const MULTIPV = 3;
-const STOCKFISH =
-  process.env.STOCKFISH_PATH ?? join(homedir(), '.local/share/stockfish/stockfish/stockfish-linux-x86-64-universal');
 
 /** Centipawn loss thresholds for your own moves. */
 const WARN_CP = 30;
 const BAD_CP = 80;
+/** A quick verdict this close to a limit (in pawns), or past it, is decided by a careful search instead: 0.15 or less. */
+const CLOSE = 0.155;
 const STRATEGIES_ONLY = args.includes('--strategies');
 /** `--rep <id>`: check one repertoire while authoring, writing scripts/.cache/verify-<id>.md instead of the report. */
 const ONLY_REP = argValue('--rep');
+/** `--quick`: search four positions at a time first, then again in full wherever the verdict isn't clear-cut. */
+const QUICK = args.includes('--quick');
 if (args.some((a) => a.startsWith('--rep')) && !ONLY_REP) throw new Error('Usage: npm run verify -- --rep <repertoire id>');
 
 function loadEnv() {
@@ -60,16 +62,66 @@ const saveCache = () => {
   writeFileAtomic(CACHE_FILE, JSON.stringify(cache));
 };
 
-// The authoring machine is shared: at most 4 threads and 256 MB of hash.
-const engine = new Engine(STOCKFISH, { Threads: 4, Hash: 256 });
+/**
+ * Two ways to search a position to the same depth. A quick search runs four at a time, on one thread each. A careful
+ * one has all four threads to itself: it looks a little wider, so it decides every verdict that isn't clear-cut. The
+ * quick ones all finish before a careful one starts, and each kind stops the other's engines, as the authoring machine
+ * is shared: at most 4 threads and 256 MB of hash.
+ */
+type Search = (fen: string, searchmoves?: string[], multipv?: number) => Promise<EngineLine[]>;
+const pool = new EnginePool();
+let single: Engine | undefined;
+/** Quick searches still running, so two checks that need the same one share it. */
+const running = new Map<string, Promise<EngineLine[]>>();
+/** The FEN each position is searched with: the first one asked for, since a cache key ignores the move counters. */
+const fenOf = new Map<string, string>();
+let searched = 0;
 
-async function analyse(fen: string, searchmoves?: string[], multipv = MULTIPV): Promise<EngineLine[]> {
-  const k = `${positionKey(fen)}|d${DEPTH}|${searchmoves?.join(',') ?? `m${multipv}`}`;
-  if (!cache.engine[k]) {
-    cache.engine[k] = await engine.analyse(fen, { depth: DEPTH, multipv: searchmoves ? 1 : multipv, searchmoves });
-    saveCache();
+const searchKey = (fen: string, searchmoves: string[] | undefined, multipv: number) =>
+  `${positionKey(fen)}|d${DEPTH}|${searchmoves?.join(',') ?? `m${multipv}`}`;
+
+function save(key: string, lines: EngineLine[]): EngineLine[] {
+  cache.engine[key] = lines;
+  saveCache();
+  return lines;
+}
+
+/** Any careful answer already cached, else a quick one, kept under a key of its own. */
+const quick: Search = async (fen, searchmoves, multipv = MULTIPV) => {
+  const position = positionKey(fen);
+  if (!fenOf.has(position)) fenOf.set(position, fen);
+  const key = searchKey(fen, searchmoves, multipv);
+  const quickKey = `${key}|quick`;
+  const known = cache.engine[key] ?? cache.engine[quickKey] ?? running.get(quickKey);
+  if (known) return known;
+  single?.quit();
+  single = undefined;
+  const search = pool.analyse(fenOf.get(position)!, { depth: DEPTH, multipv: searchmoves ? 1 : multipv, searchmoves }).then((lines) => {
+    running.delete(quickKey);
+    process.stdout.write(`  ${++searched} quick searches        \r`);
+    return save(quickKey, lines);
+  });
+  running.set(quickKey, search);
+  return search;
+};
+
+/** Ask for these one at a time, once the quick searches have finished. */
+const careful: Search = async (fen, searchmoves, multipv = MULTIPV) => {
+  const key = searchKey(fen, searchmoves, multipv);
+  if (cache.engine[key]) return cache.engine[key];
+  if (!single) {
+    pool.quit();
+    single = new Engine(STOCKFISH, { Threads: 4, Hash: 256 });
   }
-  return cache.engine[k];
+  return save(key, await single.analyse(fen, { depth: DEPTH, multipv: searchmoves ? 1 : multipv, searchmoves }));
+};
+
+/** The search every check starts with. */
+const first = QUICK ? quick : careful;
+
+function quitEngines() {
+  pool.quit();
+  single?.quit();
 }
 
 async function explorer(db: ExplorerDb, fen: string): Promise<ExplorerResult | undefined> {
@@ -144,12 +196,17 @@ function sanMatchesCastle(a: string, b: string) {
   return (alias[a] ?? a) === (alias[b] ?? b);
 }
 
-async function checkEdge(rep: BuiltRepertoire, edge: Edge): Promise<MoveCheck> {
+/**
+ * What Stockfish makes of a move: its best line, the line that starts with the move, and how much the move loses.
+ * `firstLoss` is the loss before the single-line search had its say.
+ */
+async function searchEdge(edge: Edge, analyse: Search): Promise<{ best: EngineLine; book: EngineLine; loss: number; firstLoss: number }> {
   const top = await analyse(edge.fenBefore);
   const bookLine = top.find((l) => sanMatchesCastle(l.uci, uciOf(edge))) ?? (await analyse(edge.fenBefore, [uciOf(edge)]))[0];
   let best = top[0];
   let book = bookLine;
   let loss = Math.max(0, best.cp - book.cp);
+  const firstLoss = loss;
   // In sharp positions a search restricted to one move can come out far worse than the same move found by an
   // unrestricted search, and the multi-line search can miss it altogether (1.e4 e5 2.f4 exf4 3.Nc3 Qh4+ 4.Ke2 d5:
   // d5 is the single-line search's own choice at −1.24, but its restricted search gives −0.2). Before flagging a
@@ -158,6 +215,13 @@ async function checkEdge(rep: BuiltRepertoire, edge: Edge): Promise<MoveCheck> {
     const [single] = await analyse(edge.fenBefore, undefined, 1);
     if (single && sanMatchesCastle(single.uci, uciOf(edge))) [best, book, loss] = [single, single, 0];
   }
+  return { best, book, loss, firstLoss };
+}
+
+async function checkEdge(rep: BuiltRepertoire, edge: Edge): Promise<MoveCheck> {
+  let found = await searchEdge(edge, first);
+  if (edge.mover === rep.side && found.firstLoss >= WARN_CP - 100 * CLOSE) found = await searchEdge(edge, careful);
+  const { best, book, loss } = found;
   const [m, c] = [await explorer('masters', edge.fenBefore), await explorer('lichess', edge.fenBefore)];
   const masters = moveStats(m, uciOf(edge), edge.mover);
   const club = moveStats(c, uciOf(edge), edge.mover);
@@ -326,7 +390,7 @@ interface ClaimResult {
  * depend on which other repertoires had been verified on this machine: adding a repertoire that plays through a
  * claim's position could flip an untouched claim on another branch.
  */
-async function bestLine(fen: string): Promise<EngineLine | undefined> {
+async function bestLine(fen: string, analyse: Search): Promise<EngineLine | undefined> {
   return (await analyse(fen, undefined, 1))[0];
 }
 
@@ -336,15 +400,18 @@ function whitePawns(line: EngineLine, fen: string): number {
   return (sign * (line.mate !== undefined ? Math.sign(line.mate) * 10000 : line.cp)) / 100;
 }
 
-async function checkClaim(claim: Claim): Promise<ClaimResult> {
+/** Check a claim. `clear` says whether it would still hold with the evaluation CLOSE to either side. */
+async function checkClaim(claim: Claim, analyse: Search): Promise<ClaimResult & { clear: boolean }> {
   const chess = new Chess();
   for (const san of claim.moves.split(/\s+/).filter(Boolean)) chess.move(san);
   const fen = chess.fen();
   const check = claim.check;
-  const best = await bestLine(fen);
-  if (!best) return { claim, ok: false, found: 'no legal moves in this position' };
+  const best = await bestLine(fen, analyse);
+  if (!best) return { claim, ok: false, clear: false, found: 'no legal moves in this position' };
   if (check.kind === 'eval') {
-    return { claim, ok: evalHolds(check, whitePawns(best, fen)), found: `${evalText(best, fen)} (${pvSan(fen, best.pv, 4)})` };
+    const pawns = whitePawns(best, fen);
+    const clear = evalHolds(check, pawns - CLOSE) && evalHolds(check, pawns + CLOSE);
+    return { claim, ok: evalHolds(check, pawns), clear, found: `${evalText(best, fen)} (${pvSan(fen, best.pv, 4)})` };
   }
   const mv = new Chess(fen).move(check.san);
   // The claimed move gets its own search: a multi-line search can miss its refutation (5…Nxe4 6.Qg4 in the Krause).
@@ -355,7 +422,8 @@ async function checkClaim(claim: Claim): Promise<ClaimResult> {
     loss <= MOVE_KINDS.good.maxLoss!
       ? `${check.san} ${evalText(line, fen)}, within ${loss.toFixed(2)} of best`
       : `${check.san} loses ${loss.toFixed(2)} (${evalText(line, fen)}; best ${sanOf(fen, best.uci)} ${evalText(best, fen)})`;
-  return { claim, ok: moveHolds(check.kind, loss), found };
+  const clear = moveHolds(check.kind, Math.max(0, loss - CLOSE)) && moveHolds(check.kind, loss + CLOSE);
+  return { claim, ok: moveHolds(check.kind, loss), clear, found };
 }
 
 const pawns = (x: number) => x.toFixed(2);
@@ -373,10 +441,23 @@ async function strategySection(summary: string[]): Promise<string[]> {
       `Bands in pawns: ${bands}, with ${pawns(BAND_SLACK)} slack at each edge. Moves: ${moves}.`,
     '',
   );
+  // Any claim in doubt here gets a careful search below, even if a neighbour's careful search then makes it look fine.
+  const quickly = QUICK ? await Promise.all(CLAIMS.map((claim) => checkClaim(claim, quick))) : [];
   const results: ClaimResult[] = [];
-  for (const [i, claim] of CLAIMS.entries()) {
-    process.stdout.write(`  claim ${i + 1}/${CLAIMS.length}        \r`);
-    results.push(await checkClaim(claim));
+  // A careful search can change a neighbouring claim that shares its position, so go round until nothing is in doubt:
+  // then the next run, which starts from these cached searches, reaches the same verdicts.
+  const settled = new Set<number>();
+  for (let before = -1; before < settled.size; ) {
+    before = settled.size;
+    for (const [i, claim] of CLAIMS.entries()) {
+      if (settled.has(i)) continue;
+      process.stdout.write(`  claim ${i + 1}/${CLAIMS.length}        \r`);
+      const r = await checkClaim(claim, first);
+      results[i] = r;
+      if (r.clear && quickly[i]?.clear !== false) continue;
+      results[i] = await checkClaim(claim, careful);
+      settled.add(i);
+    }
   }
   const failed = results.filter((r) => !r.ok);
   out.push(`**${results.length - failed.length} of ${results.length} claims hold.**`, '');
@@ -399,7 +480,7 @@ async function main() {
     mkdirSync('docs', { recursive: true });
     writeFileSync('docs/strategy-claims.md', ['# Strategy claims (partial run)', '', ...summary, '', ...section].join('\n'));
     console.log(`\n\nWrote docs/strategy-claims.md (${summary.length} failing claims)`);
-    engine.quit();
+    quitEngines();
     return;
   }
 
@@ -427,6 +508,9 @@ async function main() {
     const checks = new Map<Edge, MoveCheck>();
     const repOut: string[] = [`## ${rep.spec.name}`, ''];
 
+    // Run every search the lines below read, side by side, so that they find them cached.
+    if (QUICK) await Promise.all(rep.lines.flatMap((line) => [...line.plies.map((e) => searchEdge(e, quick)), quick(line.plies.at(-1)!.fenAfter)]));
+
     for (const line of rep.lines) {
       const fresh = line.plies.filter((e) => !seen.has(e));
       fresh.forEach((e) => seen.add(e));
@@ -446,7 +530,7 @@ async function main() {
         }
       }
       const last = line.plies[line.plies.length - 1];
-      const endEval = (await analyse(last.fenAfter))[0];
+      const endEval = (await first(last.fenAfter))[0];
       repOut.push(`### ${line.spec.name}`, '');
       repOut.push(`\`${movesText(line.plies)}\``, '');
       repOut.push(
@@ -487,7 +571,7 @@ async function main() {
     const file = `scripts/.cache/verify-${ONLY_REP}.md`;
     writeFileSync(file, [...out.slice(0, 6), '## Summary', '', ...(summary.length ? summary : ['Nothing flagged.']), '', ...out.slice(6)].join('\n'));
     console.log(`\n\nWrote ${file} (${summary.length} flags)`);
-    engine.quit();
+    quitEngines();
     return;
   }
 
@@ -527,11 +611,11 @@ async function main() {
   mkdirSync('docs', { recursive: true });
   writeFileSync('docs/verification-report.md', report);
   console.log(`\n\nWrote docs/verification-report.md (${summary.length} flags)`);
-  engine.quit();
+  quitEngines();
 }
 
 main().catch((err) => {
   console.error(err);
-  engine.quit();
+  quitEngines();
   process.exit(1);
 });

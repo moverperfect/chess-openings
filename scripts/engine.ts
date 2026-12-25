@@ -141,7 +141,10 @@ export class EnginePool {
     }
   }
 
+  /** Stop the engines. Call it when no search is running; a later search starts new ones. */
   quit() {
     for (const engine of this.started) engine.quit();
+    this.started = [];
+    this.idle = [];
   }
 }
