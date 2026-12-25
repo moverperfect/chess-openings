@@ -63,12 +63,14 @@ Positions are matched by FEN, so transpositions (e.g. 2…Nf6 3.Nc3 Nc6) join up
 - **Final positions** get an evaluation, so the claims in each line's plan can be checked.
 - **Strategy notes:** every concrete claim in the opening strategy notes (a trap, "this loses", a recommended reply, "White is clearly better") is recorded in `src/data/strategies/*.claims.ts` with the moves that reach it, and checked against fixed bands (level under 0.30, slightly better to 0.60, clearly better to 1.50, then winning). Each claim quotes its note word for word, so `npm test` fails when a note changes without its claims. `npm run verify -- --strategies` checks only these.
 
+`npm run verify -- --quick` is about four times faster on new lines. It searches four positions at a time on one thread each, then searches anything flagged, failing or within 0.15 of a limit again in full. The depth is the same, but one thread looks at fewer positions, so use it while authoring and run the full check before you commit the report.
+
 Setup:
 
 1. Stockfish: the script expects the official Linux build at `~/.local/share/stockfish/stockfish/stockfish-linux-x86-64-universal`, or set `STOCKFISH_PATH`.
 2. Lichess: create a token (no scopes needed) at https://lichess.org/account/oauth/token/create and put `LICHESS_TOKEN=...` in `.env.local`. This file is git-ignored.
 
-Results are cached in `scripts/.cache`, so re-runs only analyse new positions. Stockfish runs with 4 threads and 256 MB of hash, and the tools make one Lichess request at a time, even when several run at once. There are three quick tools for authoring. Give `probe` every position you want in one call rather than looping over it: it's about three times faster, and it caches its results too:
+Results are cached in `scripts/.cache`, so re-runs only analyse new positions. Stockfish runs with at most 4 threads and 256 MB of hash. The tools make one Lichess request at a time, even when several run at once. There are three quick tools for authoring. Give `probe` every position you want in one call rather than looping over it: it's about three times faster, and it caches its results too:
 
 ```bash
 npm run probe -- "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5" 22   # Stockfish top 4 lines at depth 22
