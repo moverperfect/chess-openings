@@ -9,9 +9,8 @@
  * slice is under the cap, and any new slice still over the cap is split the same way. So every slice ends under the
  * cap or holding nothing but its root.
  */
-import { Chess } from 'chess.js';
 import type { ExplorerSlice, OpeningName, Strategy, TreeNode } from '../data/types';
-import { positionKey } from './repertoire';
+import { childKey } from './repertoire';
 import { findStrategy } from './strategy';
 
 /** The most a slice may be, gzipped, before it's split: what Learn loads at one step stays about this small. */
@@ -19,19 +18,6 @@ export const SLICE_CAP = 30_000;
 
 /** "e4-e5-nf3": a readable file name for the position after these moves. */
 export const slug = (sans: string[]) => sans.map((san) => san.toLowerCase().replace(/[+#=]/g, '')).join('-');
-
-const children = new Map<string, string>();
-/** The position after `san` from the position `key`. */
-function after(key: string, san: string): string {
-  const k = `${key}|${san}`;
-  let child = children.get(k);
-  if (child === undefined) {
-    const chess = new Chess(`${key} 0 1`);
-    chess.move(san);
-    children.set(k, (child = positionKey(chess.fen())));
-  }
-  return child;
-}
 
 export interface SnapshotInput {
   /** What club players play from each position in the snapshot, with its repertoire tags, by position key. */
@@ -80,7 +66,7 @@ export function sliceSnapshot({ nodes, roots: start, names, notes, sizeOf, cap }
       }
       let heaviest: { child: string; san: string; size: number } | undefined;
       for (const m of nodes[root].moves) {
-        const child = after(root, m.san);
+        const child = childKey(root, m.san);
         const part = parts.get(child);
         if (!part) continue; // a root, in another slice, or a leaf
         const size = sizeOf(sliceOf(part, mine, roots, nodes, names, notes));
@@ -122,7 +108,7 @@ function nearestRoots(
     for (const key of frontier) {
       const owner = ownerOf.get(key)!;
       for (const m of nodes[key].moves) {
-        const child = after(key, m.san);
+        const child = childKey(key, m.san);
         if (!nodes[child] || ownerOf.has(child)) continue;
         ownerOf.set(child, owner);
         parentOf.set(child, key);
@@ -151,11 +137,11 @@ function sliceOf(
   for (const key of keys) {
     const node = nodes[key];
     const moves = node.moves.map((m) => {
-      const child = after(key, m.san);
+      const child = childKey(key, m.san);
       return nodes[child] && !mine.has(child) && !roots.has(child) ? { ...m, elsewhere: true as const } : m;
     });
     slice.nodes[key] = moves.some((m) => m.elsewhere) ? { ...node, moves } : node;
-    for (const k of [key, ...node.moves.map((m) => after(key, m.san))]) {
+    for (const k of [key, ...node.moves.map((m) => childKey(key, m.san))]) {
       const n = names.get(k);
       if (n) slice.names[k] = n;
     }

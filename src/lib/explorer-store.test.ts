@@ -4,24 +4,13 @@ import { CATALOG, SLICE_ROOTS } from '../data/catalog';
 import { STRATEGIES } from '../data/strategies';
 import { SLICE_FILES, WHERE, buildAll, mergeSlices } from '../test/eager';
 import { ensureSlicesFor, loadSliceOnce, missingOn, names, nodes, slicesOnPath, slicesReadyFor } from './explorer-store';
-import { pathKeys, positionKey } from './repertoire';
+import { childKey, pathKeys, positionKey } from './repertoire';
 import { SLICE_CAP, sliceSnapshot } from './slices';
 import { findStrategy } from './strategy';
 
 const START = positionKey(new Chess().fen());
 const full = mergeSlices(Object.keys(SLICE_FILES));
-const children = new Map<string, string>();
-/** The position after `san` from `key`, memoised: the coverage test below asks for the same ones many times. */
-const childKey = (key: string, san: string) => {
-  const k = `${key}|${san}`;
-  let child = children.get(k);
-  if (child === undefined) {
-    const chess = new Chess(`${key} 0 1`);
-    chess.move(san);
-    children.set(k, (child = positionKey(chess.fen())));
-  }
-  return child;
-};
+const reps = buildAll();
 
 /** The slices the explorer store loads for these moves: those on the path, then those the position index names for positions they miss. */
 function storeSlicesFor(sans: string[]): string[] {
@@ -59,7 +48,7 @@ describe('explorer slices', () => {
   });
 
   it("start at every position three plies into a repertoire's lines", () => {
-    for (const rep of buildAll()) {
+    for (const rep of reps) {
       for (const line of rep.lines) {
         if (line.plies.length < 3) continue;
         const key = positionKey(line.plies[2].fenAfter);
@@ -121,7 +110,7 @@ describe('explorer slices', () => {
 
   it('tag each position with the repertoires that play a move there or end a line there, past their trunks (re-run npm run build-explorer)', () => {
     const expected = new Map<string, string[]>();
-    for (const rep of buildAll()) {
+    for (const rep of reps) {
       const trunk = new Set(pathKeys(rep.spec.trunk.map((m) => m.san)).slice(0, -1));
       const keys = new Set([...rep.edgesByKey.keys(), ...rep.lines.map((l) => positionKey(l.plies.at(-1)!.fenAfter))]);
       for (const key of keys) if (!trunk.has(key)) expected.set(key, [...(expected.get(key) ?? []), rep.spec.id]);
@@ -133,7 +122,7 @@ describe('explorer slices', () => {
 
   it("find every position of every repertoire line, its name and its moves' names, in the slices the store loads for that line", () => {
     const checked = new Set<string>(); // lines share their early moves: check each position once per set of slices
-    for (const rep of buildAll()) {
+    for (const rep of reps) {
       for (const line of rep.lines) {
         const sans = line.plies.map((e) => e.san);
         const files = storeSlicesFor(sans);
@@ -205,7 +194,7 @@ describe('explorer store', () => {
     // A line that ends past the tree, or stays in the slices on its path, never loads the index: the first position
     // those slices miss, if any, has club data elsewhere, reached by a move marked `elsewhere`.
     let transposing = 0;
-    for (const rep of buildAll()) {
+    for (const rep of reps) {
       for (const line of rep.lines) {
         const sans = line.plies.map((e) => e.san);
         const part = mergeSlices(slicesOnPath(sans));
