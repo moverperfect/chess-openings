@@ -68,10 +68,12 @@ Setup:
 1. Stockfish: the script expects the official Linux build at `~/.local/share/stockfish/stockfish/stockfish-linux-x86-64-universal`, or set `STOCKFISH_PATH`.
 2. Lichess: create a token (no scopes needed) at https://lichess.org/account/oauth/token/create and put `LICHESS_TOKEN=...` in `.env.local`. This file is git-ignored.
 
-Results are cached in `scripts/.cache`, so re-runs only analyse new positions. Stockfish runs with 4 threads and 256 MB of hash, and the tools make one Lichess request at a time, even when several run at once. There are three quick tools for authoring:
+Results are cached in `scripts/.cache`, so re-runs only analyse new positions. Stockfish runs with 4 threads and 256 MB of hash, and the tools make one Lichess request at a time, even when several run at once. There are three quick tools for authoring. Give `probe` every position you want in one call rather than looping over it: it's about three times faster, and it caches its results too:
 
 ```bash
 npm run probe -- "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5" 22   # Stockfish top 4 lines at depth 22
+npm run probe -- "e4 e5 Nf3 d6" "e4 e5 Nf3 f5" 22 # several positions in one call: four searches run at a time
+npm run probe -- "e4 e5 Nf3 d6 | d4 Bc4" 22       # only the moves after the |, each searched on its own
 npm run club -- "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5"       # what club players and masters play here (cached)
 npm run verify -- --rep black-italian            # check one repertoire, to scripts/.cache/verify-black-italian.md
 ```
