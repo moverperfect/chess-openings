@@ -52,17 +52,30 @@ export function positionKey(fen: string): string {
   return fen.split(' ').slice(0, 4).join(' ');
 }
 
+const children = new Map<string, string>();
+/** The position after `san` from the position `key`, remembered: lines share most of their moves. Throws if it's illegal. */
+export function childKey(key: string, san: string): string {
+  const k = `${key}|${san}`;
+  let child = children.get(k);
+  if (child === undefined) {
+    const chess = new Chess(`${key} 0 1`);
+    chess.move(san);
+    children.set(k, (child = positionKey(chess.fen())));
+  }
+  return child;
+}
+
+const START_KEY = positionKey(new Chess().fen());
+
 /** The position keys from the start through each move of `sans`, stopping at the first illegal move. */
 export function pathKeys(sans: string[]): string[] {
-  const chess = new Chess();
-  const keys = [positionKey(chess.fen())];
+  const keys = [START_KEY];
   for (const san of sans) {
     try {
-      chess.move(san);
+      keys.push(childKey(keys.at(-1)!, san));
     } catch {
       break;
     }
-    keys.push(positionKey(chess.fen()));
   }
   return keys;
 }

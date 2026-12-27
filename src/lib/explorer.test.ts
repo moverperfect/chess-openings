@@ -14,7 +14,7 @@ import {
   treeNodes,
   walk,
 } from './explorer';
-import { buildRepertoire, positionKey, type BuiltRepertoire } from './repertoire';
+import { buildRepertoire, childKey, positionKey, type BuiltRepertoire } from './repertoire';
 import { stubOf } from './repertoire-store';
 import { CATALOG } from '../data/catalog';
 import { nameAndParents } from './strategy';
@@ -25,9 +25,13 @@ const reps = buildAll();
 const fenOf = (key: string) => `${key} 0 1`;
 
 describe('club move snapshot', () => {
-  it('only holds legal moves', () => {
+  it('only holds legal moves, and childKey gives the position after each', () => {
     for (const [key, node] of Object.entries(treeNodes())) {
-      for (const m of node.moves) expect(() => new Chess(fenOf(key)).move(m.san), `${m.san} in ${key}`).not.toThrow();
+      for (const m of node.moves) {
+        const chess = new Chess(fenOf(key));
+        expect(() => chess.move(m.san), `${m.san} in ${key}`).not.toThrow();
+        expect(childKey(key, m.san), `${m.san} in ${key}`).toBe(positionKey(chess.fen()));
+      }
     }
   });
 

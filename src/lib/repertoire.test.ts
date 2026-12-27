@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Chess } from 'chess.js';
 import { ALL_REPERTOIRES } from '../data';
-import { buildRepertoire, findElsewhere, followEdge, movesAfter, positionKey, scopeOf, shortName } from './repertoire';
+import { buildRepertoire, findElsewhere, followEdge, movesAfter, pathKeys, positionKey, scopeOf, shortName } from './repertoire';
 import { grade, pickNext, statusOf } from './srs';
 
 const SQUARE = /^[a-h][1-8]$/;
@@ -45,6 +45,13 @@ describe.each(ALL_REPERTOIRES)('$name', (spec) => {
     expect(rep.edgesByKey.has(positionKey(chess.fen())), scopeOf(spec)).toBe(true);
   });
 
+  it('gives each line the position keys its moves pass through, played out in full', () => {
+    for (const line of rep.lines) {
+      const played = [line.plies[0].fenBefore, ...line.plies.map((e) => e.fenAfter)].map(positionKey);
+      expect(pathKeys(line.plies.map((e) => e.san)), line.spec.id).toEqual(played);
+    }
+  });
+
   it('starts every line with its trunk', () => {
     const trunk = spec.trunk.map((m) => m.san);
     expect(trunk.length).toBeGreaterThan(0);
@@ -67,6 +74,19 @@ describe.each(ALL_REPERTOIRES)('$name', (spec) => {
     for (const line of rep.lines) {
       expect(line.plies.some((p) => p.mover === spec.side), line.spec.id).toBe(true);
     }
+  });
+});
+
+describe('pathKeys', () => {
+  it('stops at the first illegal move, however often it is asked', () => {
+    for (let i = 0; i < 2; i++) expect(pathKeys(['e4', 'e4', 'Nf3'])).toEqual(pathKeys(['e4']));
+  });
+
+  it('keeps castling rights and en passant apart', () => {
+    const sans = ['e4', 'Nf6', 'e5', 'd5', 'exd6', 'Nc6', 'Nf3', 'Bg4', 'Be2', 'Qxd6', 'O-O', 'O-O-O'];
+    const chess = new Chess();
+    const played = [chess.fen(), ...sans.map((san) => (chess.move(san), chess.fen()))].map(positionKey);
+    expect(pathKeys(sans)).toEqual(played);
   });
 });
 
