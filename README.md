@@ -63,7 +63,9 @@ Positions are matched by FEN, so transpositions (e.g. 2…Nf6 3.Nc3 Nc6) join up
 - **Final positions** get an evaluation, so the claims in each line's plan can be checked.
 - **Strategy notes:** every concrete claim in the opening strategy notes (a trap, "this loses", a recommended reply, "White is clearly better") is recorded in `src/data/strategies/*.claims.ts` with the moves that reach it, and checked against fixed bands (level under 0.30, slightly better to 0.60, clearly better to 1.50, then winning). Each claim quotes its note word for word, so `npm test` fails when a note changes without its claims. `npm run verify -- --strategies` checks only these.
 
-`npm run verify -- --quick` is about four times faster on new lines. It searches four positions at a time on one thread each, then searches anything flagged, failing or within 0.15 of a limit again in full. The depth is the same, but one thread looks at fewer positions, so use it while authoring and run the full check before you commit the report.
+Stockfish's scores vary between runs, so anything flagged, failing or within 0.20 of a limit is settled by two more searches, 4 plies deeper (depth 26): one on four threads, and one on a single thread, which gives the same answer every time. Their average decides, and a flag marked "split" is one where only one of the two is past the limit: less certain, so probe the position before changing a line or a note. That's more often right than any one search, and a close call flips between runs far less often.
+
+`npm run verify -- --quick` is much faster on new lines. It starts with a lighter search, four positions at a time on one thread each at the same depth, and decides close calls exactly as a full run does. Use it while authoring, and run the full check before you commit the report.
 
 Setup:
 
